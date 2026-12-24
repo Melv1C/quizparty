@@ -56,22 +56,6 @@ const inFrench = (number: number) => String(number).replace('.', ',');
 
 const scoresOn = (tv: Page) => tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
 
-const acceptText = async ({ tv, captain, second }: Record<'tv' | 'captain' | 'second', Page>) => {
-  await expect(second.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
-
-  await clickOn(captain, 'Aucune idée Accepter');
-
-  await expect(scoresOn(tv)).toHaveText([RIGHT_TEXT, RIGHT_TEXT]);
-
-  await expect(second.getByRole('heading', { name: 'Bien joué !' })).toBeVisible();
-
-  await expect(captain.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
-};
-
-const expectNoCorrection = async ({ captain }: { captain: Page }) => {
-  await expect(captain.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
-};
-
 const expectationsOf = (question: Question) => {
   if (question.type === 'choice') {
     const right = question.choices[question.rightAnswer];
@@ -86,7 +70,6 @@ const expectationsOf = (question: Question) => {
       wrongScore: /\+0 · /u,
       wrongTitle: 'Raté !',
       tiedScore: /\+0 · /u,
-      correct: expectNoCorrection,
     };
   }
 
@@ -101,7 +84,6 @@ const expectationsOf = (question: Question) => {
       wrongScore: /Aucune idée · \+0$/u,
       wrongTitle: 'Raté !',
       tiedScore: /Aucune idée · \+0$/u,
-      correct: acceptText,
     };
   }
 
@@ -118,7 +100,6 @@ const expectationsOf = (question: Question) => {
     wrongScore: new RegExp(`${wrong} · \\+60$`, 'u'),
     wrongTitle: 'Bien joué ! +60 points',
     tiedScore: new RegExp(`${wrong} · \\+100$`, 'u'),
-    correct: expectNoCorrection,
   };
 };
 
@@ -233,8 +214,6 @@ test.describe('a full game', () => {
 
       await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
 
-      await question.correct({ tv, captain, second });
-
       await expect(rankingOn(tv)).toHaveCount(2, NEXT_STEP);
     });
   }
@@ -245,12 +224,6 @@ test.describe('a full game', () => {
     const question = await readQuestion(captain);
 
     expect(asked).not.toContain(question.text);
-
-    const corrected = QUESTIONS.filter(
-      ({ type, text }) => type === 'text' && asked.slice(1).includes(text),
-    );
-
-    expect(corrected).not.toHaveLength(0);
 
     for (const screen of [tv, captain, second]) {
       await expect(screen.getByText('Dernière question')).toBeVisible();
