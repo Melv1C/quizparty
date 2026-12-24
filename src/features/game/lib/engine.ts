@@ -16,6 +16,9 @@ export interface Question {
   choices: [string, string, string, string];
   /** Index in `choices` */
   rightChoice: 0 | 1 | 2 | 3;
+  theme: string;
+  /** One line, shown with the right answer */
+  funFact: string;
 }
 
 interface Answer {
@@ -26,7 +29,9 @@ interface Answer {
 export interface Round {
   step: RoundView['step'];
   question: Question;
-  /** When the step ends by itself: a reveal lasts until the captain goes on */
+  /** The next questions of the game: none during the last one, which counts double */
+  upcoming: Question[];
+  /** When the step ends by itself: the podium stays until the captain plays again */
   endsAt: number | null;
   /** By secret: null for a player who has not answered, nothing for one who joined since */
   answers: Map<string, Answer | null>;

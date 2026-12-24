@@ -1,7 +1,9 @@
 import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
+import { LAST_QUESTION } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
+import { Ranking } from './ranking';
 
 const answeredMark = ({ hasAnswered }: TvPlayer) =>
   hasAnswered ? (
@@ -16,12 +18,25 @@ const scoreOf = ({ gain, points }: TvPlayer) => `+${gain} · ${points} points`;
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, text, choices, timeLeft, rightChoice } = round;
+  const { step, text, choices, timeLeft, rightChoice, funFact, isLast } = round;
+
+  if (step === 'ranking') {
+    return (
+      <div className="absolute inset-0 z-10 flex items-center justify-center p-8">
+        <Ranking title="Classement" players={players} />
+      </div>
+    );
+  }
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 text-center">
       <div className="flex max-w-6xl items-center gap-8 rounded-3xl bg-card px-10 py-6 shadow-lg">
-        <h2 className="text-5xl/tight font-display">{text}</h2>
+        <div>
+          {isLast && step === 'question' && (
+            <p className="mb-2 text-3xl font-display text-destructive">{LAST_QUESTION}</p>
+          )}
+          <h2 className="text-5xl/tight font-display">{text}</h2>
+        </div>
         {step === 'question' && (
           <p className="w-28 text-8xl">
             <Countdown timeLeft={timeLeft} />
@@ -41,9 +56,12 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         )}
       >
         {rightChoice !== null && (
-          <p className="rounded-3xl bg-primary px-10 py-5 text-5xl font-display text-primary-foreground">
-            {letterOf(rightChoice)} · {choices[rightChoice]}
-          </p>
+          <div className="max-w-5xl rounded-3xl bg-primary px-10 py-5 text-primary-foreground">
+            <p className="text-5xl font-display">
+              {letterOf(rightChoice)} · {choices[rightChoice]}
+            </p>
+            <p className="mt-3 text-3xl">{funFact}</p>
+          </div>
         )}
         {step !== 'run' && (
           <ul aria-label="Scores" className="flex flex-wrap justify-center gap-3">

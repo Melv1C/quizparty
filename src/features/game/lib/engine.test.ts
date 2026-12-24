@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { joinGame, newGame, type Game, type Question } from './engine';
-import { answerQuestion, moveOn, startQuestion } from './round';
+import { answerQuestion, moveOn, startGame } from './round';
 import { playerView, tvView } from './views';
 
 const START = 1_000_000;
@@ -11,6 +11,8 @@ const QUESTION: Question = {
   text: 'Quelle est la capitale de la Belgique ?',
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
   rightChoice: 2,
+  theme: 'Géographie',
+  funFact: 'La ville de Bruxelles n’est qu’une des 19 communes de sa région.',
 };
 
 const join = (game: Game, name: string) => {
@@ -33,8 +35,15 @@ const gameWith = (...names: string[]) => {
   return game;
 };
 
-const start = (game: Game, name = 'Léa', now = START) =>
-  startQuestion(game, { secret: `secret of ${name}`, question: QUESTION, now });
+const start = (game: Game, { name = 'Léa', count = 2, now = START } = {}) =>
+  startGame(game, {
+    secret: `secret of ${name}`,
+    questions: Array.from({ length: count }, (_, i) => ({
+      ...QUESTION,
+      text: `Question ${i + 1}`,
+    })),
+    now,
+  });
 
 const answer = (game: Game, [name, choice]: [string, number], now = START) =>
   answerQuestion(game, { secret: `secret of ${name}`, choice, now });
@@ -47,13 +56,16 @@ const reveal = (game: Game, now: number) => {
   return moveOn(running, { now: now + 10 * SECOND, connected: connected() });
 };
 
+const waitForNextStep = (game: Game) =>
+  moveOn(game, { now: game.round?.endsAt ?? 0, connected: connected() });
+
 const pointsOf = (game: Game, now = START) => tvView(game, now).players.map(({ points }) => points);
 
 const stepOf = (game: Game) => tvView(game, START).round?.step;
 
 describe(joinGame, () => {
   it('shows the players on the TV in joining order, without their secrets', () => {
-    const player = { points: 0, hasAnswered: false, choice: null, gain: 0 };
+    const player = { points: 0, hasAnswered: false, choice: null, gain: 0, place: 1, move: 0 };
 
     expect(tvView(gameWith('Léa', '  Tom   Tom '), START)).toStrictEqual({
       type: 'tv',
@@ -94,26 +106,28 @@ describe(joinGame, () => {
   });
 });
 
-describe(startQuestion, () => {
+describe(startGame, () => {
   it('starts for the captain only, from 2 players on', () => {
     const [alone, together] = [gameWith('Léa'), gameWith('Léa', 'Tom')];
 
     expect(start(alone)).toBe(alone);
-    expect(start(together, 'Tom')).toBe(together);
+    expect(start(together, { name: 'Tom' })).toBe(together);
     expect(stepOf(start(together))).toBe('question');
   });
 
-  it('starts another question only after the reveal, and keeps the points', () => {
-    const asked = answer(start(gameWith('Léa', 'Tom')), ['Tom', 2]);
+  it('starts again only after the podium, with the same players and no points', () => {
+    const asked = answer(start(gameWith('Léa', 'Tom'), { count: 1 }), ['Tom', 2]);
+    const revealed = waitForNextStep(waitForNextStep(asked));
+    const podium = waitForNextStep(revealed);
 
     expect(start(asked)).toBe(asked);
+    expect(start(revealed)).toBe(revealed);
+    expect(pointsOf(podium)).toStrictEqual([0, 300]);
 
-    const next = start(reveal(asked, START + 20 * SECOND), 'Léa', START + 60 * SECOND);
-
-    expect(tvView(next, START + 60 * SECOND)).toMatchObject({
+    expect(tvView(start(podium), START)).toMatchObject({
       players: [
-        { points: 0, hasAnswered: false },
-        { points: 150, hasAnswered: false },
+        { name: 'Léa', points: 0, hasAnswered: false },
+        { name: 'Tom', points: 0, hasAnswered: false },
       ],
       round: { step: 'question', timeLeft: 20 * SECOND },
     });
@@ -136,13 +150,15 @@ describe(answerQuestion, () => {
 
     const round = {
       step: 'question',
-      text: QUESTION.text,
+      text: 'Question 1',
       choices: QUESTION.choices,
       timeLeft: 19 * SECOND,
       rightChoice: null,
+      funFact: null,
+      isLast: false,
     };
 
-    const player = { points: 0, choice: null, gain: 0 };
+    const player = { points: 0, choice: null, gain: 0, place: 1, move: 0 };
 
     expect(tvView(game, START + SECOND)).toStrictEqual({
       type: 'tv',
@@ -228,7 +244,7 @@ describe(moveOn, () => {
         { points: 0, gain: 0 },
         { points: 0, gain: 0 },
       ],
-      round: { step: 'reveal', rightChoice: 2 },
+      round: { step: 'reveal', rightChoice: 2, funFact: QUESTION.funFact },
     });
 
     expect(playerView(revealed, 'secret of Léa', START)).toMatchObject({ gain: 150, points: 150 });
