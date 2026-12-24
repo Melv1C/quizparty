@@ -1,7 +1,15 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
-import { joinGame, newGame, playerView, tvView, type Game } from '@/features/game/lib/engine';
-import { clientMessageSchema, type ServerMessage } from '@/features/game/lib/messages';
+import { joinGame, newGame, type Game } from '@/features/game/lib/engine';
+import {
+  clientMessageSchema,
+  type ClientMessage,
+  type ServerMessage,
+} from '@/features/game/lib/messages';
+import { answerQuestion, moveOn, startQuestion } from '@/features/game/lib/round';
+import { playerView, tvView } from '@/features/game/lib/views';
+
+import { QUESTIONS } from './questions';
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
 
@@ -16,6 +24,7 @@ interface Room {
   game: Game;
   screens: Map<string, Screen>;
   removal?: NodeJS.Timeout;
+  nextStep?: NodeJS.Timeout;
 }
 
 const parseJson = (text: string) => {
@@ -30,9 +39,34 @@ const parseJson = (text: string) => {
 
 const show = (room: Room, screen: Screen) => {
   if (screen.role === 'tv') {
-    screen.send(tvView(room.game));
+    screen.send(tvView(room.game, Date.now()));
   } else if (screen.secret !== null) {
-    screen.send(playerView(room.game, screen.secret));
+    screen.send(playerView(room.game, screen.secret, Date.now()));
+  }
+};
+
+const connectedPlayers = (room: Room) =>
+  new Set(
+    [...room.screens.values()].flatMap(screen =>
+      screen.role === 'phone' && screen.secret !== null ? [screen.secret] : [],
+    ),
+  );
+
+const moveOnAndShow = (room: Room) => {
+  room.game = moveOn(room.game, { now: Date.now(), connected: connectedPlayers(room) });
+
+  for (const screen of room.screens.values()) {
+    show(room, screen);
+  }
+
+  clearTimeout(room.nextStep);
+
+  const endsAt = room.game.round?.endsAt ?? null;
+
+  if (endsAt !== null) {
+    room.nextStep = setTimeout(() => {
+      moveOnAndShow(room);
+    }, endsAt - Date.now()).unref();
   }
 };
 
@@ -40,20 +74,31 @@ const show = (room: Room, screen: Screen) => {
 export class Hub {
   readonly #rooms = new Map<string, Room>();
   readonly #roomOf = new Map<string, Room>();
+  #askedCount = 0;
 
   public receive(connection: Connection, text: string) {
     const { data: message } = clientMessageSchema.safeParse(parseJson(text));
     const room = this.#roomOf.get(connection.id);
 
-    if (message?.type === 'join') {
+    if (message === undefined) {
+      return;
+    }
+
+    if (message.type === 'host' || message.type === 'enter') {
       if (room !== undefined) {
-        Hub.#join(room, connection, message.name);
+        return;
       }
-    } else if (message !== undefined && room === undefined) {
+
       if (message.type === 'host') {
         this.#host(connection);
       } else {
         this.#enter(connection, message);
+      }
+    } else if (room !== undefined) {
+      if (message.type === 'join') {
+        Hub.#join(room, connection, message.name);
+      } else {
+        this.#play(room, connection, message);
       }
     }
   }
@@ -74,6 +119,8 @@ export class Hub {
         this.#rooms.delete(room.game.code);
       }, EMPTY_GAME_LIFETIME).unref();
     }
+
+    moveOnAndShow(room);
   }
 
   #host(connection: Connection) {
@@ -106,7 +153,7 @@ export class Hub {
 
     this.#connect(room, { ...connection, role: 'phone', secret: isPlayer ? secret : null });
 
-    connection.send(playerView(room.game, secret ?? ''));
+    connection.send(playerView(room.game, secret ?? '', Date.now()));
   }
 
   static #join(room: Room, connection: Connection, name: string) {
@@ -129,8 +176,42 @@ export class Hub {
 
     room.game = joined;
 
-    for (const screen of room.screens.values()) {
-      show(room, screen);
+    moveOnAndShow(room);
+  }
+
+  #play(
+    room: Room,
+    connection: Connection,
+    message: Extract<ClientMessage, { type: 'start' | 'answer' }>,
+  ) {
+    const phone = room.screens.get(connection.id);
+
+    if (phone?.role !== 'phone' || phone.secret === null) {
+      return;
+    }
+
+    const { game } = room;
+    const { secret } = phone;
+    const now = Date.now();
+
+    if (message.type === 'answer') {
+      room.game = answerQuestion(game, { secret, choice: message.choice, now });
+    } else {
+      const question = QUESTIONS[this.#askedCount % QUESTIONS.length];
+
+      if (question === undefined) {
+        return;
+      }
+
+      room.game = startQuestion(game, { secret, question, now });
+
+      if (room.game !== game) {
+        this.#askedCount += 1;
+      }
+    }
+
+    if (room.game !== game) {
+      moveOnAndShow(room);
     }
   }
 

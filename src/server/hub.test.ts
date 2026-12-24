@@ -67,8 +67,8 @@ describe(Hub, () => {
 
     openPhone(otherTv.code).send({ type: 'join', name: 'Tom' });
 
-    expect(tv.shows()).toMatchObject({ code: tv.code, players: ['Léa'] });
-    expect(otherTv.shows()).toMatchObject({ code: otherTv.code, players: ['Tom'] });
+    expect(tv.shows()).toMatchObject({ code: tv.code, players: [{ name: 'Léa' }] });
+    expect(otherTv.shows()).toMatchObject({ code: otherTv.code, players: [{ name: 'Tom' }] });
   });
 
   it('makes a phone that joins twice a single player', () => {
@@ -81,7 +81,7 @@ describe(Hub, () => {
     phone.send({ type: 'join', name: 'Léa bis' });
 
     expect(phone.shows()).toMatchObject({ type: 'player', name: 'Léa' });
-    expect(tv.shows()).toMatchObject({ players: ['Léa'] });
+    expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
   });
 
   it('removes a game that nobody was connected to for an hour', () => {
@@ -108,6 +108,54 @@ describe(Hub, () => {
 
     expect(phone.shows()).toStrictEqual({ type: 'name-needed', refusal: null });
     expect(openPhone(tv.code).shows()).toStrictEqual({ type: 'unknown-game' });
+  });
+
+  it('plays a question by itself once the captain has started it', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone } = startHub();
+    const tv = openTv();
+    const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa' });
+
+    second.send({ type: 'join', name: 'Tom' });
+
+    captain.send({ type: 'start' });
+
+    second.send({ type: 'answer', choice: 0 });
+
+    expect(tv.shows()).toMatchObject({
+      players: [{ hasAnswered: false }, { hasAnswered: true }],
+      round: { step: 'question' },
+    });
+
+    vi.advanceTimersByTime(20_000);
+
+    expect(captain.shows()).toMatchObject({ round: { step: 'run' } });
+
+    vi.advanceTimersByTime(10_000);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'reveal' } });
+    expect(captain.shows()).toMatchObject({ round: { step: 'reveal' }, canStart: true });
+  });
+
+  it('ends the question when the only player who has not answered leaves', () => {
+    const { openTv, openPhone } = startHub();
+    const tv = openTv();
+    const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa' });
+
+    second.send({ type: 'join', name: 'Tom' });
+
+    captain.send({ type: 'start' });
+
+    captain.send({ type: 'answer', choice: 0 });
+
+    second.close();
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
   });
 
   it('ignores a message it cannot read', () => {

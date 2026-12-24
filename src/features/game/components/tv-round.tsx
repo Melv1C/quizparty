@@ -1,0 +1,63 @@
+import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
+import { cn } from '@/lib/utils';
+
+import { Countdown } from './countdown';
+
+const answeredMark = ({ hasAnswered }: TvPlayer) =>
+  hasAnswered ? (
+    <>
+      <span className="sr-only">a répondu</span> ✓
+    </>
+  ) : (
+    '…'
+  );
+
+const scoreOf = ({ gain, points }: TvPlayer) => `+${gain} · ${points} points`;
+
+/** What the TV writes over the 3D scene during a question. */
+export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
+  const { step, text, choices, timeLeft, rightChoice } = round;
+
+  return (
+    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 text-center">
+      <div className="flex max-w-6xl items-center gap-8 rounded-3xl bg-card px-10 py-6 shadow-lg">
+        <h2 className="text-5xl/tight font-display">{text}</h2>
+        {step === 'question' && (
+          <p className="w-28 text-8xl">
+            <Countdown timeLeft={timeLeft} />
+          </p>
+        )}
+      </div>
+      <ol className="sr-only">
+        {choices.map(choice => (
+          <li key={choice}>{choice}</li>
+        ))}
+      </ol>
+      <div
+        className={cn(
+          'flex flex-col items-center gap-4',
+          step === 'reveal' &&
+            'animate-in delay-1000 duration-500 fill-mode-both fade-in slide-in-from-bottom-8',
+        )}
+      >
+        {rightChoice !== null && (
+          <p className="rounded-3xl bg-primary px-10 py-5 text-5xl font-display text-primary-foreground">
+            {letterOf(rightChoice)} · {choices[rightChoice]}
+          </p>
+        )}
+        {step !== 'run' && (
+          <ul aria-label="Scores" className="flex flex-wrap justify-center gap-3">
+            {players.map(player => (
+              <li
+                key={player.name}
+                className="rounded-full bg-card px-5 py-2 text-2xl font-semibold"
+              >
+                {player.name} {step === 'question' ? answeredMark(player) : scoreOf(player)}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}

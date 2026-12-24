@@ -1,56 +1,27 @@
-import { useEffect, useMemo } from 'react';
-import { CanvasTexture, SRGBColorSpace } from 'three';
+import { useFrame } from '@react-three/fiber';
+import { useRef } from 'react';
+import type { Group } from 'three';
 
-const LABEL = { width: 512, height: 112 };
+import { poseOf, type Part } from '@/features/stage/lib/motion';
+import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
-const drawLabel = (name: string) => {
-  const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
-
-  Object.assign(canvas, LABEL);
-
-  if (context !== null) {
-    context.font = "800 64px 'Rubik Variable', sans-serif";
-    context.textAlign = 'center';
-    context.textBaseline = 'middle';
-    context.lineWidth = 14;
-    context.lineJoin = 'round';
-    context.strokeStyle = '#ffffff';
-    context.fillStyle = '#1c1a2e';
-
-    context.strokeText(name, LABEL.width / 2, LABEL.height / 2, LABEL.width - 20);
-
-    context.fillText(name, LABEL.width / 2, LABEL.height / 2, LABEL.width - 20);
-  }
-
-  const texture = new CanvasTexture(canvas);
-
-  texture.colorSpace = SRGBColorSpace;
-
-  return texture;
-};
+import { Label } from './label';
 
 /** A player on the stage, with their name above their head. */
-export function Character({
-  name,
-  colour,
-  position,
-}: {
-  name: string;
-  colour: string;
-  position: [number, number, number];
-}) {
-  const label = useMemo(() => drawLabel(name), [name]);
+export function Character({ name, colour, part }: { name: string; colour: string; part: Part }) {
+  const groupRef = useRef<Group>(null);
+  const secondsAt = useStepClock(part.step);
 
-  useEffect(
-    () => () => {
-      label.dispose();
-    },
-    [label],
-  );
+  useFrame(({ clock }) => {
+    const pose = poseOf(part, secondsAt(clock.elapsedTime));
+
+    groupRef.current?.position.set(pose.x, pose.y, pose.z);
+
+    groupRef.current?.rotation.set(pose.lean, 0, pose.roll);
+  });
 
   return (
-    <group position={position}>
+    <group ref={groupRef} position={[part.home[0], 100, part.home[1]]}>
       <mesh castShadow position-y={0.75}>
         <capsuleGeometry args={[0.45, 0.6]} />
         <meshStandardMaterial color={colour} />
@@ -59,9 +30,7 @@ export function Character({
         <sphereGeometry args={[0.4]} />
         <meshStandardMaterial color={colour} />
       </mesh>
-      <sprite position-y={2.5} scale={[2.4, (2.4 * LABEL.height) / LABEL.width, 1]}>
-        <spriteMaterial map={label} depthTest={false} />
-      </sprite>
+      <Label text={name} width={2.2} height={2.5} />
     </group>
   );
 }

@@ -3,10 +3,12 @@ import { useEffect } from 'react';
 import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
+import { Button } from '@/components/ui/button';
 import { MAX_NAME_LENGTH, type Refusal, type ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 
 import { ConnectionLost } from './connection-lost';
+import { PhoneRound } from './phone-round';
 import { TextForm } from './text-form';
 
 const REFUSALS: Record<Refusal, string> = {
@@ -42,6 +44,12 @@ export function PhonePage({ code }: { code: string }) {
       onJoin={name => {
         send({ type: 'join', name });
       }}
+      onStart={() => {
+        send({ type: 'start' });
+      }}
+      onAnswer={choice => {
+        send({ type: 'answer', choice });
+      }}
     />
   );
 }
@@ -50,10 +58,14 @@ function PhoneScreen({
   code,
   message,
   onJoin,
+  onStart,
+  onAnswer,
 }: {
   code: string;
   message: ServerMessage | undefined;
   onJoin: (name: string) => void;
+  onStart: () => void;
+  onAnswer: (choice: number) => void;
 }) {
   if (message?.type === 'unknown-game') {
     return (
@@ -79,15 +91,34 @@ function PhoneScreen({
     );
   }
 
-  if (message?.type === 'player') {
+  if (message?.type !== 'player') {
+    return <PageLoading />;
+  }
+
+  if (message.round !== null) {
+    return (
+      <PhoneRound player={message} round={message.round} onStart={onStart} onAnswer={onAnswer} />
+    );
+  }
+
+  if (!message.isCaptain) {
     return (
       <FullPageMessage title={`Bienvenue, ${message.name} !`}>
-        {message.isCaptain
-          ? 'Tu es capitaine : c’est toi qui lanceras la partie.'
-          : 'Regarde la télé : ton personnage t’y attend.'}
+        Regarde la télé : ton personnage t’y attend.
       </FullPageMessage>
     );
   }
 
-  return <PageLoading />;
+  return (
+    <FullPageMessage
+      title={`Bienvenue, ${message.name} !`}
+      actions={
+        <Button size="lg" disabled={!message.canStart} onClick={onStart}>
+          Lancer la partie
+        </Button>
+      }
+    >
+      Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.
+    </FullPageMessage>
+  );
 }
