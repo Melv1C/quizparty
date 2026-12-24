@@ -50,15 +50,22 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 text-center">
-      <div className="flex max-w-6xl items-center gap-8 rounded-3xl bg-card px-10 py-6 shadow-lg">
+      <div className="flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 py-6 shadow-block">
         <div>
           {isLast && step === 'question' && (
-            <p className="mb-2 text-3xl font-display text-destructive">{LAST_QUESTION}</p>
+            <p className="mb-2 text-4xl font-display text-destructive">{LAST_QUESTION}</p>
           )}
-          <h2 className="text-5xl/tight font-display">{text}</h2>
+          <h2
+            className={cn(
+              'font-display',
+              step === 'reveal' ? 'text-4xl/tight' : 'text-5xl/tight 2xl:text-6xl/tight',
+            )}
+          >
+            {text}
+          </h2>
         </div>
         {step === 'question' && (
-          <p className="w-28 text-8xl">
+          <p className="w-40 shrink-0 text-8xl 2xl:text-9xl">
             <Countdown timeLeft={timeLeft} isPaused={isPaused} />
           </p>
         )}
@@ -78,14 +85,14 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         )}
       >
         {rightAnswer !== null && (
-          <div className="max-w-5xl rounded-3xl bg-primary px-10 py-5 text-primary-foreground">
+          <div className="max-w-5xl rounded-3xl border-4 bg-success px-10 py-4 text-success-foreground shadow-block">
             <p className="text-5xl font-display">
               {typeof rightAnswer === 'number' &&
                 round.type === 'choice' &&
                 `${letterOf(rightAnswer)} · `}
               {wordingOf(round, rightAnswer)}
             </p>
-            <p className="mt-3 text-3xl">{funFact}</p>
+            <p className="mt-2 text-3xl font-medium 2xl:text-4xl">{funFact}</p>
           </div>
         )}
         {step !== 'run' && (
@@ -93,7 +100,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             {players.map(player => (
               <li
                 key={player.name}
-                className="rounded-full bg-card px-5 py-2 text-2xl font-semibold"
+                className="rounded-2xl border-2 bg-card px-4 py-1.5 text-2xl font-semibold"
               >
                 {player.name} {step === 'question' ? answeredMark(player) : scoreOf(player, round)}
                 {!player.isConnected && (

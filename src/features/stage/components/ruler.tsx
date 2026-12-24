@@ -1,12 +1,9 @@
 import type { Part } from '@/features/stage/lib/motion';
 import { RULER, type layRuler } from '@/features/stage/lib/ruler';
+import { PAINT } from '@/lib/paint';
 
 import { Label } from './label';
 import { Platform } from './platform';
-
-const WOOD = '#ffd23f';
-const INK = '#1c1a2e';
-const LIGHT = '#1fd673';
 
 const LABEL_DEPTH = RULER.depth / 2;
 
@@ -29,7 +26,7 @@ export function Ruler({
           isSafe
           position={[x, RULER.z]}
           size={[x === 0 ? RULER.scaleWidth : RULER.endWidth, RULER.depth]}
-          colour={WOOD}
+          colour={x === 0 ? PAINT.sun : PAINT.coral}
         />
       ))}
       <group position-z={RULER.z}>
@@ -40,9 +37,9 @@ export function Ruler({
             <group key={x} position={[x, 0, LABEL_DEPTH]}>
               <mesh position-z={-length / 2}>
                 <boxGeometry args={[0.1, 0.06, length]} />
-                <meshStandardMaterial color={INK} />
+                <meshLambertMaterial color={PAINT.ink} />
               </mesh>
-              {label !== null && <Label text={label} width={3} height={-0.7} />}
+              {label !== null && <Label text={label} width={4} height={-0.9} />}
             </group>
           );
         })}
@@ -50,10 +47,10 @@ export function Ruler({
           <group position-x={xOf(right.number)}>
             <mesh>
               <boxGeometry args={[0.5, 0.16, RULER.depth]} />
-              <meshStandardMaterial color={LIGHT} emissive={LIGHT} />
+              <meshLambertMaterial color={PAINT.leaf} emissive={PAINT.leaf} />
             </mesh>
             <group position-z={LABEL_DEPTH}>
-              <Label text={right.text} width={8} height={-2} />
+              <Label text={right.text} width={9} height={-2.6} />
             </group>
           </group>
         )}

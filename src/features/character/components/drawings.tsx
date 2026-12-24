@@ -1,6 +1,7 @@
-import { COLOURS, FACES, INK, PLATE } from '@/features/character/lib/drawing';
+import { COLOURS, FACES, PLATE } from '@/features/character/lib/drawing';
 import { HATS, keyOf, type HatPart } from '@/features/character/lib/hats';
 import type { Look } from '@/features/character/lib/look';
+import { INK } from '@/lib/paint';
 
 const OUTLINE = { stroke: INK, strokeWidth: 0.05, strokeLinejoin: 'round' } as const;
 

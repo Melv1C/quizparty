@@ -5,15 +5,19 @@ export function FullPageMessage({
   title,
   children,
   actions,
+  picture,
 }: {
   title: string;
   children: ReactNode;
   /** Buttons, the first one the way forward */
   actions?: ReactNode;
+  /** Above the title */
+  picture?: ReactNode;
 }) {
   return (
     <div className="flex min-h-dvh items-center justify-center px-6 py-16">
       <div className="max-w-md text-center">
+        {picture}
         <h1 className="text-4xl leading-none font-display">{title}</h1>
         <p className="mt-3 text-muted-foreground">{children}</p>
         {actions !== undefined && (

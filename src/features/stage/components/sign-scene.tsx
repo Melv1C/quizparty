@@ -1,11 +1,13 @@
 import type { TvPlayer } from '@/features/game/lib/round-view';
-import { SAFE_COLOUR, spread } from '@/features/stage/lib/layout';
+import { spread } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
+import { PAINT } from '@/lib/paint';
 
 import { Characters } from './characters';
 import { Platform } from './platform';
 
-const BLOCK = { size: [2.6, 2.6] satisfies [number, number], colour: '#ff9f6b' };
+const BLOCK_SIZE = [2.6, 2.6] satisfies [number, number];
+const BLOCK_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, PAINT.candy, PAINT.grape];
 
 const blockOf = (index: number, count: number) => {
   const perRow = Math.min(6, count);
@@ -27,8 +29,8 @@ export function SignScene({ players, step }: { players: TvPlayer[]; step: Part['
           step={step}
           isSafe={gain > 0}
           position={blockOf(index, players.length)}
-          size={BLOCK.size}
-          colour={gain > 0 ? SAFE_COLOUR : BLOCK.colour}
+          size={BLOCK_SIZE}
+          colour={gain > 0 ? PAINT.leaf : (BLOCK_PAINTS[index % BLOCK_PAINTS.length] ?? PAINT.sun)}
         />
       ))}
       <Characters

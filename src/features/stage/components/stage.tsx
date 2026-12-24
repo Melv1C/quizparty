@@ -1,234 +1,50 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
-import { MathUtils, Vector3 } from 'three';
+import { Canvas } from '@react-three/fiber';
 
-import type { AnswerValue } from '@/features/game/lib/answer';
-import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
-import { ordinalOf, wordingOf } from '@/features/game/lib/wording';
-import { homeOf, SAFE_COLOUR, spread } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
-import { layRuler, standOn } from '@/features/stage/lib/ruler';
+import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import type { Scene } from '@/features/stage/lib/camera';
+import { focusOf } from '@/features/stage/lib/parts';
+import { PAINT } from '@/lib/paint';
 
-import { Characters } from './characters';
+import { BallPit } from './ball-pit';
+import { CameraMove } from './camera-move';
+import { KeepSmooth } from './keep-smooth';
 import { Platform } from './platform';
-import { Ruler } from './ruler';
-import { SignScene } from './sign-scene';
+import { Scenery } from './scenery';
+import { ShowLights } from './show-lights';
+import { ToyBox } from './toy-box';
 
-const START = { position: [0, 3], size: [14, 6], colour: '#ffd98a' } satisfies {
-  position: [number, number];
-  size: [number, number];
-  colour: string;
+const ROOM = '#bfe3ff';
+
+const START = {
+  position: [0, 3.9] satisfies [number, number],
+  size: [14, 6] satisfies [number, number],
 };
 
-const PLATFORM = { size: [6, 6] satisfies [number, number], gap: 6.6, z: -6, colour: '#ff9f6b' };
-
-const VIEWS = {
-  lobby: { camera: new Vector3(0, 13, 17), target: new Vector3(0, 0.5, 3) },
-  round: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -1.3) },
-  ruler: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -4.2) },
-  signs: { camera: new Vector3(0, 14, 18), target: new Vector3(0, 0.4, -1.4) },
-  podium: { camera: new Vector3(0, 9, 21), target: new Vector3(0, 1.5, -2) },
-};
-
-const PODIUM = [
-  { place: 1, x: 0, top: 3.6, colour: '#ffc21a' },
-  { place: 2, x: -6, top: 2.2, colour: '#c9ced9' },
-  { place: 3, x: 6, top: 1, colour: '#e0915a' },
-];
-
-const viewOf = (round: RoundView | null) => {
-  if (round === null) {
-    return VIEWS.lobby;
-  }
-
-  if (round.step === 'podium') {
-    return VIEWS.podium;
-  }
-
-  if (round.type === 'number' && round.step === 'question') {
-    return VIEWS.round;
-  }
-
-  return { choice: VIEWS.round, number: VIEWS.ruler, text: VIEWS.signs }[round.type];
-};
-
-const DROP_DELAY = 0.9;
-
-const platformX = (choice: number) => spread(choice, 4, PLATFORM.gap);
-
-const spotOn = (choice: number, rank: number) =>
-  [
-    platformX(choice) + spread(rank, 3, 1.7),
-    PLATFORM.z + 2.4 - Math.floor(rank / 3) * 1.4,
-  ] satisfies [number, number];
-
-const finishOf = (players: TvPlayer[], index: number) => {
-  const place = players[index]?.place;
-  const block = PODIUM.find(other => other.place === place);
-
-  if (block === undefined) {
-    return { home: homeOf(index) };
-  }
-
-  const rank = players.slice(0, index).filter(other => other.place === place).length;
-  const perRow = Math.min(3, players.filter(other => other.place === place).length);
-
-  const home = [
-    block.x + spread(rank, perRow, 1.7),
-    PLATFORM.z + 1.4 - Math.floor(rank / 3) * 1.4,
-  ] satisfies [number, number];
-
-  return {
-    home,
-    ground: block.top,
-    delay: (3 - block.place) * DROP_DELAY,
-    outcome: place === 1 ? ('wins' as const) : ('stays' as const),
-  };
-};
-
-const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => {
-  const answers = players.map(({ answer }) => (typeof answer === 'number' ? answer : null));
-  const given = answers.filter(answer => answer !== null);
-  const runRuler = layRuler(given);
-  const ruler = rightAnswer === null ? runRuler : layRuler([...given, rightAnswer]);
-  const [runEnds, spots] = [standOn(runRuler, answers), standOn(ruler, answers)];
-  const bestGain = Math.max(...players.map(({ gain }) => gain));
-
-  const partOf = (index: number) => {
-    const [spot, runEnd] = [spots[index], runEnds[index]];
-
-    return spot && runEnd
-      ? {
-          target: spot,
-          runEnd,
-          outcome: players[index]?.gain === bestGain ? ('wins' as const) : ('stays' as const),
-        }
-      : {};
-  };
-
-  return { ruler, partOf };
-};
-
-const playOnPlatforms =
-  (players: TvPlayer[], rightAnswer: AnswerValue | null) => (index: number) => {
-    const answer = players[index]?.answer ?? null;
-
-    if (typeof answer !== 'number') {
-      return {};
-    }
-
-    const rank = players.slice(0, index).filter(other => other.answer === answer).length;
-
-    return {
-      target: spotOn(answer, rank),
-      outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
-    };
-  };
-
-/** The 3D scene: one character per player, and one platform per choice, a giant ruler, or one block per player. */
+/** The 3D scene: a giant toy box, where each moment of the game brings its own blocks. */
 export function Stage({ players, round }: { players: TvPlayer[]; round: RoundView | null }) {
   const isPodium = round?.step === 'podium';
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
 
+  const scene: Scene = {
+    step: round?.step ?? 'lobby',
+    type: round?.type ?? 'choice',
+    focusX: round === null ? null : focusOf(players, round),
+  };
+
   return (
-    <Canvas aria-hidden shadows camera={{ position: VIEWS.lobby.camera, fov: 42 }}>
-      <color attach="background" args={['#bfe3ff']} />
-      <ambientLight intensity={1.4} />
-      <directionalLight castShadow position={[5, 14, 8]} intensity={2.2}>
-        <orthographicCamera attach="shadow-camera" args={[-16, 16, 16, -16]} />
-      </directionalLight>
-      <CameraMove view={viewOf(round)} />
+    <Canvas aria-hidden shadows flat dpr={[1, 1.5]} camera={{ fov: 42 }}>
+      <color attach="background" args={[ROOM]} />
+      <ShowLights scene={scene} />
+      <CameraMove scene={scene} />
+      <KeepSmooth />
+      <ToyBox />
+      <BallPit step={step} />
       <group key={isPodium ? 'podium' : round?.text}>
-        {(isPodium || round?.type !== 'text') && <Platform {...START} step={step} isSafe={false} />}
+        {(isPodium || round?.type !== 'text') && (
+          <Platform {...START} step={step} isSafe={false} colour={PAINT.sun} />
+        )}
         <Scenery players={players} round={round} step={step} />
       </group>
     </Canvas>
   );
-}
-
-function Scenery({
-  players,
-  round,
-  step,
-}: {
-  players: TvPlayer[];
-  round: RoundView | null;
-  step: Part['step'];
-}) {
-  if (round === null) {
-    return <Characters players={players} step={step} partOf={() => ({})} />;
-  }
-
-  if (round.step === 'podium') {
-    return (
-      <>
-        {PODIUM.map(({ place, x, top, colour }) => (
-          <Platform
-            key={place}
-            step={step}
-            isSafe
-            position={[x, PLATFORM.z]}
-            size={PLATFORM.size}
-            top={top}
-            colour={colour}
-            label={ordinalOf(place)}
-          />
-        ))}
-        <Characters players={players} step={step} partOf={index => finishOf(players, index)} />
-      </>
-    );
-  }
-
-  const { rightAnswer } = round;
-
-  if (round.type === 'text') {
-    return <SignScene players={players} step={step} />;
-  }
-
-  if (round.type === 'number') {
-    const right = typeof rightAnswer === 'number' ? rightAnswer : null;
-    const { ruler, partOf } = playOnRuler(players, right);
-
-    return (
-      <>
-        <Ruler
-          step={step}
-          ruler={ruler}
-          right={right === null ? null : { number: right, text: wordingOf(round, right) }}
-        />
-        <Characters players={players} step={step} partOf={partOf} shows="number" />
-      </>
-    );
-  }
-
-  return (
-    <>
-      {round.choices.map((choice, index) => (
-        <Platform
-          key={choice}
-          step={step}
-          isSafe={index === rightAnswer}
-          position={[platformX(index), PLATFORM.z]}
-          size={PLATFORM.size}
-          colour={index === rightAnswer ? SAFE_COLOUR : PLATFORM.colour}
-          label={`${letterOf(index)} · ${choice}`}
-        />
-      ))}
-      <Characters players={players} step={step} partOf={playOnPlatforms(players, rightAnswer)} />
-    </>
-  );
-}
-
-function CameraMove({ view }: { view: (typeof VIEWS)['lobby'] }) {
-  const targetRef = useRef(VIEWS.lobby.target.clone());
-
-  useFrame(({ camera }, delta) => {
-    const pull = MathUtils.clamp(delta * 4, 0, 1);
-
-    camera.position.lerp(view.camera, pull);
-
-    camera.lookAt(targetRef.current.lerp(view.target, pull));
-  });
-
-  return null;
 }

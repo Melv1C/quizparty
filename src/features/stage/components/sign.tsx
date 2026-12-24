@@ -5,14 +5,12 @@ import { MathUtils, type Group } from 'three';
 import { signLines } from '@/features/stage/lib/sign';
 import { drawTexture, useDisposal } from '@/features/stage/lib/texture';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { PAINT } from '@/lib/paint';
 
 const SIZE = { width: 768, height: 320 };
 const WIDTH = 3.7;
 const HEIGHT = 4.2;
 const LIFT_SECONDS = 0.5;
-
-const INK = '#1c1a2e';
-const LIGHT = '#1fd673';
 
 const drawSign = (text: string, isRight: boolean) =>
   drawTexture(SIZE, context => {
@@ -22,17 +20,17 @@ const drawSign = (text: string, isRight: boolean) =>
 
     context.roundRect(10, 10, SIZE.width - 20, SIZE.height - 20, 50);
 
-    context.fillStyle = isRight ? LIGHT : '#ffffff';
+    context.fillStyle = isRight ? PAINT.leaf : '#ffffff';
 
     context.fill();
 
     context.lineWidth = 16;
-    context.strokeStyle = INK;
+    context.strokeStyle = PAINT.ink;
 
     context.stroke();
 
     context.font = "800 108px 'Rubik Variable', sans-serif";
-    context.fillStyle = INK;
+    context.fillStyle = PAINT.ink;
 
     for (const [index, line] of lines.entries()) {
       const y = SIZE.height / 2 + (index - (lines.length - 1) / 2) * 120;

@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { COLOURS, FACES, INK } from '@/features/character/lib/drawing';
+import { COLOURS, FACES } from '@/features/character/lib/drawing';
 import { HATS } from '@/features/character/lib/hats';
 import { lookSchema, type Look, type PickedLook } from '@/features/character/lib/look';
+import { INK } from '@/lib/paint';
 import { cn } from '@/lib/utils';
 
 import { CharacterDrawing, FaceDrawing, HatDrawing } from './drawings';

@@ -1,8 +1,9 @@
 import { useMemo } from 'react';
 
-import { FACES, INK, PLATE } from '@/features/character/lib/drawing';
+import { FACES, PLATE } from '@/features/character/lib/drawing';
 import type { Look } from '@/features/character/lib/look';
 import { drawTexture, useDisposal } from '@/features/stage/lib/texture';
+import { INK } from '@/lib/paint';
 
 const SIZE = { width: 256, height: 256 };
 const WIDTH = 1.9;
@@ -41,9 +42,9 @@ export function Face({ face, opacity }: { face: Look['face']; opacity: number })
   return (
     <mesh>
       <sphereGeometry
-        args={[RADIUS, 32, 32, (Math.PI - WIDTH) / 2, WIDTH, (Math.PI - HEIGHT) / 2 + 0.1, HEIGHT]}
+        args={[RADIUS, 16, 16, (Math.PI - WIDTH) / 2, WIDTH, (Math.PI - HEIGHT) / 2 + 0.1, HEIGHT]}
       />
-      <meshStandardMaterial map={texture} transparent opacity={opacity} />
+      <meshLambertMaterial map={texture} transparent opacity={opacity} />
     </mesh>
   );
 }
