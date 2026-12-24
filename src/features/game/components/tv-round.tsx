@@ -1,5 +1,6 @@
+import { formatNumber } from '@/features/game/lib/number';
 import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
-import { LAST_QUESTION } from '@/features/game/lib/wording';
+import { LAST_QUESTION, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
@@ -14,11 +15,14 @@ const answeredMark = ({ hasAnswered }: TvPlayer) =>
     '…'
   );
 
-const scoreOf = ({ gain, points }: TvPlayer) => `+${gain} · ${points} points`;
+const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) =>
+  type === 'number' && answer !== null
+    ? `${formatNumber(answer)} · +${gain}`
+    : `+${gain} · ${points} points`;
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, text, choices, timeLeft, rightChoice, funFact, isLast } = round;
+  const { step, text, timeLeft, rightAnswer, funFact, isLast } = round;
 
   if (step === 'ranking') {
     return (
@@ -43,11 +47,13 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
           </p>
         )}
       </div>
-      <ol className="sr-only">
-        {choices.map(choice => (
-          <li key={choice}>{choice}</li>
-        ))}
-      </ol>
+      {round.type === 'choice' && (
+        <ol className="sr-only">
+          {round.choices.map(choice => (
+            <li key={choice}>{choice}</li>
+          ))}
+        </ol>
+      )}
       <div
         className={cn(
           'flex flex-col items-center gap-4',
@@ -55,10 +61,11 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             'animate-in delay-1000 duration-500 fill-mode-both fade-in slide-in-from-bottom-8',
         )}
       >
-        {rightChoice !== null && (
+        {rightAnswer !== null && (
           <div className="max-w-5xl rounded-3xl bg-primary px-10 py-5 text-primary-foreground">
             <p className="text-5xl font-display">
-              {letterOf(rightChoice)} · {choices[rightChoice]}
+              {round.type === 'choice' && `${letterOf(rightAnswer)} · `}
+              {wordingOf(round, rightAnswer)}
             </p>
             <p className="mt-3 text-3xl">{funFact}</p>
           </div>
@@ -70,7 +77,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
                 key={player.name}
                 className="rounded-full bg-card px-5 py-2 text-2xl font-semibold"
               >
-                {player.name} {step === 'question' ? answeredMark(player) : scoreOf(player)}
+                {player.name} {step === 'question' ? answeredMark(player) : scoreOf(player, round)}
               </li>
             ))}
           </ul>

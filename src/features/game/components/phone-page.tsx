@@ -48,8 +48,8 @@ export function PhonePage({ code }: { code: string }) {
       onStart={length => {
         send({ type: 'start', length });
       }}
-      onAnswer={choice => {
-        send({ type: 'answer', choice });
+      onAnswer={answer => {
+        send({ type: 'answer', answer });
       }}
     />
   );
@@ -66,7 +66,7 @@ function PhoneScreen({
   message: ServerMessage | undefined;
   onJoin: (name: string) => void;
   onStart: (length: Length) => void;
-  onAnswer: (choice: number) => void;
+  onAnswer: (answer: number) => void;
 }) {
   if (message?.type === 'unknown-game') {
     return (

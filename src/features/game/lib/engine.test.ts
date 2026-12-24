@@ -8,9 +8,10 @@ const START = 1_000_000;
 const SECOND = 1000;
 
 const QUESTION: Question = {
+  type: 'choice',
   text: 'Quelle est la capitale de la Belgique ?',
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
-  rightChoice: 2,
+  rightAnswer: 2,
   theme: 'Géographie',
   funFact: 'La ville de Bruxelles n’est qu’une des 19 communes de sa région.',
 };
@@ -45,8 +46,8 @@ const start = (game: Game, { name = 'Léa', count = 2, now = START } = {}) =>
     now,
   });
 
-const answer = (game: Game, [name, choice]: [string, number], now = START) =>
-  answerQuestion(game, { secret: `secret of ${name}`, choice, now });
+const answer = (game: Game, [name, value]: [string, number], now = START) =>
+  answerQuestion(game, { secret: `secret of ${name}`, answer: value, now });
 
 const connected = (...names: string[]) => new Set(names.map(name => `secret of ${name}`));
 
@@ -65,7 +66,7 @@ const stepOf = (game: Game) => tvView(game, START).round?.step;
 
 describe(joinGame, () => {
   it('shows the players on the TV in joining order, without their secrets', () => {
-    const player = { points: 0, hasAnswered: false, choice: null, gain: 0, place: 1, move: 0 };
+    const player = { points: 0, hasAnswered: false, answer: null, gain: 0, place: 1, move: 0 };
 
     expect(tvView(gameWith('Léa', '  Tom   Tom '), START)).toStrictEqual({
       type: 'tv',
@@ -150,15 +151,16 @@ describe(answerQuestion, () => {
 
     const round = {
       step: 'question',
+      type: 'choice',
       text: 'Question 1',
-      choices: QUESTION.choices,
+      choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
       timeLeft: 19 * SECOND,
-      rightChoice: null,
+      rightAnswer: null,
       funFact: null,
       isLast: false,
     };
 
-    const player = { points: 0, choice: null, gain: 0, place: 1, move: 0 };
+    const player = { points: 0, answer: null, gain: 0, place: 1, move: 0 };
 
     expect(tvView(game, START + SECOND)).toStrictEqual({
       type: 'tv',
@@ -171,11 +173,11 @@ describe(answerQuestion, () => {
     });
 
     expect(playerView(game, 'secret of Léa', START + SECOND)).toMatchObject({
-      choice: null,
+      answer: null,
       round,
     });
 
-    expect(playerView(game, 'secret of Tom', START + SECOND)).toMatchObject({ choice: 3, round });
+    expect(playerView(game, 'secret of Tom', START + SECOND)).toMatchObject({ answer: 3, round });
   });
 
   it('counts the last choice, with a bonus for its own time', () => {
@@ -194,6 +196,13 @@ describe(answerQuestion, () => {
     game = answer(game, ['Zoé', 2], START + 10 * SECOND);
 
     expect(pointsOf(reveal(game, START + 20 * SECOND))).toStrictEqual([145, 0, 125]);
+  });
+
+  it('refuses a choice that does not exist', () => {
+    const game = start(gameWith('Léa', 'Tom'));
+
+    expect(answer(game, ['Léa', 4])).toBe(game);
+    expect(answer(game, ['Léa', 0.5])).toBe(game);
   });
 
   it('refuses a choice once time is up', () => {
@@ -229,11 +238,11 @@ describe(moveOn, () => {
 
     expect(tvView(running, START)).toMatchObject({
       players: [
-        { choice: 2, points: 0, gain: 0 },
-        { choice: 0, points: 0, gain: 0 },
-        { choice: null, points: 0, gain: 0 },
+        { answer: 2, points: 0, gain: 0 },
+        { answer: 0, points: 0, gain: 0 },
+        { answer: null, points: 0, gain: 0 },
       ],
-      round: { step: 'run', rightChoice: null },
+      round: { step: 'run', rightAnswer: null },
     });
 
     const revealed = moveOn(running, { now: START + 10 * SECOND, connected: connected() });
@@ -244,10 +253,10 @@ describe(moveOn, () => {
         { points: 0, gain: 0 },
         { points: 0, gain: 0 },
       ],
-      round: { step: 'reveal', rightChoice: 2, funFact: QUESTION.funFact },
+      round: { step: 'reveal', rightAnswer: 2, funFact: QUESTION.funFact },
     });
 
     expect(playerView(revealed, 'secret of Léa', START)).toMatchObject({ gain: 150, points: 150 });
-    expect(playerView(revealed, 'secret of Zoé', START)).toMatchObject({ gain: 0, choice: null });
+    expect(playerView(revealed, 'secret of Zoé', START)).toMatchObject({ gain: 0, answer: null });
   });
 });

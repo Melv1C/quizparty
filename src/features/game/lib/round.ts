@@ -4,7 +4,7 @@ import { gainOf } from './score';
 
 const MIN_PLAYERS = 2;
 
-const COUNTDOWN = 20_000;
+const COUNTDOWNS = { choice: 20_000, number: 30_000 };
 const SUSPENSE = 1800;
 const REVEAL_TIME = 9000;
 const RANKING_TIME = 6000;
@@ -26,7 +26,7 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     step: 'question',
     question,
     upcoming,
-    endsAt: now + COUNTDOWN,
+    endsAt: now + COUNTDOWNS[question.type],
     answers: new Map(game.players.map(player => [player.secret, null])),
   };
 
@@ -50,26 +50,28 @@ export function startGame(
 /** The time until the step ends, in milliseconds. */
 export const timeLeft = (round: Round, now: number) => Math.max(0, (round.endsAt ?? now) - now);
 
-/** Set or change a player's answer. The same choice again keeps its first time. */
+/** Set or change a player's answer. The same answer again keeps its first time. */
 export function answerQuestion(
   game: Game,
-  { secret, choice, now }: { secret: string; choice: number; now: number },
+  { secret, answer: value, now }: { secret: string; answer: number; now: number },
 ) {
   const { round } = game;
   const answer = round?.answers.get(secret);
 
-  if (round?.step !== 'question' || answer === undefined || answer?.choice === choice) {
+  if (round?.step !== 'question' || answer === undefined || answer?.value === value) {
     return game;
   }
 
+  const { question } = round;
+  const isPossible = question.type === 'number' || question.choices[value] !== undefined;
   const left = timeLeft(round, now);
 
-  if (left === 0) {
+  if (left === 0 || !isPossible) {
     return game;
   }
 
-  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / COUNTDOWN);
-  const answers = new Map(round.answers).set(secret, { choice, speedBonus });
+  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / COUNTDOWNS[question.type]);
+  const answers = new Map(round.answers).set(secret, { value, speedBonus });
 
   return { ...game, round: { ...round, answers } };
 }

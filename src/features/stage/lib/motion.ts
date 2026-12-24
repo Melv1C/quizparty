@@ -3,6 +3,7 @@ import { RUN_TIME } from '@/features/game/lib/round-view';
 const GRAVITY = 30;
 const DROP_HEIGHT = 9;
 const HANG_SECONDS = 0.35;
+const SLIDE_SECONDS = 0.8;
 const RUN_SECONDS = RUN_TIME / 1000;
 
 type Point = [x: number, z: number];
@@ -16,7 +17,9 @@ export interface Part {
   /** The seconds before it drops from the sky */
   delay?: number;
   target: Point;
-  isSafe: boolean;
+  /** Where the run ended, when the reveal moves the target */
+  runEnd?: Point;
+  outcome: 'wins' | 'stays' | 'falls';
 }
 
 /** How far something has fallen after `seconds`, once it has hung in the air for a moment. */
@@ -30,38 +33,48 @@ export const trembleOf = (seconds: number) => {
   return Math.sin(waited * 55) * Math.min(0.09, waited * 0.05);
 };
 
+const easeOf = (progress: number) => progress * progress * (3 - 2 * progress);
+
+const between = (from: Point, to: Point, progress: number) => {
+  const eased = easeOf(progress);
+
+  return { x: from[0] + (to[0] - from[0]) * eased, z: from[1] + (to[1] - from[1]) * eased };
+};
+
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
 
 /** The pose of a character, `seconds` after its step began. */
 export function poseOf(
-  { step, home, ground = 0, delay = 0, target, isSafe }: Part,
+  { step, home, ground = 0, delay = 0, target, runEnd = target, outcome }: Part,
   seconds: number,
 ) {
   const standing = { x: target[0], y: 0, z: target[1], lean: 0, roll: 0 };
 
   if (step === 'lobby' || step === 'question' || step === 'podium') {
     const above = Math.max(0, DROP_HEIGHT - fallOf(seconds, delay));
-    const hop = isSafe && above === 0 ? hopOf(seconds) : 0;
+    const hop = outcome === 'wins' && above === 0 ? hopOf(seconds) : 0;
 
     return { ...standing, x: home[0], z: home[1], y: ground + above + hop };
   }
 
   if (step === 'run') {
     const progress = Math.min(1, seconds / RUN_SECONDS);
-    const eased = progress * progress * (3 - 2 * progress);
     const stride = progress < 1 ? Math.sin(progress * Math.PI * 9) : 0;
 
     return {
-      x: home[0] + (target[0] - home[0]) * eased,
+      ...between(home, target, progress),
       y: Math.abs(stride) * 0.6,
-      z: home[1] + (target[1] - home[1]) * eased,
       lean: progress < 1 ? -0.3 : 0,
       roll: stride * 0.15,
     };
   }
 
-  if (isSafe) {
-    return { ...standing, y: hopOf(seconds) };
+  if (outcome !== 'falls') {
+    return {
+      ...standing,
+      ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
+      y: outcome === 'wins' ? hopOf(seconds) : 0,
+    };
   }
 
   return {

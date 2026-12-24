@@ -10,19 +10,33 @@ interface Player {
   points: number;
 }
 
-/** A multiple-choice question. */
-export interface Question {
+interface AnyQuestion {
   text: string;
-  choices: [string, string, string, string];
-  /** Index in `choices` */
-  rightChoice: 0 | 1 | 2 | 3;
   theme: string;
   /** One line, shown with the right answer */
   funFact: string;
 }
 
+interface ChoiceQuestion extends AnyQuestion {
+  type: 'choice';
+  choices: [string, string, string, string];
+  /** Index in `choices` */
+  rightAnswer: 0 | 1 | 2 | 3;
+}
+
+/** The closest number wins. */
+interface NumberQuestion extends AnyQuestion {
+  type: 'number';
+  rightAnswer: number;
+  /** Written after every number, such as "km" */
+  unit?: string;
+}
+
+export type Question = ChoiceQuestion | NumberQuestion;
+
 interface Answer {
-  choice: number;
+  /** The number given, or the index of the choice */
+  value: number;
   speedBonus: number;
 }
 

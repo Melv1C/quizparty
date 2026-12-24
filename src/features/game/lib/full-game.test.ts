@@ -7,9 +7,10 @@ import { playerView, tvView } from './views';
 const NAMES = ['Léa', 'Tom', 'Zoé'];
 
 const QUESTIONS: Question[] = ['Question 1', 'Question 2', 'Question 3'].map(text => ({
+  type: 'choice',
   text,
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
-  rightChoice: 2,
+  rightAnswer: 2,
   theme: 'Géographie',
   funFact: 'Bruxelles compte 19 communes.',
 }));
@@ -34,7 +35,7 @@ const answerAtOnce = (game: Game, choices: number[]) => {
   for (const [index, choice] of choices.entries()) {
     const secret = NAMES[index] ?? '';
 
-    answered = answerQuestion(answered, { secret, choice, now: endOf(game) - 20_000 });
+    answered = answerQuestion(answered, { secret, answer: choice, now: endOf(game) - 20_000 });
   }
 
   return answered;
