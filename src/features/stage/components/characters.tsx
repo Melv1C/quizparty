@@ -6,22 +6,7 @@ import type { Part } from '@/features/stage/lib/motion';
 
 import { Character } from './character';
 
-const COLOURS = [
-  '#e6332a',
-  '#2f6bff',
-  '#ffc21a',
-  '#1fa84a',
-  '#ff7a1a',
-  '#8b3fe0',
-  '#ff6fb5',
-  '#19c5d1',
-  '#8a5a34',
-  '#a8d92b',
-  '#f4f1e8',
-  '#33324a',
-];
-
-/** Everyone on the stage, each in their colour, with their answer when the scene shows it. */
+/** Everyone on the stage, each with their look, with their answer when the scene shows it. */
 export function Characters({
   players,
   step,
@@ -36,7 +21,7 @@ export function Characters({
   const isLastAt = (answer: AnswerValue, index: number) =>
     players.findLastIndex(other => other.answer === answer) === index;
 
-  return players.map(({ name, answer, gain, isConnected }, index) => (
+  return players.map(({ name, look, answer, gain, isConnected }, index) => (
     <Character
       key={name}
       name={name}
@@ -48,7 +33,7 @@ export function Characters({
       sign={
         shows === 'sign' && answer !== null ? { text: String(answer), isRight: gain > 0 } : null
       }
-      colour={COLOURS[index] ?? '#ffffff'}
+      look={look}
       isGhost={!isConnected}
       part={{
         step,

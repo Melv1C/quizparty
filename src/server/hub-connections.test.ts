@@ -36,9 +36,9 @@ describe('the connections of a Hub', () => {
     const tv = openTv();
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    second.send({ type: 'join', name: 'Tom' });
+    second.send({ type: 'join', name: 'Tom', look: {} });
 
     captain.send({ type: 'start', length: 15 });
 
@@ -53,7 +53,7 @@ describe('the connections of a Hub', () => {
     const { openScreen, openTv, openPhone } = startHub();
     const tv = openTv();
 
-    openPhone(tv.code).send({ type: 'join', name: 'Léa' });
+    openPhone(tv.code).send({ type: 'join', name: 'Léa', look: {} });
 
     const other = openTv(tv.secret);
 
@@ -61,7 +61,7 @@ describe('the connections of a Hub', () => {
 
     other.close();
 
-    openPhone(tv.code).send({ type: 'join', name: 'Tom' });
+    openPhone(tv.code).send({ type: 'join', name: 'Tom', look: {} });
 
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }, { name: 'Tom' }] });
 
@@ -77,9 +77,9 @@ describe('the connections of a Hub', () => {
     const tv = openTv();
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    second.send({ type: 'join', name: 'Tom' });
+    second.send({ type: 'join', name: 'Tom', look: {} });
 
     captain.send({ type: 'start', length: 15 });
 
@@ -106,9 +106,9 @@ describe('the connections of a Hub', () => {
     const tv = openTv();
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    second.send({ type: 'join', name: 'Tom' });
+    second.send({ type: 'join', name: 'Tom', look: {} });
 
     second.goSilent();
 
@@ -126,9 +126,9 @@ describe('the connections of a Hub', () => {
     const tv = openTv();
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    second.send({ type: 'join', name: 'Tom' });
+    second.send({ type: 'join', name: 'Tom', look: {} });
 
     captain.send({ type: 'start', length: 15 });
 

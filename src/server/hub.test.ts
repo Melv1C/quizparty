@@ -15,9 +15,9 @@ describe(Hub, () => {
     const { openTv, openPhone } = startHub();
     const [tv, otherTv] = [openTv(), openTv()];
 
-    openPhone(tv.code).send({ type: 'join', name: 'Léa' });
+    openPhone(tv.code).send({ type: 'join', name: 'Léa', look: {} });
 
-    openPhone(otherTv.code).send({ type: 'join', name: 'Tom' });
+    openPhone(otherTv.code).send({ type: 'join', name: 'Tom', look: {} });
 
     expect(tv.shows()).toMatchObject({ code: tv.code, players: [{ name: 'Léa' }] });
     expect(otherTv.shows()).toMatchObject({ code: otherTv.code, players: [{ name: 'Tom' }] });
@@ -28,9 +28,9 @@ describe(Hub, () => {
     const tv = openTv();
     const phone = openPhone(tv.code);
 
-    phone.send({ type: 'join', name: 'Léa' });
+    phone.send({ type: 'join', name: 'Léa', look: {} });
 
-    phone.send({ type: 'join', name: 'Léa bis' });
+    phone.send({ type: 'join', name: 'Léa bis', look: {} });
 
     expect(phone.shows()).toMatchObject({ type: 'player', name: 'Léa' });
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
@@ -43,9 +43,9 @@ describe(Hub, () => {
     const tv = openTv();
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    second.send({ type: 'join', name: 'Tom' });
+    second.send({ type: 'join', name: 'Tom', look: {} });
 
     captain.send({ type: 'start', length: 15 });
 
@@ -76,9 +76,9 @@ describe(Hub, () => {
     const tv = openTv();
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    second.send({ type: 'join', name: 'Tom' });
+    second.send({ type: 'join', name: 'Tom', look: {} });
 
     captain.send({ type: 'start', length: 15 });
 
@@ -110,9 +110,9 @@ describe(Hub, () => {
     const tv = openTv();
     const [captain, stranger] = [openPhone(tv.code), openPhone(tv.code)];
 
-    captain.send({ type: 'join', name: 'Léa' });
+    captain.send({ type: 'join', name: 'Léa', look: {} });
 
-    stranger.send({ type: 'join', name: 'Max' });
+    stranger.send({ type: 'join', name: 'Max', look: {} });
 
     const secret = secretOn(stranger.shows());
 
@@ -123,7 +123,7 @@ describe(Hub, () => {
     for (const phone of [stranger, back]) {
       expect(phone.shows()).toStrictEqual({ type: 'kicked' });
 
-      phone.send({ type: 'join', name: 'Max' });
+      phone.send({ type: 'join', name: 'Max', look: {} });
     }
 
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
@@ -135,7 +135,7 @@ describe(Hub, () => {
 
     phone.send('hello');
 
-    phone.send({ type: 'join', name: 'x'.repeat(17) });
+    phone.send({ type: 'join', name: 'x'.repeat(17), look: {} });
 
     expect(phone.shows()).toStrictEqual({ type: 'name-needed', refusal: null });
   });

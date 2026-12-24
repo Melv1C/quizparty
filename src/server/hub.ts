@@ -11,15 +11,19 @@ import { joinGame, newGame, type Game, type Question } from '@/features/game/lib
 import type { Length } from '@/features/game/lib/length';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
 import { answerQuestion, canStart, startGame } from '@/features/game/lib/round';
+import { changeLook } from '@/features/game/lib/wardrobe';
 
 import { drawQuestions } from './deck';
 import { QUESTIONS } from './questions';
+import { randomLook } from './random-look';
 import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
 
 // WARNING: screens ping every 2 seconds (connection.ts): keep this well above
 const MAX_SILENCE = 10_000;
+
+type JoinMessage = Extract<ClientMessage, { type: 'join' }>;
 
 type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' | 'ping' }>;
 
@@ -68,7 +72,7 @@ export class Hub {
       }
     } else if (room !== undefined) {
       if (message.type === 'join') {
-        Hub.#join(room, connection, message.name);
+        Hub.#join(room, connection, message);
       } else {
         this.#play(room, connection, message);
       }
@@ -168,7 +172,7 @@ export class Hub {
     }
   }
 
-  static #join(room: Room, connection: Connection, name: string) {
+  static #join(room: Room, connection: Connection, { name, look }: JoinMessage) {
     const phone = room.screens.get(connection.id);
 
     if (phone?.role !== 'phone' || phone.secret !== null) {
@@ -176,7 +180,7 @@ export class Hub {
     }
 
     const secret = randomUUID();
-    const joined = joinGame(room.game, { secret, name });
+    const joined = joinGame(room.game, { secret, name, look: { ...randomLook(), ...look } });
 
     if (typeof joined === 'string') {
       connection.send({ type: 'name-needed', refusal: joined });
@@ -214,6 +218,10 @@ export class Hub {
   ) {
     if (message.type === 'start') {
       return this.#start(game, { secret, length: message.length, now });
+    }
+
+    if (message.type === 'look') {
+      return changeLook(game, { secret, change: message.change });
     }
 
     if (message.type === 'answer') {

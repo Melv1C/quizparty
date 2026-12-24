@@ -8,7 +8,7 @@ import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 const SIZE = { width: 768, height: 320 };
 const WIDTH = 3.7;
-const HEIGHT = 3.7;
+const HEIGHT = 4.2;
 const LIFT_SECONDS = 0.5;
 
 const INK = '#1c1a2e';

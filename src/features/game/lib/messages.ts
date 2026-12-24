@@ -1,5 +1,7 @@
 import * as z from 'zod';
 
+import { lookSchema, pickedLookSchema } from '@/features/character/lib/look';
+
 import { answerSchema } from './answer';
 import { LENGTHS } from './length';
 import { roundSchema, tvPlayerSchema } from './round-view';
@@ -17,7 +19,13 @@ const textSchema = z.string().trim().min(1).max(MAX_TEXT_LENGTH);
 export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('host'), secret: z.string().nullable() }),
   z.object({ type: z.literal('enter'), code: z.string(), secret: z.string().nullable() }),
-  z.object({ type: z.literal('join'), name: z.string().max(MAX_NAME_LENGTH) }),
+  z.object({
+    type: z.literal('join'),
+    name: z.string().max(MAX_NAME_LENGTH),
+    /** What they picked in an earlier game: the server draws the rest */
+    look: pickedLookSchema,
+  }),
+  z.object({ type: z.literal('look'), change: pickedLookSchema }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
   z.object({
     type: z.literal('answer'),
@@ -37,6 +45,8 @@ const refusedAnswersSchema = z.array(z.string());
 
 const kickableSchema = z.array(z.string());
 
+const takenColoursSchema = z.array(lookSchema.shape.colour);
+
 /** What the server sends to a screen: each message is all that the screen has to show. */
 export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({
@@ -53,6 +63,9 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('player'),
     name: z.string(),
+    look: lookSchema,
+    /** The colours of the others, which they cannot pick */
+    takenColours: takenColoursSchema,
     isCaptain: z.boolean(),
     secret: z.string(),
     canStart: z.boolean(),

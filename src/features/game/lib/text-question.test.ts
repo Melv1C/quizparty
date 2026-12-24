@@ -20,7 +20,13 @@ const start = (count = 2) => {
   const game: Game = {
     ...newGame('4821', 'tv'),
     captain: 'Léa',
-    players: NAMES.map(name => ({ secret: name, name, points: 0, leftAt: null })),
+    players: NAMES.map(name => ({
+      secret: name,
+      name,
+      look: { colour: 'red', hat: 'crown', face: 'happy' },
+      points: 0,
+      leftAt: null,
+    })),
   };
 
   const questions = Array.from({ length: count }, () => CITY);

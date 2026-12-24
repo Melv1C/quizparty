@@ -1,5 +1,7 @@
 import * as z from 'zod';
 
+import { lookSchema } from '@/features/character/lib/look';
+
 import { answerSchema } from './answer';
 
 /** How long the characters take to reach their place, in milliseconds. */
@@ -31,6 +33,7 @@ export const roundSchema = z.discriminatedUnion('type', [
 /** A player as the TV sees them. */
 export const tvPlayerSchema = z.object({
   name: z.string(),
+  look: lookSchema,
   points: z.number(),
   isConnected: z.boolean(),
   /** They joined too late for this question */

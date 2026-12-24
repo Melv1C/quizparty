@@ -4,6 +4,8 @@ import { joinGame, newGame, type Game, type Question } from './engine';
 import { answerQuestion, moveOn, startGame } from './round';
 import { playerView, tvView } from './views';
 
+const LOOK = { colour: 'red', hat: 'crown', face: 'happy' } as const;
+
 const START = 1_000_000;
 const SECOND = 1000;
 
@@ -17,7 +19,7 @@ const QUESTION: Question = {
 };
 
 const join = (game: Game, name: string) => {
-  const result = joinGame(game, { secret: `secret of ${name}`, name });
+  const result = joinGame(game, { secret: `secret of ${name}`, name, look: LOOK });
 
   if (typeof result === 'string') {
     throw new TypeError(`${name} was refused: ${result}`);
@@ -82,8 +84,8 @@ describe(joinGame, () => {
       code: '4821',
       secret: 'tv',
       players: [
-        { name: 'Léa', ...player },
-        { name: 'Tom Tom', ...player },
+        { name: 'Léa', look: LOOK, ...player },
+        { name: 'Tom Tom', look: { ...LOOK, colour: 'orange' }, ...player },
       ],
       round: null,
     });
@@ -106,14 +108,14 @@ describe(joinGame, () => {
   it('refuses an empty name and a name already used, whatever its capitals', () => {
     const game = gameWith('Léa');
 
-    expect(joinGame(game, { secret: 'new', name: '  ' })).toBe('name-empty');
-    expect(joinGame(game, { secret: 'new', name: ' LÉA ' })).toBe('name-taken');
+    expect(joinGame(game, { secret: 'new', name: '  ', look: LOOK })).toBe('name-empty');
+    expect(joinGame(game, { secret: 'new', name: ' LÉA ', look: LOOK })).toBe('name-taken');
   });
 
   it('refuses a 13th player', () => {
     const game = gameWith(...Array.from({ length: 12 }, (_, i) => `Player ${i + 1}`));
 
-    expect(joinGame(game, { secret: 'new', name: 'Player 13' })).toBe('game-full');
+    expect(joinGame(game, { secret: 'new', name: 'Player 13', look: LOOK })).toBe('game-full');
   });
 });
 
@@ -186,8 +188,8 @@ describe(answerQuestion, () => {
       code: '4821',
       secret: 'tv',
       players: [
-        { name: 'Léa', hasAnswered: false, ...player },
-        { name: 'Tom', hasAnswered: true, ...player },
+        { name: 'Léa', look: LOOK, hasAnswered: false, ...player },
+        { name: 'Tom', look: { ...LOOK, colour: 'orange' }, hasAnswered: true, ...player },
       ],
       round,
     });

@@ -3,6 +3,7 @@ import type { ServerMessage } from './messages';
 import { canStart, timeLeft } from './round';
 import type { RoundView } from './round-view';
 import { gainOf, isRevealed, rankingOf, refusedAnswersOf } from './score';
+import { takenColours } from './wardrobe';
 
 const roundView = (round: Round, now: number) => {
   const { step, question, upcoming } = round;
@@ -40,12 +41,13 @@ export function tvView(game: Game, now: number) {
     type: 'tv',
     code,
     secret: tvSecret,
-    players: players.map(({ secret, name, points, leftAt }) => {
+    players: players.map(({ secret, name, look, points, leftAt }) => {
       const { place, move } = ranking(secret);
       const answer = round?.answers.get(secret) ?? null;
 
       return {
         name,
+        look,
         points,
         isConnected: leftAt === null,
         isWaiting: isWaiting(round, secret),
@@ -79,6 +81,8 @@ export function playerView(game: Game, secret: string, now: number) {
   return {
     type: 'player',
     name: player.name,
+    look: player.look,
+    takenColours: takenColours(game, secret),
     isCaptain: isInCharge,
     secret,
     canStart: canStart(game, secret),
