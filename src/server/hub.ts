@@ -1,18 +1,20 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
+import {
+  acceptAnswer,
+  kickPlayer,
+  pauseGame,
+  resumeGame,
+  skipStep,
+} from '@/features/game/lib/captain';
 import { joinGame, newGame, type Game, type Question } from '@/features/game/lib/engine';
+import type { Length } from '@/features/game/lib/length';
 import {
   clientMessageSchema,
   type ClientMessage,
   type ServerMessage,
 } from '@/features/game/lib/messages';
-import {
-  acceptAnswer,
-  answerQuestion,
-  canStart,
-  moveOn,
-  startGame,
-} from '@/features/game/lib/round';
+import { answerQuestion, canStart, moveOn, startGame } from '@/features/game/lib/round';
 import { playerView, tvView } from '@/features/game/lib/views';
 
 import { drawQuestions } from './deck';
@@ -26,6 +28,8 @@ interface Connection {
 }
 
 type Screen = Connection & ({ role: 'tv' } | { role: 'phone'; secret: string | null });
+
+type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' }>;
 
 interface Room {
   game: Game;
@@ -68,12 +72,12 @@ const moveOnAndShow = (room: Room) => {
 
   clearTimeout(room.nextStep);
 
-  const endsAt = room.game.round?.endsAt ?? null;
+  const { round } = room.game;
 
-  if (endsAt !== null) {
+  if (round !== null && round.endsAt !== null && round.pausedAt === null) {
     room.nextStep = setTimeout(() => {
       moveOnAndShow(room);
-    }, endsAt - Date.now()).unref();
+    }, round.endsAt - Date.now()).unref();
   }
 };
 
@@ -156,9 +160,12 @@ export class Hub {
       return;
     }
 
-    const isPlayer = room.game.players.some(player => player.secret === secret);
+    const { players, kicked } = room.game;
 
-    this.#connect(room, { ...connection, role: 'phone', secret: isPlayer ? secret : null });
+    const isKnown =
+      players.some(player => player.secret === secret) || kicked.some(other => other === secret);
+
+    this.#connect(room, { ...connection, role: 'phone', secret: isKnown ? secret : null });
 
     connection.send(playerView(room.game, secret ?? '', Date.now()));
   }
@@ -186,11 +193,7 @@ export class Hub {
     moveOnAndShow(room);
   }
 
-  #play(
-    room: Room,
-    connection: Connection,
-    message: Extract<ClientMessage, { type: 'start' | 'answer' | 'accept' }>,
-  ) {
+  #play(room: Room, connection: Connection, message: PlayMessage) {
     const phone = room.screens.get(connection.id);
 
     if (phone?.role !== 'phone' || phone.secret === null) {
@@ -199,23 +202,50 @@ export class Hub {
 
     const { game } = room;
     const { secret } = phone;
-    const now = Date.now();
 
-    if (message.type === 'answer') {
-      room.game = answerQuestion(game, { secret, answer: message.answer, now });
-    } else if (message.type === 'accept') {
-      room.game = acceptAnswer(game, { secret, answer: message.answer });
-    } else if (canStart(game, secret)) {
-      const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, message.length);
-
-      this.#deck = deck;
-
-      room.game = startGame(game, { secret, questions: drawn, now });
-    }
+    room.game = this.#update(game, { secret, message, now: Date.now() });
 
     if (room.game !== game) {
       moveOnAndShow(room);
     }
+  }
+
+  #update(
+    game: Game,
+    { secret, message, now }: { secret: string; message: PlayMessage; now: number },
+  ) {
+    if (message.type === 'start') {
+      return this.#start(game, { secret, length: message.length, now });
+    }
+
+    if (message.type === 'answer') {
+      return answerQuestion(game, { secret, answer: message.answer, now });
+    }
+
+    if (message.type === 'accept') {
+      return acceptAnswer(game, { secret, answer: message.answer });
+    }
+
+    if (message.type === 'kick') {
+      return kickPlayer(game, { secret, name: message.name });
+    }
+
+    return { pause: pauseGame, resume: resumeGame, skip: skipStep }[message.type](game, {
+      secret,
+      now,
+    });
+  }
+
+  #start(game: Game, { secret, length, now }: { secret: string; length: Length; now: number }) {
+    if (!canStart(game, secret)) {
+      return game;
+    }
+
+    const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, length);
+
+    this.#deck = deck;
+
+    return startGame(game, { secret, questions: drawn, now });
   }
 
   #connect(room: Room, screen: Screen) {

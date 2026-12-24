@@ -12,6 +12,7 @@ const anyRoundSchema = z.object({
   step: z.enum(['question', 'run', 'reveal', 'ranking', 'podium']),
   text: z.string(),
   timeLeft: z.number(),
+  isPaused: z.boolean(),
   rightAnswer: answerSchema,
   funFact: z.string().nullable(),
   isLast: z.boolean(),

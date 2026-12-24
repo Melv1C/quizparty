@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { acceptAnswer } from './captain';
 import { newGame, type Game, type Question } from './engine';
-import { acceptAnswer, answerQuestion, moveOn, startGame } from './round';
+import { answerQuestion, moveOn, startGame } from './round';
 import { playerView, tvView } from './views';
 
 const NAMES = ['Léa', 'Tom', 'Zoé', 'Max'];

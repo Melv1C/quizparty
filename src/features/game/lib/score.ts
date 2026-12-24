@@ -69,6 +69,17 @@ export const gainOf = (round: Round, secret: string) => {
   return points * (upcoming.length === 0 ? 2 : 1);
 };
 
+/** The game with this round, and the points it gives instead of those it gave before. */
+export const withGains = (game: Game, round: Round) => {
+  const players = game.players.map(player => {
+    const before = game.round === null ? 0 : gainOf(game.round, player.secret);
+
+    return { ...player, points: player.points - before + gainOf(round, player.secret) };
+  });
+
+  return { ...game, players, round };
+};
+
 const placeOf = (points: number, all: number[]) => all.filter(other => other > points).length + 1;
 
 /** Read a player's place, and how many places this round won them. */

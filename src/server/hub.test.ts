@@ -61,6 +61,9 @@ const startHub = () => {
 const answerOn = (view: ServerMessage | undefined) =>
   view?.type === 'player' && view.round?.type === 'text' ? 'Bonjour' : 0;
 
+const secretOn = (view: ServerMessage | undefined) =>
+  view?.type === 'player' ? view.secret : null;
+
 const timeLeftOn = (view: ServerMessage | undefined) =>
   view?.type === 'tv' ? (view.round?.timeLeft ?? 0) : 0;
 
@@ -147,6 +150,66 @@ describe(Hub, () => {
     vi.advanceTimersByTime(25_000);
 
     expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
+  });
+
+  it('stands still during a pause, then goes on', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone } = startHub();
+    const tv = openTv();
+    const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa' });
+
+    second.send({ type: 'join', name: 'Tom' });
+
+    captain.send({ type: 'start', length: 15 });
+
+    const left = timeLeftOn(tv.shows());
+
+    captain.send({ type: 'pause' });
+
+    vi.advanceTimersByTime(HOUR);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question', isPaused: true } });
+
+    second.send({ type: 'resume' });
+
+    expect(tv.shows()).toMatchObject({ round: { isPaused: true } });
+
+    captain.send({ type: 'resume' });
+
+    vi.advanceTimersByTime(left - 1);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question', isPaused: false } });
+
+    vi.advanceTimersByTime(1);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
+  });
+
+  it('keeps a kicked phone out of the game, even when it comes back', () => {
+    const { openTv, openPhone } = startHub();
+    const tv = openTv();
+    const [captain, stranger] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa' });
+
+    stranger.send({ type: 'join', name: 'Max' });
+
+    const secret = secretOn(stranger.shows());
+
+    captain.send({ type: 'kick', name: 'Max' });
+
+    const back = openPhone(tv.code, secret);
+
+    for (const phone of [stranger, back]) {
+      expect(phone.shows()).toStrictEqual({ type: 'kicked' });
+
+      phone.send({ type: 'join', name: 'Max' });
+    }
+
+    expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
   });
 
   it('ends the question when the only player who has not answered leaves', () => {

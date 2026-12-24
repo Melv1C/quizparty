@@ -155,6 +155,7 @@ describe(answerQuestion, () => {
       text: 'Question 1',
       choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
       timeLeft: 19 * SECOND,
+      isPaused: false,
       rightAnswer: null,
       funFact: null,
       isLast: false,

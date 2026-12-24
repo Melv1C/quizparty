@@ -5,9 +5,15 @@ import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Length } from '@/features/game/lib/length';
-import { MAX_NAME_LENGTH, type Refusal, type ServerMessage } from '@/features/game/lib/messages';
+import {
+  MAX_NAME_LENGTH,
+  type ClientMessage,
+  type Refusal,
+  type ServerMessage,
+} from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 
+import { CaptainControls } from './captain-controls';
 import { ConnectionLost } from './connection-lost';
 import { PhoneRound } from './phone-round';
 import { StartForm } from './start-form';
@@ -55,6 +61,7 @@ export function PhonePage({ code }: { code: string }) {
       onAccept={answer => {
         send({ type: 'accept', answer });
       }}
+      onControl={send}
     />
   );
 }
@@ -66,6 +73,7 @@ function PhoneScreen({
   onStart,
   onAnswer,
   onAccept,
+  onControl,
 }: {
   code: string;
   message: ServerMessage | undefined;
@@ -73,11 +81,20 @@ function PhoneScreen({
   onStart: (length: Length) => void;
   onAnswer: (answer: AnswerValue) => void;
   onAccept: (answer: string) => void;
+  onControl: (message: ClientMessage) => void;
 }) {
   if (message?.type === 'unknown-game') {
     return (
       <FullPageMessage title="Partie introuvable" actions={<HomeButton />}>
         Aucune partie n’a le code {code}. Vérifie le code sur la télé.
+      </FullPageMessage>
+    );
+  }
+
+  if (message?.type === 'kicked') {
+    return (
+      <FullPageMessage title="Tu ne fais plus partie du jeu" actions={<HomeButton />}>
+        Le capitaine a retiré ton personnage de cette partie.
       </FullPageMessage>
     );
   }
@@ -102,11 +119,47 @@ function PhoneScreen({
     return <PageLoading />;
   }
 
-  if (message.round !== null) {
+  const isPaused = message.round?.isPaused === true;
+
+  return (
+    <>
+      {(message.isCaptain || isPaused) && (
+        <header className="relative z-10 -mb-16">
+          {message.isCaptain && <CaptainControls player={message} onSend={onControl} />}
+          {isPaused && (
+            <output className="flex h-16 items-center justify-center bg-primary text-2xl font-display text-primary-foreground">
+              Pause
+            </output>
+          )}
+        </header>
+      )}
+      <PlayerScreen
+        key="screen"
+        player={message}
+        onStart={onStart}
+        onAnswer={onAnswer}
+        onAccept={onAccept}
+      />
+    </>
+  );
+}
+
+function PlayerScreen({
+  player,
+  onStart,
+  onAnswer,
+  onAccept,
+}: {
+  player: Extract<ServerMessage, { type: 'player' }>;
+  onStart: (length: Length) => void;
+  onAnswer: (answer: AnswerValue) => void;
+  onAccept: (answer: string) => void;
+}) {
+  if (player.round !== null) {
     return (
       <PhoneRound
-        player={message}
-        round={message.round}
+        player={player}
+        round={player.round}
         onStart={onStart}
         onAnswer={onAnswer}
         onAccept={onAccept}
@@ -114,9 +167,9 @@ function PhoneScreen({
     );
   }
 
-  if (!message.isCaptain) {
+  if (!player.isCaptain) {
     return (
-      <FullPageMessage title={`Bienvenue, ${message.name} !`}>
+      <FullPageMessage title={`Bienvenue, ${player.name} !`}>
         Regarde la télé : ton personnage t’y attend.
       </FullPageMessage>
     );
@@ -124,10 +177,8 @@ function PhoneScreen({
 
   return (
     <FullPageMessage
-      title={`Bienvenue, ${message.name} !`}
-      actions={
-        <StartForm action="Lancer la partie" canStart={message.canStart} onStart={onStart} />
-      }
+      title={`Bienvenue, ${player.name} !`}
+      actions={<StartForm action="Lancer la partie" canStart={player.canStart} onStart={onStart} />}
     >
       Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.
     </FullPageMessage>
