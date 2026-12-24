@@ -17,8 +17,9 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
 
 const lobby = () =>
   ({
-    ...newGame('4821'),
-    players: NAMES.map(name => ({ secret: name, name, points: 0 })),
+    ...newGame('4821', 'tv'),
+    captain: 'Léa',
+    players: NAMES.map(name => ({ secret: name, name, points: 0, leftAt: null })),
   }) satisfies Game;
 
 const waitForNextStep = (game: Game) =>

@@ -65,6 +65,53 @@ test('two phones join the game on the TV, and a reload keeps the captain', async
   await expect(players).toHaveText(['Léa', 'Tom']);
 });
 
+test('a phone and the TV that reload during a question find their place again', async ({
+  page: tv,
+  browser,
+}) => {
+  const code = await openTv(tv);
+
+  const path = `/jouer/${code}`;
+
+  const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
+
+  await join(captain, 'Léa');
+
+  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
+
+  await join(second, 'Tom');
+
+  await captain.getByRole('button', { name: 'Lancer la partie' }).click();
+
+  await expect(second.getByRole('timer')).toBeVisible();
+
+  const text = (await second.getByRole('heading').textContent()) ?? '';
+
+  await captain.getByRole('button', { name: 'Pause' }).click();
+
+  const scores = tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
+
+  const latecomer = await openPhone(browser, path);
+
+  await join(latecomer, 'Zoé');
+
+  await expect(latecomer.getByText('Tu joues à la prochaine question')).toBeVisible();
+
+  await second.goto('about:blank');
+
+  await expect(scores).toHaveText(['Léa …', 'Tom … · déconnecté', 'Zoé arrive']);
+
+  await second.goto(path);
+
+  await tv.reload();
+
+  await expect(scores).toHaveText(['Léa …', 'Tom …', 'Zoé arrive']);
+
+  for (const screen of [tv, second]) {
+    await expect(screen.getByRole('heading', { name: text })).toBeVisible();
+  }
+});
+
 test('a phone with an unknown code is told so', async ({ page }) => {
   await open(page, '/jouer/abcd');
 

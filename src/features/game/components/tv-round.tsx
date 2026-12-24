@@ -6,14 +6,19 @@ import { cn } from '@/lib/utils';
 import { Countdown } from './countdown';
 import { Ranking } from './ranking';
 
-const answeredMark = ({ hasAnswered }: TvPlayer) =>
-  hasAnswered ? (
+const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer) => {
+  if (isWaiting) {
+    return 'arrive';
+  }
+
+  return hasAnswered ? (
     <>
       <span className="sr-only">a répondu</span> ✓
     </>
   ) : (
     '…'
   );
+};
 
 const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) => {
   if (type === 'choice' || answer === null) {
@@ -91,6 +96,9 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
                 className="rounded-full bg-card px-5 py-2 text-2xl font-semibold"
               >
                 {player.name} {step === 'question' ? answeredMark(player) : scoreOf(player, round)}
+                {!player.isConnected && (
+                  <span className="text-muted-foreground"> · déconnecté</span>
+                )}
               </li>
             ))}
           </ul>

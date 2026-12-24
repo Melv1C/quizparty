@@ -15,7 +15,7 @@ const textSchema = z.string().trim().min(1).max(MAX_TEXT_LENGTH);
 
 /** What a screen sends to the server. */
 export const clientMessageSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('host') }),
+  z.object({ type: z.literal('host'), secret: z.string().nullable() }),
   z.object({ type: z.literal('enter'), code: z.string(), secret: z.string().nullable() }),
   z.object({ type: z.literal('join'), name: z.string().max(MAX_NAME_LENGTH) }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
@@ -24,6 +24,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     answer: z.union([numberSchema, textSchema]),
   }),
   z.object({ type: z.literal('accept'), answer: textSchema }),
+  z.object({ type: z.literal('ping') }),
   z.object({ type: z.literal('pause') }),
   z.object({ type: z.literal('resume') }),
   z.object({ type: z.literal('skip') }),
@@ -41,9 +42,11 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('tv'),
     code: z.string(),
+    secret: z.string(),
     players: z.array(tvPlayerSchema),
     round: roundSchema.nullable(),
   }),
+  z.object({ type: z.literal('pong') }),
   z.object({ type: z.literal('unknown-game') }),
   z.object({ type: z.literal('kicked') }),
   z.object({ type: z.literal('name-needed'), refusal: refusalSchema.nullable() }),
@@ -53,6 +56,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     isCaptain: z.boolean(),
     secret: z.string(),
     canStart: z.boolean(),
+    /** They joined too late for this question */
+    isWaiting: z.boolean(),
     points: z.number(),
     place: z.int(),
     answer: answerSchema,

@@ -32,6 +32,9 @@ export const roundSchema = z.discriminatedUnion('type', [
 export const tvPlayerSchema = z.object({
   name: z.string(),
   points: z.number(),
+  isConnected: z.boolean(),
+  /** They joined too late for this question */
+  isWaiting: z.boolean(),
   hasAnswered: z.boolean(),
   answer: answerSchema,
   gain: z.number(),

@@ -10,7 +10,11 @@ export default defineWebSocketHandler({
       peer.send(JSON.stringify(view));
     };
 
-    hub.receive({ id: peer.id, send }, message.text());
+    const close = () => {
+      peer.terminate();
+    };
+
+    hub.receive({ id: peer.id, send, close }, message.text());
   },
   close(peer) {
     hub.leave(peer.id);
