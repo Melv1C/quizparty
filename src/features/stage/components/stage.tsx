@@ -25,7 +25,7 @@ const PLATFORM = { size: [6, 6] satisfies [number, number], gap: 6.6, z: -6, col
 const VIEWS = {
   lobby: { camera: new Vector3(0, 13, 17), target: new Vector3(0, 0.5, 3) },
   round: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -1.3) },
-  ruler: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -3) },
+  ruler: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -4.2) },
   signs: { camera: new Vector3(0, 14, 18), target: new Vector3(0, 0.4, -1.4) },
   podium: { camera: new Vector3(0, 9, 21), target: new Vector3(0, 1.5, -2) },
 };

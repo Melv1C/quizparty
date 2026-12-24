@@ -51,7 +51,7 @@ function HatShapes({ hat }: { hat: Look['hat'] }) {
 /** A hat alone. */
 export function HatDrawing({ hat }: { hat: Look['hat'] }) {
   return (
-    <svg aria-hidden viewBox="-1.5 -2.15 3 1.8" className="h-10">
+    <svg aria-hidden viewBox="-1.5 -2.15 3 1.8" className="size-full p-1">
       <HatShapes hat={hat} />
     </svg>
   );
