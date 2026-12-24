@@ -6,7 +6,7 @@ export const RULER = { z: -6, depth: 6, scaleWidth: 20, endWidth: 5, endX: 13.5 
 const HALF_SCALE = RULER.scaleWidth / 2;
 const HALF_SPAN = HALF_SCALE - 1.2;
 const LONELY_RANGE = 4;
-const EXTREME = 8;
+const EXTREME = 20;
 
 const MARKS = 8;
 const MINOR_MARKS = 5;

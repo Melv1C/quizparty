@@ -12,6 +12,13 @@ describe(layRuler, () => {
     expect(mark?.x).toBeCloseTo((xOf(320) + xOf(340)) / 2);
   });
 
+  it('keeps ordinary guesses on the scale when others are very close', () => {
+    const { xOf } = layRuler([1880, 1888, 1889, 1890]);
+
+    expect(xOf(1889) - xOf(1888)).toBeCloseTo(xOf(1890) - xOf(1889));
+    expect(xOf(1888) - xOf(1880)).toBeCloseTo(8 * (xOf(1890) - xOf(1889)));
+  });
+
   it('keeps an extreme number on the ruler without flattening the others', () => {
     const calm = layRuler([300, 320, 340]);
     const { xOf } = layRuler([-7_000_000, 300, 320, 340, 9000, 5_000_000]);
