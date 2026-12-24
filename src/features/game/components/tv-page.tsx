@@ -1,19 +1,60 @@
 import { QRCodeSVG } from 'qrcode.react';
+import { useEffect } from 'react';
 
+import { FullPageMessage } from '@/components/full-page-message';
 import { PageLoading } from '@/components/layout/page-loading';
+import { Button } from '@/components/ui/button';
+import type { ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { Stage } from '@/features/stage/components/stage';
 
-import { ConnectionLost } from './connection-lost';
 import { Ranking } from './ranking';
+import { Reconnecting } from './reconnecting';
 import { TvRound } from './tv-round';
+
+const SECRET_KEY = 'tv-secret';
 
 /** The game on the TV: the 3D scene, and the way to join it. */
 export function TvPage() {
-  const { message, isLost } = useGameSocket(() => ({ type: 'host' }));
+  const { message, isLost } = useGameSocket(() => ({
+    type: 'host',
+    secret: sessionStorage.getItem(SECRET_KEY),
+  }));
 
-  if (isLost) {
-    return <ConnectionLost />;
+  useEffect(() => {
+    if (message?.type === 'tv') {
+      sessionStorage.setItem(SECRET_KEY, message.secret);
+    }
+  }, [message]);
+
+  return (
+    <Reconnecting isLost={isLost}>
+      <TvScreen message={message} />
+    </Reconnecting>
+  );
+}
+
+function TvScreen({ message }: { message: ServerMessage | undefined }) {
+  if (message?.type === 'unknown-game') {
+    return (
+      <FullPageMessage
+        title="La partie est finie"
+        actions={
+          <Button
+            size="lg"
+            onClick={() => {
+              sessionStorage.removeItem(SECRET_KEY);
+
+              location.reload();
+            }}
+          >
+            Lancer une nouvelle partie
+          </Button>
+        }
+      >
+        Le serveur a redémarré ou la partie est restée vide trop longtemps.
+      </FullPageMessage>
+    );
   }
 
   if (message?.type !== 'tv') {
@@ -34,12 +75,21 @@ export function TvPage() {
       <section key="stage" aria-label="Joueurs" className="relative min-w-0 flex-1">
         {round === null || round.step === 'podium' ? (
           <ul className="sr-only">
-            {players.map(({ name }) => (
-              <li key={name}>{name}</li>
+            {players.map(({ name, isConnected }) => (
+              <li key={name}>
+                {name}
+                {!isConnected && ', déconnecté'}
+              </li>
             ))}
           </ul>
         ) : (
           <TvRound players={players} round={round} />
+        )}
+        {round !== null && (
+          <p className="absolute right-0 bottom-0 z-10 rounded-tl-xl bg-card px-4 text-xl/8">
+            Rejoins la partie sur <strong>{location.host}</strong> avec le code{' '}
+            <strong>{code}</strong>
+          </p>
         )}
         {round?.isPaused === true && (
           <output className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-background/80 text-center">

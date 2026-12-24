@@ -9,6 +9,8 @@ interface Player {
   secret: string;
   name: string;
   points: number;
+  /** Since when their phone is disconnected */
+  leftAt: number | null;
 }
 
 interface AnyQuestion {
@@ -67,15 +69,26 @@ export interface Round {
 
 export interface Game {
   code: string;
-  /** In joining order: the first one is the captain */
+  /** Known to the TV only: it brings back the same game after a reload */
+  tvSecret: string;
+  /** In joining order */
   players: Player[];
+  /** The secret of the player who runs the game: the first one, until they are gone for too long */
+  captain: string | null;
   /** The secrets of the players that the captain removed: they cannot come back */
   kicked: string[];
   round: Round | null;
 }
 
-export function newGame(code: string) {
-  const game: Game = { code, players: [], kicked: [], round: null };
+export function newGame(code: string, tvSecret: string) {
+  const game: Game = {
+    code,
+    tvSecret,
+    players: [],
+    captain: null,
+    kicked: [],
+    round: null,
+  };
 
   return game;
 }
@@ -96,8 +109,12 @@ export function joinGame(game: Game, player: { secret: string; name: string }) {
     return 'name-taken' satisfies Refusal;
   }
 
-  return { ...game, players: [...game.players, { ...player, name, points: 0 }] } satisfies Game;
+  return {
+    ...game,
+    players: [...game.players, { ...player, name, points: 0, leftAt: null }],
+    captain: game.captain ?? player.secret,
+  } satisfies Game;
 }
 
-/** Whether `secret` is the captain: the first player. */
-export const isCaptain = ({ players }: Game, secret: string) => players[0]?.secret === secret;
+/** Whether `secret` is the captain. */
+export const isCaptain = ({ captain }: Game, secret: string) => captain === secret;

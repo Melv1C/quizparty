@@ -1,0 +1,94 @@
+import { randomUUID } from 'node:crypto';
+
+import { vi } from 'vite-plus/test';
+
+import type { ServerMessage } from '@/features/game/lib/messages';
+
+import { Hub } from './hub';
+
+const PING_INTERVAL = 2000;
+
+const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
+  const id = randomUUID();
+  const shown: ServerMessage[] = [];
+  const close = vi.fn<() => void>();
+
+  const connection = {
+    id,
+    close,
+    send: (message: ServerMessage) => {
+      shown.push(message);
+    },
+  };
+
+  const send = (message: unknown) => {
+    hub.receive(connection, JSON.stringify(message));
+  };
+
+  pinging.set(id, () => {
+    send({ type: 'ping' });
+  });
+
+  return {
+    send,
+    close: () => {
+      pinging.delete(id);
+
+      hub.leave(id);
+    },
+    goSilent: () => {
+      pinging.delete(id);
+    },
+    isClosed: () => close.mock.calls.length > 0,
+    shows: () => shown.findLast(({ type }) => type !== 'pong'),
+  };
+};
+
+/** A hub, with screens to open on it. `wait` lets the time pass while the open screens ping. */
+export const startHub = () => {
+  const hub = new Hub();
+  const pinging = new Map<string, () => void>();
+  const openScreen = () => openScreenOn(hub, pinging);
+
+  const openTv = (secret: string | null = null) => {
+    const tv = openScreen();
+
+    tv.send({ type: 'host', secret });
+
+    const view = tv.shows();
+
+    if (view?.type !== 'tv') {
+      throw new TypeError('The TV got no game');
+    }
+
+    return { ...tv, code: view.code, secret: view.secret };
+  };
+
+  const openPhone = (code: string, secret: string | null = null) => {
+    const phone = openScreen();
+
+    phone.send({ type: 'enter', code, secret });
+
+    return phone;
+  };
+
+  const wait = (time: number) => {
+    for (let left = time; left > 0; left -= PING_INTERVAL) {
+      vi.advanceTimersByTime(Math.min(left, PING_INTERVAL));
+
+      for (const ping of pinging.values()) {
+        ping();
+      }
+    }
+  };
+
+  return { openScreen, openTv, openPhone, wait };
+};
+
+/** An answer that the question on this phone accepts. */
+export const answerOn = (view: ServerMessage | undefined) =>
+  view?.type === 'player' && view.round?.type === 'text' ? 'Bonjour' : 0;
+
+/** The secret that this phone keeps. */
+export const secretOn = (view: ServerMessage | undefined) =>
+  view?.type === 'player' ? view.secret : null;

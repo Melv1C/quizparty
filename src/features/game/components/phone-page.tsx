@@ -1,8 +1,10 @@
+import { Link } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
 import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
+import { Button } from '@/components/ui/button';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Length } from '@/features/game/lib/length';
 import {
@@ -14,8 +16,8 @@ import {
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 
 import { CaptainControls } from './captain-controls';
-import { ConnectionLost } from './connection-lost';
 import { PhoneRound } from './phone-round';
+import { Reconnecting } from './reconnecting';
 import { StartForm } from './start-form';
 import { TextForm } from './text-form';
 
@@ -41,28 +43,26 @@ export function PhonePage({ code }: { code: string }) {
     }
   }, [code, message]);
 
-  if (isLost) {
-    return <ConnectionLost />;
-  }
-
   return (
-    <PhoneScreen
-      code={code}
-      message={message}
-      onJoin={name => {
-        send({ type: 'join', name });
-      }}
-      onStart={length => {
-        send({ type: 'start', length });
-      }}
-      onAnswer={answer => {
-        send({ type: 'answer', answer });
-      }}
-      onAccept={answer => {
-        send({ type: 'accept', answer });
-      }}
-      onControl={send}
-    />
+    <Reconnecting isLost={isLost}>
+      <PhoneScreen
+        code={code}
+        message={message}
+        onJoin={name => {
+          send({ type: 'join', name });
+        }}
+        onStart={length => {
+          send({ type: 'start', length });
+        }}
+        onAnswer={answer => {
+          send({ type: 'answer', answer });
+        }}
+        onAccept={answer => {
+          send({ type: 'accept', answer });
+        }}
+        onControl={send}
+      />
+    </Reconnecting>
   );
 }
 
@@ -83,6 +83,21 @@ function PhoneScreen({
   onAccept: (answer: string) => void;
   onControl: (message: ClientMessage) => void;
 }) {
+  if (message?.type === 'unknown-game' && localStorage.getItem(secretKey(code)) !== null) {
+    return (
+      <FullPageMessage
+        title="La partie est finie"
+        actions={
+          <Button asChild size="lg">
+            <Link to="/">Rejoindre une autre partie</Link>
+          </Button>
+        }
+      >
+        Lance une nouvelle partie sur la télé, puis tape son code.
+      </FullPageMessage>
+    );
+  }
+
   if (message?.type === 'unknown-game') {
     return (
       <FullPageMessage title="Partie introuvable" actions={<HomeButton />}>
@@ -155,6 +170,19 @@ function PlayerScreen({
   onAnswer: (answer: AnswerValue) => void;
   onAccept: (answer: string) => void;
 }) {
+  if (player.isWaiting) {
+    const isOver = player.round?.step === 'podium' || player.round?.isLast === true;
+
+    return (
+      <FullPageMessage
+        title={`Bienvenue, ${player.name} !`}
+        actions={player.canStart && <StartForm action="Rejouer" canStart onStart={onStart} />}
+      >
+        Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde la télé en attendant.
+      </FullPageMessage>
+    );
+  }
+
   if (player.round !== null) {
     return (
       <PhoneRound

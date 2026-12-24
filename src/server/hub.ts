@@ -9,34 +9,19 @@ import {
 } from '@/features/game/lib/captain';
 import { joinGame, newGame, type Game, type Question } from '@/features/game/lib/engine';
 import type { Length } from '@/features/game/lib/length';
-import {
-  clientMessageSchema,
-  type ClientMessage,
-  type ServerMessage,
-} from '@/features/game/lib/messages';
-import { answerQuestion, canStart, moveOn, startGame } from '@/features/game/lib/round';
-import { playerView, tvView } from '@/features/game/lib/views';
+import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
+import { answerQuestion, canStart, startGame } from '@/features/game/lib/round';
 
 import { drawQuestions } from './deck';
 import { QUESTIONS } from './questions';
+import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
 
-interface Connection {
-  id: string;
-  send: (message: ServerMessage) => void;
-}
+// WARNING: screens ping every 2 seconds (connection.ts): keep this well above
+const MAX_SILENCE = 10_000;
 
-type Screen = Connection & ({ role: 'tv' } | { role: 'phone'; secret: string | null });
-
-type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' }>;
-
-interface Room {
-  game: Game;
-  screens: Map<string, Screen>;
-  removal?: NodeJS.Timeout;
-  nextStep?: NodeJS.Timeout;
-}
+type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' | 'ping' }>;
 
 const parseJson = (text: string) => {
   try {
@@ -48,50 +33,26 @@ const parseJson = (text: string) => {
   }
 };
 
-const show = (room: Room, screen: Screen) => {
-  if (screen.role === 'tv') {
-    screen.send(tvView(room.game, Date.now()));
-  } else if (screen.secret !== null) {
-    screen.send(playerView(room.game, screen.secret, Date.now()));
-  }
-};
-
-const connectedPlayers = (room: Room) =>
-  new Set(
-    [...room.screens.values()].flatMap(screen =>
-      screen.role === 'phone' && screen.secret !== null ? [screen.secret] : [],
-    ),
-  );
-
-const moveOnAndShow = (room: Room) => {
-  room.game = moveOn(room.game, { now: Date.now(), connected: connectedPlayers(room) });
-
-  for (const screen of room.screens.values()) {
-    show(room, screen);
-  }
-
-  clearTimeout(room.nextStep);
-
-  const { round } = room.game;
-
-  if (round !== null && round.endsAt !== null && round.pausedAt === null) {
-    room.nextStep = setTimeout(() => {
-      moveOnAndShow(room);
-    }, round.endsAt - Date.now()).unref();
-  }
-};
-
 /** The live games, and the screens connected to each one. */
 export class Hub {
   readonly #rooms = new Map<string, Room>();
   readonly #roomOf = new Map<string, Room>();
+  readonly #silences = new Map<string, NodeJS.Timeout>();
   #deck: Question[] = [];
 
   public receive(connection: Connection, text: string) {
+    this.#closeWhenSilent(connection);
+
     const { data: message } = clientMessageSchema.safeParse(parseJson(text));
     const room = this.#roomOf.get(connection.id);
 
     if (message === undefined) {
+      return;
+    }
+
+    if (message.type === 'ping') {
+      connection.send({ type: 'pong' });
+
       return;
     }
 
@@ -101,7 +62,7 @@ export class Hub {
       }
 
       if (message.type === 'host') {
-        this.#host(connection);
+        this.#host(connection, message.secret);
       } else {
         this.#enter(connection, message);
       }
@@ -115,6 +76,10 @@ export class Hub {
   }
 
   public leave(connectionId: string) {
+    clearTimeout(this.#silences.get(connectionId));
+
+    this.#silences.delete(connectionId);
+
     const room = this.#roomOf.get(connectionId);
 
     if (room === undefined) {
@@ -134,15 +99,44 @@ export class Hub {
     moveOnAndShow(room);
   }
 
-  #host(connection: Connection) {
+  #closeWhenSilent(connection: Connection) {
+    clearTimeout(this.#silences.get(connection.id));
+
+    const silence = setTimeout(() => {
+      this.leave(connection.id);
+
+      connection.close();
+    }, MAX_SILENCE).unref();
+
+    this.#silences.set(connection.id, silence);
+  }
+
+  #host(connection: Connection, secret: string | null) {
+    const tv: Screen = { ...connection, role: 'tv' };
+
+    if (secret !== null) {
+      const known = [...this.#rooms.values()].find(({ game }) => game.tvSecret === secret);
+
+      if (known === undefined) {
+        connection.send({ type: 'unknown-game' });
+
+        return;
+      }
+
+      this.#connect(known, tv);
+
+      show(known, tv);
+
+      return;
+    }
+
     const code = this.#pickFreeCode();
 
     if (code === undefined) {
       return;
     }
 
-    const room: Room = { game: newGame(code), screens: new Map() };
-    const tv: Screen = { ...connection, role: 'tv' };
+    const room: Room = { game: newGame(code, randomUUID()), screens: new Map() };
 
     this.#rooms.set(code, room);
 
@@ -167,7 +161,11 @@ export class Hub {
 
     this.#connect(room, { ...connection, role: 'phone', secret: isKnown ? secret : null });
 
-    connection.send(playerView(room.game, secret ?? '', Date.now()));
+    if (isKnown) {
+      moveOnAndShow(room);
+    } else {
+      connection.send({ type: 'name-needed', refusal: null });
+    }
   }
 
   static #join(room: Room, connection: Connection, name: string) {

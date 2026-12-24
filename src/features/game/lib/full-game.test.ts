@@ -17,8 +17,9 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2', 'Question 3'].map(tex
 
 const newStartedGame = () => {
   const game: Game = {
-    ...newGame('4821'),
-    players: NAMES.map(name => ({ secret: name, name, points: 0 })),
+    ...newGame('4821', 'tv'),
+    captain: 'Léa',
+    players: NAMES.map(name => ({ secret: name, name, points: 0, leftAt: null })),
   };
 
   return startGame(game, { secret: 'Léa', questions: QUESTIONS, now: 0 });

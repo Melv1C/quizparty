@@ -36,7 +36,7 @@ export function Characters({
   const isLastAt = (answer: AnswerValue, index: number) =>
     players.findLastIndex(other => other.answer === answer) === index;
 
-  return players.map(({ name, answer, gain }, index) => (
+  return players.map(({ name, answer, gain, isConnected }, index) => (
     <Character
       key={name}
       name={name}
@@ -49,6 +49,7 @@ export function Characters({
         shows === 'sign' && answer !== null ? { text: String(answer), isRight: gain > 0 } : null
       }
       colour={COLOURS[index] ?? '#ffffff'}
+      isGhost={!isConnected}
       part={{
         step,
         home: homeOf(index),

@@ -17,8 +17,9 @@ const STEPS: Question = {
 
 const start = ({ count = 2, rightAnswer = 226 } = {}) => {
   const game: Game = {
-    ...newGame('4821'),
-    players: NAMES.map(name => ({ secret: name, name, points: 0 })),
+    ...newGame('4821', 'tv'),
+    captain: 'Léa',
+    players: NAMES.map(name => ({ secret: name, name, points: 0, leftAt: null })),
   };
 
   const questions = Array.from({ length: count }, () => ({ ...STEPS, rightAnswer }));

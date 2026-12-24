@@ -27,7 +27,7 @@ const join = (game: Game, name: string) => {
 };
 
 const gameWith = (...names: string[]) => {
-  let game = newGame('4821');
+  let game = newGame('4821', 'tv');
 
   for (const name of names) {
     game = join(game, name);
@@ -66,11 +66,21 @@ const stepOf = (game: Game) => tvView(game, START).round?.step;
 
 describe(joinGame, () => {
   it('shows the players on the TV in joining order, without their secrets', () => {
-    const player = { points: 0, hasAnswered: false, answer: null, gain: 0, place: 1, move: 0 };
+    const player = {
+      points: 0,
+      isConnected: true,
+      isWaiting: false,
+      hasAnswered: false,
+      answer: null,
+      gain: 0,
+      place: 1,
+      move: 0,
+    };
 
     expect(tvView(gameWith('Léa', '  Tom   Tom '), START)).toStrictEqual({
       type: 'tv',
       code: '4821',
+      secret: 'tv',
       players: [
         { name: 'Léa', ...player },
         { name: 'Tom Tom', ...player },
@@ -139,7 +149,7 @@ describe(startGame, () => {
     const everyone = connected('Léa', 'Tom', 'Zoé');
     const answered = answer(answer(answer(game, ['Zoé', 2]), ['Léa', 2]), ['Tom', 2]);
 
-    expect(playerView(answered, 'secret of Zoé', START)).toMatchObject({ round: null });
+    expect(playerView(answered, 'secret of Zoé', START)).toMatchObject({ isWaiting: true });
     expect(stepOf(moveOn(answered, { now: START, connected: everyone }))).toBe('run');
     expect(pointsOf(reveal(answered, START + 20 * SECOND))).toStrictEqual([150, 150, 0]);
   });
@@ -161,11 +171,20 @@ describe(answerQuestion, () => {
       isLast: false,
     };
 
-    const player = { points: 0, answer: null, gain: 0, place: 1, move: 0 };
+    const player = {
+      points: 0,
+      isConnected: true,
+      isWaiting: false,
+      answer: null,
+      gain: 0,
+      place: 1,
+      move: 0,
+    };
 
     expect(tvView(game, START + SECOND)).toStrictEqual({
       type: 'tv',
       code: '4821',
+      secret: 'tv',
       players: [
         { name: 'Léa', hasAnswered: false, ...player },
         { name: 'Tom', hasAnswered: true, ...player },

@@ -1,4 +1,4 @@
-import type { Game, Round } from './engine';
+import { isCaptain, type Game, type Round } from './engine';
 import type { ServerMessage } from './messages';
 import { canStart, timeLeft } from './round';
 import type { RoundView } from './round-view';
@@ -28,21 +28,27 @@ const roundView = (round: Round, now: number) => {
   ) satisfies RoundView;
 };
 
+const isWaiting = (round: Round | null, secret: string) =>
+  round !== null && !round.answers.has(secret);
+
 /** What the TV shows. */
 export function tvView(game: Game, now: number) {
-  const { code, players, round } = game;
+  const { code, tvSecret, players, round } = game;
   const ranking = rankingOf(game);
 
   return {
     type: 'tv',
     code,
-    players: players.map(({ secret, name, points }) => {
+    secret: tvSecret,
+    players: players.map(({ secret, name, points, leftAt }) => {
       const { place, move } = ranking(secret);
       const answer = round?.answers.get(secret) ?? null;
 
       return {
         name,
         points,
+        isConnected: leftAt === null,
+        isWaiting: isWaiting(round, secret),
         hasAnswered: answer !== null,
         answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
         gain: round === null ? 0 : gainOf(round, secret),
@@ -62,27 +68,27 @@ export function playerView(game: Game, secret: string, now: number) {
     return { type: 'kicked' } satisfies ServerMessage;
   }
 
-  const index = players.findIndex(player => player.secret === secret);
-  const player = players[index];
+  const player = players.find(other => other.secret === secret);
 
   if (player === undefined) {
     return { type: 'name-needed', refusal: null } satisfies ServerMessage;
   }
 
-  const hasRound = round !== null && round.answers.has(secret);
+  const isInCharge = isCaptain(game, secret);
 
   return {
     type: 'player',
     name: player.name,
-    isCaptain: index === 0,
+    isCaptain: isInCharge,
     secret,
     canStart: canStart(game, secret),
+    isWaiting: isWaiting(round, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,
     answer: round?.answers.get(secret)?.value ?? null,
-    gain: hasRound ? gainOf(round, secret) : 0,
-    refusedAnswers: index === 0 && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
-    kickable: index === 0 ? players.slice(1).map(({ name }) => name) : [],
-    round: hasRound ? roundView(round, now) : null,
+    gain: round === null ? 0 : gainOf(round, secret),
+    refusedAnswers: isInCharge && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
+    kickable: isInCharge ? players.filter(other => other !== player).map(({ name }) => name) : [],
+    round: round === null ? null : roundView(round, now),
   } satisfies ServerMessage;
 }

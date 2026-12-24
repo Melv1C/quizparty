@@ -1,56 +1,37 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { serverMessageSchema, type ClientMessage, type ServerMessage } from './messages';
+import { keepConnected } from './connection';
+import type { ClientMessage, ServerMessage } from './messages';
 
-/** Connect this screen to the server, and say `hello()` first. */
+/** Connect this screen to the server, and say `hello()` first, each time the connection comes back. */
 export function useGameSocket(hello: () => ClientMessage) {
-  const socketRef = useRef<WebSocket>(null);
+  const connectionRef = useRef<ReturnType<typeof keepConnected>>(null);
   const helloRef = useRef(hello);
   const [message, setMessage] = useState<ServerMessage>();
   const [isLost, setIsLost] = useState(false);
 
   useEffect(() => {
-    const socket = new WebSocket(`${location.origin.replace(/^http/u, 'ws')}/ws`);
-    const listeners = new AbortController();
-    const { signal } = listeners;
+    const connection = keepConnected({
+      hello: () => helloRef.current(),
+      onMessage: received => {
+        setMessage(received);
 
-    socketRef.current = socket;
-
-    socket.addEventListener(
-      'open',
-      () => {
-        socket.send(JSON.stringify(helloRef.current()));
+        setIsLost(false);
       },
-      { signal },
-    );
-
-    socket.addEventListener(
-      'message',
-      event => {
-        const received: unknown = JSON.parse(String(event.data));
-
-        setMessage(serverMessageSchema.parse(received));
-      },
-      { signal },
-    );
-
-    socket.addEventListener(
-      'close',
-      () => {
+      onLost: () => {
         setIsLost(true);
       },
-      { signal },
-    );
+    });
+
+    connectionRef.current = connection;
 
     return () => {
-      listeners.abort();
-
-      socket.close();
+      connection.close();
     };
   }, []);
 
   const send = useCallback((reply: ClientMessage) => {
-    socketRef.current?.send(JSON.stringify(reply));
+    connectionRef.current?.send(reply);
   }, []);
 
   return { message, isLost, send };
