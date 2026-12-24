@@ -23,6 +23,10 @@ const resultTitle = ({ gain, answer }: PlayerMessage) => {
 };
 
 const hintOf = ({ answer }: PlayerMessage, round: RoundView) => {
+  if (round.isPaused) {
+    return 'Tu pourras répondre après la pause.';
+  }
+
   if (round.type === 'choice') {
     return answer === null ? 'Choisis ta plateforme.' : 'Tu peux changer d’avis jusqu’à la fin.';
   }
@@ -89,24 +93,29 @@ export function PhoneRound({
   }
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-6 py-8">
+    <main
+      key={round.text}
+      className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-6 py-16"
+    >
       {round.isLast && <p className="text-center font-display text-balance">{LAST_QUESTION}</p>}
       <p className="text-center text-5xl">
-        <Countdown timeLeft={round.timeLeft} />
+        <Countdown timeLeft={round.timeLeft} isPaused={round.isPaused} />
       </p>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
-      {round.type === 'number' && <NumberForm unit={round.unit} onSend={onAnswer} />}
-      {round.type === 'text' && (
-        <TextForm
-          label="Ta réponse"
-          action="Valider"
-          maxLength={MAX_TEXT_LENGTH}
-          onSend={onAnswer}
-        />
-      )}
-      {round.type === 'choice' && (
-        <Choices choices={round.choices} chosen={player.answer} onChoose={onAnswer} />
-      )}
+      <fieldset disabled={round.isPaused}>
+        {round.type === 'number' && <NumberForm unit={round.unit} onSend={onAnswer} />}
+        {round.type === 'text' && (
+          <TextForm
+            label="Ta réponse"
+            action="Valider"
+            maxLength={MAX_TEXT_LENGTH}
+            onSend={onAnswer}
+          />
+        )}
+        {round.type === 'choice' && (
+          <Choices choices={round.choices} chosen={player.answer} onChoose={onAnswer} />
+        )}
+      </fieldset>
       <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
     </main>
   );

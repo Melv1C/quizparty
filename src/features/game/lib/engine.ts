@@ -54,8 +54,11 @@ export interface Round {
   question: Question;
   /** The next questions of the game: none during the last one, which counts double */
   upcoming: Question[];
+  beganAt: number;
   /** When the step ends by itself: the podium stays until the captain plays again */
   endsAt: number | null;
+  /** Since when the captain has stopped the game: nothing moves until they resume it */
+  pausedAt: number | null;
   /** By secret: null for a player who has not answered, nothing for one who joined since */
   answers: Map<string, Answer | null>;
   /** The free-text answers that the captain accepted */
@@ -66,11 +69,13 @@ export interface Game {
   code: string;
   /** In joining order: the first one is the captain */
   players: Player[];
+  /** The secrets of the players that the captain removed: they cannot come back */
+  kicked: string[];
   round: Round | null;
 }
 
 export function newGame(code: string) {
-  const game: Game = { code, players: [], round: null };
+  const game: Game = { code, players: [], kicked: [], round: null };
 
   return game;
 }
@@ -93,3 +98,6 @@ export function joinGame(game: Game, player: { secret: string; name: string }) {
 
   return { ...game, players: [...game.players, { ...player, name, points: 0 }] } satisfies Game;
 }
+
+/** Whether `secret` is the captain: the first player. */
+export const isCaptain = ({ players }: Game, secret: string) => players[0]?.secret === secret;

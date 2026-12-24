@@ -24,11 +24,17 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     answer: z.union([numberSchema, textSchema]),
   }),
   z.object({ type: z.literal('accept'), answer: textSchema }),
+  z.object({ type: z.literal('pause') }),
+  z.object({ type: z.literal('resume') }),
+  z.object({ type: z.literal('skip') }),
+  z.object({ type: z.literal('kick'), name: z.string().max(MAX_NAME_LENGTH) }),
 ]);
 
 const refusalSchema = z.enum(['name-empty', 'name-taken', 'game-full']);
 
 const refusedAnswersSchema = z.array(z.string());
+
+const kickableSchema = z.array(z.string());
 
 /** What the server sends to a screen: each message is all that the screen has to show. */
 export const serverMessageSchema = z.discriminatedUnion('type', [
@@ -39,6 +45,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     round: roundSchema.nullable(),
   }),
   z.object({ type: z.literal('unknown-game') }),
+  z.object({ type: z.literal('kicked') }),
   z.object({ type: z.literal('name-needed'), refusal: refusalSchema.nullable() }),
   z.object({
     type: z.literal('player'),
@@ -52,6 +59,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     gain: z.number(),
     /** What the captain can still accept: empty for the other players */
     refusedAnswers: refusedAnswersSchema,
+    /** The names of those the captain can remove: empty for the other players */
+    kickable: kickableSchema,
     round: roundSchema.nullable(),
   }),
 ]);

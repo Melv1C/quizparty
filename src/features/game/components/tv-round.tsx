@@ -33,7 +33,7 @@ const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) => {
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, text, timeLeft, rightAnswer, funFact, isLast } = round;
+  const { step, text, timeLeft, isPaused, rightAnswer, funFact, isLast } = round;
 
   if (step === 'ranking') {
     return (
@@ -54,7 +54,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         </div>
         {step === 'question' && (
           <p className="w-28 text-8xl">
-            <Countdown timeLeft={timeLeft} />
+            <Countdown timeLeft={timeLeft} isPaused={isPaused} />
           </p>
         )}
       </div>

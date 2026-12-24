@@ -41,6 +41,12 @@ export function TvPage() {
         ) : (
           <TvRound players={players} round={round} />
         )}
+        {round?.isPaused === true && (
+          <output className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-background/80 text-center">
+            <strong className="text-9xl font-display">Pause</strong>
+            <span className="mt-4 text-3xl">Le jeu reprend quand le capitaine le décide.</span>
+          </output>
+        )}
         <Stage key="canvas" players={players} round={round} />
       </section>
     </main>

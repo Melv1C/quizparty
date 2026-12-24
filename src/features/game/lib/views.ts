@@ -11,6 +11,7 @@ const roundView = (round: Round, now: number) => {
     step,
     text: question.text,
     timeLeft: timeLeft(round, now),
+    isPaused: round.pausedAt !== null,
     rightAnswer: isRevealed(round) ? question.rightAnswer : null,
     funFact: isRevealed(round) ? question.funFact : null,
     isLast: upcoming.length === 0,
@@ -55,7 +56,12 @@ export function tvView(game: Game, now: number) {
 
 /** What the phone that holds `secret` shows. */
 export function playerView(game: Game, secret: string, now: number) {
-  const { players, round } = game;
+  const { players, kicked, round } = game;
+
+  if (kicked.includes(secret)) {
+    return { type: 'kicked' } satisfies ServerMessage;
+  }
+
   const index = players.findIndex(player => player.secret === secret);
   const player = players[index];
 
@@ -76,6 +82,7 @@ export function playerView(game: Game, secret: string, now: number) {
     answer: round?.answers.get(secret)?.value ?? null,
     gain: hasRound ? gainOf(round, secret) : 0,
     refusedAnswers: index === 0 && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
+    kickable: index === 0 ? players.slice(1).map(({ name }) => name) : [],
     round: hasRound ? roundView(round, now) : null,
   } satisfies ServerMessage;
 }
