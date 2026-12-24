@@ -1,0 +1,63 @@
+import { describe, expect, it } from 'vite-plus/test';
+
+import { formatNumber, parseNumber } from '@/features/game/lib/number';
+import { matchesText, MAX_TEXT_LENGTH } from '@/features/game/lib/text-answer';
+
+import { QUESTIONS } from './questions';
+
+const FOUR_NORMAL_GAMES = 60;
+
+const byTheme = [...Map.groupBy(QUESTIONS, ({ theme }) => theme).values()];
+
+const choiceQuestions = QUESTIONS.filter(question => question.type === 'choice');
+const numberQuestions = QUESTIONS.filter(question => question.type === 'number');
+const textQuestions = QUESTIONS.filter(question => question.type === 'text');
+
+describe('the questions', () => {
+  it('fill four normal games without a repeat', () => {
+    expect(new Set(QUESTIONS.map(({ text }) => text)).size).toBe(QUESTIONS.length);
+    expect(QUESTIONS.length).toBeGreaterThanOrEqual(FOUR_NORMAL_GAMES);
+  });
+
+  it('cover at least 8 themes, each with easy, medium and hard ones', () => {
+    expect(byTheme.length).toBeGreaterThanOrEqual(8);
+
+    for (const questions of byTheme) {
+      expect(new Set(questions.map(({ difficulty }) => difficulty)).size).toBe(3);
+    }
+  });
+
+  it.each(QUESTIONS)('has a fun fact on one line: $text', ({ funFact }) => {
+    expect(funFact).toMatch(/^\S.{10,110}[.!]$/u);
+  });
+});
+
+describe('the multiple-choice questions', () => {
+  it.each(choiceQuestions)('have 4 different choices: $text', ({ choices }) => {
+    expect(new Set(choices).size).toBe(4);
+  });
+
+  it('put the right answer in every place about as often', () => {
+    const counts = [0, 1, 2, 3].map(
+      place => choiceQuestions.filter(({ rightAnswer }) => rightAnswer === place).length,
+    );
+
+    expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('the number questions', () => {
+  it.each(numberQuestions)('have an answer that a phone can type: $text', ({ rightAnswer }) => {
+    expect(parseNumber(formatNumber(rightAnswer))).toBe(rightAnswer);
+  });
+});
+
+describe('the free-text questions', () => {
+  it.each(textQuestions)(
+    'have an answer that fits, and variants that it does not already match: $text',
+    ({ rightAnswer, variants }) => {
+      expect(rightAnswer.length).toBeLessThanOrEqual(MAX_TEXT_LENGTH);
+      expect(variants.filter(variant => matchesText(variant, [rightAnswer]))).toStrictEqual([]);
+    },
+  );
+});

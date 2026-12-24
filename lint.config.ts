@@ -45,6 +45,7 @@ export const lint = {
   overrides: [
     { files: ['**/*.test.ts', 'e2e/**'], rules: TEST_RELAXED },
     { files: ['**/*.tsx', 'vite.config.ts'], rules: { 'eslint/max-lines-per-function': 'off' } },
+    { files: ['src/server/questions.ts'], rules: { 'eslint/max-lines': 'off' } },
     { files: ['src/routes/**'], rules: { 'react/only-export-components': 'off' } },
     { files: ['src/features/stage/**'], rules: { 'react/no-unknown-property': 'off' } },
     {
