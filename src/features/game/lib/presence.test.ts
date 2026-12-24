@@ -17,7 +17,11 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
 }));
 
 const join = (game: Game, name: string) => {
-  const joined = joinGame(game, { secret: name, name });
+  const joined = joinGame(game, {
+    secret: name,
+    name,
+    look: { colour: 'red', hat: 'crown', face: 'happy' },
+  });
 
   if (typeof joined === 'string') {
     throw new TypeError(`${name} was refused: ${joined}`);

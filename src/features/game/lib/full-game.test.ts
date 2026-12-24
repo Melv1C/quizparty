@@ -19,7 +19,13 @@ const newStartedGame = () => {
   const game: Game = {
     ...newGame('4821', 'tv'),
     captain: 'Léa',
-    players: NAMES.map(name => ({ secret: name, name, points: 0, leftAt: null })),
+    players: NAMES.map(name => ({
+      secret: name,
+      name,
+      look: { colour: 'red', hat: 'crown', face: 'happy' },
+      points: 0,
+      leftAt: null,
+    })),
   };
 
   return startGame(game, { secret: 'Léa', questions: QUESTIONS, now: 0 });

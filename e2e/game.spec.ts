@@ -170,7 +170,7 @@ test.describe('a full game', () => {
 
     await expect(second.getByRole('heading', { name: 'Bienvenue' })).toBeVisible();
 
-    await expect(second.getByRole('button')).toHaveCount(0);
+    await expect(second.getByRole('button', { name: 'Lancer la partie' })).toHaveCount(0);
 
     await expect(captain.getByRole('button', { name: '15' })).toHaveAttribute(
       'aria-pressed',

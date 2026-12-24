@@ -23,8 +23,8 @@ const START = { position: [0, 3], size: [14, 6], colour: '#ffd98a' } satisfies {
 const PLATFORM = { size: [6, 6] satisfies [number, number], gap: 6.6, z: -6, colour: '#ff9f6b' };
 
 const VIEWS = {
-  lobby: { camera: new Vector3(0, 9, 19), target: new Vector3(0, 0.5, 3) },
-  round: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -0.6) },
+  lobby: { camera: new Vector3(0, 13, 17), target: new Vector3(0, 0.5, 3) },
+  round: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -1.3) },
   ruler: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -3) },
   signs: { camera: new Vector3(0, 14, 18), target: new Vector3(0, 0.4, -1.4) },
   podium: { camera: new Vector3(0, 9, 21), target: new Vector3(0, 1.5, -2) },
@@ -55,7 +55,7 @@ const platformX = (choice: number) => spread(choice, 4, PLATFORM.gap);
 const spotOn = (choice: number, rank: number) =>
   [
     platformX(choice) + spread(rank, 3, 1.7),
-    PLATFORM.z + 2.1 - Math.floor(rank / 3) * 1.4,
+    PLATFORM.z + 2.4 - Math.floor(rank / 3) * 1.4,
   ] satisfies [number, number];
 
 const finishOf = (players: TvPlayer[], index: number) => {

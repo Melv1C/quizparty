@@ -1,6 +1,9 @@
+import type { Look } from '@/features/character/lib/look';
+
 import type { AnswerValue } from './answer';
 import type { Refusal } from './messages';
 import type { RoundView } from './round-view';
+import { freeColour } from './wardrobe';
 
 const MAX_PLAYERS = 12;
 
@@ -8,6 +11,8 @@ interface Player {
   /** Known to this player's phone only: it proves who they are when they come back */
   secret: string;
   name: string;
+  /** Its colour is theirs alone */
+  look: Look;
   points: number;
   /** Since when their phone is disconnected */
   leftAt: number | null;
@@ -93,8 +98,8 @@ export function newGame(code: string, tvSecret: string) {
   return game;
 }
 
-/** The game with one more player, or why they cannot join. */
-export function joinGame(game: Game, player: { secret: string; name: string }) {
+/** The game with one more player, or why they cannot join. A colour already taken is replaced. */
+export function joinGame(game: Game, player: { secret: string; name: string; look: Look }) {
   const name = player.name.trim().replaceAll(/\s+/gu, ' ');
 
   if (!name) {
@@ -109,9 +114,11 @@ export function joinGame(game: Game, player: { secret: string; name: string }) {
     return 'name-taken' satisfies Refusal;
   }
 
+  const look = { ...player.look, colour: freeColour(game, player.look.colour) };
+
   return {
     ...game,
-    players: [...game.players, { ...player, name, points: 0, leftAt: null }],
+    players: [...game.players, { ...player, name, look, points: 0, leftAt: null }],
     captain: game.captain ?? player.secret,
   } satisfies Game;
 }

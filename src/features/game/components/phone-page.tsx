@@ -5,6 +5,9 @@ import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
+import { LookPicker } from '@/features/character/components/look-picker';
+import type { PickedLook } from '@/features/character/lib/look';
+import { keepPickedLook, readPickedLook } from '@/features/character/lib/picked-look';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Length } from '@/features/game/lib/length';
 import {
@@ -49,7 +52,12 @@ export function PhonePage({ code }: { code: string }) {
         code={code}
         message={message}
         onJoin={name => {
-          send({ type: 'join', name });
+          send({ type: 'join', name, look: readPickedLook() });
+        }}
+        onPick={change => {
+          keepPickedLook(change);
+
+          send({ type: 'look', change });
         }}
         onStart={length => {
           send({ type: 'start', length });
@@ -70,6 +78,7 @@ function PhoneScreen({
   code,
   message,
   onJoin,
+  onPick,
   onStart,
   onAnswer,
   onAccept,
@@ -78,6 +87,7 @@ function PhoneScreen({
   code: string;
   message: ServerMessage | undefined;
   onJoin: (name: string) => void;
+  onPick: (change: PickedLook) => void;
   onStart: (length: Length) => void;
   onAnswer: (answer: AnswerValue) => void;
   onAccept: (answer: string) => void;
@@ -151,6 +161,7 @@ function PhoneScreen({
       <PlayerScreen
         key="screen"
         player={message}
+        onPick={onPick}
         onStart={onStart}
         onAnswer={onAnswer}
         onAccept={onAccept}
@@ -161,11 +172,13 @@ function PhoneScreen({
 
 function PlayerScreen({
   player,
+  onPick,
   onStart,
   onAnswer,
   onAccept,
 }: {
   player: Extract<ServerMessage, { type: 'player' }>;
+  onPick: (change: PickedLook) => void;
   onStart: (length: Length) => void;
   onAnswer: (answer: AnswerValue) => void;
   onAccept: (answer: string) => void;
@@ -195,20 +208,21 @@ function PlayerScreen({
     );
   }
 
-  if (!player.isCaptain) {
-    return (
-      <FullPageMessage title={`Bienvenue, ${player.name} !`}>
-        Regarde la télé : ton personnage t’y attend.
-      </FullPageMessage>
-    );
-  }
-
   return (
     <FullPageMessage
       title={`Bienvenue, ${player.name} !`}
-      actions={<StartForm action="Lancer la partie" canStart={player.canStart} onStart={onStart} />}
+      actions={
+        <div className="flex flex-col gap-8">
+          <LookPicker look={player.look} takenColours={player.takenColours} onPick={onPick} />
+          {player.isCaptain && (
+            <StartForm action="Lancer la partie" canStart={player.canStart} onStart={onStart} />
+          )}
+        </div>
+      }
     >
-      Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.
+      {player.isCaptain
+        ? 'Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.'
+        : 'Prépare ton personnage : il t’attend sur la télé.'}
     </FullPageMessage>
   );
 }

@@ -36,7 +36,7 @@ test('two phones join the game on the TV, and a reload keeps the captain', async
 
   await expect(captain.getByText('Tu es capitaine')).toBeVisible();
 
-  await expect(players).toHaveText(['Léa']);
+  await expect(players).toHaveText([/^Léa : /u]);
 
   const second = await openPhone(browser, '/');
 
@@ -56,13 +56,13 @@ test('two phones join the game on the TV, and a reload keeps the captain', async
 
   await expect(second.getByText('Tu es capitaine')).toBeHidden();
 
-  await expect(players).toHaveText(['Léa', 'Tom']);
+  await expect(players).toHaveText([/^Léa : /u, /^Tom : /u]);
 
   await captain.reload();
 
   await expect(captain.getByText('Tu es capitaine')).toBeVisible();
 
-  await expect(players).toHaveText(['Léa', 'Tom']);
+  await expect(players).toHaveText([/^Léa : /u, /^Tom : /u]);
 });
 
 test('a phone and the TV that reload during a question find their place again', async ({

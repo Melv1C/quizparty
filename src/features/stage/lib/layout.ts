@@ -7,4 +7,4 @@ export const spread = (index: number, perRow: number, gap: number) =>
 
 /** Where a character waits at the start of a round. */
 export const homeOf = (index: number) =>
-  [spread(index, 6, 2.2), 4.4 - Math.floor(index / 6) * 2.8] satisfies [number, number];
+  [spread(index, 6, 2.2), 4.8 - Math.floor(index / 6) * 2.8] satisfies [number, number];
