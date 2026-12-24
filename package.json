@@ -1,0 +1,66 @@
+{
+  "name": "derniermot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "node": ">=26"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "26.13.1",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "vpx scripts/preflight.ts dev && vp dev",
+    "build": "vp build",
+    "start": "node .output/server/index.mjs",
+    "check": "vpx scripts/preflight.ts check && vp check && vp test && knip && vp build",
+    "fix": "vp check --fix",
+    "test:e2e": "playwright test",
+    "worktree:setup": "vpx scripts/worktree-setup.ts",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.95.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "5.30.9",
+    "@interfere/landmines": "0.5.0",
+    "@playwright/test": "1.66.1",
+    "@shadcn/lint": "0.2.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/eslint-plugin-router": "1.163.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint-plugin-better-tailwindcss": "4.12.0",
+    "eslint-plugin-playwright": "2.12.3",
+    "eslint-plugin-zod": "5.6.2",
+    "knip": "^6.56.2",
+    "nitro": "3.0.261221-rc",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
+  },
+  "trustedDependencies": [
+    "esbuild"
+  ]
+}

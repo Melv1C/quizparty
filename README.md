@@ -1,0 +1,42 @@
+# Dernier Mot
+
+A 3D quiz game show to play with friends: the game runs on the TV, and each player answers on their phone. In French, for 2 to 12 players in the same room.
+
+## Setup
+
+Needs [Vite+](https://viteplus.dev/guide/) (`vp`).
+
+```bash
+vp install
+vp run worktree:setup   # write .env with a free port
+vp run dev              # the URL worktree:setup printed
+```
+
+## Product decisions
+
+- **Audience**: a group of friends at home, 4 to 10 of them most often. Not a product to sell yet. French only, says "tu".
+- **Same room**: a laptop connected to the TV shows the 3D game. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
+- **World**: a giant toy box, colourful and chaotic. All characters share one toy-like shape; each player picks a colour, a hat and a face.
+- **Question types**: multiple choice (everyone runs to a platform, the wrong ones collapse), closest number (characters line up along a giant ruler), free text (answers are revealed on signs).
+- **Answers stay secret**: the TV only shows who has answered. An answer can change until time is up, or until everyone has answered. Then all the characters act at once.
+- **Rhythm**: the game moves on by itself. 20 seconds for multiple choice, 30 for number and text. After each question: the right answer, a one-line fun fact, the ranking.
+- **Captain**: the first player to join. They play like everyone else, and also pick the length (10, 15 or 25 questions), start, pause, skip, kick, and accept a refused free-text answer. The role passes on when they leave.
+- **Points**: 100 for a right answer, up to 50 more for speed. Closest number pays by rank. The last question counts double.
+- **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
+- **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. The game never waits for a missing phone beyond the timer.
+- **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
+- **Sound**: music and effects on the TV only. Phones vibrate where they can.
+- **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
+
+Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), remote play, then coins and a shop.
+
+## Deployments
+
+Dokploy builds the `Dockerfile`. A deployment ends the games in progress.
+
+| Environment | Address                          | Deploys on                                                  |
+| ----------- | -------------------------------- | ----------------------------------------------------------- |
+| Staging     | https://stg.derniermot.melvyn.be | a push to `main`                                            |
+| Production  | https://derniermot.melvyn.be     | a push to `production` (only the release workflows move it) |
+
+To release, run the **Release** workflow on `main` (`gh workflow run release.yml -f bump=minor`). To go back to an earlier release, run **Rollback** with its tag (`gh workflow run rollback.yml -f tag=v0.1.0`).

@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+# Production image, built by Dokploy for staging and production.
+# Vite+ installs and builds; Node's own image runs. Keep its tag at package.json's devEngines.runtime.
+
+FROM ghcr.io/voidzero-dev/vite-plus:1.8.0 AS build
+COPY --chown=vp:vp package.json bun.lock ./
+# No lifecycle scripts: `prepare` installs git hooks
+RUN vp install --frozen-lockfile --ignore-scripts
+COPY --chown=vp:vp . .
+RUN vp build
+
+FROM node:26.13.1-slim
+WORKDIR /app
+ENV NODE_ENV=production PORT=3000
+# The server bundle is self-contained
+COPY --from=build /app/.output ./.output
+USER node
+EXPOSE 3000
+CMD ["node", ".output/server/index.mjs"]
