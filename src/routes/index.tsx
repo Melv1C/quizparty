@@ -1,6 +1,8 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { Link, createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
 
-import { FullPageMessage } from '@/components/full-page-message';
+import { Button } from '@/components/ui/button';
+import { TextForm } from '@/features/game/components/text-form';
 import { SITE_NAME } from '@/lib/site';
 
 export const Route = createFileRoute('/')({
@@ -8,9 +10,32 @@ export const Route = createFileRoute('/')({
 });
 
 function HomePage() {
+  const navigate = Route.useNavigate();
+  const [error, setError] = useState<string>();
+
   return (
-    <FullPageMessage title={SITE_NAME}>
-      Le quiz en 3D arrive bientôt sur ta télé. C’est ton dernier mot ?
-    </FullPageMessage>
+    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 py-16 text-center">
+      <h1 className="text-5xl font-display">{SITE_NAME}</h1>
+      <p className="mt-3 mb-10 text-muted-foreground">
+        Le quiz en 3D à jouer entre amis, sur la télé.
+      </p>
+      <TextForm
+        label="Le code affiché sur la télé"
+        action="Rejoindre"
+        inputMode="numeric"
+        maxLength={4}
+        error={error}
+        onSend={code => {
+          if (/^\d{4}$/u.test(code)) {
+            void navigate({ to: '/jouer/$code', params: { code } });
+          } else {
+            setError('Le code a 4 chiffres.');
+          }
+        }}
+      />
+      <Button asChild variant="link-muted" className="mt-8">
+        <Link to="/tv">Lancer une partie sur cet écran</Link>
+      </Button>
+    </main>
   );
 }

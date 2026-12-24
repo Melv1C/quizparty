@@ -20,7 +20,11 @@ export default defineConfig(({ mode }) => {
       tanstackStart({ srcDirectory: 'src' }),
       // WARNING: React's Vite plugin must come after the Start plugin
       viteReact(),
-      nitro({ preset: 'node-server' }),
+      nitro({
+        preset: 'node-server',
+        features: { websocket: true },
+        handlers: [{ route: '/ws', handler: './src/server/ws.ts', ws: true }],
+      }),
     ],
 
     test: {
