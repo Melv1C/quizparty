@@ -58,6 +58,9 @@ const startHub = () => {
   return { openTv, openPhone };
 };
 
+const answerOn = (view: ServerMessage | undefined) =>
+  view?.type === 'player' && view.round?.type === 'text' ? 'Bonjour' : 0;
+
 const timeLeftOn = (view: ServerMessage | undefined) =>
   view?.type === 'tv' ? (view.round?.timeLeft ?? 0) : 0;
 
@@ -126,7 +129,7 @@ describe(Hub, () => {
 
     captain.send({ type: 'start', length: 15 });
 
-    second.send({ type: 'answer', answer: 0 });
+    second.send({ type: 'answer', answer: answerOn(second.shows()) });
 
     expect(tv.shows()).toMatchObject({
       players: [{ hasAnswered: false }, { hasAnswered: true }],
@@ -141,7 +144,7 @@ describe(Hub, () => {
 
     expect(tv.shows()).toMatchObject({ round: { step: 'reveal' } });
 
-    vi.advanceTimersByTime(20_000);
+    vi.advanceTimersByTime(25_000);
 
     expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
   });
@@ -157,7 +160,7 @@ describe(Hub, () => {
 
     captain.send({ type: 'start', length: 15 });
 
-    captain.send({ type: 'answer', answer: 0 });
+    captain.send({ type: 'answer', answer: answerOn(captain.shows()) });
 
     second.close();
 

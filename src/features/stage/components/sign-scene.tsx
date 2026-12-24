@@ -1,0 +1,47 @@
+import type { TvPlayer } from '@/features/game/lib/round-view';
+import { SAFE_COLOUR, spread } from '@/features/stage/lib/layout';
+import type { Part } from '@/features/stage/lib/motion';
+
+import { Characters } from './characters';
+import { Platform } from './platform';
+
+const BLOCK = { size: [2.6, 2.6] satisfies [number, number], colour: '#ff9f6b' };
+
+const blockOf = (index: number, count: number) => {
+  const perRow = Math.min(6, count);
+  const front = count > 6 ? 2.4 : -0.6;
+
+  return [spread(index, perRow, 3.9), front - Math.floor(index / 6) * 6.6] satisfies [
+    number,
+    number,
+  ];
+};
+
+/** A free-text question: everyone lifts a sign on their own block, and the wrong blocks collapse. */
+export function SignScene({ players, step }: { players: TvPlayer[]; step: Part['step'] }) {
+  return (
+    <>
+      {players.map(({ name, gain }, index) => (
+        <Platform
+          key={name}
+          step={step}
+          isSafe={gain > 0}
+          position={blockOf(index, players.length)}
+          size={BLOCK.size}
+          colour={gain > 0 ? SAFE_COLOUR : BLOCK.colour}
+        />
+      ))}
+      <Characters
+        players={players}
+        step={step === 'run' ? 'question' : step}
+        partOf={index => {
+          const block = blockOf(index, players.length);
+          const isRight = (players[index]?.gain ?? 0) > 0;
+
+          return { home: block, target: block, outcome: isRight ? 'wins' : 'falls' };
+        }}
+        shows="sign"
+      />
+    </>
+  );
+}

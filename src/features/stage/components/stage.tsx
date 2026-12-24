@@ -2,30 +2,17 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import { MathUtils, Vector3 } from 'three';
 
-import { formatNumber } from '@/features/game/lib/number';
+import type { AnswerValue } from '@/features/game/lib/answer';
 import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf, wordingOf } from '@/features/game/lib/wording';
+import { homeOf, SAFE_COLOUR, spread } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { layRuler, standOn } from '@/features/stage/lib/ruler';
 
-import { Character } from './character';
+import { Characters } from './characters';
 import { Platform } from './platform';
 import { Ruler } from './ruler';
-
-const COLOURS = [
-  '#e6332a',
-  '#2f6bff',
-  '#ffc21a',
-  '#1fa84a',
-  '#ff7a1a',
-  '#8b3fe0',
-  '#ff6fb5',
-  '#19c5d1',
-  '#8a5a34',
-  '#a8d92b',
-  '#f4f1e8',
-  '#33324a',
-];
+import { SignScene } from './sign-scene';
 
 const START = { position: [0, 3], size: [14, 6], colour: '#ffd98a' } satisfies {
   position: [number, number];
@@ -34,12 +21,12 @@ const START = { position: [0, 3], size: [14, 6], colour: '#ffd98a' } satisfies {
 };
 
 const PLATFORM = { size: [6, 6] satisfies [number, number], gap: 6.6, z: -6, colour: '#ff9f6b' };
-const SAFE_COLOUR = '#5fd08a';
 
 const VIEWS = {
   lobby: { camera: new Vector3(0, 9, 19), target: new Vector3(0, 0.5, 3) },
   round: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -0.6) },
   ruler: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -3) },
+  signs: { camera: new Vector3(0, 14, 18), target: new Vector3(0, 0.4, -1.4) },
   podium: { camera: new Vector3(0, 9, 21), target: new Vector3(0, 1.5, -2) },
 };
 
@@ -58,16 +45,10 @@ const viewOf = (round: RoundView | null) => {
     return VIEWS.podium;
   }
 
-  return round.type === 'number' ? VIEWS.ruler : VIEWS.round;
+  return { choice: VIEWS.round, number: VIEWS.ruler, text: VIEWS.signs }[round.type];
 };
 
 const DROP_DELAY = 0.9;
-
-const spread = (index: number, perRow: number, gap: number) =>
-  ((index % perRow) - (perRow - 1) / 2) * gap;
-
-const homeOf = (index: number) =>
-  [spread(index, 6, 2.2), 4.4 - Math.floor(index / 6) * 2.8] satisfies [number, number];
 
 const platformX = (choice: number) => spread(choice, 4, PLATFORM.gap);
 
@@ -102,7 +83,7 @@ const finishOf = (players: TvPlayer[], index: number) => {
 };
 
 const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => {
-  const answers = players.map(({ answer }) => answer);
+  const answers = players.map(({ answer }) => (typeof answer === 'number' ? answer : null));
   const given = answers.filter(answer => answer !== null);
   const runRuler = layRuler(given);
   const ruler = rightAnswer === null ? runRuler : layRuler([...given, rightAnswer]);
@@ -124,22 +105,23 @@ const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => {
   return { ruler, partOf };
 };
 
-const playOnPlatforms = (players: TvPlayer[], rightAnswer: number | null) => (index: number) => {
-  const answer = players[index]?.answer ?? null;
+const playOnPlatforms =
+  (players: TvPlayer[], rightAnswer: AnswerValue | null) => (index: number) => {
+    const answer = players[index]?.answer ?? null;
 
-  if (answer === null) {
-    return {};
-  }
+    if (typeof answer !== 'number') {
+      return {};
+    }
 
-  const rank = players.slice(0, index).filter(other => other.answer === answer).length;
+    const rank = players.slice(0, index).filter(other => other.answer === answer).length;
 
-  return {
-    target: spotOn(answer, rank),
-    outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
+    return {
+      target: spotOn(answer, rank),
+      outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
+    };
   };
-};
 
-/** The 3D scene: one character per player, and one platform per choice or a giant ruler. */
+/** The 3D scene: one character per player, and one platform per choice, a giant ruler, or one block per player. */
 export function Stage({ players, round }: { players: TvPlayer[]; round: RoundView | null }) {
   const isPodium = round?.step === 'podium';
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
@@ -153,7 +135,7 @@ export function Stage({ players, round }: { players: TvPlayer[]; round: RoundVie
       </directionalLight>
       <CameraMove view={viewOf(round)} />
       <group key={isPodium ? 'podium' : round?.text}>
-        <Platform {...START} step={step} isSafe={false} />
+        {(isPodium || round?.type !== 'text') && <Platform {...START} step={step} isSafe={false} />}
         <Scenery players={players} round={round} step={step} />
       </group>
     </Canvas>
@@ -195,21 +177,22 @@ function Scenery({
 
   const { rightAnswer } = round;
 
+  if (round.type === 'text') {
+    return <SignScene players={players} step={step} />;
+  }
+
   if (round.type === 'number') {
-    const { ruler, partOf } = playOnRuler(players, rightAnswer);
+    const right = typeof rightAnswer === 'number' ? rightAnswer : null;
+    const { ruler, partOf } = playOnRuler(players, right);
 
     return (
       <>
         <Ruler
           step={step}
           ruler={ruler}
-          right={
-            rightAnswer === null
-              ? null
-              : { number: rightAnswer, text: wordingOf(round, rightAnswer) }
-          }
+          right={right === null ? null : { number: right, text: wordingOf(round, right) }}
         />
-        <Characters players={players} step={step} partOf={partOf} showNumbers />
+        <Characters players={players} step={step} partOf={partOf} shows="number" />
       </>
     );
   }
@@ -230,39 +213,6 @@ function Scenery({
       <Characters players={players} step={step} partOf={playOnPlatforms(players, rightAnswer)} />
     </>
   );
-}
-
-function Characters({
-  players,
-  step,
-  partOf,
-  showNumbers = false,
-}: {
-  players: TvPlayer[];
-  step: Part['step'];
-  partOf: (index: number) => Partial<Part>;
-  showNumbers?: boolean;
-}) {
-  const isLastAt = (answer: number, index: number) =>
-    players.findLastIndex(other => other.answer === answer) === index;
-
-  return players.map(({ name, answer }, index) => (
-    <Character
-      key={name}
-      name={name}
-      number={
-        showNumbers && answer !== null && isLastAt(answer, index) ? formatNumber(answer) : null
-      }
-      colour={COLOURS[index] ?? '#ffffff'}
-      part={{
-        step,
-        home: homeOf(index),
-        target: homeOf(index),
-        outcome: 'falls',
-        ...partOf(index),
-      }}
-    />
-  ));
 }
 
 function CameraMove({ view }: { view: (typeof VIEWS)['lobby'] }) {

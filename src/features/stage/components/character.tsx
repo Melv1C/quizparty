@@ -6,16 +6,19 @@ import { poseOf, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 import { Label } from './label';
+import { Sign } from './sign';
 
-/** A player on the stage, with their name above their head, and the number they gave. */
+/** A player on the stage, with their name above their head, and the answer they gave. */
 export function Character({
   name,
   number,
+  sign,
   colour,
   part,
 }: {
   name: string;
   number: string | null;
+  sign: { text: string; isRight: boolean } | null;
   colour: string;
   part: Part;
 }) {
@@ -42,6 +45,7 @@ export function Character({
       </mesh>
       <Label text={name} width={2.2} height={2.5} />
       {number !== null && <Label text={number} width={3.4} height={3.15} />}
+      {sign !== null && <Sign {...sign} />}
     </group>
   );
 }

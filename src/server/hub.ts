@@ -6,7 +6,13 @@ import {
   type ClientMessage,
   type ServerMessage,
 } from '@/features/game/lib/messages';
-import { answerQuestion, canStart, moveOn, startGame } from '@/features/game/lib/round';
+import {
+  acceptAnswer,
+  answerQuestion,
+  canStart,
+  moveOn,
+  startGame,
+} from '@/features/game/lib/round';
 import { playerView, tvView } from '@/features/game/lib/views';
 
 import { drawQuestions } from './deck';
@@ -183,7 +189,7 @@ export class Hub {
   #play(
     room: Room,
     connection: Connection,
-    message: Extract<ClientMessage, { type: 'start' | 'answer' }>,
+    message: Extract<ClientMessage, { type: 'start' | 'answer' | 'accept' }>,
   ) {
     const phone = room.screens.get(connection.id);
 
@@ -197,6 +203,8 @@ export class Hub {
 
     if (message.type === 'answer') {
       room.game = answerQuestion(game, { secret, answer: message.answer, now });
+    } else if (message.type === 'accept') {
+      room.game = acceptAnswer(game, { secret, answer: message.answer });
     } else if (canStart(game, secret)) {
       const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, message.length);
 

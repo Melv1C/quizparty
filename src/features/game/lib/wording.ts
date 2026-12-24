@@ -1,3 +1,4 @@
+import type { AnswerValue } from './answer';
 import { formatNumber } from './number';
 import type { RoundView } from './round-view';
 
@@ -7,11 +8,17 @@ export const ordinalOf = (place: number) => (place === 1 ? '1er' : `${place}e`);
 /** How every screen announces the last question. */
 export const LAST_QUESTION = 'Dernière question : elle compte double !';
 
-/** An answer to this question, in words: the choice, or the number with its unit. */
-export const wordingOf = (round: RoundView, answer: number) => {
+/** An answer to this question, in words: the choice, the number with its unit, or the text. */
+export const wordingOf = (round: RoundView, answer: AnswerValue) => {
+  if (typeof answer === 'string') {
+    return answer;
+  }
+
   if (round.type === 'choice') {
     return round.choices[answer] ?? '';
   }
 
-  return round.unit === null ? formatNumber(answer) : `${formatNumber(answer)}\u00A0${round.unit}`;
+  return round.type === 'text' || round.unit === null
+    ? formatNumber(answer)
+    : `${formatNumber(answer)}\u00A0${round.unit}`;
 };

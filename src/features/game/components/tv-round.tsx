@@ -15,10 +15,21 @@ const answeredMark = ({ hasAnswered }: TvPlayer) =>
     '…'
   );
 
-const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) =>
-  type === 'number' && answer !== null
-    ? `${formatNumber(answer)} · +${gain}`
-    : `+${gain} · ${points} points`;
+const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) => {
+  if (type === 'choice' || answer === null) {
+    return `+${gain} · ${points} points`;
+  }
+
+  return (
+    <>
+      {type === 'text' && ': '}
+      <span className="inline-block max-w-56 truncate align-bottom">
+        {typeof answer === 'number' ? formatNumber(answer) : answer}
+      </span>
+      {` · +${gain}`}
+    </>
+  );
+};
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
@@ -64,7 +75,9 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         {rightAnswer !== null && (
           <div className="max-w-5xl rounded-3xl bg-primary px-10 py-5 text-primary-foreground">
             <p className="text-5xl font-display">
-              {round.type === 'choice' && `${letterOf(rightAnswer)} · `}
+              {typeof rightAnswer === 'number' &&
+                round.type === 'choice' &&
+                `${letterOf(rightAnswer)} · `}
               {wordingOf(round, rightAnswer)}
             </p>
             <p className="mt-3 text-3xl">{funFact}</p>

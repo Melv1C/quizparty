@@ -1,13 +1,16 @@
 import { FullPageMessage } from '@/components/full-page-message';
 import { Button } from '@/components/ui/button';
+import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Length } from '@/features/game/lib/length';
 import type { ServerMessage } from '@/features/game/lib/messages';
 import { letterOf, type RoundView } from '@/features/game/lib/round-view';
+import { MAX_TEXT_LENGTH } from '@/features/game/lib/text-answer';
 import { LAST_QUESTION, ordinalOf, wordingOf } from '@/features/game/lib/wording';
 
 import { Countdown } from './countdown';
 import { NumberForm } from './number-form';
 import { StartForm } from './start-form';
+import { TextForm } from './text-form';
 
 type PlayerMessage = Extract<ServerMessage, { type: 'player' }>;
 
@@ -24,9 +27,13 @@ const hintOf = ({ answer }: PlayerMessage, round: RoundView) => {
     return answer === null ? 'Choisis ta plateforme.' : 'Tu peux changer d’avis jusqu’à la fin.';
   }
 
-  return answer === null
-    ? 'Le plus proche gagne.'
-    : `Ta réponse : ${wordingOf(round, answer)}. Tu peux la changer jusqu’à la fin.`;
+  if (answer === null) {
+    return round.type === 'number'
+      ? 'Le plus proche gagne.'
+      : 'Les accents et les petites fautes ne comptent pas.';
+  }
+
+  return `Ta réponse : ${wordingOf(round, answer)}. Tu peux la changer jusqu’à la fin.`;
 };
 
 /** A question on a phone: the answer, then the wait, then this player's result, up to the podium. */
@@ -35,14 +42,20 @@ export function PhoneRound({
   round,
   onStart,
   onAnswer,
+  onAccept,
 }: {
   player: PlayerMessage;
   round: RoundView;
   onStart: (length: Length) => void;
-  onAnswer: (answer: number) => void;
+  onAnswer: (answer: AnswerValue) => void;
+  onAccept: (answer: string) => void;
 }) {
   if (round.step === 'run') {
-    return <FullPageMessage title="Regarde la télé !">Tout le monde court.</FullPageMessage>;
+    return (
+      <FullPageMessage title="Regarde la télé !">
+        {round.type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.'}
+      </FullPageMessage>
+    );
   }
 
   if (round.step === 'podium') {
@@ -58,9 +71,16 @@ export function PhoneRound({
 
   if (round.rightAnswer !== null) {
     return (
-      <FullPageMessage title={resultTitle(player)}>
+      <FullPageMessage
+        title={resultTitle(player)}
+        actions={
+          player.refusedAnswers.length > 0 ? (
+            <RefusedAnswers answers={player.refusedAnswers} onAccept={onAccept} />
+          ) : undefined
+        }
+      >
         La bonne réponse : {wordingOf(round, round.rightAnswer)}.{' '}
-        {round.type === 'number' &&
+        {round.type !== 'choice' &&
           player.answer !== null &&
           `Ta réponse : ${wordingOf(round, player.answer)}. `}
         Tu as {player.points} points.
@@ -75,13 +95,50 @@ export function PhoneRound({
         <Countdown timeLeft={round.timeLeft} />
       </p>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
-      {round.type === 'number' ? (
-        <NumberForm unit={round.unit} onSend={onAnswer} />
-      ) : (
+      {round.type === 'number' && <NumberForm unit={round.unit} onSend={onAnswer} />}
+      {round.type === 'text' && (
+        <TextForm
+          label="Ta réponse"
+          action="Valider"
+          maxLength={MAX_TEXT_LENGTH}
+          onSend={onAnswer}
+        />
+      )}
+      {round.type === 'choice' && (
         <Choices choices={round.choices} chosen={player.answer} onChoose={onAnswer} />
       )}
       <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
     </main>
+  );
+}
+
+function RefusedAnswers({
+  answers,
+  onAccept,
+}: {
+  answers: string[];
+  onAccept: (answer: string) => void;
+}) {
+  return (
+    <section aria-label="Réponses refusées" className="w-full">
+      <h2 className="font-semibold">Tu es capitaine : accepte une réponse refusée à tort.</h2>
+      <ul className="mt-3 flex flex-col gap-3">
+        {answers.map(answer => (
+          <li key={answer}>
+            <Button
+              size="choice"
+              variant="outline"
+              onClick={() => {
+                onAccept(answer);
+              }}
+            >
+              <span className="min-w-0 flex-1 wrap-break-word">{answer}</span>
+              <span className="text-base font-display">Accepter</span>
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -91,7 +148,7 @@ function Choices({
   onChoose,
 }: {
   choices: string[];
-  chosen: number | null;
+  chosen: AnswerValue | null;
   onChoose: (choice: number) => void;
 }) {
   return (

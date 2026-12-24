@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
+import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Length } from '@/features/game/lib/length';
 import { MAX_NAME_LENGTH, type Refusal, type ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
@@ -51,6 +52,9 @@ export function PhonePage({ code }: { code: string }) {
       onAnswer={answer => {
         send({ type: 'answer', answer });
       }}
+      onAccept={answer => {
+        send({ type: 'accept', answer });
+      }}
     />
   );
 }
@@ -61,12 +65,14 @@ function PhoneScreen({
   onJoin,
   onStart,
   onAnswer,
+  onAccept,
 }: {
   code: string;
   message: ServerMessage | undefined;
   onJoin: (name: string) => void;
   onStart: (length: Length) => void;
-  onAnswer: (answer: number) => void;
+  onAnswer: (answer: AnswerValue) => void;
+  onAccept: (answer: string) => void;
 }) {
   if (message?.type === 'unknown-game') {
     return (
@@ -98,7 +104,13 @@ function PhoneScreen({
 
   if (message.round !== null) {
     return (
-      <PhoneRound player={message} round={message.round} onStart={onStart} onAnswer={onAnswer} />
+      <PhoneRound
+        player={message}
+        round={message.round}
+        onStart={onStart}
+        onAnswer={onAnswer}
+        onAccept={onAccept}
+      />
     );
   }
 

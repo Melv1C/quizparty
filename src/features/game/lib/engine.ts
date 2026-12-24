@@ -1,3 +1,4 @@
+import type { AnswerValue } from './answer';
 import type { Refusal } from './messages';
 import type { RoundView } from './round-view';
 
@@ -32,11 +33,19 @@ interface NumberQuestion extends AnyQuestion {
   unit?: string;
 }
 
-export type Question = ChoiceQuestion | NumberQuestion;
+/** Players type their answer. Accents, capitals, a leading article and small typos do not matter. */
+interface TextQuestion extends AnyQuestion {
+  type: 'text';
+  /** The answer that the screens show */
+  rightAnswer: string;
+  /** What is also right */
+  variants: string[];
+}
+
+export type Question = ChoiceQuestion | NumberQuestion | TextQuestion;
 
 interface Answer {
-  /** The number given, or the index of the choice */
-  value: number;
+  value: AnswerValue;
   speedBonus: number;
 }
 
@@ -49,6 +58,8 @@ export interface Round {
   endsAt: number | null;
   /** By secret: null for a player who has not answered, nothing for one who joined since */
   answers: Map<string, Answer | null>;
+  /** The free-text answers that the captain accepted */
+  accepted: string[];
 }
 
 export interface Game {
