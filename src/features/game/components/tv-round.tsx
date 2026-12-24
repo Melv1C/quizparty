@@ -56,16 +56,13 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             <p className="mb-2 text-4xl font-display text-destructive">{LAST_QUESTION}</p>
           )}
           <h2
-            className={cn(
-              'font-display',
-              step === 'reveal' ? 'text-4xl/tight' : 'text-5xl/tight 2xl:text-6xl/tight',
-            )}
+            className={cn('font-display', step === 'reveal' ? 'text-4xl/tight' : 'text-6xl/tight')}
           >
             {text}
           </h2>
         </div>
         {step === 'question' && (
-          <p className="w-40 shrink-0 text-8xl 2xl:text-9xl">
+          <p className="w-40 shrink-0 text-9xl">
             <Countdown timeLeft={timeLeft} isPaused={isPaused} />
           </p>
         )}
@@ -92,7 +89,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
                 `${letterOf(rightAnswer)} · `}
               {wordingOf(round, rightAnswer)}
             </p>
-            <p className="mt-2 text-3xl font-medium 2xl:text-4xl">{funFact}</p>
+            <p className="mt-2 text-4xl font-medium">{funFact}</p>
           </div>
         )}
         {step !== 'run' && (

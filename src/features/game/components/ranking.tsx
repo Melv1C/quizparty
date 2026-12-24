@@ -10,10 +10,7 @@ export function Ranking({ title, players }: { title: string; players: TvPlayer[]
         {players
           .toSorted((a, b) => a.place - b.place)
           .map(({ name, place, points, move }) => (
-            <li
-              key={name}
-              className="flex items-baseline gap-3 py-1 text-2xl font-semibold 2xl:text-3xl"
-            >
+            <li key={name} className="flex items-baseline gap-3 py-1 text-3xl font-semibold">
               <span className="w-14 shrink-0 font-display">{ordinalOf(place)}</span>{' '}
               <span className="min-w-0 flex-1 truncate">{name}</span>{' '}
               {move !== 0 && <Move places={move} />}

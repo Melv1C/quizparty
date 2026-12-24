@@ -99,6 +99,10 @@
 }
 
 @layer base {
+  /* The TV page keeps the layout of a 1080p screen, where 1rem is 16px, on any window */
+  html:has([data-screen='tv']) {
+    font-size: min(100vw / 120, 100vh / 67.5);
+  }
   * {
     @apply border-border outline-ring/50;
   }

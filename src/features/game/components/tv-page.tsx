@@ -66,7 +66,7 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
   const { code, players, round } = message;
 
   return (
-    <main className="flex h-dvh">
+    <main data-screen="tv" className="flex h-dvh">
       <h1 className="sr-only">Dernier Mot</h1>
       {round === null && <JoinPanel code={code} />}
       {round?.step === 'podium' && (
