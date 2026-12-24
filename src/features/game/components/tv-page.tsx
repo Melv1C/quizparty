@@ -8,6 +8,7 @@ import { COLOURS, FACES } from '@/features/character/lib/drawing';
 import { HATS } from '@/features/character/lib/hats';
 import type { ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
+import { TvSound } from '@/features/sound/components/tv-sound';
 import { Stage } from '@/features/stage/components/stage';
 
 import { Ranking } from './ranking';
@@ -101,6 +102,7 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
           </output>
         )}
         <Stage key="canvas" players={players} round={round} />
+        <TvSound key="sound" view={message} />
       </section>
     </main>
   );

@@ -18,6 +18,7 @@ import {
   type ServerMessage,
 } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
+import { useVibration } from '@/features/game/lib/use-vibration';
 
 import { CaptainControls } from './captain-controls';
 import { PhoneRound } from './phone-round';
@@ -46,6 +47,8 @@ export function PhonePage({ code }: { code: string }) {
       localStorage.setItem(secretKey(code), message.secret);
     }
   }, [code, message]);
+
+  useVibration(message);
 
   return (
     <Reconnecting isLost={isLost}>
