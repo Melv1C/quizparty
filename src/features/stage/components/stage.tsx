@@ -16,6 +16,9 @@ import { ToyBox } from './toy-box';
 
 const ROOM = '#bfe3ff';
 
+const MAX_DPR = 1.5;
+const MIN_DPR = 0.7;
+
 const START = {
   position: [0, 3.9] satisfies [number, number],
   size: [14, 6] satisfies [number, number],
@@ -41,6 +44,7 @@ const useFontReady = () => {
 /** The 3D scene: a giant toy box, where each moment of the game brings its own blocks. */
 export function Stage({ players, round }: { players: TvPlayer[]; round: RoundView | null }) {
   const isFontReady = useFontReady();
+  const [maxDpr, setMaxDpr] = useState(MAX_DPR);
   const isPodium = round?.step === 'podium';
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
 
@@ -55,11 +59,15 @@ export function Stage({ players, round }: { players: TvPlayer[]; round: RoundVie
   }
 
   return (
-    <Canvas aria-hidden shadows flat dpr={[1, 1.5]} camera={{ fov: 42 }}>
+    <Canvas aria-hidden shadows flat dpr={[Math.min(1, maxDpr), maxDpr]} camera={{ fov: 42 }}>
       <color attach="background" args={[ROOM]} />
       <ShowLights scene={scene} />
       <CameraMove scene={scene} />
-      <KeepSmooth />
+      <KeepSmooth
+        onSlow={() => {
+          setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
+        }}
+      />
       <ToyBox />
       <BallPit step={step} />
       <group key={isPodium ? 'podium' : round?.text}>
