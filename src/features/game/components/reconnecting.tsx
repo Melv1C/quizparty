@@ -6,7 +6,7 @@ export function Reconnecting({ isLost, children }: { isLost: boolean; children: 
     <>
       {isLost && (
         <output className="fixed inset-x-0 top-0 z-30 flex h-16 items-center justify-center bg-foreground text-2xl font-display text-background">
-          Connexion perdue, on réessaie…
+          Connexion perdue…
         </output>
       )}
       <div inert={isLost}>{children}</div>
