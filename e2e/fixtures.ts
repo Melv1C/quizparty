@@ -9,8 +9,22 @@ export const open = async (page: Page, path: string) => {
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
 };
 
+const drawSlowly = () => {
+  const draw = globalThis.requestAnimationFrame;
+
+  globalThis.requestAnimationFrame = step =>
+    Number(
+      setTimeout(() => {
+        draw(step);
+      }, 500),
+    );
+};
+
 /** Open the TV page and read the code of its game. */
 export const openTv = async (page: Page) => {
+  // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
+  await page.addInitScript(drawSlowly);
+
   await open(page, '/tv');
 
   const code = page.getByText(/^\d{4}$/u);

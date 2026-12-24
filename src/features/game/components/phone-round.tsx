@@ -1,11 +1,15 @@
 import { FullPageMessage } from '@/components/full-page-message';
 import { Button } from '@/components/ui/button';
+import { CharacterDrawing } from '@/features/character/components/drawings';
+import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Length } from '@/features/game/lib/length';
 import type { ServerMessage } from '@/features/game/lib/messages';
 import { letterOf, type RoundView } from '@/features/game/lib/round-view';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/text-answer';
 import { LAST_QUESTION, ordinalOf, wordingOf } from '@/features/game/lib/wording';
+import { CHOICE_PAINTS, INK } from '@/lib/paint';
+import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
 import { NumberForm } from './number-form';
@@ -56,7 +60,10 @@ export function PhoneRound({
 }) {
   if (round.step === 'run') {
     return (
-      <FullPageMessage title="Regarde la télé !">
+      <FullPageMessage
+        title="Regarde la télé !"
+        picture={<MovingCharacter look={player.look} move="run" />}
+      >
         {round.type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.'}
       </FullPageMessage>
     );
@@ -65,6 +72,7 @@ export function PhoneRound({
   if (round.step === 'podium') {
     return (
       <FullPageMessage
+        picture={<MovingCharacter look={player.look} move={player.place === 1 ? 'hop' : 'stand'} />}
         title={player.place === 1 ? 'Tu as gagné !' : `Tu finis ${ordinalOf(player.place)} !`}
         actions={player.canStart && <StartForm action="Rejouer" canStart onStart={onStart} />}
       >
@@ -77,6 +85,7 @@ export function PhoneRound({
     return (
       <FullPageMessage
         title={resultTitle(player)}
+        picture={<MovingCharacter look={player.look} move={player.gain > 0 ? 'hop' : 'tumble'} />}
         actions={
           player.refusedAnswers.length > 0 ? (
             <RefusedAnswers answers={player.refusedAnswers} onAccept={onAccept} />
@@ -118,6 +127,21 @@ export function PhoneRound({
       </fieldset>
       <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
     </main>
+  );
+}
+
+const MOVES = {
+  stand: '',
+  run: 'motion-safe:animate-run',
+  hop: 'motion-safe:animate-hop',
+  tumble: 'motion-safe:animate-tumble',
+};
+
+function MovingCharacter({ look, move }: { look: Look; move: keyof typeof MOVES }) {
+  return (
+    <div className={cn('mb-8 flex justify-center', MOVES[move])}>
+      <CharacterDrawing look={look} />
+    </div>
   );
 }
 
@@ -172,9 +196,21 @@ function Choices({
             onChoose(index);
           }}
         >
-          <span aria-hidden className="text-2xl font-display">
-            {letterOf(index)}
-          </span>
+          <svg aria-hidden viewBox="0 0 40 40" className="size-11">
+            <rect
+              x={1.5}
+              y={1.5}
+              width={37}
+              height={37}
+              rx={9}
+              fill={CHOICE_PAINTS[index]}
+              stroke={INK}
+              strokeWidth={2.5}
+            />
+            <text x={20} y={28.5} textAnchor="middle" fontSize={24} fontWeight={900} fill={INK}>
+              {letterOf(index)}
+            </text>
+          </svg>
           {choice}
         </Button>
       ))}

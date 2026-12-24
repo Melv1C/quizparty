@@ -12,8 +12,8 @@ function Piece({ part, opacity }: { part: HatPart; opacity: number }) {
   if (part.shape === 'ball') {
     return (
       <mesh castShadow position={[x, y, z]}>
-        <sphereGeometry args={[part.radius]} />
-        <meshStandardMaterial color={paint} transparent opacity={opacity} />
+        <sphereGeometry args={[part.radius, 14, 10]} />
+        <meshLambertMaterial color={paint} transparent opacity={opacity} />
       </mesh>
     );
   }
@@ -23,8 +23,8 @@ function Piece({ part, opacity }: { part: HatPart; opacity: number }) {
   return (
     <group position={[x, y, z]} rotation-z={tilt}>
       <mesh castShadow position-y={height / 2}>
-        <cylinderGeometry args={[top, bottom, height, 32]} />
-        <meshStandardMaterial color={paint} transparent opacity={opacity} />
+        <cylinderGeometry args={[top, bottom, height, 20]} />
+        <meshLambertMaterial color={paint} transparent opacity={opacity} />
       </mesh>
     </group>
   );

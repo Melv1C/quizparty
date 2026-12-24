@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { useEffect } from 'react';
 
+import { BallPitEdge } from '@/components/ball-pit-edge';
 import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
@@ -136,6 +137,7 @@ function PhoneScreen({
           error={message.refusal === null ? undefined : REFUSALS[message.refusal]}
           onSend={onJoin}
         />
+        <BallPitEdge />
       </main>
     );
   }

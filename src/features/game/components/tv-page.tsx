@@ -66,7 +66,7 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
   const { code, players, round } = message;
 
   return (
-    <main className="flex h-dvh">
+    <main data-screen="tv" className="flex h-dvh">
       <h1 className="sr-only">Dernier Mot</h1>
       {round === null && <JoinPanel code={code} />}
       {round?.step === 'podium' && (
@@ -89,13 +89,13 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
           <TvRound players={players} round={round} />
         )}
         {round !== null && (
-          <p className="absolute right-0 bottom-0 z-10 rounded-tl-xl bg-card px-4 text-xl/8">
+          <p className="absolute right-0 bottom-0 z-10 rounded-tl-xl border-t-2 border-l-2 bg-card px-4 text-xl/8">
             Rejoins la partie sur <strong>{location.host}</strong> avec le code{' '}
             <strong>{code}</strong>
           </p>
         )}
         {round?.isPaused === true && (
-          <output className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-background/80 text-center">
+          <output className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-background/90 text-center">
             <strong className="text-9xl font-display">Pause</strong>
             <span className="mt-4 text-3xl">Le jeu reprend quand le capitaine le décide.</span>
           </output>
@@ -117,7 +117,7 @@ function JoinPanel({ code }: { code: string }) {
         value={`${location.origin}/jouer/${code}`}
         title="QR code pour rejoindre la partie"
         marginSize={4}
-        className="h-auto w-full max-w-sm"
+        className="h-auto w-full max-w-sm rounded-3xl border-4 bg-card shadow-block"
       />
       <p className="text-2xl">
         ou va sur <strong>{location.host}</strong> et tape le code

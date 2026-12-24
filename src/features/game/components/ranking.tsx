@@ -4,16 +4,13 @@ import { ordinalOf } from '@/features/game/lib/wording';
 /** Everyone's place and points on the TV, with the places won or lost. */
 export function Ranking({ title, players }: { title: string; players: TvPlayer[] }) {
   return (
-    <div className="w-full max-w-3xl rounded-3xl bg-card px-8 py-6 text-left shadow-lg">
+    <div className="w-full max-w-3xl rounded-3xl border-4 bg-card px-8 py-6 text-left shadow-block">
       <h2 className="mb-4 text-center text-5xl font-display">{title}</h2>
       <ol aria-label="Classement">
         {players
           .toSorted((a, b) => a.place - b.place)
           .map(({ name, place, points, move }) => (
-            <li
-              key={name}
-              className="flex items-baseline gap-3 py-1 text-2xl font-semibold 2xl:text-3xl"
-            >
+            <li key={name} className="flex items-baseline gap-3 py-1 text-3xl font-semibold">
               <span className="w-14 shrink-0 font-display">{ordinalOf(place)}</span>{' '}
               <span className="min-w-0 flex-1 truncate">{name}</span>{' '}
               {move !== 0 && <Move places={move} />}

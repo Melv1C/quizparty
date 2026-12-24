@@ -1,15 +1,17 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
+import { roundedBox } from '@/features/stage/lib/geometry';
+import { PIT } from '@/features/stage/lib/layout';
 import { fallOf, trembleOf, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { PAINT } from '@/lib/paint';
 
-import { Label } from './label';
+const TOP = 2;
+const INLAY = 0.35;
 
-const THICKNESS = 1.4;
-
-/** A block that characters stand on. At the reveal it collapses, unless it is safe. */
+/** A tower of toy blocks that characters stand on. At the reveal it collapses, unless it is safe. */
 export function Platform({
   step,
   isSafe,
@@ -17,18 +19,21 @@ export function Platform({
   size: [width, depth],
   top = 0,
   colour,
-  label,
+  base = PAINT.cream,
+  children,
 }: {
   step: Part['step'];
   isSafe: boolean;
   position: [x: number, z: number];
   size: [width: number, depth: number];
-  /** The height of its top, for a block that stands taller than the others */
+  /** The height of its top, for a tower that stands taller than the others */
   top?: number;
   colour: string;
-  label?: string;
+  base?: string;
+  /** What hangs on it, and falls with it */
+  children?: ReactNode;
 }) {
-  const thickness = THICKNESS + top;
+  const baseHeight = top + PIT.depth - TOP;
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock(step);
 
@@ -44,15 +49,30 @@ export function Platform({
 
   return (
     <group ref={groupRef} position={[x, top, z]}>
-      <mesh castShadow receiveShadow position-y={-thickness / 2}>
-        <boxGeometry args={[width, thickness, depth]} />
-        <meshStandardMaterial color={colour} />
+      <mesh
+        castShadow
+        receiveShadow
+        position-y={-TOP / 2 - 0.02}
+        geometry={roundedBox([width, TOP, depth])}
+      >
+        <meshLambertMaterial color={colour} />
       </mesh>
-      {label !== undefined && (
-        <group position-z={depth / 2}>
-          <Label text={label} width={width} height={-THICKNESS / 2} />
-        </group>
-      )}
+      <mesh
+        receiveShadow
+        position-y={-0.1}
+        geometry={roundedBox([width - 2 * INLAY, 0.2, depth - 2 * INLAY], 0.09)}
+      >
+        <meshLambertMaterial color={PAINT.cream} />
+      </mesh>
+      <mesh
+        receiveShadow
+        position-y={-TOP - baseHeight / 2}
+        rotation-y={0.12}
+        geometry={roundedBox([width * 0.86, baseHeight, depth * 0.86])}
+      >
+        <meshLambertMaterial color={base} />
+      </mesh>
+      {children}
     </group>
   );
 }

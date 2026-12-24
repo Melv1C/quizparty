@@ -1,7 +1,5 @@
 import type { Look } from './look';
 
-export const INK = '#1c1a2e';
-
 /** The colours of the characters. */
 export const COLOURS: Record<Look['colour'], { name: string; paint: string }> = {
   red: { name: 'Rouge', paint: '#e6332a' },
