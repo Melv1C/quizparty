@@ -42,7 +42,7 @@ export function Face({ face, opacity }: { face: Look['face']; opacity: number })
   return (
     <mesh>
       <sphereGeometry
-        args={[RADIUS, 16, 16, (Math.PI - WIDTH) / 2, WIDTH, (Math.PI - HEIGHT) / 2 + 0.1, HEIGHT]}
+        args={[RADIUS, 12, 12, (Math.PI - WIDTH) / 2, WIDTH, (Math.PI - HEIGHT) / 2 + 0.1, HEIGHT]}
       />
       <meshLambertMaterial map={texture} transparent opacity={opacity} />
     </mesh>

@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from 'react';
+import { useMemo } from 'react';
 import { DoubleSide, RepeatWrapping } from 'three';
 
 import { roundedBox } from '@/features/stage/lib/geometry';
@@ -163,22 +163,6 @@ function Paint({ colour }: { colour: string }) {
   return <meshLambertMaterial color={colour} />;
 }
 
-function Toy({
-  position,
-  rotation,
-  children,
-}: {
-  position: [number, number, number];
-  rotation: [number, number, number];
-  children: ReactNode;
-}) {
-  return (
-    <group position={position} rotation={rotation}>
-      {children}
-    </group>
-  );
-}
-
 const RINGS = [
   { radius: 3, colour: PAINT.coral },
   { radius: 2.6, colour: PAINT.sun },
@@ -190,7 +174,7 @@ const RINGS = [
 function Crayon({ colour }: { colour: string }) {
   return (
     <>
-      <mesh castShadow>
+      <mesh>
         <cylinderGeometry args={[0.9, 0.9, 9, 20]} />
         <Paint colour={colour} />
       </mesh>
@@ -209,10 +193,10 @@ function Crayon({ colour }: { colour: string }) {
 function Toys() {
   return (
     <>
-      <Toy position={[-20.5, -4.6, -8]} rotation={[0.1, 0, 0.12]}>
+      <group position={[-20.5, -4.6, -8]} rotation={[0.1, 0, 0.12]}>
         {RINGS.map(({ radius, colour }, index) => (
-          <mesh key={colour} castShadow position-y={index * 1.35} rotation-x={Math.PI / 2}>
-            <torusGeometry args={[radius * 0.75, 0.75, 14, 36]} />
+          <mesh key={colour} position-y={index * 1.35} rotation-x={Math.PI / 2}>
+            <torusGeometry args={[radius * 0.75, 0.75, 10, 28]} />
             <Paint colour={colour} />
           </mesh>
         ))}
@@ -220,19 +204,19 @@ function Toys() {
           <sphereGeometry args={[1, 20, 16]} />
           <Paint colour={PAINT.coral} />
         </mesh>
-      </Toy>
-      <Toy position={[20, -2, -10]} rotation={[-0.25, 0, -0.45]}>
+      </group>
+      <group position={[20, -2, -10]} rotation={[-0.25, 0, -0.45]}>
         <Crayon colour={PAINT.candy} />
-      </Toy>
-      <Toy position={[22.5, -2.4, -6]} rotation={[-0.1, 0, -0.75]}>
+      </group>
+      <group position={[22.5, -2.4, -6]} rotation={[-0.1, 0, -0.75]}>
         <Crayon colour={PAINT.leaf} />
-      </Toy>
-      <Toy position={[-20, -2.8, 3]} rotation={[0.3, 0.5, 0.3]}>
+      </group>
+      <group position={[-20, -2.8, 3]} rotation={[0.3, 0.5, 0.3]}>
         <Brick colour={PAINT.coral} />
-      </Toy>
-      <Toy position={[19.5, -3, 3.5]} rotation={[0.2, -0.6, -0.2]}>
+      </group>
+      <group position={[19.5, -3, 3.5]} rotation={[0.2, -0.6, -0.2]}>
         <Brick colour={PAINT.sun} />
-      </Toy>
+      </group>
     </>
   );
 }
@@ -240,12 +224,12 @@ function Toys() {
 function Brick({ colour }: { colour: string }) {
   return (
     <>
-      <mesh castShadow geometry={roundedBox([6, 2.6, 4], 0.15)}>
+      <mesh geometry={roundedBox([6, 2.6, 4], 0.15)}>
         <Paint colour={colour} />
       </mesh>
       {[-2, 0, 2].flatMap(x =>
         [-1, 1].map(z => (
-          <mesh key={`${x} ${z}`} castShadow position={[x, 1.55, z]}>
+          <mesh key={`${x} ${z}`} position={[x, 1.55, z]}>
             <cylinderGeometry args={[0.6, 0.6, 0.5, 20]} />
             <Paint colour={colour} />
           </mesh>

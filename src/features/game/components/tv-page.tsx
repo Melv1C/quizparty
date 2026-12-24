@@ -117,7 +117,7 @@ function JoinPanel({ code }: { code: string }) {
         value={`${location.origin}/jouer/${code}`}
         title="QR code pour rejoindre la partie"
         marginSize={4}
-        className="h-auto w-full max-w-sm rounded-3xl border-4 shadow-block"
+        className="h-auto w-full max-w-sm rounded-3xl border-4 bg-card shadow-block"
       />
       <p className="text-2xl">
         ou va sur <strong>{location.host}</strong> et tape le code

@@ -47,12 +47,12 @@ export function Character({
   return (
     <group ref={groupRef} position={[part.home[0], 100, part.home[1]]}>
       <mesh castShadow position-y={0.75}>
-        <capsuleGeometry args={[0.45, 0.6, 8, 20]} />
+        <capsuleGeometry args={[0.45, 0.6, 5, 14]} />
         <meshLambertMaterial color={paint} transparent opacity={opacity} />
       </mesh>
       <group position-y={1.75} rotation-x={-0.25} scale={HEAD}>
         <mesh castShadow>
-          <sphereGeometry args={[1]} />
+          <sphereGeometry args={[1, 20, 14]} />
           <meshLambertMaterial color={paint} transparent opacity={opacity} />
         </mesh>
         <Face face={face} opacity={opacity} />

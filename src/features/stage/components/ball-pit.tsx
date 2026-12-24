@@ -69,7 +69,7 @@ export function BallPit({ step }: { step: Part['step'] }) {
       frustumCulled={false}
       renderOrder={1}
     >
-      <sphereGeometry args={[RADIUS, 16, 6, 0, 2 * Math.PI, 0, SEEN_FROM_ABOVE]} />
+      <sphereGeometry args={[RADIUS, 14, 5, 0, 2 * Math.PI, 0, SEEN_FROM_ABOVE]} />
       <meshPhongMaterial shininess={60} specular="#555555" />
     </instancedMesh>
   );

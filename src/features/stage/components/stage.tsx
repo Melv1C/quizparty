@@ -1,4 +1,5 @@
 import { Canvas } from '@react-three/fiber';
+import { useEffect, useState } from 'react';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { Scene } from '@/features/stage/lib/camera';
@@ -20,8 +21,26 @@ const START = {
   size: [14, 6] satisfies [number, number],
 };
 
+// WARNING: the scene draws its texts once, on textures: before the font is there, they keep another one
+const useFontReady = () => {
+  const [isReady, setIsReady] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      await Promise.allSettled([document.fonts.load("800 1em 'Rubik Variable'")]);
+
+      setIsReady(true);
+    };
+
+    void load();
+  }, []);
+
+  return isReady;
+};
+
 /** The 3D scene: a giant toy box, where each moment of the game brings its own blocks. */
 export function Stage({ players, round }: { players: TvPlayer[]; round: RoundView | null }) {
+  const isFontReady = useFontReady();
   const isPodium = round?.step === 'podium';
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
 
@@ -30,6 +49,10 @@ export function Stage({ players, round }: { players: TvPlayer[]; round: RoundVie
     type: round?.type ?? 'choice',
     focusX: round === null ? null : focusOf(players, round),
   };
+
+  if (!isFontReady) {
+    return null;
+  }
 
   return (
     <Canvas aria-hidden shadows flat dpr={[1, 1.5]} camera={{ fov: 42 }}>
