@@ -20,10 +20,23 @@ const drawSlowly = () => {
     );
 };
 
+const blockSound = () => {
+  globalThis.AudioContext = class extends AudioContext {
+    public constructor() {
+      super();
+
+      void this.suspend();
+    }
+  };
+};
+
 /** Open the TV page and read the code of its game. */
 export const openTv = async (page: Page) => {
   // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
   await page.addInitScript(drawSlowly);
+
+  // WARNING: the browser takes the calls of Playwright for clicks, so it would allow the sound at once
+  await page.addInitScript(blockSound);
 
   await open(page, '/tv');
 
