@@ -6,7 +6,7 @@ import { QUESTIONS } from '@/server/questions';
 import { expect, join, openPhone, openTv, test as base } from './fixtures';
 
 // WARNING: the default 5 seconds are shorter than the reveal and the ranking
-const NEXT_STEP = { timeout: 15_000 };
+const NEXT_STEP = { timeout: 20_000 };
 
 const clickOn = async (phone: Page, name: string) => {
   await phone.getByRole('button', { name }).click();
@@ -38,7 +38,39 @@ const giveNumber = async (phone: Page, number: string) => {
   await expect(phone.getByText(`Ta réponse : ${number}`)).toBeVisible();
 };
 
+const typeText = async (phone: Page, text: string) => {
+  await phone.getByLabel('Ta réponse').fill(text);
+
+  await clickOn(phone, 'Valider');
+};
+
+const giveText = async (phone: Page, text: string) => {
+  await typeText(phone, text);
+
+  await expect(phone.getByText(`Ta réponse : ${text}`)).toBeVisible();
+};
+
+const RIGHT_TEXT = /· \+1[0-5]\d$/u;
+
 const inFrench = (number: number) => String(number).replace('.', ',');
+
+const scoresOn = (tv: Page) => tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
+
+const acceptText = async ({ tv, captain, second }: Record<'tv' | 'captain' | 'second', Page>) => {
+  await expect(second.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
+
+  await clickOn(captain, 'Aucune idée Accepter');
+
+  await expect(scoresOn(tv)).toHaveText([RIGHT_TEXT, RIGHT_TEXT]);
+
+  await expect(second.getByRole('heading', { name: 'Bien joué !' })).toBeVisible();
+
+  await expect(captain.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
+};
+
+const expectNoCorrection = async ({ captain }: { captain: Page }) => {
+  await expect(captain.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
+};
 
 const expectationsOf = (question: Question) => {
   if (question.type === 'choice') {
@@ -54,6 +86,22 @@ const expectationsOf = (question: Question) => {
       wrongScore: /\+0 · /u,
       wrongTitle: 'Raté !',
       tiedScore: /\+0 · /u,
+      correct: expectNoCorrection,
+    };
+  }
+
+  if (question.type === 'text') {
+    return {
+      right: question.rightAnswer.toUpperCase(),
+      rightWording: question.rightAnswer,
+      wrong: 'Aucune idée',
+      send: typeText,
+      give: giveText,
+      rightScore: RIGHT_TEXT,
+      wrongScore: /Aucune idée · \+0$/u,
+      wrongTitle: 'Raté !',
+      tiedScore: /Aucune idée · \+0$/u,
+      correct: acceptText,
     };
   }
 
@@ -70,6 +118,7 @@ const expectationsOf = (question: Question) => {
     wrongScore: new RegExp(`${wrong} · \\+60$`, 'u'),
     wrongTitle: 'Bien joué ! +60 points',
     tiedScore: new RegExp(`${wrong} · \\+100$`, 'u'),
+    correct: expectNoCorrection,
   };
 };
 
@@ -104,8 +153,6 @@ const test = base.extend<object, { screens: Screens }>({
     { scope: 'worker' },
   ],
 });
-
-const scoresOn = (tv: Page) => tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
 
 const rankingOn = (tv: Page) => tv.getByRole('list', { name: 'Classement' }).getByRole('listitem');
 
@@ -186,6 +233,8 @@ test.describe('a full game', () => {
 
       await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
 
+      await question.correct({ tv, captain, second });
+
       await expect(rankingOn(tv)).toHaveCount(2, NEXT_STEP);
     });
   }
@@ -196,6 +245,12 @@ test.describe('a full game', () => {
     const question = await readQuestion(captain);
 
     expect(asked).not.toContain(question.text);
+
+    const corrected = QUESTIONS.filter(
+      ({ type, text }) => type === 'text' && asked.slice(1).includes(text),
+    );
+
+    expect(corrected).not.toHaveLength(0);
 
     for (const screen of [tv, captain, second]) {
       await expect(screen.getByText('Dernière question')).toBeVisible();

@@ -1,4 +1,6 @@
+import type { AnswerValue } from './answer';
 import type { Game, Round } from './engine';
+import { isSameText, matchesText } from './text-answer';
 
 const RIGHT_ANSWER_POINTS = 100;
 const CLOSEST_POINTS = [100, 60, 30];
@@ -10,15 +12,42 @@ export const isRevealed = ({ step }: Round) => step !== 'question' && step !== '
 // WARNING: without rounding, 0.1 and 0.3 are not at the same distance of 0.2
 const distanceBetween = (a: number, b: number) => Math.round(Math.abs(a - b) * 1e6);
 
-const closenessPoints = ({ question, answers }: Round, value: number) => {
-  const { rightAnswer } = question;
-  const distance = distanceBetween(value, rightAnswer);
+const closenessPoints = ({ answers }: Round, value: AnswerValue, rightAnswer: number) => {
+  const distance = distanceBetween(Number(value), rightAnswer);
 
   const closer = [...answers.values()].filter(
-    other => other !== null && distanceBetween(other.value, rightAnswer) < distance,
+    other => other !== null && distanceBetween(Number(other.value), rightAnswer) < distance,
   );
 
   return (CLOSEST_POINTS[closer.length] ?? 0) + (value === rightAnswer ? EXACT_BONUS : 0);
+};
+
+const isRight = ({ question, accepted }: Round, value: AnswerValue) => {
+  if (question.type !== 'text') {
+    return value === question.rightAnswer;
+  }
+
+  const text = String(value);
+
+  return (
+    matchesText(text, [question.rightAnswer, ...question.variants]) ||
+    accepted.some(other => isSameText(other, text))
+  );
+};
+
+/** The free-text answers that are not right, without the identical ones. */
+export const refusedAnswersOf = (round: Round) => {
+  if (round.question.type !== 'text') {
+    return [];
+  }
+
+  const refused = [...round.answers.values()].flatMap(answer =>
+    answer === null || isRight(round, answer.value) ? [] : [String(answer.value)],
+  );
+
+  return refused.filter(
+    (text, index) => refused.findIndex(other => isSameText(other, text)) === index,
+  );
 };
 
 /** What a player won in this round: nothing before the reveal, and double for the last question. */
@@ -30,9 +59,12 @@ export const gainOf = (round: Round, secret: string) => {
   }
 
   const { question, upcoming } = round;
-  const rightPoints = RIGHT_ANSWER_POINTS + answer.speedBonus;
-  const choicePoints = answer.value === question.rightAnswer ? rightPoints : 0;
-  const points = question.type === 'number' ? closenessPoints(round, answer.value) : choicePoints;
+  const rightPoints = isRight(round, answer.value) ? RIGHT_ANSWER_POINTS + answer.speedBonus : 0;
+
+  const points =
+    question.type === 'number'
+      ? closenessPoints(round, answer.value, question.rightAnswer)
+      : rightPoints;
 
   return points * (upcoming.length === 0 ? 2 : 1);
 };

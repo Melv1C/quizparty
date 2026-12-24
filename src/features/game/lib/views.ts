@@ -2,7 +2,7 @@ import type { Game, Round } from './engine';
 import type { ServerMessage } from './messages';
 import { canStart, timeLeft } from './round';
 import type { RoundView } from './round-view';
-import { gainOf, isRevealed, rankingOf } from './score';
+import { gainOf, isRevealed, rankingOf, refusedAnswersOf } from './score';
 
 const roundView = (round: Round, now: number) => {
   const { step, question, upcoming } = round;
@@ -15,6 +15,10 @@ const roundView = (round: Round, now: number) => {
     funFact: isRevealed(round) ? question.funFact : null,
     isLast: upcoming.length === 0,
   };
+
+  if (question.type === 'text') {
+    return { ...view, type: question.type } satisfies RoundView;
+  }
 
   return (
     question.type === 'number'
@@ -71,6 +75,7 @@ export function playerView(game: Game, secret: string, now: number) {
     place: rankingOf(game)(secret).place,
     answer: round?.answers.get(secret)?.value ?? null,
     gain: hasRound ? gainOf(round, secret) : 0,
+    refusedAnswers: index === 0 && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
     round: hasRound ? roundView(round, now) : null,
   } satisfies ServerMessage;
 }

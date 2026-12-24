@@ -1,12 +1,12 @@
 import * as z from 'zod';
 
+import { answerSchema } from './answer';
+
 /** How long the characters take to reach their place, in milliseconds. */
 export const RUN_TIME = 2400;
 
 /** What names a choice on every screen. */
 export const letterOf = (choice: number) => 'ABCD'.charAt(choice);
-
-const answerSchema = z.number().nullable();
 
 const anyRoundSchema = z.object({
   step: z.enum(['question', 'run', 'reveal', 'ranking', 'podium']),
@@ -24,6 +24,7 @@ const unitSchema = z.string().nullable();
 export const roundSchema = z.discriminatedUnion('type', [
   anyRoundSchema.extend({ type: z.literal('choice'), choices: choicesSchema }),
   anyRoundSchema.extend({ type: z.literal('number'), unit: unitSchema }),
+  anyRoundSchema.extend({ type: z.literal('text') }),
 ]);
 
 /** A player as the TV sees them. */

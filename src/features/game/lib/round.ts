@@ -1,12 +1,15 @@
+import type { AnswerValue } from './answer';
 import type { Game, Question, Round } from './engine';
 import { RUN_TIME } from './round-view';
-import { gainOf } from './score';
+import { gainOf, refusedAnswersOf } from './score';
+import { isSameText } from './text-answer';
 
 const MIN_PLAYERS = 2;
 
-const COUNTDOWNS = { choice: 20_000, number: 30_000 };
+const COUNTDOWNS = { choice: 20_000, number: 30_000, text: 30_000 };
 const SUSPENSE = 1800;
 const REVEAL_TIME = 9000;
+const CORRECTION_TIME = 12_000;
 const RANKING_TIME = 6000;
 
 const MAX_SPEED_BONUS = 50;
@@ -28,6 +31,7 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     upcoming,
     endsAt: now + COUNTDOWNS[question.type],
     answers: new Map(game.players.map(player => [player.secret, null])),
+    accepted: [],
   };
 
   return { ...game, round };
@@ -50,10 +54,18 @@ export function startGame(
 /** The time until the step ends, in milliseconds. */
 export const timeLeft = (round: Round, now: number) => Math.max(0, (round.endsAt ?? now) - now);
 
+const isPossible = (question: Question, value: AnswerValue) => {
+  if (question.type === 'choice') {
+    return typeof value === 'number' && question.choices[value] !== undefined;
+  }
+
+  return typeof value === (question.type === 'number' ? 'number' : 'string');
+};
+
 /** Set or change a player's answer. The same answer again keeps its first time. */
 export function answerQuestion(
   game: Game,
-  { secret, answer: value, now }: { secret: string; answer: number; now: number },
+  { secret, answer: value, now }: { secret: string; answer: AnswerValue; now: number },
 ) {
   const { round } = game;
   const answer = round?.answers.get(secret);
@@ -63,10 +75,9 @@ export function answerQuestion(
   }
 
   const { question } = round;
-  const isPossible = question.type === 'number' || question.choices[value] !== undefined;
   const left = timeLeft(round, now);
 
-  if (left === 0 || !isPossible) {
+  if (left === 0 || !isPossible(question, value)) {
     return game;
   }
 
@@ -74,6 +85,28 @@ export function answerQuestion(
   const answers = new Map(round.answers).set(secret, { value, speedBonus });
 
   return { ...game, round: { ...round, answers } };
+}
+
+const withGains = (game: Game, round: Round) => {
+  const players = game.players.map(player => {
+    const before = game.round === null ? 0 : gainOf(game.round, player.secret);
+
+    return { ...player, points: player.points - before + gainOf(round, player.secret) };
+  });
+
+  return { ...game, players, round };
+};
+
+/** Accept a refused free-text answer for everyone who gave it, if `secret` may do so now. */
+export function acceptAnswer(game: Game, { secret, answer }: { secret: string; answer: string }) {
+  const { round } = game;
+
+  const canAccept =
+    round?.step === 'reveal' &&
+    game.players[0]?.secret === secret &&
+    refusedAnswersOf(round).some(other => isSameText(other, answer));
+
+  return canAccept ? withGains(game, { ...round, accepted: [...round.accepted, answer] }) : game;
 }
 
 /** Go to the next step of the round, if it is time. `connected` holds the secrets of the players. */
@@ -111,12 +144,7 @@ export function moveOn(game: Game, { now, connected }: { now: number; connected:
     return { ...game, round: ranked };
   }
 
-  const revealed: Round = { ...round, step: 'reveal', endsAt: now + REVEAL_TIME };
+  const revealTime = refusedAnswersOf(round).length > 0 ? CORRECTION_TIME : REVEAL_TIME;
 
-  const players = game.players.map(player => ({
-    ...player,
-    points: player.points + gainOf(revealed, player.secret),
-  }));
-
-  return { ...game, players, round: revealed };
+  return withGains(game, { ...round, step: 'reveal', endsAt: now + revealTime });
 }
