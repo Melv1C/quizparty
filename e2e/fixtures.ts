@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Browser, type Page } from '@playwright/test';
 
 export { expect, test } from '@playwright/test';
 
@@ -7,4 +7,33 @@ export const open = async (page: Page, path: string) => {
   await page.goto(path);
 
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+};
+
+/** Open the TV page and read the code of its game. */
+export const openTv = async (page: Page) => {
+  await open(page, '/tv');
+
+  const code = page.getByText(/^\d{4}$/u);
+
+  await expect(code).toBeVisible();
+
+  return (await code.textContent()) ?? '';
+};
+
+/** Open `path` on a phone of its own. */
+export const openPhone = async (browser: Browser, path: string) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+
+  const phone = await context.newPage();
+
+  await open(phone, path);
+
+  return phone;
+};
+
+/** Join the game as `name`. */
+export const join = async (phone: Page, name: string) => {
+  await phone.getByLabel('Ton prénom').fill(name);
+
+  await phone.getByRole('button', { name: 'Rejoindre la partie' }).click();
 };

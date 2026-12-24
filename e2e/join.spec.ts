@@ -1,32 +1,6 @@
-import type { Browser, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
-import { expect, open, test } from './fixtures';
-
-const openTv = async (page: Page) => {
-  await open(page, '/tv');
-
-  const code = page.getByText(/^\d{4}$/u);
-
-  await expect(code).toBeVisible();
-
-  return (await code.textContent()) ?? '';
-};
-
-const openPhone = async (browser: Browser, path: string) => {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-
-  const phone = await context.newPage();
-
-  await open(phone, path);
-
-  return phone;
-};
-
-const join = async (phone: Page, name: string) => {
-  await phone.getByLabel('Ton prénom').fill(name);
-
-  await phone.getByRole('button', { name: 'Rejoindre la partie' }).click();
-};
+import { expect, join, open, openPhone, openTv, test } from './fixtures';
 
 const loadsThree = async (page: Page, path: string) => {
   const scripts: Promise<string>[] = [];
