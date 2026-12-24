@@ -41,7 +41,7 @@ export function Character({
         <meshStandardMaterial color={colour} />
       </mesh>
       <Label text={name} width={2.2} height={2.5} />
-      {number !== null && <Label text={number} width={2.2} height={3.1} />}
+      {number !== null && <Label text={number} width={3.4} height={3.15} />}
     </group>
   );
 }

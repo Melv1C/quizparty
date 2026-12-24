@@ -59,7 +59,6 @@ const expectationsOf = (question: Question) => {
 
   const right = inFrench(question.rightAnswer);
   const wrong = inFrench(question.rightAnswer + 1);
-  const unit = question.unit === undefined ? '' : `\\s${question.unit}`;
 
   return {
     right,
@@ -67,10 +66,10 @@ const expectationsOf = (question: Question) => {
     wrong,
     send: typeNumber,
     give: giveNumber,
-    rightScore: new RegExp(`${right}${unit} · \\+150 · `, 'u'),
-    wrongScore: new RegExp(`${wrong}${unit} · \\+60 · `, 'u'),
+    rightScore: new RegExp(`${right} · \\+150$`, 'u'),
+    wrongScore: new RegExp(`${wrong} · \\+60$`, 'u'),
     wrongTitle: 'Bien joué ! +60 points',
-    tiedScore: new RegExp(`${wrong}${unit} · \\+100 · `, 'u'),
+    tiedScore: new RegExp(`${wrong} · \\+100$`, 'u'),
   };
 };
 

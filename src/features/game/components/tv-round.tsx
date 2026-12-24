@@ -1,3 +1,4 @@
+import { formatNumber } from '@/features/game/lib/number';
 import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
 import { LAST_QUESTION, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
@@ -14,11 +15,10 @@ const answeredMark = ({ hasAnswered }: TvPlayer) =>
     '…'
   );
 
-const scoreOf = ({ answer, gain, points }: TvPlayer, round: RoundView) => {
-  const number = round.type === 'number' && answer !== null ? `${wordingOf(round, answer)} · ` : '';
-
-  return `${number}+${gain} · ${points} points`;
-};
+const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) =>
+  type === 'number' && answer !== null
+    ? `${formatNumber(answer)} · +${gain}`
+    : `+${gain} · ${points} points`;
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {

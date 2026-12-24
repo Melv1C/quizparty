@@ -39,6 +39,7 @@ const SAFE_COLOUR = '#5fd08a';
 const VIEWS = {
   lobby: { camera: new Vector3(0, 9, 19), target: new Vector3(0, 0.5, 3) },
   round: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -0.6) },
+  ruler: { camera: new Vector3(0, 17, 17), target: new Vector3(0, 0, -3) },
   podium: { camera: new Vector3(0, 9, 21), target: new Vector3(0, 1.5, -2) },
 };
 
@@ -47,6 +48,18 @@ const PODIUM = [
   { place: 2, x: -6, top: 2.2, colour: '#c9ced9' },
   { place: 3, x: 6, top: 1, colour: '#e0915a' },
 ];
+
+const viewOf = (round: RoundView | null) => {
+  if (round === null) {
+    return VIEWS.lobby;
+  }
+
+  if (round.step === 'podium') {
+    return VIEWS.podium;
+  }
+
+  return round.type === 'number' ? VIEWS.ruler : VIEWS.round;
+};
 
 const DROP_DELAY = 0.9;
 
@@ -130,7 +143,6 @@ const playOnPlatforms = (players: TvPlayer[], rightAnswer: number | null) => (in
 export function Stage({ players, round }: { players: TvPlayer[]; round: RoundView | null }) {
   const isPodium = round?.step === 'podium';
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
-  const roundCamera = isPodium ? VIEWS.podium : VIEWS.round;
 
   return (
     <Canvas aria-hidden shadows camera={{ position: VIEWS.lobby.camera, fov: 42 }}>
@@ -139,7 +151,7 @@ export function Stage({ players, round }: { players: TvPlayer[]; round: RoundVie
       <directionalLight castShadow position={[5, 14, 8]} intensity={2.2}>
         <orthographicCamera attach="shadow-camera" args={[-16, 16, 16, -16]} />
       </directionalLight>
-      <CameraMove view={round === null ? VIEWS.lobby : roundCamera} />
+      <CameraMove view={viewOf(round)} />
       <group key={isPodium ? 'podium' : round?.text}>
         <Platform {...START} step={step} isSafe={false} />
         <Scenery players={players} round={round} step={step} />
@@ -231,11 +243,16 @@ function Characters({
   partOf: (index: number) => Partial<Part>;
   showNumbers?: boolean;
 }) {
+  const isLastAt = (answer: number, index: number) =>
+    players.findLastIndex(other => other.answer === answer) === index;
+
   return players.map(({ name, answer }, index) => (
     <Character
       key={name}
       name={name}
-      number={showNumbers && answer !== null ? formatNumber(answer) : null}
+      number={
+        showNumbers && answer !== null && isLastAt(answer, index) ? formatNumber(answer) : null
+      }
       colour={COLOURS[index] ?? '#ffffff'}
       part={{
         step,

@@ -52,12 +52,8 @@ export function Ruler({
               <boxGeometry args={[0.5, 0.16, RULER.depth]} />
               <meshStandardMaterial color={LIGHT} emissive={LIGHT} />
             </mesh>
-            <group position-z={-LABEL_DEPTH}>
-              <mesh position-y={2}>
-                <boxGeometry args={[0.3, 4, 0.3]} />
-                <meshStandardMaterial color={LIGHT} emissive={LIGHT} />
-              </mesh>
-              <Label text={right.text} width={6} height={4.4} />
+            <group position-z={LABEL_DEPTH}>
+              <Label text={right.text} width={8} height={-2} />
             </group>
           </group>
         )}
