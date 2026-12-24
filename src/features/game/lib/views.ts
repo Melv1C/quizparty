@@ -1,7 +1,8 @@
 import type { Game, Round } from './engine';
 import type { ServerMessage } from './messages';
-import { canStart, gainOf, timeLeft } from './round';
+import { canStart, timeLeft } from './round';
 import type { RoundView } from './round-view';
+import { gainOf, isRevealed, rankingOf } from './score';
 
 const roundView = (round: Round, now: number) =>
   ({
@@ -9,15 +10,21 @@ const roundView = (round: Round, now: number) =>
     text: round.question.text,
     choices: round.question.choices,
     timeLeft: timeLeft(round, now),
-    rightChoice: round.step === 'reveal' ? round.question.rightChoice : null,
+    rightChoice: isRevealed(round) ? round.question.rightChoice : null,
+    funFact: isRevealed(round) ? round.question.funFact : null,
+    isLast: round.upcoming.length === 0,
   }) satisfies RoundView;
 
 /** What the TV shows. */
-export function tvView({ code, players, round }: Game, now: number) {
+export function tvView(game: Game, now: number) {
+  const { code, players, round } = game;
+  const ranking = rankingOf(game);
+
   return {
     type: 'tv',
     code,
     players: players.map(({ secret, name, points }) => {
+      const { place, move } = ranking(secret);
       const answer = round?.answers.get(secret) ?? null;
 
       return {
@@ -26,6 +33,8 @@ export function tvView({ code, players, round }: Game, now: number) {
         hasAnswered: answer !== null,
         choice: round === null || round.step === 'question' ? null : (answer?.choice ?? null),
         gain: round === null ? 0 : gainOf(round, secret),
+        place,
+        move,
       };
     }),
     round: round === null ? null : roundView(round, now),
@@ -51,6 +60,7 @@ export function playerView(game: Game, secret: string, now: number) {
     secret,
     canStart: canStart(game, secret),
     points: player.points,
+    place: rankingOf(game)(secret).place,
     choice: round?.answers.get(secret)?.choice ?? null,
     gain: hasRound ? gainOf(round, secret) : 0,
     round: hasRound ? roundView(round, now) : null,

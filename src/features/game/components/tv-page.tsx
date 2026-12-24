@@ -5,6 +5,7 @@ import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { Stage } from '@/features/stage/components/stage';
 
 import { ConnectionLost } from './connection-lost';
+import { Ranking } from './ranking';
 import { TvRound } from './tv-round';
 
 /** The game on the TV: the 3D scene, and the way to join it. */
@@ -25,8 +26,13 @@ export function TvPage() {
     <main className="flex h-dvh">
       <h1 className="sr-only">Dernier Mot</h1>
       {round === null && <JoinPanel code={code} />}
+      {round?.step === 'podium' && (
+        <section aria-label="Podium" className="flex w-2/5 flex-col justify-center p-4">
+          <Ranking title="Podium" players={players} />
+        </section>
+      )}
       <section key="stage" aria-label="Joueurs" className="relative min-w-0 flex-1">
-        {round === null ? (
+        {round === null || round.step === 'podium' ? (
           <ul className="sr-only">
             {players.map(({ name }) => (
               <li key={name}>{name}</li>

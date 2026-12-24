@@ -9,8 +9,12 @@ type Point = [x: number, z: number];
 
 /** Where a character plays this round, and what happens to it. */
 export interface Part {
-  step: 'lobby' | 'question' | 'run' | 'reveal';
+  step: 'lobby' | 'question' | 'run' | 'reveal' | 'podium';
   home: Point;
+  /** The height of the ground at home */
+  ground?: number;
+  /** The seconds before it drops from the sky */
+  delay?: number;
   target: Point;
   isSafe: boolean;
 }
@@ -26,12 +30,20 @@ export const trembleOf = (seconds: number) => {
   return Math.sin(waited * 55) * Math.min(0.09, waited * 0.05);
 };
 
+const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
+
 /** The pose of a character, `seconds` after its step began. */
-export function poseOf({ step, home, target, isSafe }: Part, seconds: number) {
+export function poseOf(
+  { step, home, ground = 0, delay = 0, target, isSafe }: Part,
+  seconds: number,
+) {
   const standing = { x: target[0], y: 0, z: target[1], lean: 0, roll: 0 };
 
-  if (step === 'lobby' || step === 'question') {
-    return { ...standing, x: home[0], z: home[1], y: Math.max(0, DROP_HEIGHT - fallOf(seconds)) };
+  if (step === 'lobby' || step === 'question' || step === 'podium') {
+    const above = Math.max(0, DROP_HEIGHT - fallOf(seconds, delay));
+    const hop = isSafe && above === 0 ? hopOf(seconds) : 0;
+
+    return { ...standing, x: home[0], z: home[1], y: ground + above + hop };
   }
 
   if (step === 'run') {
@@ -49,7 +61,7 @@ export function poseOf({ step, home, target, isSafe }: Part, seconds: number) {
   }
 
   if (isSafe) {
-    return { ...standing, y: Math.abs(Math.sin(seconds * 6)) * 0.9 };
+    return { ...standing, y: hopOf(seconds) };
   }
 
   return {

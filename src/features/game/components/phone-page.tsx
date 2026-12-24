@@ -3,12 +3,13 @@ import { useEffect } from 'react';
 import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/layout/not-found';
 import { PageLoading } from '@/components/layout/page-loading';
-import { Button } from '@/components/ui/button';
+import type { Length } from '@/features/game/lib/length';
 import { MAX_NAME_LENGTH, type Refusal, type ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 
 import { ConnectionLost } from './connection-lost';
 import { PhoneRound } from './phone-round';
+import { StartForm } from './start-form';
 import { TextForm } from './text-form';
 
 const REFUSALS: Record<Refusal, string> = {
@@ -44,8 +45,8 @@ export function PhonePage({ code }: { code: string }) {
       onJoin={name => {
         send({ type: 'join', name });
       }}
-      onStart={() => {
-        send({ type: 'start' });
+      onStart={length => {
+        send({ type: 'start', length });
       }}
       onAnswer={choice => {
         send({ type: 'answer', choice });
@@ -64,7 +65,7 @@ function PhoneScreen({
   code: string;
   message: ServerMessage | undefined;
   onJoin: (name: string) => void;
-  onStart: () => void;
+  onStart: (length: Length) => void;
   onAnswer: (choice: number) => void;
 }) {
   if (message?.type === 'unknown-game') {
@@ -113,9 +114,7 @@ function PhoneScreen({
     <FullPageMessage
       title={`Bienvenue, ${message.name} !`}
       actions={
-        <Button size="lg" disabled={!message.canStart} onClick={onStart}>
-          Lancer la partie
-        </Button>
+        <StartForm action="Lancer la partie" canStart={message.canStart} onStart={onStart} />
       }
     >
       Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.

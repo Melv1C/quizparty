@@ -110,7 +110,7 @@ describe(Hub, () => {
     expect(openPhone(tv.code).shows()).toStrictEqual({ type: 'unknown-game' });
   });
 
-  it('plays a question by itself once the captain has started it', () => {
+  it('goes on by itself to the next question once the captain has started it', () => {
     vi.useFakeTimers();
 
     const { openTv, openPhone } = startHub();
@@ -121,7 +121,7 @@ describe(Hub, () => {
 
     second.send({ type: 'join', name: 'Tom' });
 
-    captain.send({ type: 'start' });
+    captain.send({ type: 'start', length: 15 });
 
     second.send({ type: 'answer', choice: 0 });
 
@@ -134,10 +134,13 @@ describe(Hub, () => {
 
     expect(captain.shows()).toMatchObject({ round: { step: 'run' } });
 
-    vi.advanceTimersByTime(10_000);
+    vi.advanceTimersByTime(5000);
 
     expect(tv.shows()).toMatchObject({ round: { step: 'reveal' } });
-    expect(captain.shows()).toMatchObject({ round: { step: 'reveal' }, canStart: true });
+
+    vi.advanceTimersByTime(20_000);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
   });
 
   it('ends the question when the only player who has not answered leaves', () => {
@@ -149,7 +152,7 @@ describe(Hub, () => {
 
     second.send({ type: 'join', name: 'Tom' });
 
-    captain.send({ type: 'start' });
+    captain.send({ type: 'start', length: 15 });
 
     captain.send({ type: 'answer', choice: 0 });
 

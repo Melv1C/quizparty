@@ -1,37 +1,50 @@
 import type { Game, Question, Round } from './engine';
 import { RUN_TIME } from './round-view';
+import { gainOf } from './score';
 
 const MIN_PLAYERS = 2;
 
 const COUNTDOWN = 20_000;
 const SUSPENSE = 1800;
+const REVEAL_TIME = 9000;
+const RANKING_TIME = 6000;
 
-const RIGHT_ANSWER_POINTS = 100;
 const MAX_SPEED_BONUS = 50;
 
-/** Whether `secret` is the captain, at a moment when a question can start. */
+/** Whether `secret` is the captain, at a moment when a game can start. */
 export const canStart = (game: Game, secret: string) =>
   game.players[0]?.secret === secret &&
   game.players.length >= MIN_PLAYERS &&
-  (game.round === null || game.round.step === 'reveal');
+  (game.round === null || game.round.step === 'podium');
 
-/** Ask everyone a question, if `secret` may do so now. */
-export function startQuestion(
-  game: Game,
-  { secret, question, now }: { secret: string; question: Question; now: number },
-) {
-  if (!canStart(game, secret)) {
+const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) => {
+  if (question === undefined) {
     return game;
   }
 
   const round: Round = {
     step: 'question',
     question,
+    upcoming,
     endsAt: now + COUNTDOWN,
     answers: new Map(game.players.map(player => [player.secret, null])),
   };
 
   return { ...game, round };
+};
+
+/** Start a game with these questions and no points, if `secret` may do so now. */
+export function startGame(
+  game: Game,
+  { secret, questions, now }: { secret: string; questions: Question[]; now: number },
+) {
+  if (!canStart(game, secret)) {
+    return game;
+  }
+
+  const players = game.players.map(player => ({ ...player, points: 0 }));
+
+  return askNext({ ...game, players }, questions, now);
 }
 
 /** The time until the step ends, in milliseconds. */
@@ -61,15 +74,6 @@ export function answerQuestion(
   return { ...game, round: { ...round, answers } };
 }
 
-/** What a player won in this round: nothing before the reveal. */
-export const gainOf = ({ step, question, answers }: Round, secret: string) => {
-  const answer = answers.get(secret);
-
-  return step === 'reveal' && answer?.choice === question.rightChoice
-    ? RIGHT_ANSWER_POINTS + answer.speedBonus
-    : 0;
-};
-
 /** Go to the next step of the round, if it is time. `connected` holds the secrets of the players. */
 export function moveOn(game: Game, { now, connected }: { now: number; connected: Set<string> }) {
   const { round } = game;
@@ -92,7 +96,20 @@ export function moveOn(game: Game, { now, connected }: { now: number; connected:
     return game;
   }
 
-  const revealed: Round = { ...round, step: 'reveal', endsAt: null };
+  if (round.step === 'ranking') {
+    return askNext(game, round.upcoming, now);
+  }
+
+  if (round.step === 'reveal') {
+    const ranked: Round =
+      round.upcoming.length > 0
+        ? { ...round, step: 'ranking', endsAt: now + RANKING_TIME }
+        : { ...round, step: 'podium', endsAt: null };
+
+    return { ...game, round: ranked };
+  }
+
+  const revealed: Round = { ...round, step: 'reveal', endsAt: now + REVEAL_TIME };
 
   const players = game.players.map(player => ({
     ...player,

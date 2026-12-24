@@ -1,5 +1,6 @@
 import * as z from 'zod';
 
+import { LENGTHS } from './length';
 import { roundSchema, tvPlayerSchema } from './round-view';
 
 export const MAX_NAME_LENGTH = 16;
@@ -9,7 +10,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('host') }),
   z.object({ type: z.literal('enter'), code: z.string(), secret: z.string().nullable() }),
   z.object({ type: z.literal('join'), name: z.string().max(MAX_NAME_LENGTH) }),
-  z.object({ type: z.literal('start') }),
+  z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
   z.object({ type: z.literal('answer'), choice: z.int().min(0).max(3) }),
 ]);
 
@@ -32,6 +33,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     secret: z.string(),
     canStart: z.boolean(),
     points: z.number(),
+    place: z.int(),
     choice: z.int().nullable(),
     gain: z.number(),
     round: roundSchema.nullable(),

@@ -1,14 +1,15 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
-import { joinGame, newGame, type Game } from '@/features/game/lib/engine';
+import { joinGame, newGame, type Game, type Question } from '@/features/game/lib/engine';
 import {
   clientMessageSchema,
   type ClientMessage,
   type ServerMessage,
 } from '@/features/game/lib/messages';
-import { answerQuestion, moveOn, startQuestion } from '@/features/game/lib/round';
+import { answerQuestion, canStart, moveOn, startGame } from '@/features/game/lib/round';
 import { playerView, tvView } from '@/features/game/lib/views';
 
+import { drawQuestions } from './deck';
 import { QUESTIONS } from './questions';
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
@@ -74,7 +75,7 @@ const moveOnAndShow = (room: Room) => {
 export class Hub {
   readonly #rooms = new Map<string, Room>();
   readonly #roomOf = new Map<string, Room>();
-  #askedCount = 0;
+  #deck: Question[] = [];
 
   public receive(connection: Connection, text: string) {
     const { data: message } = clientMessageSchema.safeParse(parseJson(text));
@@ -196,18 +197,12 @@ export class Hub {
 
     if (message.type === 'answer') {
       room.game = answerQuestion(game, { secret, choice: message.choice, now });
-    } else {
-      const question = QUESTIONS[this.#askedCount % QUESTIONS.length];
+    } else if (canStart(game, secret)) {
+      const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, message.length);
 
-      if (question === undefined) {
-        return;
-      }
+      this.#deck = deck;
 
-      room.game = startQuestion(game, { secret, question, now });
-
-      if (room.game !== game) {
-        this.#askedCount += 1;
-      }
+      room.game = startGame(game, { secret, questions: drawn, now });
     }
 
     if (room.game !== game) {

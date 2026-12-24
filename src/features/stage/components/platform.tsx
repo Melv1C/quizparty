@@ -15,6 +15,7 @@ export function Platform({
   isSafe,
   position: [x, z],
   size: [width, depth],
+  top = 0,
   colour,
   label,
 }: {
@@ -22,9 +23,12 @@ export function Platform({
   isSafe: boolean;
   position: [x: number, z: number];
   size: [width: number, depth: number];
+  /** The height of its top, for a block that stands taller than the others */
+  top?: number;
   colour: string;
   label?: string;
 }) {
+  const thickness = THICKNESS + top;
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock(step);
 
@@ -33,15 +37,15 @@ export function Platform({
     const isFalling = step === 'reveal' && !isSafe;
     const tremble = step === 'run' ? trembleOf(seconds) : 0;
 
-    groupRef.current?.position.set(x + tremble, isFalling ? -fallOf(seconds) : 0, z);
+    groupRef.current?.position.set(x + tremble, isFalling ? top - fallOf(seconds) : top, z);
 
     groupRef.current?.rotation.set(isFalling ? seconds * 0.5 : 0, 0, isFalling ? seconds * 0.3 : 0);
   });
 
   return (
-    <group ref={groupRef} position={[x, 0, z]}>
-      <mesh castShadow receiveShadow position-y={-THICKNESS / 2}>
-        <boxGeometry args={[width, THICKNESS, depth]} />
+    <group ref={groupRef} position={[x, top, z]}>
+      <mesh castShadow receiveShadow position-y={-thickness / 2}>
+        <boxGeometry args={[width, thickness, depth]} />
         <meshStandardMaterial color={colour} />
       </mesh>
       {label !== undefined && (
