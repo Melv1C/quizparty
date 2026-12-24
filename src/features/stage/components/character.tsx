@@ -7,8 +7,18 @@ import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 import { Label } from './label';
 
-/** A player on the stage, with their name above their head. */
-export function Character({ name, colour, part }: { name: string; colour: string; part: Part }) {
+/** A player on the stage, with their name above their head, and the number they gave. */
+export function Character({
+  name,
+  number,
+  colour,
+  part,
+}: {
+  name: string;
+  number: string | null;
+  colour: string;
+  part: Part;
+}) {
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock(part.step);
 
@@ -31,6 +41,7 @@ export function Character({ name, colour, part }: { name: string; colour: string
         <meshStandardMaterial color={colour} />
       </mesh>
       <Label text={name} width={2.2} height={2.5} />
+      {number !== null && <Label text={number} width={2.2} height={3.1} />}
     </group>
   );
 }

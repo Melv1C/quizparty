@@ -1,11 +1,78 @@
 import type { Page } from '@playwright/test';
 
+import type { Question } from '@/features/game/lib/engine';
 import { QUESTIONS } from '@/server/questions';
 
 import { expect, join, openPhone, openTv, test as base } from './fixtures';
 
 // WARNING: the default 5 seconds are shorter than the reveal and the ranking
 const NEXT_STEP = { timeout: 15_000 };
+
+const clickOn = async (phone: Page, name: string) => {
+  await phone.getByRole('button', { name }).click();
+};
+
+const choose = async (phone: Page, choice: string) => {
+  await clickOn(phone, choice);
+
+  await expect(phone.getByRole('button', { name: choice })).toHaveAttribute('aria-pressed', 'true');
+};
+
+const typeNumber = async (phone: Page, number: string) => {
+  const field = phone.getByLabel('Ton nombre');
+
+  await expect(field).toHaveAttribute('inputmode', 'decimal');
+
+  await field.fill(number);
+
+  await clickOn(phone, 'Valider');
+};
+
+const giveNumber = async (phone: Page, number: string) => {
+  await typeNumber(phone, 'beaucoup');
+
+  await expect(phone.getByRole('alert')).toHaveText('Écris un nombre, comme 12, -5 ou 3,5.');
+
+  await typeNumber(phone, number);
+
+  await expect(phone.getByText(`Ta réponse : ${number}`)).toBeVisible();
+};
+
+const inFrench = (number: number) => String(number).replace('.', ',');
+
+const expectationsOf = (question: Question) => {
+  if (question.type === 'choice') {
+    const right = question.choices[question.rightAnswer];
+
+    return {
+      right,
+      rightWording: right,
+      wrong: question.choices[(question.rightAnswer + 1) % 4] ?? '',
+      send: clickOn,
+      give: choose,
+      rightScore: /\+1[0-5]\d · /u,
+      wrongScore: /\+0 · /u,
+      wrongTitle: 'Raté !',
+      tiedScore: /\+0 · /u,
+    };
+  }
+
+  const right = inFrench(question.rightAnswer);
+  const wrong = inFrench(question.rightAnswer + 1);
+  const unit = question.unit === undefined ? '' : `\\s${question.unit}`;
+
+  return {
+    right,
+    rightWording: `${right} ${question.unit ?? ''}`.trim(),
+    wrong,
+    send: typeNumber,
+    give: giveNumber,
+    rightScore: new RegExp(`${right}${unit} · \\+150 · `, 'u'),
+    wrongScore: new RegExp(`${wrong}${unit} · \\+60 · `, 'u'),
+    wrongTitle: 'Bien joué ! +60 points',
+    tiedScore: new RegExp(`${wrong}${unit} · \\+100 · `, 'u'),
+  };
+};
 
 const readQuestion = async (phone: Page) => {
   await expect(phone.getByRole('timer')).toBeVisible(NEXT_STEP);
@@ -14,20 +81,7 @@ const readQuestion = async (phone: Page) => {
 
   const question = QUESTIONS.find(other => other.text === text)!;
 
-  return {
-    text: question.text,
-    funFact: question.funFact,
-    right: question.choices[question.rightChoice],
-    wrong: question.choices[(question.rightChoice + 1) % 4],
-  };
-};
-
-const choose = async (phone: Page, choice: string) => {
-  const button = phone.getByRole('button', { name: choice });
-
-  await button.click();
-
-  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  return { ...question, ...expectationsOf(question) };
 };
 
 interface Screens {
@@ -91,31 +145,28 @@ test.describe('a full game', () => {
 
     await expect(tv.getByText('Dernière question')).toBeHidden();
 
-    await choose(captain, question.wrong);
+    await question.give(captain, question.wrong);
 
     await expect(scoresOn(tv)).toHaveText(['Léa a répondu ✓', 'Tom …']);
 
-    await choose(captain, question.right);
+    await question.give(captain, question.right);
 
-    await second.getByRole('button', { name: question.wrong }).click();
+    await question.send(second, question.wrong);
 
     await expect(captain.getByRole('heading', { name: 'Regarde la télé !' })).toBeVisible();
 
     await expect(captain.getByRole('heading', { name: 'Bien joué !' })).toBeVisible();
 
-    await expect(second.getByRole('heading', { name: 'Raté !' })).toBeVisible();
+    await expect(second.getByRole('heading', { name: question.wrongTitle })).toBeVisible();
 
-    await expect(second.getByText(`La bonne réponse : ${question.right}.`)).toBeVisible();
+    await expect(second.getByText(`La bonne réponse : ${question.rightWording}.`)).toBeVisible();
 
     await expect(tv.getByText(question.funFact)).toBeVisible();
 
-    await expect(scoresOn(tv)).toHaveText([
-      /^Léa \+1[0-5]\d · 1[0-5]\d points$/u,
-      'Tom +0 · 0 points',
-    ]);
+    await expect(scoresOn(tv)).toHaveText([question.rightScore, question.wrongScore]);
 
     await expect(rankingOn(tv)).toHaveText(
-      [/^1er Léa 1[0-5]\d points$/u, '2e Tom 0 points'],
+      [/^1er Léa 1[0-5]\d points$/u, /^2e Tom (?:0|60) points$/u],
       NEXT_STEP,
     );
   });
@@ -130,9 +181,11 @@ test.describe('a full game', () => {
 
       asked.push(question.text);
 
-      await choose(captain, question.wrong);
+      await question.give(captain, question.wrong);
 
-      await second.getByRole('button', { name: question.wrong }).click();
+      await question.send(second, question.wrong);
+
+      await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
 
       await expect(rankingOn(tv)).toHaveCount(2, NEXT_STEP);
     });
@@ -149,9 +202,9 @@ test.describe('a full game', () => {
       await expect(screen.getByText('Dernière question')).toBeVisible();
     }
 
-    await choose(captain, question.wrong);
+    await question.give(captain, question.wrong);
 
-    await second.getByRole('button', { name: question.right }).click();
+    await question.send(second, question.right);
 
     await expect(second.getByRole('heading', { name: 'Tu as gagné !' })).toBeVisible(NEXT_STEP);
 
@@ -160,8 +213,8 @@ test.describe('a full game', () => {
     await expect(tv.getByRole('heading', { name: 'Podium' })).toBeVisible();
 
     await expect(rankingOn(tv)).toHaveText([
-      /^1er Tom ▲monte de 1 [23]\d\d points$/u,
-      /^2e Léa ▼descend de 1 1[0-5]\d points$/u,
+      /^1er Tom ▲monte de 1 \d+ points$/u,
+      /^2e Léa ▼descend de 1 \d+ points$/u,
     ]);
   });
 
@@ -172,10 +225,10 @@ test.describe('a full game', () => {
 
     const question = await readQuestion(captain);
 
-    await choose(captain, question.wrong);
+    await question.give(captain, question.wrong);
 
-    await second.getByRole('button', { name: question.wrong }).click();
+    await question.send(second, question.wrong);
 
-    await expect(scoresOn(tv)).toHaveText(['Léa +0 · 0 points', 'Tom +0 · 0 points']);
+    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
   });
 });

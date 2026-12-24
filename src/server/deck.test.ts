@@ -7,9 +7,10 @@ import { drawQuestions } from './deck';
 const THEMES = ['Animaux', 'Géographie', 'Musique', 'Sciences'];
 
 const ALL: Question[] = Array.from({ length: 12 }, (_, i) => ({
+  type: 'choice',
   text: `Question ${i + 1}`,
   choices: ['A', 'B', 'C', 'D'],
-  rightChoice: 0,
+  rightAnswer: 0,
   theme: THEMES[Math.floor(i / 3)] ?? '',
   funFact: '',
 }));

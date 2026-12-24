@@ -1,30 +1,37 @@
 import * as z from 'zod';
 
-/** How long the characters take to reach their platform, in milliseconds. */
+/** How long the characters take to reach their place, in milliseconds. */
 export const RUN_TIME = 2400;
 
 /** What names a choice on every screen. */
 export const letterOf = (choice: number) => 'ABCD'.charAt(choice);
 
-const choiceSchema = z.int().nullable();
+const answerSchema = z.number().nullable();
 
-/** A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step. */
-export const roundSchema = z.object({
+const anyRoundSchema = z.object({
   step: z.enum(['question', 'run', 'reveal', 'ranking', 'podium']),
   text: z.string(),
-  choices: z.array(z.string()),
   timeLeft: z.number(),
-  rightChoice: choiceSchema,
+  rightAnswer: answerSchema,
   funFact: z.string().nullable(),
   isLast: z.boolean(),
 });
+
+const choicesSchema = z.array(z.string());
+const unitSchema = z.string().nullable();
+
+/** A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step. */
+export const roundSchema = z.discriminatedUnion('type', [
+  anyRoundSchema.extend({ type: z.literal('choice'), choices: choicesSchema }),
+  anyRoundSchema.extend({ type: z.literal('number'), unit: unitSchema }),
+]);
 
 /** A player as the TV sees them. */
 export const tvPlayerSchema = z.object({
   name: z.string(),
   points: z.number(),
   hasAnswered: z.boolean(),
-  choice: choiceSchema,
+  answer: answerSchema,
   gain: z.number(),
   /** In the ranking: players with the same points share a place */
   place: z.int(),

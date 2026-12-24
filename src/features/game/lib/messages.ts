@@ -5,13 +5,15 @@ import { roundSchema, tvPlayerSchema } from './round-view';
 
 export const MAX_NAME_LENGTH = 16;
 
+const MAX_NUMBER = 1e15;
+
 /** What a screen sends to the server. */
 export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('host') }),
   z.object({ type: z.literal('enter'), code: z.string(), secret: z.string().nullable() }),
   z.object({ type: z.literal('join'), name: z.string().max(MAX_NAME_LENGTH) }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
-  z.object({ type: z.literal('answer'), choice: z.int().min(0).max(3) }),
+  z.object({ type: z.literal('answer'), answer: z.number().min(-MAX_NUMBER).max(MAX_NUMBER) }),
 ]);
 
 const refusalSchema = z.enum(['name-empty', 'name-taken', 'game-full']);
@@ -34,7 +36,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     canStart: z.boolean(),
     points: z.number(),
     place: z.int(),
-    choice: z.int().nullable(),
+    answer: z.number().nullable(),
     gain: z.number(),
     round: roundSchema.nullable(),
   }),

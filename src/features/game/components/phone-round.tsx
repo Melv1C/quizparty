@@ -3,22 +3,33 @@ import { Button } from '@/components/ui/button';
 import type { Length } from '@/features/game/lib/length';
 import type { ServerMessage } from '@/features/game/lib/messages';
 import { letterOf, type RoundView } from '@/features/game/lib/round-view';
-import { LAST_QUESTION, ordinalOf } from '@/features/game/lib/wording';
+import { LAST_QUESTION, ordinalOf, wordingOf } from '@/features/game/lib/wording';
 
 import { Countdown } from './countdown';
+import { NumberForm } from './number-form';
 import { StartForm } from './start-form';
 
 type PlayerMessage = Extract<ServerMessage, { type: 'player' }>;
 
-const resultTitle = ({ gain, choice }: PlayerMessage) => {
+const resultTitle = ({ gain, answer }: PlayerMessage) => {
   if (gain > 0) {
     return `Bien joué ! +${gain} points`;
   }
 
-  return choice === null ? 'Tu n’as pas répondu !' : 'Raté !';
+  return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';
 };
 
-/** A question on a phone: the choices, then the wait, then this player's result, up to the podium. */
+const hintOf = ({ answer }: PlayerMessage, round: RoundView) => {
+  if (round.type === 'choice') {
+    return answer === null ? 'Choisis ta plateforme.' : 'Tu peux changer d’avis jusqu’à la fin.';
+  }
+
+  return answer === null
+    ? 'Le plus proche gagne.'
+    : `Ta réponse : ${wordingOf(round, answer)}. Tu peux la changer jusqu’à la fin.`;
+};
+
+/** A question on a phone: the answer, then the wait, then this player's result, up to the podium. */
 export function PhoneRound({
   player,
   round,
@@ -28,7 +39,7 @@ export function PhoneRound({
   player: PlayerMessage;
   round: RoundView;
   onStart: (length: Length) => void;
-  onAnswer: (choice: number) => void;
+  onAnswer: (answer: number) => void;
 }) {
   if (round.step === 'run') {
     return <FullPageMessage title="Regarde la télé !">Tout le monde court.</FullPageMessage>;
@@ -45,10 +56,14 @@ export function PhoneRound({
     );
   }
 
-  if (round.rightChoice !== null) {
+  if (round.rightAnswer !== null) {
     return (
       <FullPageMessage title={resultTitle(player)}>
-        La bonne réponse : {round.choices[round.rightChoice]}. Tu as {player.points} points.
+        La bonne réponse : {wordingOf(round, round.rightAnswer)}.{' '}
+        {round.type === 'number' &&
+          player.answer !== null &&
+          `Ta réponse : ${wordingOf(round, player.answer)}. `}
+        Tu as {player.points} points.
       </FullPageMessage>
     );
   }
@@ -60,29 +75,43 @@ export function PhoneRound({
         <Countdown timeLeft={round.timeLeft} />
       </p>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
-      <div className="flex flex-col gap-3">
-        {round.choices.map((choice, index) => (
-          <Button
-            key={choice}
-            size="choice"
-            variant={player.choice === index ? 'default' : 'outline'}
-            aria-pressed={player.choice === index}
-            onClick={() => {
-              onAnswer(index);
-            }}
-          >
-            <span aria-hidden className="text-2xl font-display">
-              {letterOf(index)}
-            </span>
-            {choice}
-          </Button>
-        ))}
-      </div>
-      <p className="text-center text-muted-foreground">
-        {player.choice === null
-          ? 'Choisis ta plateforme.'
-          : 'Tu peux changer d’avis jusqu’à la fin.'}
-      </p>
+      {round.type === 'number' ? (
+        <NumberForm unit={round.unit} onSend={onAnswer} />
+      ) : (
+        <Choices choices={round.choices} chosen={player.answer} onChoose={onAnswer} />
+      )}
+      <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
     </main>
+  );
+}
+
+function Choices({
+  choices,
+  chosen,
+  onChoose,
+}: {
+  choices: string[];
+  chosen: number | null;
+  onChoose: (choice: number) => void;
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      {choices.map((choice, index) => (
+        <Button
+          key={choice}
+          size="choice"
+          variant={chosen === index ? 'default' : 'outline'}
+          aria-pressed={chosen === index}
+          onClick={() => {
+            onChoose(index);
+          }}
+        >
+          <span aria-hidden className="text-2xl font-display">
+            {letterOf(index)}
+          </span>
+          {choice}
+        </Button>
+      ))}
+    </div>
   );
 }

@@ -4,16 +4,24 @@ import { canStart, timeLeft } from './round';
 import type { RoundView } from './round-view';
 import { gainOf, isRevealed, rankingOf } from './score';
 
-const roundView = (round: Round, now: number) =>
-  ({
-    step: round.step,
-    text: round.question.text,
-    choices: round.question.choices,
+const roundView = (round: Round, now: number) => {
+  const { step, question, upcoming } = round;
+
+  const view = {
+    step,
+    text: question.text,
     timeLeft: timeLeft(round, now),
-    rightChoice: isRevealed(round) ? round.question.rightChoice : null,
-    funFact: isRevealed(round) ? round.question.funFact : null,
-    isLast: round.upcoming.length === 0,
-  }) satisfies RoundView;
+    rightAnswer: isRevealed(round) ? question.rightAnswer : null,
+    funFact: isRevealed(round) ? question.funFact : null,
+    isLast: upcoming.length === 0,
+  };
+
+  return (
+    question.type === 'number'
+      ? { ...view, type: question.type, unit: question.unit ?? null }
+      : { ...view, type: question.type, choices: question.choices }
+  ) satisfies RoundView;
+};
 
 /** What the TV shows. */
 export function tvView(game: Game, now: number) {
@@ -31,7 +39,7 @@ export function tvView(game: Game, now: number) {
         name,
         points,
         hasAnswered: answer !== null,
-        choice: round === null || round.step === 'question' ? null : (answer?.choice ?? null),
+        answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
         gain: round === null ? 0 : gainOf(round, secret),
         place,
         move,
@@ -61,7 +69,7 @@ export function playerView(game: Game, secret: string, now: number) {
     canStart: canStart(game, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,
-    choice: round?.answers.get(secret)?.choice ?? null,
+    answer: round?.answers.get(secret)?.value ?? null,
     gain: hasRound ? gainOf(round, secret) : 0,
     round: hasRound ? roundView(round, now) : null,
   } satisfies ServerMessage;

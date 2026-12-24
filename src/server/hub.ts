@@ -196,7 +196,7 @@ export class Hub {
     const now = Date.now();
 
     if (message.type === 'answer') {
-      room.game = answerQuestion(game, { secret, choice: message.choice, now });
+      room.game = answerQuestion(game, { secret, answer: message.answer, now });
     } else if (canStart(game, secret)) {
       const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, message.length);
 
