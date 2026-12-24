@@ -80,11 +80,8 @@ export function keepConnected(handlers: Handlers) {
   };
 
   const checking = setInterval(check, PING_INTERVAL);
-  const wakeUps = new AbortController();
 
-  document.addEventListener('visibilitychange', check, { signal: wakeUps.signal });
-
-  globalThis.addEventListener('online', check, { signal: wakeUps.signal });
+  document.addEventListener('visibilitychange', check);
 
   return {
     send: (message: ClientMessage) => {
@@ -93,7 +90,7 @@ export function keepConnected(handlers: Handlers) {
     close: () => {
       clearInterval(checking);
 
-      wakeUps.abort();
+      document.removeEventListener('visibilitychange', check);
 
       socket.close();
     },
