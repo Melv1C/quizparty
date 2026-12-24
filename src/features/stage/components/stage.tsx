@@ -45,6 +45,10 @@ const viewOf = (round: RoundView | null) => {
     return VIEWS.podium;
   }
 
+  if (round.type === 'number' && round.step === 'question') {
+    return VIEWS.round;
+  }
+
   return { choice: VIEWS.round, number: VIEWS.ruler, text: VIEWS.signs }[round.type];
 };
 
