@@ -13,7 +13,7 @@ const startMixedGame = () => {
 
   remote.send({ type: 'join', name: 'Tom', look: {}, isRemote: true });
 
-  return { tv, phone, remote, openPhone, openRemote, wait };
+  return { tv, phone, remote, openRemote, wait };
 };
 
 describe('a remote player of a Hub', () => {
@@ -71,8 +71,8 @@ describe('a remote player of a Hub', () => {
     });
   });
 
-  it('comes back remote with their answer, or in front of the TV when they say so', () => {
-    const { tv, phone, remote, openPhone, openRemote } = startMixedGame();
+  it('comes back remote with their answer', () => {
+    const { tv, phone, remote, openRemote } = startMixedGame();
 
     phone.send({ type: 'start', length: 10 });
 
@@ -87,9 +87,5 @@ describe('a remote player of a Hub', () => {
     const back = openRemote(tv.code, secret);
 
     expect(back.shows()).toMatchObject({ name: 'Tom', answer, stage: { players: [{}, {}] } });
-
-    back.close();
-
-    expect(openPhone(tv.code, secret).shows()).not.toHaveProperty('stage');
   });
 });

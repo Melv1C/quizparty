@@ -59,6 +59,8 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await phone.getByRole('button', { name: 'Lancer la partie' }).click();
 
+  await expect(phone.getByRole('timer')).toBeVisible();
+
   const text = (await phone.getByRole('heading').textContent()) ?? '';
 
   await expect(remote.getByRole('heading', { name: text })).toBeVisible();
