@@ -1,3 +1,13 @@
+import {
+  CakeSlice,
+  Dices,
+  Flame,
+  Skull,
+  Snowflake,
+  ToyBrick,
+  TreePalm,
+  type LucideIcon,
+} from 'lucide-react';
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -6,14 +16,14 @@ import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { WORLD_CHOICES, type WorldChoice } from '@/features/game/lib/worlds';
 
-const WORLD_NAMES: Record<WorldChoice, string> = {
-  surprise: 'Surprise',
-  'toy-box': 'Coffre à jouets',
-  volcano: 'Volcan',
-  jungle: 'Jungle',
-  snack: 'Goûter géant',
-  ice: 'Banquise',
-  pirates: 'Pirates',
+const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
+  surprise: { name: 'Surprise', Icon: Dices },
+  'toy-box': { name: 'Coffre à jouets', Icon: ToyBrick },
+  volcano: { name: 'Volcan', Icon: Flame },
+  jungle: { name: 'Jungle', Icon: TreePalm },
+  snack: { name: 'Goûter géant', Icon: CakeSlice },
+  ice: { name: 'Banquise', Icon: Snowflake },
+  pirates: { name: 'Pirates', Icon: Skull },
 };
 
 export function StartForm({
@@ -48,21 +58,28 @@ export function StartForm({
         </div>
       </fieldset>
       <fieldset>
-        <legend className="mx-auto mb-3 font-semibold">Monde</legend>
-        <div className="flex flex-wrap justify-center gap-3">
-          {WORLD_CHOICES.map(world => (
-            <Button
-              key={world}
-              size="lg"
-              variant={world === pickedWorld ? 'default' : 'outline'}
-              aria-pressed={world === pickedWorld}
-              onClick={() => {
-                onSend({ type: 'world', world });
-              }}
-            >
-              {WORLD_NAMES[world]}
-            </Button>
-          ))}
+        <legend className="mx-auto mb-2 font-semibold">
+          Monde : {WORLD_OPTIONS[pickedWorld].name}
+        </legend>
+        <div className="grid grid-cols-4 gap-2">
+          {WORLD_CHOICES.map(world => {
+            const { name, Icon } = WORLD_OPTIONS[world];
+
+            return (
+              <Button
+                key={world}
+                size="swatch"
+                variant="swatch"
+                aria-label={name}
+                aria-pressed={world === pickedWorld}
+                onClick={() => {
+                  onSend({ type: 'world', world });
+                }}
+              >
+                <Icon aria-hidden className="size-7" />
+              </Button>
+            );
+          })}
         </div>
       </fieldset>
       <Button

@@ -28,6 +28,8 @@ test('the captain pauses the game, skips a question and kicks a player', async (
 
   await expect(volcano).toHaveAttribute('aria-pressed', 'true');
 
+  await expect(captain.getByRole('group', { name: 'Monde : Volcan' })).toBeVisible();
+
   await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 
   const question = second.getByRole('heading');
