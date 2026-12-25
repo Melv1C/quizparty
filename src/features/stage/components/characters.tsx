@@ -14,6 +14,7 @@ export function Characters({
   step,
   partOf,
   captions,
+  hasGains = false,
   gainHeightOf,
 }: {
   players: TvPlayer[];
@@ -21,6 +22,8 @@ export function Characters({
   partOf?: (index: number) => Partial<Part>;
   /** One for each player */
   captions?: ReactNode[];
+  /** Whether the points they win pop up */
+  hasGains?: boolean;
   /** How high the points they win pop up */
   gainHeightOf?: (index: number) => number;
 }) {
@@ -40,7 +43,7 @@ export function Characters({
     >
       {captions?.[index]}
       <Gain
-        gain={player.gain}
+        gain={hasGains ? player.gain : 0}
         step={step}
         width={isCrowd(players.length) ? 1.45 : 1.9}
         height={gainHeightOf?.(index) ?? GAIN_HEIGHT}

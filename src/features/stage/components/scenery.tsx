@@ -63,9 +63,10 @@ export function Scenery({
   }
 
   const { rightAnswer } = round;
+  const hasGains = round.step === 'reveal';
 
   if (round.type === 'text') {
-    return <SignScene players={players} step={step} />;
+    return <SignScene players={players} step={step} hasGains={hasGains} />;
   }
 
   if (round.type === 'number') {
@@ -94,6 +95,7 @@ export function Scenery({
                 <Label key={name} text={formatNumber(answer)} width={3.4} height={3.6} />
               ),
           )}
+          hasGains={hasGains}
           gainHeightOf={index => (isLastWith(index) ? 4 : GAIN_HEIGHT)}
         />
       </>
@@ -121,7 +123,12 @@ export function Scenery({
           </group>
         </Platform>
       ))}
-      <Characters players={players} step={step} partOf={playOnPlatforms(players, rightAnswer)} />
+      <Characters
+        players={players}
+        step={step}
+        partOf={playOnPlatforms(players, rightAnswer)}
+        hasGains={hasGains}
+      />
     </>
   );
 }

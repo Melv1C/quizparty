@@ -64,7 +64,7 @@ export function Gain({
 
   return (
     <group ref={groupRef} position-y={height + width * 0.2} scale={0.001}>
-      {step === 'reveal' && gain > 0 && <Billboard size={SIZE} width={width} draw={draw} />}
+      {gain > 0 && <Billboard size={SIZE} width={width} draw={draw} />}
     </group>
   );
 }

@@ -21,7 +21,15 @@ const blockOf = (index: number, count: number) => {
 };
 
 /** A free-text question: everyone lifts a sign on their own block, and the wrong blocks collapse. */
-export function SignScene({ players, step }: { players: TvPlayer[]; step: Part['step'] }) {
+export function SignScene({
+  players,
+  step,
+  hasGains,
+}: {
+  players: TvPlayer[];
+  step: Part['step'];
+  hasGains: boolean;
+}) {
   return (
     <>
       {players.map(({ name, gain }, index) => (
@@ -47,6 +55,7 @@ export function SignScene({ players, step }: { players: TvPlayer[]; step: Part['
           ({ name, answer, gain }) =>
             answer !== null && <Sign key={name} text={String(answer)} isRight={gain > 0} />,
         )}
+        hasGains={hasGains}
         gainHeightOf={() => 5.2}
       />
     </>

@@ -77,9 +77,9 @@ export function Ranking({
             <span className="min-w-0 flex-1 truncate">{player.name}</span>{' '}
             {hasGains && (
               <span className="w-24 shrink-0 text-right font-display text-primary tabular-nums">
-                {player.gain > 0 && `+${player.gain}`}
+                {player.gain > 0 && `+${player.gain} `}
               </span>
-            )}{' '}
+            )}
             <span className="w-48 shrink-0 text-right whitespace-nowrap tabular-nums">
               <Moving shown={`${points} points`} final={`${player.points} points`} />
             </span>
