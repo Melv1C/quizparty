@@ -12,10 +12,14 @@ import { CameraMove } from './camera-move';
 import { KeepSmooth } from './keep-smooth';
 import { Scenery } from './scenery';
 import { ShowLights } from './show-lights';
+import { Jungle } from './worlds/jungle';
 import { ToyBox } from './worlds/toy-box';
 import { Volcano } from './worlds/volcano';
 
-const DECORS = { 'toy-box': ToyBox, volcano: Volcano } satisfies Record<World, unknown>;
+const DECORS = { 'toy-box': ToyBox, volcano: Volcano, jungle: Jungle } satisfies Record<
+  World,
+  unknown
+>;
 
 const MAX_DPR = 1.5;
 const MIN_DPR = 0.7;
