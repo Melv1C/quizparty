@@ -13,6 +13,7 @@ const WORLD_NAMES: Record<WorldChoice, string> = {
   jungle: 'Jungle',
   snack: 'Goûter géant',
   ice: 'Banquise',
+  pirates: 'Pirates',
 };
 
 export function StartForm({

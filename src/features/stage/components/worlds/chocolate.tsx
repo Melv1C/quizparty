@@ -5,9 +5,9 @@ import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
 import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 
-import { Floaters } from './floaters';
-import { Flow } from './flow';
-import { Splash } from './splash';
+import { Floaters } from './parts/floaters';
+import { Flow } from './parts/flow';
+import { Splash } from './parts/splash';
 
 const CHOCOLATE = { deep: '#6a3820', middle: '#7a4327', bright: '#a56a42' };
 const DROP = '#a9643a';

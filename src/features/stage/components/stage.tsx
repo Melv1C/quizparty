@@ -14,6 +14,7 @@ import { Scenery } from './scenery';
 import { ShowLights } from './show-lights';
 import { Ice } from './worlds/ice';
 import { Jungle } from './worlds/jungle';
+import { Pirates } from './worlds/pirates';
 import { Snack } from './worlds/snack';
 import { ToyBox } from './worlds/toy-box';
 import { Volcano } from './worlds/volcano';
@@ -24,6 +25,7 @@ const DECORS = {
   jungle: Jungle,
   snack: Snack,
   ice: Ice,
+  pirates: Pirates,
 } satisfies Record<World, unknown>;
 
 const MAX_DPR = 1.5;

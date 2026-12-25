@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
-import { Matrix4, Vector3, type Color, type Euler, type InstancedMesh } from 'three';
+import { Matrix4, Vector3, type Color, type Euler, type InstancedMesh, type Texture } from 'three';
 
 import { splashOf, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
@@ -21,10 +21,13 @@ const scale = new Vector3();
 export function Floaters({
   step,
   pieces,
+  map = null,
   children,
 }: {
   step: Part['step'];
   pieces: Floater[];
+  /** What is drawn on each piece */
+  map?: Texture | null;
   /** The shape of a piece */
   children: ReactNode;
 }) {
@@ -66,7 +69,7 @@ export function Floaters({
       frustumCulled={false}
     >
       {children}
-      <meshLambertMaterial />
+      <meshLambertMaterial map={map} />
     </instancedMesh>
   );
 }

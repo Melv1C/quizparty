@@ -8,13 +8,13 @@ import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 import { PAINT } from '@/lib/paint';
 
 import { Aurora } from './aurora';
-import { Floaters } from './floaters';
-import { Flow } from './flow';
+import { Floaters } from './parts/floaters';
+import { Flow } from './parts/flow';
+import { Puffs } from './parts/puffs';
+import { RockWall } from './parts/rock-wall';
+import { Splash } from './parts/splash';
+import { TitleBlocks } from './parts/title-blocks';
 import { Igloo, Penguin } from './polar-life';
-import { Puffs } from './puffs';
-import { RockWall } from './rock-wall';
-import { Splash } from './splash';
-import { TitleBlocks } from './title-blocks';
 
 const ICE = { dark: '#7fbdec', light: '#e6f6ff', low: '#3b86cf' };
 const WATER = { deep: '#1d5fa8', middle: '#2a73bf', bright: '#5fa6e3' };

@@ -5,12 +5,12 @@ import { scatter } from '@/features/stage/lib/scatter';
 import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 import { PAINT } from '@/lib/paint';
 
-import { Flow } from './flow';
 import { Eyes, Foliage } from './foliage';
+import { Flow } from './parts/flow';
+import { Puffs } from './parts/puffs';
+import { Splash } from './parts/splash';
+import { TitleBlocks } from './parts/title-blocks';
 import { Flower, Leaves, LilyPad, PalmTree } from './plants';
-import { Puffs } from './puffs';
-import { Splash } from './splash';
-import { TitleBlocks } from './title-blocks';
 
 const WATER = { deep: '#1c9fc4', middle: '#3dbbd8', bright: '#a6ecf2' };
 const drawWater = platesOf(WATER);
