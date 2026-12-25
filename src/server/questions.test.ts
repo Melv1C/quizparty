@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vite-plus/test';
 import { matchesText } from '@/features/game/engine/text-answer';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import { formatNumber, parseNumber } from '@/features/game/lib/number';
+import { signLines } from '@/features/stage/lib/sign';
 
 import { QUESTIONS } from './questions';
 
@@ -36,6 +37,10 @@ describe('the questions', () => {
 describe('the multiple-choice questions', () => {
   it.each(choiceQuestions)('have 4 different choices: $text', ({ choices }) => {
     expect(new Set(choices).size).toBe(4);
+  });
+
+  it.each(choiceQuestions)('have choices that fit on the platforms: $text', ({ choices }) => {
+    expect(choices.map(choice => signLines(choice).join(' '))).toStrictEqual(choices);
   });
 
   it('put the right answer in every place about as often', () => {
