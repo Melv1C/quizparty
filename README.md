@@ -16,7 +16,7 @@ vp run dev              # the URL worktree:setup printed
 
 - **Audience**: a group of friends at home, 4 to 10 of them most often. Not a product to sell yet. French only, says "tu".
 - **Same room**: a laptop connected to the TV shows the 3D game. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
-- **Worlds**: a giant toy box, colourful and chaotic, or the crater of a toy volcano. A game stays in one world, and the TV shows the captain's pick at once. A surprise, the default, is revealed at the start and is never the world of the game before. All characters share one toy-like shape; each player picks a colour, a hat and a face.
+- **Worlds**: a giant toy box, colourful and chaotic, the crater of a toy volcano, or a river in a toy jungle. A game stays in one world, and the TV shows the captain's pick at once. A surprise, the default, is revealed at the start and is never the world of the game before. All characters share one toy-like shape; each player picks a colour, a hat and a face.
 - **Question types**: multiple choice (everyone runs to a platform, the wrong ones collapse), closest number (characters line up along a giant ruler), free text (answers are revealed on signs).
 - **Answers stay secret**: the TV only shows who has answered. An answer can change until time is up, or until everyone has answered. Then all the characters act at once.
 - **Rhythm**: the game moves on by itself. 20 seconds for multiple choice, 30 for number and text. After each question: the right answer, a one-line fun fact, the ranking.

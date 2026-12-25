@@ -6,7 +6,7 @@ import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
 import { PAINT } from '@/lib/paint';
 
-import { Lava, LavaFlow } from './lava';
+import { Lava, LavaFall } from './lava';
 import { Puffs } from './puffs';
 import { TitleBlocks } from './title-blocks';
 
@@ -73,7 +73,7 @@ export function Volcano({ step }: { step: Part['step'] }) {
         <RockWall width={2 * SIDE} />
         {[-17, 17].map(x => (
           <group key={x} position={[x, 0, BUMP]}>
-            <LavaFlow size={[3.4, WALL_HEIGHT]} tile={7} speed={0.12} />
+            <LavaFall size={[3.4, WALL_HEIGHT]} />
           </group>
         ))}
       </group>
