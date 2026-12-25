@@ -1,18 +1,6 @@
-import type { Cue, Music } from './cues';
+import { CUES, MUSICS, type Cue, type Music } from './sounds';
 
 type Sound = Cue | Music;
-
-const SOUNDS: Sound[] = [
-  'lobby',
-  'countdown',
-  'join',
-  'answer',
-  'run',
-  'fall',
-  'right',
-  'ranking',
-  'podium',
-];
 
 const LOW = 0.25;
 const FADE_SECONDS = 0.15;
@@ -68,7 +56,7 @@ export function openPlayer(onChange: (isBlocked: boolean) => void) {
 
   onChange(isBlocked());
 
-  void Promise.allSettled(SOUNDS.map(async sound => prepare(sound)));
+  void Promise.allSettled([...MUSICS, ...CUES].map(async sound => prepare(sound)));
 
   return {
     unblock: () => {

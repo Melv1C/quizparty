@@ -1,51 +1,55 @@
 import { useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { MathUtils, type Group } from 'three';
 
 import { signLines } from '@/features/stage/lib/sign';
-import { drawTexture, useDisposal } from '@/features/stage/lib/texture';
+import { fontOf, writeLines } from '@/features/stage/lib/texture';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
+
+import { Billboard } from './billboard';
 
 const SIZE = { width: 768, height: 320 };
 const WIDTH = 3.7;
 const HEIGHT = 4.2;
 const LIFT_SECONDS = 0.5;
 
-const drawSign = (text: string, isRight: boolean) =>
-  drawTexture(SIZE, context => {
-    const lines = signLines(text);
+const drawSign = (context: CanvasRenderingContext2D, text: string, isRight: boolean) => {
+  context.beginPath();
 
-    context.beginPath();
+  context.roundRect(10, 10, SIZE.width - 20, SIZE.height - 20, 50);
 
-    context.roundRect(10, 10, SIZE.width - 20, SIZE.height - 20, 50);
+  context.fillStyle = isRight ? PAINT.leaf : '#ffffff';
 
-    context.fillStyle = isRight ? PAINT.leaf : '#ffffff';
+  context.fill();
 
-    context.fill();
+  context.lineWidth = 16;
+  context.strokeStyle = PAINT.ink;
 
-    context.lineWidth = 16;
-    context.strokeStyle = PAINT.ink;
+  context.stroke();
 
-    context.stroke();
+  context.font = fontOf(800, 108);
+  context.fillStyle = PAINT.ink;
 
-    context.font = "800 108px 'Rubik Variable', sans-serif";
-    context.fillStyle = PAINT.ink;
-
-    for (const [index, line] of lines.entries()) {
-      const y = SIZE.height / 2 + (index - (lines.length - 1) / 2) * 120;
-
-      context.fillText(line, SIZE.width / 2, y + 6, SIZE.width - 70);
-    }
+  writeLines(context, signLines(text), {
+    x: SIZE.width / 2,
+    y: SIZE.height / 2 + 6,
+    lineHeight: 120,
+    maxWidth: SIZE.width - 70,
   });
+};
 
 /** The answer of a player, lifted above their head. It lights up when it is right. */
 export function Sign({ text, isRight }: { text: string; isRight: boolean }) {
-  const texture = useMemo(() => drawSign(text, isRight), [text, isRight]);
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock('lift');
 
-  useDisposal(texture);
+  const draw = useCallback(
+    (context: CanvasRenderingContext2D) => {
+      drawSign(context, text, isRight);
+    },
+    [text, isRight],
+  );
 
   useFrame(({ clock }) => {
     const lift = MathUtils.smoothstep(secondsAt(clock.elapsedTime), 0, LIFT_SECONDS);
@@ -57,9 +61,7 @@ export function Sign({ text, isRight }: { text: string; isRight: boolean }) {
 
   return (
     <group ref={groupRef} scale={0.01}>
-      <sprite scale={[WIDTH, (WIDTH * SIZE.height) / SIZE.width, 1]}>
-        <spriteMaterial map={texture} depthTest={false} toneMapped={false} />
-      </sprite>
+      <Billboard size={SIZE} width={WIDTH} draw={draw} />
     </group>
   );
 }

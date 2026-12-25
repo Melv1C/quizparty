@@ -1,6 +1,5 @@
-import type { ServerMessage } from './messages';
-
-type PlayerView = Extract<ServerMessage, { type: 'player' }>;
+import { enteredStep } from './entered-step';
+import type { PlayerView } from './screen-view';
 
 const LAST_SECONDS = [3000, 2000, 1000];
 
@@ -12,18 +11,13 @@ export const MISS = [500];
 
 /** How a phone vibrates when its screen goes from `before` to `after`, if it does. */
 export function vibrationBetween(before: PlayerView, after: PlayerView) {
-  if (after.round === null || after.isWaiting) {
-    return null;
-  }
+  const step = after.isWaiting ? null : enteredStep(before.round, after.round);
 
-  const { step, text } = after.round;
-  const isNew = step !== before.round?.step || text !== before.round.text;
-
-  if (isNew && step === 'question') {
+  if (step === 'question') {
     return START;
   }
 
-  if (isNew && step === 'reveal') {
+  if (step === 'reveal') {
     return after.gain > 0 ? WIN : MISS;
   }
 

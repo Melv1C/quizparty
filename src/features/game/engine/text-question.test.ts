@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { acceptAnswer } from './captain';
-import { newGame, type Game, type Question } from './engine';
-import { answerQuestion, moveOn, startGame } from './round';
+import type { Game } from './game';
+import type { Question } from './question';
+import { answer, send, start, waitForSteps } from './test-game';
+import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const NAMES = ['Léa', 'Tom', 'Zoé', 'Max'];
@@ -16,47 +17,29 @@ const CITY: Question = {
   funFact: 'Un journaliste sportif a popularisé ce surnom dans les années 1920.',
 };
 
-const start = (count = 2) => {
-  const game: Game = {
-    ...newGame('4821', 'tv'),
-    captain: 'Léa',
-    players: NAMES.map(name => ({
-      secret: name,
-      name,
-      look: { colour: 'red', hat: 'crown', face: 'happy' },
-      points: 0,
-      leftAt: null,
-    })),
-  };
+const ask = (count = 2) =>
+  start(
+    lobbyWith(NAMES),
+    Array.from({ length: count }, () => CITY),
+  );
 
-  const questions = Array.from({ length: count }, () => CITY);
-
-  return startGame(game, { secret: 'Léa', questions, now: 0 });
-};
-
-const answer = (game: Game, [secret, text]: [string, string], now = 0) =>
-  answerQuestion(game, { secret, answer: text, now });
-
-const waitForNextStep = (game: Game) =>
-  moveOn(game, { now: game.round?.endsAt ?? 0, connected: new Set<string>() });
-
-const reveal = (game: Game) => waitForNextStep(waitForNextStep(game));
+const reveal = (game: Game) => waitForSteps(game, 2);
 
 const revealTimeOf = (game: Game) => {
-  const running = waitForNextStep(game);
+  const running = waitForSteps(game);
 
-  return tvView(waitForNextStep(running), running.round?.endsAt ?? 0).round?.timeLeft;
+  return tvView(waitForSteps(running), running.round?.endsAt ?? 0).round?.timeLeft;
 };
 
 const accept = (game: Game, text: string, secret = 'Léa') =>
-  acceptAnswer(game, { secret, answer: text });
+  send(game, { type: 'accept', answer: text, secret });
 
 const scoresOf = (game: Game) => tvView(game, 0).players.map(({ gain, points }) => [gain, points]);
 
 const refusedOn = (game: Game, secret: string) => playerView(game, secret, 0).refusedAnswers;
 
 const answeredByAll = (count?: number) => {
-  let game = answer(start(count), ['Léa', 'new-york']);
+  let game = answer(ask(count), ['Léa', 'new-york']);
 
   game = answer(game, ['Tom', 'Manhattan']);
 
@@ -67,7 +50,7 @@ const answeredByAll = (count?: number) => {
 
 describe('a free-text question', () => {
   it('lasts 30 seconds, and the last answer counts', () => {
-    const changed = answer(answer(start(), ['Tom', 'Boston']), ['Tom', 'nyc'], 15_000);
+    const changed = answer(answer(ask(), ['Tom', 'Boston']), ['Tom', 'nyc'], 15_000);
 
     expect(tvView(changed, 0).round?.timeLeft).toBe(30_000);
     expect(answer(changed, ['Tom', 'Boston'], 30_000)).toBe(changed);
@@ -81,14 +64,14 @@ describe('a free-text question', () => {
   });
 
   it('refuses an answer of another type', () => {
-    const game = start();
+    const game = ask();
 
-    expect(answerQuestion(game, { secret: 'Tom', answer: 0, now: 0 })).toBe(game);
+    expect(answer(game, ['Tom', 0])).toBe(game);
   });
 
   it('keeps the answers secret until the signs go up', () => {
     const asked = answeredByAll();
-    const running = waitForNextStep(asked);
+    const running = waitForSteps(asked);
 
     expect(tvView(asked, 0).players.map(player => player.answer)).toStrictEqual(
       NAMES.map(() => null),
@@ -101,13 +84,13 @@ describe('a free-text question', () => {
   });
 
   it('lists the refused answers on the phone of the captain, during the reveal only', () => {
-    const running = waitForNextStep(answeredByAll());
-    const revealed = waitForNextStep(running);
+    const running = waitForSteps(answeredByAll());
+    const revealed = waitForSteps(running);
 
     expect(refusedOn(running, 'Léa')).toStrictEqual([]);
     expect(refusedOn(revealed, 'Léa')).toStrictEqual(['Manhattan', 'Boston']);
     expect(refusedOn(revealed, 'Tom')).toStrictEqual([]);
-    expect(refusedOn(waitForNextStep(revealed), 'Léa')).toStrictEqual([]);
+    expect(refusedOn(waitForSteps(revealed), 'Léa')).toStrictEqual([]);
   });
 
   it('pays an accepted answer like a matched one, with the identical ones', () => {
@@ -128,9 +111,9 @@ describe('a free-text question', () => {
   });
 
   it('lets only the captain accept, only a refused answer, and only during the reveal', () => {
-    const running = waitForNextStep(answeredByAll());
-    const revealed = waitForNextStep(running);
-    const ranking = waitForNextStep(revealed);
+    const running = waitForSteps(answeredByAll());
+    const revealed = waitForSteps(running);
+    const ranking = waitForSteps(revealed);
 
     expect(accept(revealed, 'Manhattan', 'Tom')).toBe(revealed);
     expect(accept(revealed, 'Chicago')).toBe(revealed);
@@ -139,7 +122,7 @@ describe('a free-text question', () => {
   });
 
   it('gives the captain more time when an answer was refused', () => {
-    const allRight = answer(start(), ['Tom', 'NYC']);
+    const allRight = answer(ask(), ['Tom', 'NYC']);
 
     expect(revealTimeOf(answeredByAll())).toBe(12_000);
     expect(revealTimeOf(allRight)).toBe(9000);

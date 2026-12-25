@@ -1,8 +1,10 @@
+import { formatNumber } from '@/features/game/lib/number';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf, wordingOf } from '@/features/game/lib/wording';
-import { PLATFORM, platformX, PODIUM } from '@/features/stage/lib/layout';
+import { PLATFORM, platformX } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { finishOf, playOnPlatforms, playOnRuler } from '@/features/stage/lib/parts';
+import { PODIUM, WINNER_DELAY } from '@/features/stage/lib/podium';
 import { CHOICE_PAINTS, PAINT } from '@/lib/paint';
 
 import { Characters } from './characters';
@@ -12,9 +14,9 @@ import { Label } from './label';
 import { Platform } from './platform';
 import { Ruler } from './ruler';
 import { SignScene } from './sign-scene';
+import { StartPlatform } from './start-platform';
 
 const MEDALS = ['#ffc21a', '#c9ced9', '#e0915a'];
-const WINNER_DELAY = Math.max(...PODIUM.map(({ delay }) => delay));
 
 /** What stands in the toy box for this moment of the game, with the characters on it. */
 export function Scenery({
@@ -27,12 +29,18 @@ export function Scenery({
   step: Part['step'];
 }) {
   if (round === null) {
-    return <Characters players={players} step={step} partOf={() => ({})} />;
+    return (
+      <>
+        <StartPlatform step={step} />
+        <Characters players={players} step={step} />
+      </>
+    );
   }
 
   if (round.step === 'podium') {
     return (
       <>
+        <StartPlatform step={step} />
         {PODIUM.map(({ place, x, top }) => (
           <Platform
             key={place}
@@ -66,18 +74,31 @@ export function Scenery({
 
     return (
       <>
+        <StartPlatform step={step} />
         <Ruler
           step={step}
           ruler={ruler}
           right={right === null ? null : { number: right, text: wordingOf(round, right) }}
         />
-        <Characters players={players} step={step} partOf={partOf} shows="number" />
+        <Characters
+          players={players}
+          step={step}
+          partOf={partOf}
+          captions={players.map(
+            ({ name, answer }, index) =>
+              typeof answer === 'number' &&
+              index === players.findLastIndex(other => other.answer === answer) && (
+                <Label key={name} text={formatNumber(answer)} width={3.4} height={3.6} />
+              ),
+          )}
+        />
       </>
     );
   }
 
   return (
     <>
+      <StartPlatform step={step} />
       {round.choices.map((choice, index) => (
         <Platform
           key={choice}

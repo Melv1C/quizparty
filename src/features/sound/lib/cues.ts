@@ -1,18 +1,18 @@
-import type { ServerMessage } from '@/features/game/lib/messages';
+import { enteredStep } from '@/features/game/lib/entered-step';
+import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import type { TvView } from '@/features/game/lib/screen-view';
 
-export type TvView = Extract<ServerMessage, { type: 'tv' }>;
+import type { Cue, Music } from './sounds';
 
-type Player = TvView['players'][number];
+const isAnswering = ({ hasAnswered }: TvPlayer) => hasAnswered;
 
-export type Cue = 'join' | 'answer' | 'run' | 'fall' | 'right' | 'ranking' | 'podium';
+const isWinning = ({ gain }: TvPlayer) => gain > 0;
 
-export type Music = 'lobby' | 'countdown';
-
-const isAnswering = ({ hasAnswered }: Player) => hasAnswered;
-
-const isWinning = ({ gain }: Player) => gain > 0;
-
-const isAnyNew = (before: Player[], after: Player[], matches: (player: Player) => boolean) => {
+const isAnyNew = (
+  before: TvPlayer[],
+  after: TvPlayer[],
+  matches: (player: TvPlayer) => boolean,
+) => {
   const known = new Set(before.filter(player => matches(player)).map(({ name }) => name));
 
   return after.some(player => matches(player) && !known.has(player.name));
@@ -24,34 +24,40 @@ const STEP_CUES = {
   reveal: ['fall'],
   ranking: ['ranking'],
   podium: ['podium'],
-} satisfies Record<NonNullable<TvView['round']>['step'], Cue[]>;
+} satisfies Record<RoundView['step'], Cue[]>;
 
 /** The sounds to play when the TV goes from `before` to `after`. */
 export function cuesBetween(before: TvView, after: TvView) {
   const cues: Cue[] = [];
   const step = after.round?.step;
-  const isNewStep = step !== before.round?.step;
+  const newStep = enteredStep(before.round, after.round);
 
   if (isAnyNew(before.players, after.players, () => true)) {
     cues.push('join');
   }
 
-  if (step === 'question' && !isNewStep && isAnyNew(before.players, after.players, isAnswering)) {
+  if (
+    step === 'question' &&
+    newStep === null &&
+    isAnyNew(before.players, after.players, isAnswering)
+  ) {
     cues.push('answer');
   }
 
-  if (step !== undefined && isNewStep) {
-    cues.push(...STEP_CUES[step]);
+  if (newStep !== null) {
+    cues.push(...STEP_CUES[newStep]);
   }
 
-  if (step === 'reveal' && isAnyNew(isNewStep ? [] : before.players, after.players, isWinning)) {
+  if (
+    step === 'reveal' &&
+    isAnyNew(newStep === null ? before.players : [], after.players, isWinning)
+  ) {
     cues.push('right');
   }
 
   return cues;
 }
 
-/** What plays in the background, if anything. */
 export const musicOf = ({ round }: TvView) => {
   if (round === null) {
     return 'lobby' satisfies Music;

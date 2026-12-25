@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, join, open, openPhone, openTv, test } from './fixtures';
+import { expect, join, open, openPhone, openTv, scoresOn, test } from './fixtures';
 
 const loadsThree = async (page: Page, path: string) => {
   const scripts: Promise<string>[] = [];
@@ -89,7 +89,7 @@ test('a phone and the TV that reload during a question find their place again', 
 
   await captain.getByRole('button', { name: 'Pause' }).click();
 
-  const scores = tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
+  const scores = scoresOn(tv);
 
   const latecomer = await openPhone(browser, path);
 

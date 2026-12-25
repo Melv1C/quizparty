@@ -1,6 +1,6 @@
 import { formatNumber } from '@/features/game/lib/number';
-import { letterOf, type RoundView, type TvPlayer } from '@/features/game/lib/round-view';
-import { LAST_QUESTION, wordingOf } from '@/features/game/lib/wording';
+import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import { LAST_QUESTION, letterOf, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';

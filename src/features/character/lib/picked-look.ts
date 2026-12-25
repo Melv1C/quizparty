@@ -9,7 +9,6 @@ export const readPickedLook = () => {
   return pickedLookSchema.safeParse(kept).data ?? {};
 };
 
-/** Keep a change for the next games. */
 export const keepPickedLook = (change: PickedLook) => {
   localStorage.setItem(KEY, JSON.stringify({ ...readPickedLook(), ...change }));
 };

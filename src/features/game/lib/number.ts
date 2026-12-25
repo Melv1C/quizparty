@@ -1,3 +1,8 @@
+/** How many characters a player can type for a number. */
+export const MAX_NUMBER_LENGTH = 15;
+
+export const MAX_NUMBER = 10 ** MAX_NUMBER_LENGTH;
+
 const NUMBER = /^-?\d+(?:,\d+)?$/u;
 
 const FRENCH = new Intl.NumberFormat('fr-FR', { useGrouping: 'min2', maximumFractionDigits: 10 });

@@ -64,3 +64,7 @@ export const join = async (phone: Page, name: string) => {
 
   await phone.getByRole('button', { name: 'Rejoindre la partie' }).click();
 };
+
+/** What the TV says about each player during a question and its reveal. */
+export const scoresOn = (tv: Page) =>
+  tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');

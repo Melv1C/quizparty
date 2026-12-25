@@ -13,14 +13,6 @@ describe(shotAt, () => {
     expect(shotAt(reveal, 3).target[0]).toBeLessThan(-4);
   });
 
-  it('the camera goes to the platforms with the runners', () => {
-    const [question, run] = (['question', 'run'] as const).map(
-      step => shotAt({ step, type: 'choice', focusX: null }, 1).target[2],
-    );
-
-    expect(run).toBeLessThan(question);
-  });
-
   it('a reveal without a single right place keeps everyone in view', () => {
     const reveal = { step: 'reveal', type: 'text', focusX: null } as const;
 

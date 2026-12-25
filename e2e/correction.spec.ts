@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, join, openPhone, openTv, test as base } from './fixtures';
+import { expect, join, openPhone, openTv, scoresOn, test as base } from './fixtures';
 
 const skipToText = async (captain: Page) => {
   const question = captain.getByRole('heading');
@@ -53,7 +53,7 @@ test('the captain accepts a refused answer', async ({ screens: { tv, captain, se
     await phone.getByRole('button', { name: 'Valider' }).click();
   }
 
-  const scores = tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
+  const scores = scoresOn(tv);
 
   const refused = /Aucune idée · \+0$/u;
   const accepted = /Aucune idée · \+1[0-5]\d$/u;

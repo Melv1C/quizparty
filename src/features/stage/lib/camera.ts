@@ -1,6 +1,6 @@
 import { RUN_TIME, type RoundView } from '@/features/game/lib/round-view';
 
-import { PODIUM } from './layout';
+import { PODIUM } from './podium';
 
 type Vector = [x: number, y: number, z: number];
 

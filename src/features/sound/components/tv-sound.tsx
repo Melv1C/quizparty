@@ -2,7 +2,8 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { cuesBetween, musicOf, type TvView } from '@/features/sound/lib/cues';
+import type { TvView } from '@/features/game/lib/screen-view';
+import { cuesBetween, musicOf } from '@/features/sound/lib/cues';
 import { openPlayer } from '@/features/sound/lib/player';
 import {
   keepSoundSettings,
@@ -10,7 +11,6 @@ import {
   type SoundSettings,
 } from '@/features/sound/lib/sound-settings';
 
-/** The music and the effects of the TV, and the buttons that control them. */
 export function TvSound({ view }: { view: TvView }) {
   const playerRef = useRef<ReturnType<typeof openPlayer>>(null);
   const viewRef = useRef(view);

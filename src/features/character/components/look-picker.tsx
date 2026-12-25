@@ -11,7 +11,6 @@ import { CharacterDrawing, FaceDrawing, HatDrawing } from './drawings';
 
 const { colour: colours, hat: hats, face: faces } = lookSchema.shape;
 
-/** How a player makes their character theirs. */
 export function LookPicker({
   look,
   takenColours,

@@ -1,14 +1,15 @@
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
+import type { ClientMessage } from '@/features/game/lib/messages';
+import type { PlayerView } from '@/features/game/lib/screen-view';
 
 /** The captain's bar, in the top margin of their screen: opening the players pushes the screen down. */
 export function CaptainControls({
   player: { round, kickable },
   onSend,
 }: {
-  player: Extract<ServerMessage, { type: 'player' }>;
+  player: PlayerView;
   onSend: (message: ClientMessage) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);

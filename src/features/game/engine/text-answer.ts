@@ -1,6 +1,3 @@
-/** The longest answer that a player can type. */
-export const MAX_TEXT_LENGTH = 40;
-
 const LEADING_ARTICLE = /^(?:l|le|la|les|un|une|des|du) /u;
 
 const normalise = (text: string) =>

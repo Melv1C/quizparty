@@ -3,11 +3,11 @@ import { Button } from '@/components/ui/button';
 import { CharacterDrawing } from '@/features/character/components/drawings';
 import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
-import type { Length } from '@/features/game/lib/length';
-import type { ServerMessage } from '@/features/game/lib/messages';
-import { letterOf, type RoundView } from '@/features/game/lib/round-view';
-import { MAX_TEXT_LENGTH } from '@/features/game/lib/text-answer';
-import { LAST_QUESTION, ordinalOf, wordingOf } from '@/features/game/lib/wording';
+import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
+import type { ClientMessage } from '@/features/game/lib/messages';
+import type { RoundView } from '@/features/game/lib/round-view';
+import type { PlayerView } from '@/features/game/lib/screen-view';
+import { LAST_QUESTION, letterOf, ordinalOf, wordingOf } from '@/features/game/lib/wording';
 import { CHOICE_PAINTS, INK } from '@/lib/paint';
 import { cn } from '@/lib/utils';
 
@@ -16,9 +16,7 @@ import { NumberForm } from './number-form';
 import { StartForm } from './start-form';
 import { TextForm } from './text-form';
 
-type PlayerMessage = Extract<ServerMessage, { type: 'player' }>;
-
-const resultTitle = ({ gain, answer }: PlayerMessage) => {
+const resultTitle = ({ gain, answer }: PlayerView) => {
   if (gain > 0) {
     return `Bien joué ! +${gain} points`;
   }
@@ -26,7 +24,7 @@ const resultTitle = ({ gain, answer }: PlayerMessage) => {
   return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';
 };
 
-const hintOf = ({ answer }: PlayerMessage, round: RoundView) => {
+const hintOf = ({ answer }: PlayerView, round: RoundView) => {
   if (round.isPaused) {
     return 'Tu pourras répondre après la pause.';
   }
@@ -48,16 +46,16 @@ const hintOf = ({ answer }: PlayerMessage, round: RoundView) => {
 export function PhoneRound({
   player,
   round,
-  onStart,
-  onAnswer,
-  onAccept,
+  onSend,
 }: {
-  player: PlayerMessage;
+  player: PlayerView;
   round: RoundView;
-  onStart: (length: Length) => void;
-  onAnswer: (answer: AnswerValue) => void;
-  onAccept: (answer: string) => void;
+  onSend: (message: ClientMessage) => void;
 }) {
+  const sendAnswer = (answer: AnswerValue) => {
+    onSend({ type: 'answer', answer });
+  };
+
   if (round.step === 'run') {
     return (
       <FullPageMessage
@@ -74,7 +72,7 @@ export function PhoneRound({
       <FullPageMessage
         picture={<MovingCharacter look={player.look} move={player.place === 1 ? 'hop' : 'stand'} />}
         title={player.place === 1 ? 'Tu as gagné !' : `Tu finis ${ordinalOf(player.place)} !`}
-        actions={player.canStart && <StartForm action="Rejouer" canStart onStart={onStart} />}
+        actions={player.canStart && <StartForm action="Rejouer" canStart onSend={onSend} />}
       >
         Tu as {player.points} points.
       </FullPageMessage>
@@ -88,7 +86,12 @@ export function PhoneRound({
         picture={<MovingCharacter look={player.look} move={player.gain > 0 ? 'hop' : 'tumble'} />}
         actions={
           player.refusedAnswers.length > 0 ? (
-            <RefusedAnswers answers={player.refusedAnswers} onAccept={onAccept} />
+            <RefusedAnswers
+              answers={player.refusedAnswers}
+              onAccept={answer => {
+                onSend({ type: 'accept', answer });
+              }}
+            />
           ) : undefined
         }
       >
@@ -112,17 +115,17 @@ export function PhoneRound({
       </p>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
       <fieldset disabled={round.isPaused}>
-        {round.type === 'number' && <NumberForm unit={round.unit} onSend={onAnswer} />}
+        {round.type === 'number' && <NumberForm unit={round.unit} onSend={sendAnswer} />}
         {round.type === 'text' && (
           <TextForm
             label="Ta réponse"
             action="Valider"
             maxLength={MAX_TEXT_LENGTH}
-            onSend={onAnswer}
+            onSend={sendAnswer}
           />
         )}
         {round.type === 'choice' && (
-          <Choices choices={round.choices} chosen={player.answer} onChoose={onAnswer} />
+          <Choices choices={round.choices} chosen={player.answer} onChoose={sendAnswer} />
         )}
       </fieldset>
       <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>

@@ -1,7 +1,9 @@
-import { isCaptain, type Game, type Round } from './engine';
-import type { ServerMessage } from './messages';
-import { canStart, timeLeft } from './round';
-import type { RoundView } from './round-view';
+import type { ServerMessage } from '@/features/game/lib/messages';
+import type { RoundView } from '@/features/game/lib/round-view';
+
+import { timeLeft } from './clock';
+import { isCaptain, type Game, type Round } from './game';
+import { canStart } from './round';
 import { gainOf, isRevealed, rankingOf, refusedAnswersOf } from './score';
 import { takenColours } from './wardrobe';
 
@@ -32,7 +34,6 @@ const roundView = (round: Round, now: number) => {
 const isWaiting = (round: Round | null, secret: string) =>
   round !== null && !round.answers.has(secret);
 
-/** What the TV shows. */
 export function tvView(game: Game, now: number) {
   const { code, tvSecret, players, round } = game;
   const ranking = rankingOf(game);
@@ -53,7 +54,7 @@ export function tvView(game: Game, now: number) {
         isWaiting: isWaiting(round, secret),
         hasAnswered: answer !== null,
         answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
-        gain: round === null ? 0 : gainOf(round, secret),
+        gain: gainOf(round, secret),
         place,
         move,
       };
@@ -62,7 +63,6 @@ export function tvView(game: Game, now: number) {
   } satisfies ServerMessage;
 }
 
-/** What the phone that holds `secret` shows. */
 export function playerView(game: Game, secret: string, now: number) {
   const { players, kicked, round } = game;
 
@@ -85,12 +85,12 @@ export function playerView(game: Game, secret: string, now: number) {
     takenColours: takenColours(game, secret),
     isCaptain: isInCharge,
     secret,
-    canStart: canStart(game, secret),
+    canStart: isInCharge && canStart(game),
     isWaiting: isWaiting(round, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,
     answer: round?.answers.get(secret)?.value ?? null,
-    gain: round === null ? 0 : gainOf(round, secret),
+    gain: gainOf(round, secret),
     refusedAnswers: isInCharge && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
     kickable: isInCharge ? players.filter(other => other !== player).map(({ name }) => name) : [],
     round: round === null ? null : roundView(round, now),

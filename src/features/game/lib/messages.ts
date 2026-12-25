@@ -3,13 +3,9 @@ import * as z from 'zod';
 import { lookSchema, pickedLookSchema } from '@/features/character/lib/look';
 
 import { answerSchema } from './answer';
-import { LENGTHS } from './length';
+import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
+import { MAX_NUMBER } from './number';
 import { roundSchema, tvPlayerSchema } from './round-view';
-import { MAX_TEXT_LENGTH } from './text-answer';
-
-export const MAX_NAME_LENGTH = 16;
-
-const MAX_NUMBER = 1e15;
 
 const numberSchema = z.number().min(-MAX_NUMBER).max(MAX_NUMBER);
 

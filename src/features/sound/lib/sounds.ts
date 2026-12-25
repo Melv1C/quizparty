@@ -1,0 +1,9 @@
+export const CUES = ['join', 'answer', 'run', 'fall', 'right', 'ranking', 'podium'] as const;
+
+export const MUSICS = ['lobby', 'countdown'] as const;
+
+/** An effect. Its file is `public/sounds/<cue>.mp3`. */
+export type Cue = (typeof CUES)[number];
+
+/** What loops in the background. Its file is `public/sounds/<music>.mp3`. */
+export type Music = (typeof MUSICS)[number];

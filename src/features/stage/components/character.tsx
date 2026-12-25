@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
 import { COLOURS } from '@/features/character/lib/drawing';
@@ -10,26 +10,23 @@ import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { Face } from './face';
 import { Hat } from './hat';
 import { Label } from './label';
-import { Sign } from './sign';
 
 const HEAD = 0.55;
 
-/** A player on the stage, with their name above their head, and the answer they gave. */
 export function Character({
   name,
-  number,
-  sign,
   look: { colour, hat, face },
   isGhost,
   part,
+  children,
 }: {
   name: string;
-  number: string | null;
-  sign: { text: string; isRight: boolean } | null;
   look: Look;
   /** Their phone is disconnected */
   isGhost: boolean;
   part: Part;
+  /** What moves with them */
+  children: ReactNode;
 }) {
   const { paint } = COLOURS[colour];
   const opacity = isGhost ? 0.3 : 1;
@@ -59,8 +56,7 @@ export function Character({
         <Hat hat={hat} opacity={opacity} />
       </group>
       <Label text={name} width={2.2} height={2.95} />
-      {number !== null && <Label text={number} width={3.4} height={3.6} />}
-      {sign !== null && <Sign {...sign} />}
+      {children}
     </group>
   );
 }

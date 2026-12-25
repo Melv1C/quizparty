@@ -1,7 +1,5 @@
+import { MAX_SERVER_SILENCE, PING_INTERVAL } from './heartbeat';
 import { serverMessageSchema, type ClientMessage, type ServerMessage } from './messages';
-
-const PING_INTERVAL = 2000;
-const MAX_SILENCE = 8000;
 
 interface Handlers {
   hello: () => ClientMessage;
@@ -52,7 +50,8 @@ const openSocket = ({ hello, onMessage, onLost }: Handlers) => {
       }
     },
     // WARNING: a phone that slept or changed network can keep a dead socket that never closes
-    isDead: () => socket.readyState === WebSocket.CLOSED || Date.now() - heardAt > MAX_SILENCE,
+    isDead: () =>
+      socket.readyState === WebSocket.CLOSED || Date.now() - heardAt > MAX_SERVER_SILENCE,
     close: () => {
       listeners.abort();
 

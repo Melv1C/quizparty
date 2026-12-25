@@ -1,6 +1,6 @@
 import { randomInt } from 'node:crypto';
 
-import type { Question } from '@/features/game/lib/engine';
+import type { Question } from '@/features/game/engine/question';
 
 const shuffle = (questions: Question[]) =>
   questions

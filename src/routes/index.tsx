@@ -5,6 +5,7 @@ import { BallPitEdge } from '@/components/ball-pit-edge';
 import { GameTitle } from '@/components/game-title';
 import { Button } from '@/components/ui/button';
 import { TextForm } from '@/features/game/components/text-form';
+import { CODE_LENGTH, isCode } from '@/features/game/lib/code';
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -22,13 +23,13 @@ function HomePage() {
         label="Le code affiché sur la télé"
         action="Rejoindre"
         inputMode="numeric"
-        maxLength={4}
+        maxLength={CODE_LENGTH}
         error={error}
         onSend={code => {
-          if (/^\d{4}$/u.test(code)) {
+          if (isCode(code)) {
             void navigate({ to: '/jouer/$code', params: { code } });
           } else {
-            setError('Le code a 4 chiffres.');
+            setError(`Le code a ${CODE_LENGTH} chiffres.`);
           }
         }}
       />

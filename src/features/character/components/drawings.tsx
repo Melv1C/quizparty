@@ -5,7 +5,6 @@ import { INK } from '@/lib/paint';
 
 const OUTLINE = { stroke: INK, strokeWidth: 0.05, strokeLinejoin: 'round' } as const;
 
-/** A face alone. */
 export function FaceDrawing({ face }: { face: Look['face'] }) {
   const { fill, line } = FACES[face];
 
@@ -49,7 +48,6 @@ function HatShapes({ hat }: { hat: Look['hat'] }) {
   return HATS[hat].parts.map(part => <HatShape key={keyOf(part)} part={part} />);
 }
 
-/** A hat alone. */
 export function HatDrawing({ hat }: { hat: Look['hat'] }) {
   return (
     <svg aria-hidden viewBox="-1.5 -2.15 3 1.8" className="size-full p-1">
@@ -58,7 +56,6 @@ export function HatDrawing({ hat }: { hat: Look['hat'] }) {
   );
 }
 
-/** A flat picture of the whole character. */
 export function CharacterDrawing({ look: { colour, hat, face } }: { look: Look }) {
   const { paint } = COLOURS[colour];
   const { fill, line } = FACES[face];

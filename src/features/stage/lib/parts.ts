@@ -1,7 +1,8 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
-import { homeOf, PLATFORM, platformX, PODIUM, spread } from './layout';
+import { homeOf, PLATFORM, platformX, spread } from './layout';
+import { PODIUM } from './podium';
 import { layRuler, standOn } from './ruler';
 
 const spotOn = (choice: number, rank: number) =>

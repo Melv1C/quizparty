@@ -20,7 +20,6 @@ export const lookSchema = z.object({
   face: z.enum(['happy', 'laughing', 'winking', 'surprised', 'cool', 'grumpy']),
 });
 
-/** The parts of a look that a player picked. */
 export const pickedLookSchema = lookSchema.partial();
 
 export type Look = z.infer<typeof lookSchema>;

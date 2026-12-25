@@ -1,12 +1,12 @@
-import type { AnswerValue } from './answer';
-import type { Game, Round } from './engine';
+import type { AnswerValue } from '@/features/game/lib/answer';
+
+import type { Game, Round } from './game';
 import { isSameText, matchesText } from './text-answer';
 
 const RIGHT_ANSWER_POINTS = 100;
 const CLOSEST_POINTS = [100, 60, 30];
 const EXACT_BONUS = 50;
 
-/** Whether the right answer is out. */
 export const isRevealed = ({ step }: Round) => step !== 'question' && step !== 'run';
 
 // WARNING: without rounding, 0.1 and 0.3 are not at the same distance of 0.2
@@ -51,10 +51,10 @@ export const refusedAnswersOf = (round: Round) => {
 };
 
 /** What a player won in this round: nothing before the reveal, and double for the last question. */
-export const gainOf = (round: Round, secret: string) => {
-  const answer = round.answers.get(secret);
+export const gainOf = (round: Round | null, secret: string) => {
+  const answer = round?.answers.get(secret);
 
-  if (!isRevealed(round) || !answer) {
+  if (round === null || !isRevealed(round) || !answer) {
     return 0;
   }
 
@@ -72,9 +72,9 @@ export const gainOf = (round: Round, secret: string) => {
 /** The game with this round, and the points it gives instead of those it gave before. */
 export const withGains = (game: Game, round: Round) => {
   const players = game.players.map(player => {
-    const before = game.round === null ? 0 : gainOf(game.round, player.secret);
+    const won = gainOf(round, player.secret) - gainOf(game.round, player.secret);
 
-    return { ...player, points: player.points - before + gainOf(round, player.secret) };
+    return { ...player, points: player.points + won };
   });
 
   return { ...game, players, round };
@@ -87,10 +87,7 @@ export function rankingOf({ players, round }: Game) {
   const points = new Map(players.map(player => [player.secret, player.points]));
 
   const before = new Map(
-    players.map(player => [
-      player.secret,
-      player.points - (round === null ? 0 : gainOf(round, player.secret)),
-    ]),
+    players.map(player => [player.secret, player.points - gainOf(round, player.secret)]),
   );
 
   const isFirstRanking = [...before.values()].every(other => other === 0);

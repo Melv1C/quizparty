@@ -2,11 +2,8 @@ import { useId, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { parseNumber } from '@/features/game/lib/number';
+import { MAX_NUMBER_LENGTH, parseNumber } from '@/features/game/lib/number';
 
-const MAX_LENGTH = 15;
-
-/** Where a player types a number, with the numeric keypad of their phone. */
 export function NumberForm({
   unit,
   onSend,
@@ -57,7 +54,7 @@ export function NumberForm({
           }}
           inputMode="decimal"
           autoComplete="off"
-          maxLength={MAX_LENGTH}
+          maxLength={MAX_NUMBER_LENGTH}
           aria-invalid={isRefused}
           aria-describedby={`${id}-unit ${id}-error`}
         />
