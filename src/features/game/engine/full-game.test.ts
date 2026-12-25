@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import type { Game } from './game';
 import type { Question } from './question';
-import { answer, start, waitForSteps } from './test-game';
+import { answer, send, start, waitForSteps } from './test-game';
 import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
@@ -27,7 +27,29 @@ const answerAtOnce = (game: Game, choices: number[]) => {
   return answered;
 };
 
+const progressOf = (game: Game) => {
+  const { round } = tvView(game, 0);
+
+  return [round?.position, round?.total];
+};
+
 describe('a full game', () => {
+  it('tells how far it is, skipped questions included, and starts again at 1', () => {
+    const first = start(lobbyWith(NAMES), QUESTIONS);
+    const ranking = waitForSteps(first, 3);
+    const second = waitForSteps(ranking);
+    const third = send(second, { type: 'skip', now: 1e9 });
+    const again = start(waitForSteps(third, 3), QUESTIONS.slice(1));
+
+    expect([first, ranking, second, third, again].map(game => progressOf(game))).toStrictEqual([
+      [1, 3],
+      [1, 3],
+      [2, 3],
+      [3, 3],
+      [1, 2],
+    ]);
+  });
+
   it('plays a whole game by itself, up to the podium', () => {
     let game = start(lobbyWith(NAMES), QUESTIONS);
     const seen: unknown[] = [];

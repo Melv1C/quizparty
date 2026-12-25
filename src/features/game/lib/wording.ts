@@ -8,6 +8,10 @@ export const ordinalOf = (place: number) => (place === 1 ? '1er' : `${place}e`);
 /** What names a choice on every screen. */
 export const letterOf = (choice: number) => 'ABCD'.charAt(choice);
 
+/** How far the game is, on every screen: "Question 8 / 10". */
+export const progressOf = ({ position, total }: RoundView) =>
+  `Question ${position}\u00A0/\u00A0${total}`;
+
 /** How every screen announces the last question. */
 export const LAST_QUESTION = 'Dernière question : elle compte double !';
 

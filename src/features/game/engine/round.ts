@@ -27,6 +27,7 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
   const round: Round = {
     step: 'question',
     question,
+    position: (game.round?.position ?? 0) + 1,
     upcoming,
     beganAt: now,
     endsAt: now + COUNTDOWNS[question.type],
@@ -40,7 +41,7 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
 
 export const startGame = (game: Game, questions: Question[], now: number) =>
   askNext(
-    { ...game, players: game.players.map(player => ({ ...player, points: 0 })) },
+    { ...game, round: null, players: game.players.map(player => ({ ...player, points: 0 })) },
     questions,
     now,
   );

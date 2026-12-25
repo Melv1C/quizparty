@@ -14,13 +14,18 @@ const anyRoundSchema = z.object({
   isPaused: z.boolean(),
   rightAnswer: answerSchema,
   funFact: z.string().nullable(),
+  position: z.int(),
+  total: z.int(),
   isLast: z.boolean(),
 });
 
 const choicesSchema = z.array(z.string());
 const unitSchema = z.string().nullable();
 
-/** A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step. */
+/**
+ * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step.
+ * `position` counts from 1, up to `total` for the last question of the game.
+ */
 export const roundSchema = z.discriminatedUnion('type', [
   anyRoundSchema.extend({ type: z.literal('choice'), choices: choicesSchema }),
   anyRoundSchema.extend({ type: z.literal('number'), unit: unitSchema }),

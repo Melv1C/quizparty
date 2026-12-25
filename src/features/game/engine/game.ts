@@ -23,6 +23,8 @@ interface Answer {
 export interface Round {
   step: RoundView['step'];
   question: Question;
+  /** From 1 for the first question of the game, skipped ones included */
+  position: number;
   /** The next questions of the game: none during the last one, which counts double */
   upcoming: Question[];
   beganAt: number;

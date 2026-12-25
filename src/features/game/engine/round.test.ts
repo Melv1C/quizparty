@@ -147,6 +147,8 @@ describe('an answer', () => {
       isPaused: false,
       rightAnswer: null,
       funFact: null,
+      position: 1,
+      total: 2,
       isLast: false,
     };
 
