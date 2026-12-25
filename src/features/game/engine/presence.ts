@@ -2,7 +2,8 @@ import type { Game } from './game';
 
 const CAPTAIN_ABSENCE = 30_000;
 
-const nextCaptain = ({ players, captain }: Game) => {
+/** The next connected player in joining order, if there is one. */
+export const nextCaptain = ({ players, captain }: Game) => {
   const index = players.findIndex(({ secret }) => secret === captain);
 
   return [...players.slice(index + 1), ...players.slice(0, index)].find(

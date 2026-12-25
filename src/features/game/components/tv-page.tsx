@@ -7,7 +7,7 @@ import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
 import { COLOURS, FACES } from '@/features/character/lib/drawing';
 import { HATS } from '@/features/character/lib/hats';
-import type { ServerMessage } from '@/features/game/lib/messages';
+import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { TvSound } from '@/features/sound/components/tv-sound';
 import { Stage } from '@/features/stage/components/stage';
@@ -15,12 +15,13 @@ import { SITE_NAME } from '@/lib/site';
 
 import { Ranking } from './ranking';
 import { Reconnecting } from './reconnecting';
+import { StopGame } from './stop-game';
 import { TvRound } from './tv-round';
 
 const SECRET_KEY = 'tv-secret';
 
 export function TvPage() {
-  const { message, isLost } = useGameSocket(() => ({
+  const { message, isLost, send } = useGameSocket(() => ({
     type: 'host',
     secret: sessionStorage.getItem(SECRET_KEY),
   }));
@@ -33,12 +34,18 @@ export function TvPage() {
 
   return (
     <Reconnecting isLost={isLost}>
-      <TvScreen message={message} />
+      <TvScreen message={message} onSend={send} />
     </Reconnecting>
   );
 }
 
-function TvScreen({ message }: { message: ServerMessage | undefined }) {
+function TvScreen({
+  message,
+  onSend,
+}: {
+  message: ServerMessage | undefined;
+  onSend: (message: ClientMessage) => void;
+}) {
   if (message?.type === 'unknown-game') {
     return (
       <FullPageMessage
@@ -68,7 +75,7 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
   const { code, players, round } = message;
 
   return (
-    <main data-screen="tv" className="flex h-dvh">
+    <main data-screen="tv" className="relative flex h-dvh">
       <h1 className="sr-only">{SITE_NAME}</h1>
       {round === null && <JoinPanel code={code} />}
       {round?.step === 'podium' && (
@@ -105,6 +112,7 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
         <Stage key="canvas" players={players} round={round} />
         <TvSound key="sound" view={message} />
       </section>
+      {round !== null && <StopGame key="stop" onSend={onSend} />}
     </main>
   );
 }

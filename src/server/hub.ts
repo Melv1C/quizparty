@@ -1,5 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
+import { stopGame } from '@/features/game/engine/ending';
 import { newGame } from '@/features/game/engine/game';
 import { joinGame } from '@/features/game/engine/join';
 import { play, type PlayMessage } from '@/features/game/engine/play';
@@ -63,6 +64,8 @@ export class Hub {
     } else if (room !== undefined) {
       if (message.type === 'join') {
         Hub.#join(room, connection, message);
+      } else if (message.type === 'stop') {
+        Hub.#stop(room, connection);
       } else {
         this.#play(room, connection, message);
       }
@@ -181,6 +184,16 @@ export class Hub {
     phone.secret = secret;
 
     room.game = joined;
+
+    moveOnAndShow(room);
+  }
+
+  static #stop(room: Room, connection: Connection) {
+    if (room.screens.get(connection.id)?.role !== 'tv') {
+      return;
+    }
+
+    room.game = stopGame(room.game);
 
     moveOnAndShow(room);
   }

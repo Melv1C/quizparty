@@ -9,6 +9,9 @@ const EXACT_BONUS = 50;
 
 export const isRevealed = ({ step }: Round) => step !== 'question' && step !== 'run';
 
+export const answersWithout = ({ answers }: Round, secret: string) =>
+  new Map([...answers].filter(([other]) => other !== secret));
+
 // WARNING: without rounding, 0.1 and 0.3 are not at the same distance of 0.2
 const distanceBetween = (a: number, b: number) => Math.round(Math.abs(a - b) * 1e6);
 
