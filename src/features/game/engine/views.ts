@@ -1,5 +1,6 @@
 import type { ServerMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
+import type { StageView } from '@/features/game/lib/screen-view';
 
 import { timeLeft } from './clock';
 import { isCaptain, type Game, type Round } from './game';
@@ -36,14 +37,12 @@ const roundView = (round: Round, now: number) => {
 const isWaiting = (round: Round | null, secret: string) =>
   round !== null && !round.answers.has(secret);
 
-export function tvView(game: Game, now: number) {
-  const { code, tvSecret, players, world, round } = game;
+/** What the TV and the remote players see: an answer appears once the characters move. */
+export function stageView(game: Game) {
+  const { players, world, round } = game;
   const ranking = rankingOf(game);
 
   return {
-    type: 'tv',
-    code,
-    secret: tvSecret,
     world,
     players: players.map(({ secret, name, look, points, leftAt }) => {
       const { place, placeBefore, move } = ranking(secret);
@@ -63,6 +62,17 @@ export function tvView(game: Game, now: number) {
         move,
       };
     }),
+  } satisfies StageView;
+}
+
+export function tvView(game: Game, now: number) {
+  const { code, tvSecret, round } = game;
+
+  return {
+    type: 'tv',
+    code,
+    secret: tvSecret,
+    ...stageView(game),
     round: round === null ? null : roundView(round, now),
   } satisfies ServerMessage;
 }

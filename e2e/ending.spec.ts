@@ -1,4 +1,4 @@
-import { expect, join, openPhone, openTv, scoresOn, test } from './fixtures';
+import { expect, join, openPhone, openTv, pathByTv, scoresOn, test } from './fixtures';
 
 test('the laptop stops a game, the captain starts another one, then leaves it', async ({
   page: tv,
@@ -6,7 +6,7 @@ test('the laptop stops a game, the captain starts another one, then leaves it', 
 }) => {
   const code = await openTv(tv);
 
-  const path = `/jouer/${code}`;
+  const path = pathByTv(code);
 
   const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
 

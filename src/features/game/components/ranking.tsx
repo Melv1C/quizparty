@@ -56,36 +56,40 @@ export function Ranking({
   const lines = rankingLines(players, useElapsed(hasGains));
 
   return (
-    <div className="w-full max-w-4xl rounded-3xl border-4 bg-card px-8 py-6 text-left shadow-block">
-      {progress !== undefined && (
-        <p className="text-center text-3xl font-semibold text-muted-foreground">{progress}</p>
-      )}
-      <h2 className="mb-4 text-center text-5xl font-display">{title}</h2>
-      <ol aria-label="Classement">
-        {lines.map(({ player, place, points, shift, hasMoved }) => (
-          <li
-            key={player.name}
-            className="flex translate-y-(--shift) items-baseline gap-3 bg-card py-1 text-3xl font-semibold transition-transform duration-600"
-            style={{ '--shift': `${shift * 100}%` }}
-          >
-            <span className="w-14 shrink-0 font-display">
-              <Moving shown={ordinalOf(place)} final={ordinalOf(player.place)} />
-            </span>{' '}
-            <span className={cn('w-20 shrink-0', !hasMoved && 'opacity-0')}>
-              {player.move !== 0 && <Move places={player.move} />}
-            </span>
-            <span className="min-w-0 flex-1 truncate">{player.name}</span>{' '}
-            {hasGains && (
-              <span className="w-24 shrink-0 text-right font-display text-primary tabular-nums">
-                {player.gain > 0 && `+${player.gain} `}
+    <div className="@container w-full max-w-4xl">
+      <div className="rounded-3xl border-4 bg-card px-3 py-4 text-left shadow-block @2xl:px-8 @2xl:py-6">
+        {progress !== undefined && (
+          <p className="text-center font-semibold text-muted-foreground @2xl:text-3xl">
+            {progress}
+          </p>
+        )}
+        <h2 className="mb-2 text-center text-3xl font-display @2xl:mb-4 @2xl:text-5xl">{title}</h2>
+        <ol aria-label="Classement">
+          {lines.map(({ player, place, points, shift, hasMoved }) => (
+            <li
+              key={player.name}
+              className="flex translate-y-(--shift) items-baseline gap-1.5 bg-card py-1 font-semibold transition-transform duration-600 @2xl:gap-3 @2xl:text-3xl"
+              style={{ '--shift': `${shift * 100}%` }}
+            >
+              <span className="w-8 shrink-0 font-display @2xl:w-14">
+                <Moving shown={ordinalOf(place)} final={ordinalOf(player.place)} />
+              </span>{' '}
+              <span className={cn('w-11 shrink-0 @2xl:w-20', !hasMoved && 'opacity-0')}>
+                {player.move !== 0 && <Move places={player.move} />}
               </span>
-            )}
-            <span className="w-48 shrink-0 text-right whitespace-nowrap tabular-nums">
-              <Moving shown={`${points} points`} final={`${player.points} points`} />
-            </span>
-          </li>
-        ))}
-      </ol>
+              <span className="min-w-0 flex-1 truncate">{player.name}</span>{' '}
+              {hasGains && (
+                <span className="w-11 shrink-0 text-right font-display text-primary tabular-nums @2xl:w-24">
+                  {player.gain > 0 && `+${player.gain} `}
+                </span>
+              )}
+              <span className="w-23 shrink-0 text-right whitespace-nowrap tabular-nums @2xl:w-48">
+                <Moving shown={`${points} points`} final={`${player.points} points`} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }
@@ -105,7 +109,7 @@ function Move({ places }: { places: number }) {
   return (
     <span
       className={cn(
-        'inline-block rounded-full px-3 text-2xl font-display whitespace-nowrap tabular-nums',
+        'inline-block rounded-full px-1.5 text-sm font-display whitespace-nowrap tabular-nums @2xl:px-3 @2xl:text-2xl',
         places > 0
           ? 'bg-success text-success-foreground'
           : 'bg-destructive text-destructive-foreground',

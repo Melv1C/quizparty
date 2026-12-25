@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import type { Question } from '@/features/game/engine/question';
 import { QUESTIONS } from '@/server/questions';
 
-import { expect, join, openPhone, openTv, scoresOn, test as base } from './fixtures';
+import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
 
 // WARNING: the default 5 seconds are shorter than the reveal and the ranking
 const NEXT_STEP = { timeout: 20_000 };
@@ -123,7 +123,7 @@ const test = base.extend<object, { screens: Screens }>({
     async ({ browser }, use) => {
       const tv = await browser.newPage();
 
-      const path = `/jouer/${await openTv(tv)}`;
+      const path = pathByTv(await openTv(tv));
 
       const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
 

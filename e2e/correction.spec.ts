@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, join, openPhone, openTv, scoresOn, test as base } from './fixtures';
+import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
 
 const skipToText = async (captain: Page) => {
   const question = captain.getByRole('heading');
@@ -24,7 +24,7 @@ const test = base.extend<object, { screens: Record<'tv' | 'captain' | 'second', 
     async ({ browser }, use) => {
       const tv = await browser.newPage();
 
-      const path = `/jouer/${await openTv(tv)}`;
+      const path = pathByTv(await openTv(tv));
 
       const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
 

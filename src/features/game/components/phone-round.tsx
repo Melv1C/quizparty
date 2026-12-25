@@ -1,52 +1,22 @@
 import { FullPageMessage } from '@/components/full-page-message';
-import { Button } from '@/components/ui/button';
 import { CharacterDrawing } from '@/features/character/components/drawings';
 import type { Look } from '@/features/character/lib/look';
-import type { AnswerValue } from '@/features/game/lib/answer';
-import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import {
   LAST_QUESTION,
-  letterOf,
   ordinalOf,
   progressOf,
+  resultTitle,
   wordingOf,
 } from '@/features/game/lib/wording';
-import { CHOICE_PAINTS, INK } from '@/lib/paint';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
-import { NumberForm } from './number-form';
+import { QuestionForm } from './question-form';
+import { RefusedAnswers } from './refused-answers';
 import { StartForm } from './start-form';
-import { TextForm } from './text-form';
-
-const resultTitle = ({ gain, answer }: PlayerView) => {
-  if (gain > 0) {
-    return `Bien joué ! +${gain} points`;
-  }
-
-  return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';
-};
-
-const hintOf = ({ answer }: PlayerView, round: RoundView) => {
-  if (round.isPaused) {
-    return 'Tu pourras répondre après la pause.';
-  }
-
-  if (round.type === 'choice') {
-    return answer === null ? 'Choisis ta plateforme.' : 'Tu peux changer d’avis jusqu’à la fin.';
-  }
-
-  if (answer === null) {
-    return round.type === 'number'
-      ? 'Le plus proche gagne.'
-      : 'Les accents et les petites fautes ne comptent pas.';
-  }
-
-  return `Ta réponse : ${wordingOf(round, answer)}. Tu peux la changer jusqu’à la fin.`;
-};
 
 /** A question on a phone: the answer, then the wait, then this player's result, up to the podium. */
 export function PhoneRound({
@@ -58,10 +28,6 @@ export function PhoneRound({
   round: RoundView;
   onSend: (message: ClientMessage) => void;
 }) {
-  const sendAnswer = (answer: AnswerValue) => {
-    onSend({ type: 'answer', answer });
-  };
-
   if (round.step === 'run') {
     return (
       <FullPageMessage
@@ -136,21 +102,7 @@ export function PhoneRound({
         <div className="flex-1" />
       </div>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
-      <fieldset disabled={round.isPaused}>
-        {round.type === 'number' && <NumberForm unit={round.unit} onSend={sendAnswer} />}
-        {round.type === 'text' && (
-          <TextForm
-            label="Ta réponse"
-            action="Valider"
-            maxLength={MAX_TEXT_LENGTH}
-            onSend={sendAnswer}
-          />
-        )}
-        {round.type === 'choice' && (
-          <Choices choices={round.choices} chosen={player.answer} onChoose={sendAnswer} />
-        )}
-      </fieldset>
-      <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
+      <QuestionForm player={player} round={round} onSend={onSend} />
     </main>
   );
 }
@@ -170,79 +122,6 @@ function MovingCharacter({ look, move }: { look: Look; move: keyof typeof MOVES 
   return (
     <div className={cn('mb-8 flex justify-center', MOVES[move])}>
       <CharacterDrawing look={look} />
-    </div>
-  );
-}
-
-function RefusedAnswers({
-  answers,
-  onAccept,
-}: {
-  answers: string[];
-  onAccept: (answer: string) => void;
-}) {
-  return (
-    <section aria-label="Réponses refusées" className="w-full">
-      <h2 className="font-semibold">Tu es capitaine : accepte une réponse refusée à tort.</h2>
-      <ul className="mt-3 flex flex-col gap-3">
-        {answers.map(answer => (
-          <li key={answer}>
-            <Button
-              size="choice"
-              variant="outline"
-              onClick={() => {
-                onAccept(answer);
-              }}
-            >
-              <span className="min-w-0 flex-1 wrap-break-word">{answer}</span>
-              <span className="text-base font-display">Accepter</span>
-            </Button>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function Choices({
-  choices,
-  chosen,
-  onChoose,
-}: {
-  choices: string[];
-  chosen: AnswerValue | null;
-  onChoose: (choice: number) => void;
-}) {
-  return (
-    <div className="flex flex-col gap-3">
-      {choices.map((choice, index) => (
-        <Button
-          key={choice}
-          size="choice"
-          variant={chosen === index ? 'default' : 'outline'}
-          aria-pressed={chosen === index}
-          onClick={() => {
-            onChoose(index);
-          }}
-        >
-          <svg aria-hidden viewBox="0 0 40 40" className="size-11">
-            <rect
-              x={1.5}
-              y={1.5}
-              width={37}
-              height={37}
-              rx={9}
-              fill={CHOICE_PAINTS[index]}
-              stroke={INK}
-              strokeWidth={2.5}
-            />
-            <text x={20} y={28.5} textAnchor="middle" fontSize={24} fontWeight={900} fill={INK}>
-              {letterOf(index)}
-            </text>
-          </svg>
-          {choice}
-        </Button>
-      ))}
     </div>
   );
 }

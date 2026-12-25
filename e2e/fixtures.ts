@@ -47,11 +47,16 @@ export const openTv = async (page: Page) => {
   return (await code.textContent()) ?? '';
 };
 
+/** Where the QR code of the TV leads: the player is in front of it. */
+export const pathByTv = (code: string) => `/jouer/${code}?ecran=tele`;
+
 /** Open `path` on a phone of its own. */
 export const openPhone = async (browser: Browser, path: string) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
 
   const phone = await context.newPage();
+
+  await phone.addInitScript(drawSlowly);
 
   await open(phone, path);
 

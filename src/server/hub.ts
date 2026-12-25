@@ -16,6 +16,8 @@ import { moveOnAndShow, show, type Connection, type Room, type Screen } from './
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
 
+type EnterMessage = Extract<ClientMessage, { type: 'enter' }>;
+
 type JoinMessage = Extract<ClientMessage, { type: 'join' }>;
 
 const parseJson = (text: string) => {
@@ -142,7 +144,7 @@ export class Hub {
     show(room, tv);
   }
 
-  #enter(connection: Connection, { code, secret }: { code: string; secret: string | null }) {
+  #enter(connection: Connection, { code, secret, isRemote }: EnterMessage) {
     const room = this.#rooms.get(code);
 
     if (room === undefined) {
@@ -156,7 +158,12 @@ export class Hub {
     const isKnown =
       players.some(player => player.secret === secret) || kicked.some(other => other === secret);
 
-    this.#connect(room, { ...connection, role: 'phone', secret: isKnown ? secret : null });
+    this.#connect(room, {
+      ...connection,
+      role: 'phone',
+      secret: isKnown ? secret : null,
+      isRemote,
+    });
 
     if (isKnown) {
       moveOnAndShow(room);
@@ -165,7 +172,7 @@ export class Hub {
     }
   }
 
-  static #join(room: Room, connection: Connection, { name, look }: JoinMessage) {
+  static #join(room: Room, connection: Connection, { name, look, isRemote }: JoinMessage) {
     const phone = room.screens.get(connection.id);
 
     if (phone?.role !== 'phone' || phone.secret !== null) {
@@ -182,6 +189,7 @@ export class Hub {
     }
 
     phone.secret = secret;
+    phone.isRemote = isRemote;
 
     room.game = joined;
 

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, join, open, openPhone, openTv, scoresOn, test } from './fixtures';
+import { expect, join, open, openPhone, openTv, pathByTv, scoresOn, test } from './fixtures';
 
 const loadsThree = async (page: Page, path: string) => {
   const scripts: Promise<string>[] = [];
@@ -13,7 +13,7 @@ const loadsThree = async (page: Page, path: string) => {
 
   await page.goto(path);
 
-  await page.getByRole('main').waitFor();
+  await page.getByRole('heading').first().waitFor();
 
   const sources = await Promise.all(scripts);
 
@@ -30,7 +30,7 @@ test('two phones join the game on the TV, and a reload keeps the captain', async
 
   await expect(tv.getByRole('img', { name: 'QR code' })).toBeVisible();
 
-  const captain = await openPhone(browser, `/jouer/${code}`);
+  const captain = await openPhone(browser, pathByTv(code));
 
   await join(captain, 'Léa');
 
@@ -71,7 +71,7 @@ test('a phone and the TV that reload during a question find their place again', 
 }) => {
   const code = await openTv(tv);
 
-  const path = `/jouer/${code}`;
+  const path = pathByTv(code);
 
   const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
 
@@ -118,7 +118,7 @@ test('a phone with an unknown code is told so', async ({ page }) => {
   await expect(page.getByText('Aucune partie n’a le code abcd.')).toBeVisible();
 });
 
-test('only the TV page loads Three.js', async ({ page: tv, browser }) => {
+test('a phone in front of the TV never loads Three.js', async ({ page: tv, browser }) => {
   const code = await openTv(tv);
 
   const phone = await openPhone(browser, '/');
@@ -127,5 +127,11 @@ test('only the TV page loads Three.js', async ({ page: tv, browser }) => {
 
   expect(await loadsThree(phone, '/')).toBe(false);
 
-  expect(await loadsThree(phone, `/jouer/${code}`)).toBe(false);
+  expect(await loadsThree(phone, pathByTv(code))).toBe(false);
+
+  await join(phone, 'Léa');
+
+  await expect(phone.getByText('Tu es capitaine')).toBeVisible();
+
+  expect(await loadsThree(phone, pathByTv(code))).toBe(false);
 });

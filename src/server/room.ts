@@ -2,7 +2,7 @@ import { stepEndOf } from '@/features/game/engine/clock';
 import type { Game } from '@/features/game/engine/game';
 import { handoverAt, updatePresence } from '@/features/game/engine/presence';
 import { moveOn } from '@/features/game/engine/round';
-import { playerView, tvView } from '@/features/game/engine/views';
+import { playerView, stageView, tvView } from '@/features/game/engine/views';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
 export interface Connection {
@@ -11,7 +11,8 @@ export interface Connection {
   close: () => void;
 }
 
-export type Screen = Connection & ({ role: 'tv' } | { role: 'phone'; secret: string | null });
+export type Screen = Connection &
+  ({ role: 'tv' } | { role: 'phone'; secret: string | null; isRemote: boolean });
 
 export interface Room {
   game: Game;
@@ -24,7 +25,11 @@ export const show = (room: Room, screen: Screen) => {
   if (screen.role === 'tv') {
     screen.send(tvView(room.game, Date.now()));
   } else if (screen.secret !== null) {
-    screen.send(playerView(room.game, screen.secret, Date.now()));
+    const view = playerView(room.game, screen.secret, Date.now());
+
+    screen.send(
+      screen.isRemote && view.type === 'player' ? { ...view, stage: stageView(room.game) } : view,
+    );
   }
 };
 

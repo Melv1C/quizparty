@@ -5,6 +5,7 @@ import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
+import { MineContext } from '@/features/stage/lib/mine';
 import { focusOf } from '@/features/stage/lib/parts';
 import { loadFont } from '@/features/stage/lib/texture';
 
@@ -53,10 +54,13 @@ export function Stage({
   world,
   players,
   round,
+  mine = null,
 }: {
   world: World;
   players: TvPlayer[];
   round: RoundView | null;
+  /** The name of the player to point at, on their own page */
+  mine?: string | null;
 }) {
   const { background, light } = AMBIENCES[world];
   const Decor = DECORS[world];
@@ -87,7 +91,9 @@ export function Stage({
       <Decor step={step} />
       <group key={round?.step === 'podium' ? 'podium' : round?.text}>
         <WorldContext value={world}>
-          <Scenery players={players} round={round} step={step} />
+          <MineContext value={mine}>
+            <Scenery players={players} round={round} step={step} />
+          </MineContext>
         </WorldContext>
       </group>
     </Canvas>

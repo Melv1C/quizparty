@@ -1,4 +1,5 @@
 import type { TvPlayer } from '@/features/game/lib/round-view';
+import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { spread } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { PAINT } from '@/lib/paint';
@@ -56,7 +57,7 @@ export function SignScene({
             answer !== null && <Sign key={name} text={String(answer)} isRight={gain > 0} />,
         )}
         hasGains={hasGains}
-        gainHeightOf={() => 5.2}
+        gainHeightOf={index => (players[index]?.answer === null ? GAIN_HEIGHT : 5.2)}
       />
     </>
   );

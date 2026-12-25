@@ -34,6 +34,8 @@ const buttonVariants = cva(
         swatch: 'h-13 w-full rounded-2xl px-0',
         choice:
           'h-auto min-h-18 w-full justify-start gap-4 whitespace-normal rounded-2xl px-5 py-3 text-left text-lg shrink',
+        'choice-compact':
+          'h-auto min-h-14 w-full justify-start gap-3 whitespace-normal rounded-2xl px-3 py-1.5 text-left text-base shrink',
       },
     },
     defaultVariants: {
