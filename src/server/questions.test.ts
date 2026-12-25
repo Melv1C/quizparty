@@ -3,10 +3,11 @@ import { describe, expect, it } from 'vite-plus/test';
 import { matchesText } from '@/features/game/engine/text-answer';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import { formatNumber, parseNumber } from '@/features/game/lib/number';
+import { signLines } from '@/features/stage/lib/sign';
 
 import { QUESTIONS } from './questions';
 
-const FOUR_NORMAL_GAMES = 60;
+const TWELVE_NORMAL_GAMES = 180;
 
 const byTheme = [...Map.groupBy(QUESTIONS, ({ theme }) => theme).values()];
 
@@ -15,9 +16,9 @@ const numberQuestions = QUESTIONS.filter(question => question.type === 'number')
 const textQuestions = QUESTIONS.filter(question => question.type === 'text');
 
 describe('the questions', () => {
-  it('fill four normal games without a repeat', () => {
+  it('fill twelve normal games without a repeat', () => {
     expect(new Set(QUESTIONS.map(({ text }) => text)).size).toBe(QUESTIONS.length);
-    expect(QUESTIONS.length).toBeGreaterThanOrEqual(FOUR_NORMAL_GAMES);
+    expect(QUESTIONS.length).toBeGreaterThanOrEqual(TWELVE_NORMAL_GAMES);
   });
 
   it('cover at least 8 themes, each with easy, medium and hard ones', () => {
@@ -36,6 +37,10 @@ describe('the questions', () => {
 describe('the multiple-choice questions', () => {
   it.each(choiceQuestions)('have 4 different choices: $text', ({ choices }) => {
     expect(new Set(choices).size).toBe(4);
+  });
+
+  it.each(choiceQuestions)('have choices that fit on the platforms: $text', ({ choices }) => {
+    expect(choices.map(choice => signLines(choice).join(' '))).toStrictEqual(choices);
   });
 
   it('put the right answer in every place about as often', () => {
