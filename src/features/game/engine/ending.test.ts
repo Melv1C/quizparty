@@ -56,7 +56,7 @@ const isCaptain = (game: Game, secret: string) => {
 
 describe(stopGame, () => {
   it.each(phases())('goes back from the %s to the same lobby', (_step, game) => {
-    expect(stopGame(game)).toStrictEqual(lobby());
+    expect(stopGame(game)).toStrictEqual({ ...lobby(), playedWorld: game.world });
   });
 });
 

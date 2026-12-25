@@ -1,6 +1,7 @@
 import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { RoundView } from '@/features/game/lib/round-view';
+import type { World, WorldChoice } from '@/features/game/lib/worlds';
 
 import type { Question } from './question';
 
@@ -48,6 +49,11 @@ export interface Game {
   captain: string | null;
   /** The secrets of the players that the captain removed: they cannot come back */
   kicked: string[];
+  pickedWorld: WorldChoice;
+  /** The one on the TV */
+  world: World;
+  /** The one of the last game that started */
+  playedWorld: World | null;
   round: Round | null;
 }
 
@@ -58,6 +64,9 @@ export function newGame(code: string, tvSecret: string) {
     players: [],
     captain: null,
     kicked: [],
+    pickedWorld: 'surprise',
+    world: 'toy-box',
+    playedWorld: null,
     round: null,
   };
 

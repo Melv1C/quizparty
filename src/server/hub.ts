@@ -212,6 +212,7 @@ export class Hub {
       message,
       now: Date.now(),
       draw: count => this.#draw(count),
+      drawWorld: worlds => worlds[randomInt(worlds.length)] ?? game.world,
     });
 
     if (room.game !== game) {

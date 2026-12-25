@@ -83,7 +83,7 @@ export function PhoneRound({
       <FullPageMessage
         picture={<MovingCharacter look={player.look} move={player.place === 1 ? 'hop' : 'stand'} />}
         title={player.place === 1 ? 'Tu as gagné !' : `Tu finis ${ordinalOf(player.place)} !`}
-        actions={player.canStart && <StartForm action="Rejouer" canStart onSend={onSend} />}
+        actions={player.canStart && <StartForm action="Rejouer" player={player} onSend={onSend} />}
       >
         Tu as {player.points} points.
       </FullPageMessage>

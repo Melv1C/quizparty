@@ -6,6 +6,7 @@ import { answerSchema } from './answer';
 import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import { MAX_NUMBER } from './number';
 import { roundSchema, tvPlayerSchema } from './round-view';
+import { WORLD_CHOICES, WORLDS } from './worlds';
 
 const numberSchema = z.number().min(-MAX_NUMBER).max(MAX_NUMBER);
 
@@ -22,6 +23,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     look: pickedLookSchema,
   }),
   z.object({ type: z.literal('look'), change: pickedLookSchema }),
+  z.object({ type: z.literal('world'), world: z.enum(WORLD_CHOICES) }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
   z.object({
     type: z.literal('answer'),
@@ -51,6 +53,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     type: z.literal('tv'),
     code: z.string(),
     secret: z.string(),
+    world: z.enum(WORLDS),
     players: z.array(tvPlayerSchema),
     round: roundSchema.nullable(),
   }),
@@ -68,6 +71,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     isCaptain: z.boolean(),
     secret: z.string(),
     canStart: z.boolean(),
+    /** For the next game */
+    pickedWorld: z.enum(WORLD_CHOICES),
     /** They joined too late for this question */
     isWaiting: z.boolean(),
     points: z.number(),

@@ -60,6 +60,7 @@ describe(joinGame, () => {
     expect(tvView(gameWith('Léa', '  Tom   Tom '), START)).toStrictEqual({
       type: 'tv',
       code: '4821',
+      world: 'toy-box',
       secret: 'tv',
       players: [
         { name: 'Léa', look: LOOK, ...player },
@@ -167,6 +168,7 @@ describe('an answer', () => {
     expect(tvView(game, START + SECOND)).toStrictEqual({
       type: 'tv',
       code: '4821',
+      world: 'toy-box',
       secret: 'tv',
       players: [
         { name: 'Léa', look: LOOK, hasAnswered: false, ...player },

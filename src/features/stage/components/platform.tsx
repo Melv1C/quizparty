@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef, type ReactNode } from 'react';
+import { use, useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
+import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
 import { fallOf, trembleOf, type Part } from '@/features/stage/lib/motion';
@@ -19,7 +20,6 @@ export function Platform({
   size: [width, depth],
   top = 0,
   colour,
-  base = PAINT.cream,
   children,
 }: {
   step: Part['step'];
@@ -29,10 +29,10 @@ export function Platform({
   /** The height of its top, for a tower that stands taller than the others */
   top?: number;
   colour: string;
-  base?: string;
   /** What hangs on it, and falls with it */
   children?: ReactNode;
 }) {
+  const { tower } = AMBIENCES[use(WorldContext)];
   const baseHeight = top + PIT.depth - TOP;
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock(step);
@@ -70,7 +70,7 @@ export function Platform({
         rotation-y={0.12}
         geometry={roundedBox([width * 0.86, baseHeight, depth * 0.86])}
       >
-        <meshLambertMaterial color={base} />
+        <meshLambertMaterial color={tower} />
       </mesh>
       {children}
     </group>

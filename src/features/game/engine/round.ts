@@ -16,8 +16,9 @@ const MAX_SPEED_BONUS = 50;
 
 const DOUBLE_TAP = 1000;
 
-export const canStart = ({ players, round }: Game) =>
-  players.length >= MIN_PLAYERS && (round === null || round.step === 'podium');
+export const isBetweenGames = ({ round }: Game) => round === null || round.step === 'podium';
+
+export const canStart = (game: Game) => game.players.length >= MIN_PLAYERS && isBetweenGames(game);
 
 const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) => {
   if (question === undefined) {
