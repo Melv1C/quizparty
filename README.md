@@ -21,6 +21,7 @@ vp run dev              # the URL worktree:setup printed
 - **Answers stay secret**: the TV only shows who has answered. An answer can change until time is up, or until everyone has answered. Then all the characters act at once.
 - **Rhythm**: the game moves on by itself. 20 seconds for multiple choice, 30 for number and text. After each question: the right answer, a one-line fun fact, the ranking.
 - **Captain**: the first player to join. They play like everyone else, and also pick the length (10, 15 or 25 questions), start, pause, skip, kick, and accept a refused free-text answer. After 30 seconds without them, the next player takes the role for good.
+- **Ways out**: the TV page can stop a game, which brings everyone back to the lobby with 0 points. Each player can leave from their phone: the next one becomes captain at once if needed, and whoever left can only come back as a new player.
 - **Points**: 100 for a right answer, up to 50 more for speed. Closest number pays by rank. The last question counts double.
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
 - **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. The game never waits for a missing phone beyond the timer.

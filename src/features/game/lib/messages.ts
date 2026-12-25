@@ -28,6 +28,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     answer: z.union([numberSchema, textSchema]),
   }),
   z.object({ type: z.literal('accept'), answer: textSchema }),
+  z.object({ type: z.literal('leave') }),
+  z.object({ type: z.literal('stop') }),
   z.object({ type: z.literal('ping') }),
   z.object({ type: z.literal('pause') }),
   z.object({ type: z.literal('resume') }),
@@ -55,6 +57,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('pong') }),
   z.object({ type: z.literal('unknown-game') }),
   z.object({ type: z.literal('kicked') }),
+  z.object({ type: z.literal('left') }),
   z.object({ type: z.literal('name-needed'), refusal: refusalSchema.nullable() }),
   z.object({
     type: z.literal('player'),

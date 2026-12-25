@@ -75,7 +75,7 @@ export function playerView(game: Game, secret: string, now: number) {
   const player = players.find(other => other.secret === secret);
 
   if (player === undefined) {
-    return { type: 'name-needed', refusal: null } satisfies ServerMessage;
+    return { type: 'left' } satisfies ServerMessage;
   }
 
   const isInCharge = isCaptain(game, secret);

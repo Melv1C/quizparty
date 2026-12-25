@@ -2,14 +2,18 @@ import type { ClientMessage } from '@/features/game/lib/messages';
 
 import { acceptAnswer, kickPlayer } from './captain';
 import { pauseGame, resumeGame } from './clock';
+import { leaveGame } from './ending';
 import { isCaptain, type Game } from './game';
 import type { Question } from './question';
 import { answerQuestion, canStart, skipStep, startGame } from './round';
 import { changeLook } from './wardrobe';
 
-export type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' | 'ping' }>;
+export type PlayMessage = Exclude<
+  ClientMessage,
+  { type: 'host' | 'enter' | 'join' | 'stop' | 'ping' }
+>;
 
-type CaptainMessage = Exclude<PlayMessage, { type: 'answer' | 'look' }>;
+type CaptainMessage = Exclude<PlayMessage, { type: 'answer' | 'look' | 'leave' }>;
 
 interface Moment {
   now: number;
@@ -44,6 +48,10 @@ export function play(
 
   if (message.type === 'answer') {
     return answerQuestion(game, { secret, answer: message.answer, now: moment.now });
+  }
+
+  if (message.type === 'leave') {
+    return leaveGame(game, secret);
   }
 
   return isCaptain(game, secret) ? command(game, message, moment) : game;

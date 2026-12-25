@@ -15,6 +15,7 @@ import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { useVibration } from '@/features/game/lib/use-vibration';
 
 import { CaptainControls } from './captain-controls';
+import { LeaveGame } from './leave-game';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { StartForm } from './start-form';
@@ -90,6 +91,21 @@ function PhoneScreen({
     );
   }
 
+  if (message?.type === 'left') {
+    return (
+      <FullPageMessage
+        title="Tu as quitté la partie"
+        actions={
+          <Button asChild size="lg">
+            <Link to="/">Rejoindre une partie</Link>
+          </Button>
+        }
+      >
+        Tu peux revenir avec le code affiché sur la télé, mais tu repartiras à zéro.
+      </FullPageMessage>
+    );
+  }
+
   if (message?.type === 'name-needed') {
     return (
       <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 py-16">
@@ -128,6 +144,7 @@ function PhoneScreen({
         </header>
       )}
       <PlayerScreen key="screen" player={message} onSend={onSend} />
+      <LeaveGame key="leave" onSend={onSend} />
     </>
   );
 }

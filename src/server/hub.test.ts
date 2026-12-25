@@ -129,6 +129,69 @@ describe(Hub, () => {
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
   });
 
+  it('stops a game for its TV only, and starts another one without joining again', () => {
+    const { openTv, openPhone } = startHub();
+    const [tv, otherTv] = [openTv(), openTv()];
+    const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa', look: {} });
+
+    second.send({ type: 'join', name: 'Tom', look: {} });
+
+    const lobbies = [tv, captain, second].map(({ shows }) => shows());
+
+    captain.send({ type: 'start', length: 10 });
+
+    for (const screen of [captain, second, otherTv]) {
+      screen.send({ type: 'stop' });
+    }
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
+
+    tv.send({ type: 'stop' });
+
+    expect([tv, captain, second].map(({ shows }) => shows())).toStrictEqual(lobbies);
+
+    captain.send({ type: 'start', length: 10 });
+
+    expect(second.shows()).toMatchObject({ round: { step: 'question' } });
+  });
+
+  it('lets a player leave, then come back as a new one', () => {
+    const { openTv, openPhone } = startHub();
+    const tv = openTv();
+    const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa', look: {} });
+
+    second.send({ type: 'join', name: 'Tom', look: {} });
+
+    const secret = secretOn(captain.shows());
+
+    captain.send({ type: 'start', length: 10 });
+
+    second.send({ type: 'answer', answer: answerOn(second.shows()) });
+
+    captain.send({ type: 'leave' });
+
+    expect(captain.shows()).toStrictEqual({ type: 'left' });
+    expect(second.shows()).toMatchObject({ isCaptain: true, round: { step: 'run' } });
+    expect(tv.shows()).toMatchObject({ players: [{ name: 'Tom' }] });
+
+    const back = openPhone(tv.code, secret);
+
+    expect(back.shows()).toStrictEqual({ type: 'name-needed', refusal: null });
+
+    back.send({ type: 'join', name: 'Léa', look: {} });
+
+    expect(back.shows()).toMatchObject({
+      name: 'Léa',
+      points: 0,
+      isCaptain: false,
+      isWaiting: true,
+    });
+  });
+
   it('ignores a message it cannot read', () => {
     const { openTv, openPhone } = startHub();
     const phone = openPhone(openTv().code);

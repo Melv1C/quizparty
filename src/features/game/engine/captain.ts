@@ -1,5 +1,5 @@
 import type { Game } from './game';
-import { refusedAnswersOf, withGains } from './score';
+import { answersWithout, refusedAnswersOf, withGains } from './score';
 import { isSameText } from './text-answer';
 
 /** Remove a player other than the captain for good, and give the points of the question again. */
@@ -18,9 +18,7 @@ export function kickPlayer(game: Game, name: string) {
     return left;
   }
 
-  const answers = new Map([...round.answers].filter(([other]) => other !== kicked.secret));
-
-  return withGains(left, { ...round, answers });
+  return withGains(left, { ...round, answers: answersWithout(round, kicked.secret) });
 }
 
 /** Accept a refused free-text answer for everyone who gave it, during the reveal only. */
