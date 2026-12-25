@@ -16,7 +16,7 @@ vp run dev              # the URL worktree:setup printed
 
 - **Audience**: a group of friends at home, 4 to 10 of them most often. Not a product to sell yet. French only, says "tu".
 - **In front of the TV**: a laptop connected to the TV shows the 3D game. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
-- **At a distance**: a player elsewhere sees the 3D stage and answers on one page, on a phone or a computer. Each player says where they are when they join, and can switch later. A slow device falls back to the plain 2D screen. One game takes any mix of both, with the same rules, and friends talk on their usual call.
+- **At a distance**: a player elsewhere sees the 3D stage and answers on one page, on a phone or a computer. Each player says where they are when they join, and can switch later. A slow device falls back to a plain 2D page. One game takes any mix of both, with the same rules, and friends talk on their usual call.
 - **Starting a game**: from the TV page, or without a TV by a player, who becomes the captain and invites the others with a link.
 - **Worlds**: a giant toy box, colourful and chaotic, the crater of a toy volcano, a river in a toy jungle, a lake of hot chocolate among giant sweets, an ice floe under northern lights, or the sea beside a pirate ship. A game stays in one world, and the TV shows the captain's pick at once. A surprise, the default, is revealed at the start and is never the world of the game before. All characters share one toy-like shape; each player picks a colour, a hat and a face.
 - **Question types**: multiple choice (everyone runs to a platform, the wrong ones collapse), closest number (characters line up along a giant ruler), free text (answers are revealed on signs).
@@ -31,7 +31,7 @@ vp run dev              # the URL worktree:setup printed
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
 
-Next: play at a distance, decided above and not built yet. Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), then coins and a shop.
+Next: play at a distance, a game without a TV and the captain's stop, decided above and not built yet. Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), then coins and a shop.
 
 ## Deployments
 
