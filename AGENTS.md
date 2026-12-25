@@ -25,7 +25,7 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 - **Screens never import the engine.** It holds the right answers. What the server and the screens share, such as the messages and the limits, is in `src/features/game/lib/`, which never imports the engine either.
 - **Never send a secret early.** The right answer, and what each player chose, leave the server only at the reveal. A phone receives only its own answer before that.
 - **Everything about a game goes through the WebSocket.** The WebSocket handler and the TanStack routes are bundled apart: a module imported by both has two copies, so a server route or a server function never sees the games in memory.
-- **Phones stay light.** Three.js loads on the TV page only.
+- **Phones in front of the TV stay light.** Three.js loads only on the TV page and for a remote player.
 
 A spike proved these in dev and in the production build:
 

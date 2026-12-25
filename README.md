@@ -15,21 +15,23 @@ vp run dev              # the URL worktree:setup printed
 ## Product decisions
 
 - **Audience**: a group of friends at home, 4 to 10 of them most often. Not a product to sell yet. French only, says "tu".
-- **Same room**: a laptop connected to the TV shows the 3D game. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
+- **In front of the TV**: a laptop connected to the TV shows the 3D game. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
+- **At a distance**: a player elsewhere sees the 3D stage and answers on one page, on a phone or a computer. Each player says where they are when they join, and can switch later. A slow device falls back to the plain 2D screen. One game takes any mix of both, with the same rules, and friends talk on their usual call.
+- **Starting a game**: from the TV page, or without a TV by a player, who becomes the captain and invites the others with a link.
 - **Worlds**: a giant toy box, colourful and chaotic, the crater of a toy volcano, a river in a toy jungle, a lake of hot chocolate among giant sweets, an ice floe under northern lights, or the sea beside a pirate ship. A game stays in one world, and the TV shows the captain's pick at once. A surprise, the default, is revealed at the start and is never the world of the game before. All characters share one toy-like shape; each player picks a colour, a hat and a face.
 - **Question types**: multiple choice (everyone runs to a platform, the wrong ones collapse), closest number (characters line up along a giant ruler), free text (answers are revealed on signs).
 - **Answers stay secret**: the TV only shows who has answered. An answer can change until time is up, or until everyone has answered. Then all the characters act at once.
 - **Rhythm**: the game moves on by itself. 20 seconds for multiple choice, 30 for number and text. After each question: the right answer, a one-line fun fact, the ranking.
-- **Captain**: the first player to join. They play like everyone else, and also pick the length (10, 15 or 25 questions) and the world, start, pause, skip, kick, and accept a refused free-text answer. After 30 seconds without them, the next player takes the role for good.
-- **Ways out**: the TV page can stop a game, which brings everyone back to the lobby with 0 points. Each player can leave from their phone: the next one becomes captain at once if needed, and whoever left can only come back as a new player.
+- **Captain**: the first player to join. They play like everyone else, and also pick the length (10, 15 or 25 questions) and the world, start, pause, skip, stop, kick, and accept a refused free-text answer. After 30 seconds without them, the next player takes the role for good.
+- **Ways out**: the TV page and the captain can stop a game, which brings everyone back to the lobby with 0 points. Each player can leave from their phone: the next one becomes captain at once if needed, and whoever left can only come back as a new player.
 - **Points**: 100 for a right answer, up to 50 more for speed. Closest number pays by rank. The last question counts double.
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
 - **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. The game never waits for a missing phone beyond the timer.
 - **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
-- **Sound**: music and effects on the TV only. Each world has its own landing sound. Phones vibrate where they can.
+- **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
 
-Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), remote play, then coins and a shop.
+Next: play at a distance, decided above and not built yet. Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), then coins and a shop.
 
 ## Deployments
 
