@@ -99,6 +99,6 @@ export function rankingOf({ players, round }: Game) {
     const place = placeOf(points.get(secret) ?? 0, [...points.values()]);
     const placeBefore = placeOf(before.get(secret) ?? 0, [...before.values()]);
 
-    return { place, move: isFirstRanking ? 0 : placeBefore - place };
+    return { place, placeBefore, move: isFirstRanking ? 0 : placeBefore - place };
   };
 }

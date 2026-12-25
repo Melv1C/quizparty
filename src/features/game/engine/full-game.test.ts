@@ -68,7 +68,12 @@ describe('a full game', () => {
         text: question?.text,
         isLast: question?.isLast,
         steps: [question, tvView(revealed, 0).round, round].map(view => view?.step),
-        ranking: players.map(({ points, place, move }) => [points, place, move]),
+        ranking: players.map(({ points, place, move, placeBefore }) => [
+          points,
+          place,
+          move,
+          placeBefore,
+        ]),
       });
 
       game = waitForSteps(ranked);
@@ -80,9 +85,9 @@ describe('a full game', () => {
         isLast: false,
         steps: ['question', 'reveal', 'ranking'],
         ranking: [
-          [150, 1, 0],
-          [150, 1, 0],
-          [0, 3, 0],
+          [150, 1, 0, 1],
+          [150, 1, 0, 1],
+          [0, 3, 0, 1],
         ],
       },
       {
@@ -90,9 +95,9 @@ describe('a full game', () => {
         isLast: false,
         steps: ['question', 'reveal', 'ranking'],
         ranking: [
-          [150, 2, -1],
-          [300, 1, 0],
-          [0, 3, 0],
+          [150, 2, -1, 1],
+          [300, 1, 0, 1],
+          [0, 3, 0, 3],
         ],
       },
       {
@@ -100,9 +105,9 @@ describe('a full game', () => {
         isLast: true,
         steps: ['question', 'reveal', 'podium'],
         ranking: [
-          [150, 3, -1],
-          [300, 1, 0],
-          [300, 1, 2],
+          [150, 3, -1, 2],
+          [300, 1, 0, 1],
+          [300, 1, 2, 3],
         ],
       },
     ]);

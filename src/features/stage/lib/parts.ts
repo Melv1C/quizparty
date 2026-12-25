@@ -1,14 +1,14 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
-import { homeOf, PLATFORM, platformX, spread } from './layout';
+import { homeOf, isCrowd, PLATFORM, platformX, spread } from './layout';
 import { PODIUM } from './podium';
 import { layRuler, standOn } from './ruler';
 
-const spotOn = (choice: number, rank: number) =>
+const spotOn = (choice: number, rank: number, [perRow, gap]: [perRow: number, gap: number]) =>
   [
-    platformX(choice) + spread(rank, 3, 1.7),
-    PLATFORM.z + 2.2 - Math.floor(rank / 3) * 1.4,
+    platformX(choice) + spread(rank, perRow, gap),
+    PLATFORM.z + 2.5 - Math.floor(rank / perRow) * 2.45,
   ] satisfies [number, number];
 
 /** The part of a player on the podium, or in front of it. */
@@ -43,7 +43,6 @@ export const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => 
   const runRuler = layRuler(given);
   const ruler = rightAnswer === null ? runRuler : layRuler([...given, rightAnswer]);
   const [runEnds, spots] = [standOn(runRuler, answers), standOn(ruler, answers)];
-  const bestGain = Math.max(...players.map(({ gain }) => gain));
 
   const partOf = (index: number) => {
     const [spot, runEnd] = [spots[index], runEnds[index]];
@@ -52,7 +51,7 @@ export const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => 
       ? {
           target: spot,
           runEnd,
-          outcome: players[index]?.gain === bestGain ? ('wins' as const) : ('stays' as const),
+          outcome: (players[index]?.gain ?? 0) > 0 ? ('wins' as const) : ('stays' as const),
         }
       : {};
   };
@@ -72,7 +71,7 @@ export const playOnPlatforms =
     const rank = players.slice(0, index).filter(other => other.answer === answer).length;
 
     return {
-      target: spotOn(answer, rank),
+      target: spotOn(answer, rank, isCrowd(players.length) ? [4, 1.55] : [3, 1.95]),
       outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
     };
   };

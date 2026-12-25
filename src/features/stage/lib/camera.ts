@@ -14,18 +14,18 @@ const QUESTION: Shot = { camera: [0, 17, 17.6], target: [0, 0.3, -1.1] };
 const RUN: Shot = { camera: [0, 13.5, 13.5], target: [0, 0, -4.2] };
 const SUSPENSE: Shot = { camera: [0, 11.5, 12], target: [0, 0, -5] };
 const RULER: Shot = { camera: [0, 13, 15], target: [0, 0, -4.6] };
-const SIGNS: Shot = { camera: [0, 14, 18], target: [0, 0.4, -1.4] };
+const SIGNS: Shot = { camera: [0, 16, 20], target: [0, 1.5, -1.4] };
 const RANKING: Shot = { camera: [0, 15, 24], target: [0, -2, -8] };
 const PODIUM_ALL: Shot = { camera: [0, 12.5, 21], target: [0, 1.2, -2] };
 
 const nearerTo = (x: number) =>
-  ({ camera: [x * 0.3, 13.5, 14], target: [x * 0.3, -0.4, -5.2] }) satisfies Shot;
+  ({ camera: [x * 0.3, 16, 16.4], target: [x * 0.3, 0.4, -5.2] }) satisfies Shot;
 
 const FALL_SECONDS = 1.3;
 const PODIUM_LOOK_SECONDS = 1.9;
 
 const closeUpOn = (x: number) =>
-  ({ camera: [x * 0.6, 11.5, 11.5], target: [x * 0.8, -1.7, -5.5] }) satisfies Shot;
+  ({ camera: [x * 0.6, 14.3, 12.8], target: [x * 0.8, 0.1, -5.5] }) satisfies Shot;
 
 const podiumShot = (seconds: number) => {
   const block = PODIUM.findLast(({ delay }) => seconds < delay + PODIUM_LOOK_SECONDS);

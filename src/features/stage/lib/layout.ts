@@ -8,6 +8,9 @@ export const spread = (index: number, perRow: number, gap: number) =>
 export const homeOf = (index: number) =>
   [spread(index, 6, 2.2), 5.7 - Math.floor(index / 6) * 2.8] satisfies Point;
 
+/** More players than this stand closer together, and what floats above them is smaller. */
+export const isCrowd = (count: number) => count > 6;
+
 /** The ball pit under the platforms: how deep it lies, and the wall behind it. */
 export const PIT = { depth: 6, back: -19 };
 
