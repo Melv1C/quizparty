@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import type { PickedLook } from '@/features/character/lib/look';
+import { MAX_PLAYERS } from '@/features/game/lib/limits';
 
 import type { Game } from './game';
 import type { Question } from './question';
@@ -30,14 +31,14 @@ describe('the looks of the players who join', () => {
     expect(second?.colour).not.toBe('red');
   });
 
-  it('gives 12 players 12 colours, whatever the one they ask for', () => {
-    const names = Array.from({ length: 12 }, (_, i) => `Player ${i + 1}`);
+  it('gives every player of a full game their own colour, whatever the one they ask for', () => {
+    const names = Array.from({ length: MAX_PLAYERS }, (_, i) => `Player ${i + 1}`);
 
     const colours = looksOn(lobbyWith(names, { ...LOOK, colour: 'white' })).map(
       look => look.colour,
     );
 
-    expect(new Set(colours).size).toBe(12);
+    expect(new Set(colours).size).toBe(MAX_PLAYERS);
   });
 });
 

@@ -1,7 +1,9 @@
 import { formatNumber } from '@/features/game/lib/number';
 
+import { PLATFORM } from './layout';
+
 /** The blocks of the ruler: the scale in the middle, and one at each end for extreme numbers. */
-export const RULER = { z: -6, depth: 6, scaleWidth: 20, endWidth: 5, endX: 13.5 };
+export const RULER = { z: PLATFORM.z, depth: 6, scaleWidth: 20, endWidth: 5, endX: 13.5 };
 
 const HALF_SCALE = RULER.scaleWidth / 2;
 const HALF_SPAN = HALF_SCALE - 1.2;

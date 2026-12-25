@@ -15,7 +15,7 @@ export const loadFont = async () => {
   await Promise.allSettled([document.fonts.load(`800 1em ${FONT}`)]);
 };
 
-/** Write lines around the middle of a texture, or around this place. */
+/** Write lines centred on this place. */
 export const writeLines = (
   context: CanvasRenderingContext2D,
   lines: string[],
