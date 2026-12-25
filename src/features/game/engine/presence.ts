@@ -1,4 +1,4 @@
-import type { Game } from './engine';
+import type { Game } from './game';
 
 const CAPTAIN_ABSENCE = 30_000;
 

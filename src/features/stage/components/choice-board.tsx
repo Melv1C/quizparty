@@ -1,54 +1,57 @@
-import { useMemo } from 'react';
+import { useCallback } from 'react';
 
-import { letterOf } from '@/features/game/lib/round-view';
+import { letterOf } from '@/features/game/lib/wording';
 import { signLines } from '@/features/stage/lib/sign';
-import { drawTexture, useDisposal } from '@/features/stage/lib/texture';
+import { fontOf, writeLines } from '@/features/stage/lib/texture';
 import { PAINT } from '@/lib/paint';
+
+import { Billboard } from './billboard';
 
 const SIZE = { width: 1024, height: 340 };
 const LETTER_WIDTH = 230;
 const TEXT_WIDTH = SIZE.width - LETTER_WIDTH;
 
-const drawBoard = (letter: string, text: string, colour: string) =>
-  drawTexture(SIZE, context => {
-    const lines = signLines(text);
+const drawBoard = (
+  context: CanvasRenderingContext2D,
+  { letter, text, colour }: { letter: string; text: string; colour: string },
+) => {
+  context.beginPath();
 
-    context.beginPath();
+  context.roundRect(10, 10, SIZE.width - 20, SIZE.height - 20, 60);
 
-    context.roundRect(10, 10, SIZE.width - 20, SIZE.height - 20, 60);
+  context.fillStyle = '#ffffff';
 
-    context.fillStyle = '#ffffff';
+  context.fill();
 
-    context.fill();
+  context.save();
 
-    context.save();
+  context.clip();
 
-    context.clip();
+  context.fillStyle = colour;
 
-    context.fillStyle = colour;
+  context.fillRect(0, 0, LETTER_WIDTH, SIZE.height);
 
-    context.fillRect(0, 0, LETTER_WIDTH, SIZE.height);
+  context.restore();
 
-    context.restore();
+  context.lineWidth = 18;
+  context.strokeStyle = PAINT.ink;
 
-    context.lineWidth = 18;
-    context.strokeStyle = PAINT.ink;
+  context.stroke();
 
-    context.stroke();
+  context.fillStyle = PAINT.ink;
+  context.font = fontOf(900, 210);
 
-    context.fillStyle = PAINT.ink;
-    context.font = "900 210px 'Rubik Variable', sans-serif";
+  context.fillText(letter, LETTER_WIDTH / 2 + 5, SIZE.height / 2 + 14);
 
-    context.fillText(letter, LETTER_WIDTH / 2 + 5, SIZE.height / 2 + 14);
+  context.font = fontOf(800, 126);
 
-    context.font = "800 126px 'Rubik Variable', sans-serif";
-
-    for (const [index, line] of lines.entries()) {
-      const y = SIZE.height / 2 + (index - (lines.length - 1) / 2) * 134;
-
-      context.fillText(line, LETTER_WIDTH + TEXT_WIDTH / 2, y + 8, TEXT_WIDTH - 60);
-    }
+  writeLines(context, signLines(text), {
+    x: LETTER_WIDTH + TEXT_WIDTH / 2,
+    y: SIZE.height / 2 + 8,
+    lineHeight: 134,
+    maxWidth: TEXT_WIDTH - 60,
   });
+};
 
 /** The board that hangs on the front of a platform, with the letter and the words of its choice. */
 export function ChoiceBoard({
@@ -60,13 +63,12 @@ export function ChoiceBoard({
   text: string;
   colour: string;
 }) {
-  const texture = useMemo(() => drawBoard(letterOf(choice), text, colour), [choice, text, colour]);
-
-  useDisposal(texture);
-
-  return (
-    <sprite scale={[6.3, (6.3 * SIZE.height) / SIZE.width, 1]}>
-      <spriteMaterial map={texture} depthTest={false} toneMapped={false} />
-    </sprite>
+  const draw = useCallback(
+    (context: CanvasRenderingContext2D) => {
+      drawBoard(context, { letter: letterOf(choice), text, colour });
+    },
+    [choice, text, colour],
   );
+
+  return <Billboard size={SIZE} width={6.3} draw={draw} />;
 }

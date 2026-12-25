@@ -1,4 +1,4 @@
-import { expect, join, openPhone, openTv, test } from './fixtures';
+import { expect, join, openPhone, openTv, scoresOn, test } from './fixtures';
 
 test('the captain pauses the game, skips a question and kicks a player', async ({
   page: tv,
@@ -51,7 +51,7 @@ test('the captain pauses the game, skips a question and kicks a player', async (
 
   await captain.getByRole('button', { name: 'Retirer Max' }).click();
 
-  const scores = tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
+  const scores = scoresOn(tv);
 
   await expect(scores).toHaveCount(3);
 

@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { joinGame, newGame, type Game, type Question } from './engine';
+import type { Game } from './game';
 import { updatePresence } from './presence';
-import { answerQuestion, moveOn, startGame } from './round';
+import type { Question } from './question';
+import { answer, start, waitForSteps } from './test-game';
+import { join, lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const SECOND = 1000;
@@ -16,45 +18,10 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   funFact: 'Bruxelles a 19 communes.',
 }));
 
-const join = (game: Game, name: string) => {
-  const joined = joinGame(game, {
-    secret: name,
-    name,
-    look: { colour: 'red', hat: 'crown', face: 'happy' },
-  });
-
-  if (typeof joined === 'string') {
-    throw new TypeError(`${name} was refused: ${joined}`);
-  }
-
-  return joined;
-};
-
-const lobby = () => {
-  let game = newGame('4821', 'tv');
-
-  for (const name of ['Léa', 'Tom', 'Zoé']) {
-    game = join(game, name);
-  }
-
-  return game;
-};
-
-const start = (count = 2) =>
-  startGame(lobby(), { secret: 'Léa', questions: QUESTIONS.slice(0, count), now: 0 });
+const lobby = () => lobbyWith(['Léa', 'Tom', 'Zoé']);
 
 const see = (game: Game, now: number, ...names: string[]) =>
   updatePresence(game, { now, connected: new Set(names) });
-
-const waitForSteps = (game: Game, count: number) => {
-  let next = game;
-
-  for (let i = 0; i < count; i += 1) {
-    next = moveOn(next, { now: next.round?.endsAt ?? 0, connected: new Set() });
-  }
-
-  return next;
-};
 
 const captainsOf = (game: Game) =>
   game.players
@@ -120,7 +87,8 @@ describe(updatePresence, () => {
 
 describe('a latecomer', () => {
   it('waits during the question, then plays the next one from 0 points', () => {
-    const late = join(answerQuestion(start(), { secret: 'Tom', answer: 2, now: 0 }), 'Max');
+    const asked = start(lobby(), QUESTIONS);
+    const late = join(answer(asked, ['Tom', 2]), 'Max');
 
     expect(tvView(late, 0).players.at(-1)).toMatchObject({ name: 'Max', isWaiting: true });
 
@@ -130,10 +98,10 @@ describe('a latecomer', () => {
       round: { step: 'question', rightAnswer: null },
     });
 
-    expect(answerQuestion(late, { secret: 'Max', answer: 2, now: 0 })).toBe(late);
+    expect(answer(late, ['Max', 2])).toBe(late);
 
     const next = waitForSteps(late, 4);
-    const answered = answerQuestion(next, { secret: 'Max', answer: 2, now: 40 * SECOND });
+    const answered = answer(next, ['Max', 2], 40 * SECOND);
 
     expect(playerView(next, 'Max', 0)).toMatchObject({
       isWaiting: false,
@@ -145,7 +113,7 @@ describe('a latecomer', () => {
   });
 
   it('can become the captain and start the next game from the podium', () => {
-    const podium = waitForSteps(start(1), 3);
+    const podium = waitForSteps(start(lobby(), QUESTIONS.slice(0, 1)), 3);
     const late = join(podium, 'Max');
     const captain = see(see(late, 0, 'Max'), 30 * SECOND, 'Max');
 

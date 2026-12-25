@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { kickPlayer, pauseGame, resumeGame, skipStep } from './captain';
-import { newGame, type Game, type Question } from './engine';
-import { answerQuestion, moveOn, startGame } from './round';
+import type { Game } from './game';
+import type { Question } from './question';
+import { moveOn } from './round';
+import { answer, send, start, waitForSteps } from './test-game';
+import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const NAMES = ['Léa', 'Tom', 'Zoé'];
@@ -15,41 +17,15 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   funFact: 'Dix.',
 }));
 
-const lobby = () =>
-  ({
-    ...newGame('4821', 'tv'),
-    captain: 'Léa',
-    players: NAMES.map(name => ({
-      secret: name,
-      name,
-      look: { colour: 'red', hat: 'crown', face: 'happy' },
-      points: 0,
-      leftAt: null,
-    })),
-  }) satisfies Game;
-
-const waitForNextStep = (game: Game) =>
-  moveOn(game, { now: game.round?.endsAt ?? 0, connected: new Set() });
+const lobby = () => lobbyWith(NAMES);
 
 const phasesOf = (count = 2) => {
-  let question = startGame(lobby(), {
-    secret: 'Léa',
-    questions: QUESTIONS.slice(0, count),
-    now: 0,
-  });
+  const asked = start(lobby(), QUESTIONS.slice(0, count));
+  const question = answer(answer(answer(asked, ['Léa', 13]), ['Tom', 11]), ['Zoé', 12]);
+  const run = waitForSteps(question);
+  const reveal = waitForSteps(run);
 
-  for (const [secret, answer] of [
-    ['Léa', 13],
-    ['Tom', 11],
-    ['Zoé', 12],
-  ] as const) {
-    question = answerQuestion(question, { secret, answer, now: 0 });
-  }
-
-  const run = waitForNextStep(question);
-  const reveal = waitForNextStep(run);
-
-  return { question, run, reveal, next: waitForNextStep(reveal) };
+  return { question, run, reveal, next: waitForSteps(reveal) };
 };
 
 const timedPhases = () => {
@@ -70,14 +46,22 @@ const pointsOf = (game: Game) => tvView(game, 0).players.map(({ points }) => poi
 
 const everyone = new Set(NAMES);
 
-const skip = (game: Game, now = endOf(game) - 1000) => skipStep(game, { secret: 'Léa', now });
+const pause = (game: Game, now: number, secret = 'Léa') =>
+  send(game, { type: 'pause', secret, now });
 
-const kick = (game: Game, name = 'Tom') => kickPlayer(game, { secret: 'Léa', name });
+const resume = (game: Game, now: number, secret = 'Léa') =>
+  send(game, { type: 'resume', secret, now });
 
-describe(pauseGame, () => {
+const skip = (game: Game, now = endOf(game) - 1000, secret = 'Léa') =>
+  send(game, { type: 'skip', secret, now });
+
+const kick = (game: Game, name = 'Tom', secret = 'Léa') =>
+  send(game, { type: 'kick', name, secret });
+
+describe('a pause', () => {
   it.each(timedPhases())('stops the %s, then gives back the time that was left', (step, game) => {
     const end = endOf(game);
-    const paused = pauseGame(game, { secret: 'Léa', now: end - 3000 });
+    const paused = pause(game, end - 3000);
     const later = end + 60_000;
 
     expect(moveOn(paused, { now: later, connected: everyone })).toBe(paused);
@@ -87,7 +71,7 @@ describe(pauseGame, () => {
       round: { isPaused: true, timeLeft: 3000 },
     });
 
-    const resumed = resumeGame(paused, { secret: 'Léa', now: later });
+    const resumed = resume(paused, later);
 
     expect(tvView(resumed, later).round).toMatchObject({ step, isPaused: false, timeLeft: 3000 });
     expect(endOf(resumed)).toBe(later + 3000);
@@ -95,30 +79,31 @@ describe(pauseGame, () => {
 
   it('refuses answers until the game goes on', () => {
     const { question } = phasesOf();
-    const paused = pauseGame(question, { secret: 'Léa', now: 1000 });
-    const change = { secret: 'Tom', answer: 10, now: 1000 };
+    const paused = pause(question, 1000);
 
-    expect(answerQuestion(paused, change)).toBe(paused);
+    expect(answer(paused, ['Tom', 10], 1000)).toBe(paused);
 
-    const resumed = resumeGame(paused, { secret: 'Léa', now: 1000 });
+    const resumed = resume(paused, 1000);
 
-    expect(playerView(answerQuestion(resumed, change), 'Tom', 1000)).toMatchObject({ answer: 10 });
+    expect(playerView(answer(resumed, ['Tom', 10], 1000), 'Tom', 1000)).toMatchObject({
+      answer: 10,
+    });
   });
 
   it('keeps the time of the first of two pauses', () => {
-    const paused = pauseGame(phasesOf().question, { secret: 'Léa', now: 1000 });
+    const paused = pause(phasesOf().question, 1000);
 
-    expect(pauseGame(paused, { secret: 'Léa', now: 5000 })).toBe(paused);
+    expect(pause(paused, 5000)).toBe(paused);
   });
 
   it('does nothing in the lobby and on the podium', () => {
     for (const game of [lobby(), phasesOf(1).next]) {
-      expect(pauseGame(game, { secret: 'Léa', now: 0 })).toBe(game);
+      expect(pause(game, 0)).toBe(game);
     }
   });
 });
 
-describe(skipStep, () => {
+describe('a skip', () => {
   it.each(['question', 'run'] as const)(
     'goes from the %s to the next one, without points',
     step => {
@@ -162,7 +147,7 @@ describe(skipStep, () => {
   });
 
   it('does nothing in the lobby, on the podium and during a pause', () => {
-    const paused = pauseGame(phasesOf().question, { secret: 'Léa', now: 5000 });
+    const paused = pause(phasesOf().question, 5000);
 
     for (const game of [lobby(), phasesOf(1).next, paused]) {
       expect(skip(game, 1e9)).toBe(game);
@@ -170,7 +155,7 @@ describe(skipStep, () => {
   });
 });
 
-describe(kickPlayer, () => {
+describe('a kick', () => {
   it.each(allPhases())('removes the player for good during the %s', (_step, game) => {
     const kicked = kick(game);
 
@@ -204,11 +189,11 @@ describe(kickPlayer, () => {
 describe('a player who is not the captain', () => {
   it.each(allPhases())('cannot pause, resume, skip or kick during the %s', (_step, game) => {
     const now = Math.max(1000, endOf(game) - 1000);
-    const paused = pauseGame(game, { secret: 'Léa', now });
+    const paused = pause(game, now);
 
-    expect(pauseGame(game, { secret: 'Tom', now })).toBe(game);
-    expect(resumeGame(paused, { secret: 'Tom', now })).toBe(paused);
-    expect(skipStep(game, { secret: 'Tom', now })).toBe(game);
-    expect(kickPlayer(game, { secret: 'Tom', name: 'Zoé' })).toBe(game);
+    expect(pause(game, now, 'Tom')).toBe(game);
+    expect(resume(paused, now, 'Tom')).toBe(paused);
+    expect(skip(game, now, 'Tom')).toBe(game);
+    expect(kick(game, 'Zoé', 'Tom')).toBe(game);
   });
 });

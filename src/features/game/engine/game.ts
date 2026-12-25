@@ -1,0 +1,65 @@
+import type { Look } from '@/features/character/lib/look';
+import type { AnswerValue } from '@/features/game/lib/answer';
+import type { RoundView } from '@/features/game/lib/round-view';
+
+import type { Question } from './question';
+
+interface Player {
+  /** Known to this player's phone only: it proves who they are when they come back */
+  secret: string;
+  name: string;
+  /** Its colour is theirs alone */
+  look: Look;
+  points: number;
+  /** Since when their phone is disconnected */
+  leftAt: number | null;
+}
+
+interface Answer {
+  value: AnswerValue;
+  speedBonus: number;
+}
+
+export interface Round {
+  step: RoundView['step'];
+  question: Question;
+  /** The next questions of the game: none during the last one, which counts double */
+  upcoming: Question[];
+  beganAt: number;
+  /** When the step ends by itself: the podium stays until the captain plays again */
+  endsAt: number | null;
+  /** Since when the captain has stopped the game: nothing moves until they resume it */
+  pausedAt: number | null;
+  /** By secret: null for a player who has not answered, nothing for one who joined since */
+  answers: Map<string, Answer | null>;
+  /** The free-text answers that the captain accepted */
+  accepted: string[];
+}
+
+export interface Game {
+  code: string;
+  /** Known to the TV only: it brings back the same game after a reload */
+  tvSecret: string;
+  /** In joining order */
+  players: Player[];
+  /** The secret of the player who runs the game: the first one, until they are gone for too long */
+  captain: string | null;
+  /** The secrets of the players that the captain removed: they cannot come back */
+  kicked: string[];
+  round: Round | null;
+}
+
+export function newGame(code: string, tvSecret: string) {
+  const game: Game = {
+    code,
+    tvSecret,
+    players: [],
+    captain: null,
+    kicked: [],
+    round: null,
+  };
+
+  return game;
+}
+
+export const isCaptain = ({ captain }: Game, secret: string) => captain === secret;

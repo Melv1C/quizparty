@@ -4,12 +4,11 @@ import { useEffect, useState } from 'react';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { Scene } from '@/features/stage/lib/camera';
 import { focusOf } from '@/features/stage/lib/parts';
-import { PAINT } from '@/lib/paint';
+import { loadFont } from '@/features/stage/lib/texture';
 
 import { BallPit } from './ball-pit';
 import { CameraMove } from './camera-move';
 import { KeepSmooth } from './keep-smooth';
-import { Platform } from './platform';
 import { Scenery } from './scenery';
 import { ShowLights } from './show-lights';
 import { ToyBox } from './toy-box';
@@ -19,18 +18,13 @@ const ROOM = '#bfe3ff';
 const MAX_DPR = 1.5;
 const MIN_DPR = 0.7;
 
-const START = {
-  position: [0, 3.9] satisfies [number, number],
-  size: [14, 6] satisfies [number, number],
-};
-
 // WARNING: the scene draws its texts once, on textures: before the font is there, they keep another one
 const useFontReady = () => {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     const load = async () => {
-      await Promise.allSettled([document.fonts.load("800 1em 'Rubik Variable'")]);
+      await loadFont();
 
       setIsReady(true);
     };
@@ -45,7 +39,6 @@ const useFontReady = () => {
 export function Stage({ players, round }: { players: TvPlayer[]; round: RoundView | null }) {
   const isFontReady = useFontReady();
   const [maxDpr, setMaxDpr] = useState(MAX_DPR);
-  const isPodium = round?.step === 'podium';
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
 
   const scene: Scene = {
@@ -70,10 +63,7 @@ export function Stage({ players, round }: { players: TvPlayer[]; round: RoundVie
       />
       <ToyBox />
       <BallPit step={step} />
-      <group key={isPodium ? 'podium' : round?.text}>
-        {(isPodium || round?.type !== 'text') && (
-          <Platform {...START} step={step} isSafe={false} colour={PAINT.sun} />
-        )}
+      <group key={round?.step === 'podium' ? 'podium' : round?.text}>
         <Scenery players={players} round={round} step={step} />
       </group>
     </Canvas>

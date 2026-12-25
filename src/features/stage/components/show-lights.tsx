@@ -10,14 +10,14 @@ import {
 } from 'three';
 
 import type { Scene } from '@/features/stage/lib/camera';
-import { PLATFORM, PODIUM } from '@/features/stage/lib/layout';
+import { PLATFORM } from '@/features/stage/lib/layout';
+import { WINNER_DELAY } from '@/features/stage/lib/podium';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 const HEIGHT = 20;
 const WARM = '#fff1d0';
 const RADIUS = 3.6;
 const SPEED = 4;
-const WINNER_SECONDS = PODIUM[0]?.delay ?? 0;
 
 const BRIGHT = { room: 1.7, sun: 2 };
 const DIM = { room: 0.75, sun: 0.9 };
@@ -37,7 +37,7 @@ export function ShowLights({ scene: { step, focusX } }: { scene: Scene }) {
       return;
     }
 
-    const isSearching = step === 'run' || (step === 'podium' && seconds < WINNER_SECONDS);
+    const isSearching = step === 'run' || (step === 'podium' && seconds < WINNER_DELAY);
     const isFound = (step === 'reveal' || step === 'podium') && !isSearching && focusX !== null;
     const { room, sun } = isSearching ? DIM : BRIGHT;
     const x = isSearching ? Math.sin(seconds * 2.4) * 10 : (focusX ?? 0);

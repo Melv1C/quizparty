@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* The paints of the toy box: keep them in step with src/lib/paint.ts */
+  /* The paints of the toy box, as in src/lib/paint.ts */
   --background: #ffd23f;
   --foreground: #1c1a2e;
   --card: #ffffff;

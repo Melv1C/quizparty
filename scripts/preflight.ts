@@ -3,46 +3,27 @@ import { existsSync } from 'node:fs';
 
 import { ENV_FILES } from './env-files';
 
-type Command = 'dev' | 'check';
+const command = process.argv.at(2);
 
-interface SetupState {
-  dependencies: boolean;
-  envFile: boolean;
+if (command !== 'dev' && command !== 'check') {
+  throw new Error('Usage: vpx scripts/preflight.ts <dev|check>');
 }
 
-/** What `command` needs that this checkout lacks, by path. */
-export function missingSetup(command: Command, state: SetupState) {
-  const missing: string[] = [];
+const missing: string[] = [];
 
-  if (!state.dependencies) {
-    missing.push('node_modules');
-  }
-
-  if (!state.envFile && command === 'dev') {
-    missing.push('.env');
-  }
-
-  return missing;
+if (!existsSync('node_modules/.bin/vp')) {
+  missing.push('node_modules');
 }
 
-if (import.meta.main) {
-  const command = process.argv.at(2);
+if (command === 'dev' && !ENV_FILES.some(file => existsSync(file))) {
+  missing.push('.env');
+}
 
-  if (command !== 'dev' && command !== 'check') {
-    throw new Error('Usage: vpx scripts/preflight.ts <dev|check>');
-  }
+if (missing.length > 0) {
+  console.error(
+    `This checkout is not set up (missing ${missing.join(', ')}).\n` +
+      'Run `vp install && vp run worktree:setup`, then try again.',
+  );
 
-  const missing = missingSetup(command, {
-    dependencies: existsSync('node_modules/.bin/vp'),
-    envFile: ENV_FILES.some(file => existsSync(file)),
-  });
-
-  if (missing.length > 0) {
-    console.error(
-      `This checkout is not set up (missing ${missing.join(', ')}).\n` +
-        'Run `vp install && vp run worktree:setup`, then try again.',
-    );
-
-    process.exitCode = 1;
-  }
+  process.exitCode = 1;
 }

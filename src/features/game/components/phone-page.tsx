@@ -3,20 +3,14 @@ import { useEffect } from 'react';
 
 import { BallPitEdge } from '@/components/ball-pit-edge';
 import { FullPageMessage } from '@/components/full-page-message';
-import { HomeButton } from '@/components/layout/not-found';
+import { HomeButton } from '@/components/home-button';
 import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
 import { LookPicker } from '@/features/character/components/look-picker';
-import type { PickedLook } from '@/features/character/lib/look';
 import { keepPickedLook, readPickedLook } from '@/features/character/lib/picked-look';
-import type { AnswerValue } from '@/features/game/lib/answer';
-import type { Length } from '@/features/game/lib/length';
-import {
-  MAX_NAME_LENGTH,
-  type ClientMessage,
-  type Refusal,
-  type ServerMessage,
-} from '@/features/game/lib/messages';
+import { MAX_NAME_LENGTH, MAX_PLAYERS } from '@/features/game/lib/limits';
+import type { ClientMessage, Refusal, ServerMessage } from '@/features/game/lib/messages';
+import type { PlayerView } from '@/features/game/lib/screen-view';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { useVibration } from '@/features/game/lib/use-vibration';
 
@@ -29,12 +23,11 @@ import { TextForm } from './text-form';
 const REFUSALS: Record<Refusal, string> = {
   'name-empty': 'Écris ton prénom pour rejoindre la partie.',
   'name-taken': 'Ce prénom est déjà pris. Choisis-en un autre.',
-  'game-full': 'La partie est complète : 12 joueurs maximum.',
+  'game-full': `La partie est complète : ${MAX_PLAYERS} joueurs maximum.`,
 };
 
 const secretKey = (code: string) => `secret-${code}`;
 
-/** Everything a player sees on their phone. */
 export function PhonePage({ code }: { code: string }) {
   const { message, isLost, send } = useGameSocket(() => ({
     type: 'enter',
@@ -52,28 +45,7 @@ export function PhonePage({ code }: { code: string }) {
 
   return (
     <Reconnecting isLost={isLost}>
-      <PhoneScreen
-        code={code}
-        message={message}
-        onJoin={name => {
-          send({ type: 'join', name, look: readPickedLook() });
-        }}
-        onPick={change => {
-          keepPickedLook(change);
-
-          send({ type: 'look', change });
-        }}
-        onStart={length => {
-          send({ type: 'start', length });
-        }}
-        onAnswer={answer => {
-          send({ type: 'answer', answer });
-        }}
-        onAccept={answer => {
-          send({ type: 'accept', answer });
-        }}
-        onControl={send}
-      />
+      <PhoneScreen code={code} message={message} onSend={send} />
     </Reconnecting>
   );
 }
@@ -81,21 +53,11 @@ export function PhonePage({ code }: { code: string }) {
 function PhoneScreen({
   code,
   message,
-  onJoin,
-  onPick,
-  onStart,
-  onAnswer,
-  onAccept,
-  onControl,
+  onSend,
 }: {
   code: string;
   message: ServerMessage | undefined;
-  onJoin: (name: string) => void;
-  onPick: (change: PickedLook) => void;
-  onStart: (length: Length) => void;
-  onAnswer: (answer: AnswerValue) => void;
-  onAccept: (answer: string) => void;
-  onControl: (message: ClientMessage) => void;
+  onSend: (message: ClientMessage) => void;
 }) {
   if (message?.type === 'unknown-game' && localStorage.getItem(secretKey(code)) !== null) {
     return (
@@ -138,7 +100,9 @@ function PhoneScreen({
           autoComplete="given-name"
           maxLength={MAX_NAME_LENGTH}
           error={message.refusal === null ? undefined : REFUSALS[message.refusal]}
-          onSend={onJoin}
+          onSend={name => {
+            onSend({ type: 'join', name, look: readPickedLook() });
+          }}
         />
         <BallPitEdge />
       </main>
@@ -155,7 +119,7 @@ function PhoneScreen({
     <>
       {(message.isCaptain || isPaused) && (
         <header className="relative z-10 -mb-16">
-          {message.isCaptain && <CaptainControls player={message} onSend={onControl} />}
+          {message.isCaptain && <CaptainControls player={message} onSend={onSend} />}
           {isPaused && (
             <output className="flex h-16 items-center justify-center bg-primary text-2xl font-display text-primary-foreground">
               Pause
@@ -163,30 +127,17 @@ function PhoneScreen({
           )}
         </header>
       )}
-      <PlayerScreen
-        key="screen"
-        player={message}
-        onPick={onPick}
-        onStart={onStart}
-        onAnswer={onAnswer}
-        onAccept={onAccept}
-      />
+      <PlayerScreen key="screen" player={message} onSend={onSend} />
     </>
   );
 }
 
 function PlayerScreen({
   player,
-  onPick,
-  onStart,
-  onAnswer,
-  onAccept,
+  onSend,
 }: {
-  player: Extract<ServerMessage, { type: 'player' }>;
-  onPick: (change: PickedLook) => void;
-  onStart: (length: Length) => void;
-  onAnswer: (answer: AnswerValue) => void;
-  onAccept: (answer: string) => void;
+  player: PlayerView;
+  onSend: (message: ClientMessage) => void;
 }) {
   if (player.isWaiting) {
     const isOver = player.round?.step === 'podium' || player.round?.isLast === true;
@@ -194,7 +145,7 @@ function PlayerScreen({
     return (
       <FullPageMessage
         title={`Bienvenue, ${player.name} !`}
-        actions={player.canStart && <StartForm action="Rejouer" canStart onStart={onStart} />}
+        actions={player.canStart && <StartForm action="Rejouer" canStart onSend={onSend} />}
       >
         Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde la télé en attendant.
       </FullPageMessage>
@@ -202,15 +153,7 @@ function PlayerScreen({
   }
 
   if (player.round !== null) {
-    return (
-      <PhoneRound
-        player={player}
-        round={player.round}
-        onStart={onStart}
-        onAnswer={onAnswer}
-        onAccept={onAccept}
-      />
-    );
+    return <PhoneRound player={player} round={player.round} onSend={onSend} />;
   }
 
   return (
@@ -218,9 +161,17 @@ function PlayerScreen({
       title={`Bienvenue, ${player.name} !`}
       actions={
         <div className="flex flex-col gap-8">
-          <LookPicker look={player.look} takenColours={player.takenColours} onPick={onPick} />
+          <LookPicker
+            look={player.look}
+            takenColours={player.takenColours}
+            onPick={change => {
+              keepPickedLook(change);
+
+              onSend({ type: 'look', change });
+            }}
+          />
           {player.isCaptain && (
-            <StartForm action="Lancer la partie" canStart={player.canStart} onStart={onStart} />
+            <StartForm action="Lancer la partie" canStart={player.canStart} onSend={onSend} />
           )}
         </div>
       }

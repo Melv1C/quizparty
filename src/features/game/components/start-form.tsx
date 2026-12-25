@@ -1,17 +1,17 @@
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { LENGTHS, type Length } from '@/features/game/lib/length';
+import { LENGTHS, type Length } from '@/features/game/lib/limits';
+import type { ClientMessage } from '@/features/game/lib/messages';
 
-/** How the captain picks the length of a game, and starts it. */
 export function StartForm({
   action,
   canStart,
-  onStart,
+  onSend,
 }: {
   action: string;
   canStart: boolean;
-  onStart: (length: Length) => void;
+  onSend: (message: ClientMessage) => void;
 }) {
   const [length, setLength] = useState<Length>(15);
 
@@ -39,7 +39,7 @@ export function StartForm({
         size="lg"
         disabled={!canStart}
         onClick={() => {
-          onStart(length);
+          onSend({ type: 'start', length });
         }}
       >
         {action}

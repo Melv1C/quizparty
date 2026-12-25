@@ -2,11 +2,10 @@ import { randomUUID } from 'node:crypto';
 
 import { vi } from 'vite-plus/test';
 
+import { PING_INTERVAL } from '@/features/game/lib/heartbeat';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
 import { Hub } from './hub';
-
-const PING_INTERVAL = 2000;
 
 const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   const id = randomUUID();
@@ -89,6 +88,5 @@ export const startHub = () => {
 export const answerOn = (view: ServerMessage | undefined) =>
   view?.type === 'player' && view.round?.type === 'text' ? 'Bonjour' : 0;
 
-/** The secret that this phone keeps. */
 export const secretOn = (view: ServerMessage | undefined) =>
   view?.type === 'player' ? view.secret : null;

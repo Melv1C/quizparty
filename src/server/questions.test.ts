@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { matchesText } from '@/features/game/engine/text-answer';
+import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import { formatNumber, parseNumber } from '@/features/game/lib/number';
-import { matchesText, MAX_TEXT_LENGTH } from '@/features/game/lib/text-answer';
 
 import { QUESTIONS } from './questions';
 

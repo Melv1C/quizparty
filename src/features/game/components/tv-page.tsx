@@ -1,3 +1,4 @@
+import { useRouter } from '@tanstack/react-router';
 import { QRCodeSVG } from 'qrcode.react';
 import { useEffect } from 'react';
 
@@ -10,6 +11,7 @@ import type { ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { TvSound } from '@/features/sound/components/tv-sound';
 import { Stage } from '@/features/stage/components/stage';
+import { SITE_NAME } from '@/lib/site';
 
 import { Ranking } from './ranking';
 import { Reconnecting } from './reconnecting';
@@ -17,7 +19,6 @@ import { TvRound } from './tv-round';
 
 const SECRET_KEY = 'tv-secret';
 
-/** The game on the TV: the 3D scene, and the way to join it. */
 export function TvPage() {
   const { message, isLost } = useGameSocket(() => ({
     type: 'host',
@@ -68,7 +69,7 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
 
   return (
     <main data-screen="tv" className="flex h-dvh">
-      <h1 className="sr-only">Dernier Mot</h1>
+      <h1 className="sr-only">{SITE_NAME}</h1>
       {round === null && <JoinPanel code={code} />}
       {round?.step === 'podium' && (
         <section aria-label="Podium" className="flex w-2/5 flex-col justify-center p-4">
@@ -109,6 +110,8 @@ function TvScreen({ message }: { message: ServerMessage | undefined }) {
 }
 
 function JoinPanel({ code }: { code: string }) {
+  const { href } = useRouter().buildLocation({ to: '/jouer/$code', params: { code } });
+
   return (
     <section
       aria-label="Rejoindre la partie"
@@ -116,7 +119,7 @@ function JoinPanel({ code }: { code: string }) {
     >
       <p className="text-3xl font-display">Scanne pour jouer</p>
       <QRCodeSVG
-        value={`${location.origin}/jouer/${code}`}
+        value={`${location.origin}${href}`}
         title="QR code pour rejoindre la partie"
         marginSize={4}
         className="h-auto w-full max-w-sm rounded-3xl border-4 bg-card shadow-block"

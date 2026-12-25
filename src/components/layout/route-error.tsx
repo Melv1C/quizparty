@@ -3,9 +3,8 @@ import { RotateCw } from 'lucide-react';
 import { useEffect } from 'react';
 
 import { FullPageMessage } from '@/components/full-page-message';
+import { HomeButton } from '@/components/home-button';
 import { Button } from '@/components/ui/button';
-
-import { HomeButton } from './not-found';
 
 /**
  * Default error page for every route. Shows a French message, never the error itself, which can

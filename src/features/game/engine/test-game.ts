@@ -1,0 +1,38 @@
+import type { AnswerValue } from '@/features/game/lib/answer';
+
+import type { Game } from './game';
+import { play, type PlayMessage } from './play';
+import type { Question } from './question';
+import { moveOn } from './round';
+
+/** The game after a message from the phone of `secret`. */
+export const send = (
+  game: Game,
+  {
+    secret = 'Léa',
+    now = 0,
+    questions = [],
+    ...message
+  }: PlayMessage & {
+    secret?: string;
+    now?: number;
+    questions?: Question[];
+  },
+) => play(game, { secret, message, now, draw: () => questions });
+
+export const start = (game: Game, questions: Question[], { secret = 'Léa', now = 0 } = {}) =>
+  send(game, { type: 'start', length: 10, secret, questions, now });
+
+export const answer = (game: Game, [secret, value]: [string, AnswerValue], now = 0) =>
+  send(game, { type: 'answer', answer: value, secret, now });
+
+/** The game once the time of this many steps is up. */
+export const waitForSteps = (game: Game, count = 1) => {
+  let next = game;
+
+  for (let i = 0; i < count; i += 1) {
+    next = moveOn(next, { now: next.round?.endsAt ?? 0, connected: new Set() });
+  }
+
+  return next;
+};

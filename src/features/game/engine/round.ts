@@ -1,0 +1,144 @@
+import type { AnswerValue } from '@/features/game/lib/answer';
+import { MIN_PLAYERS } from '@/features/game/lib/limits';
+import { RUN_TIME } from '@/features/game/lib/round-view';
+
+import { stepEndOf, timeLeft } from './clock';
+import type { Game, Round } from './game';
+import { COUNTDOWNS, isPossible, type Question } from './question';
+import { refusedAnswersOf, withGains } from './score';
+
+const SUSPENSE = 1800;
+const REVEAL_TIME = 9000;
+const CORRECTION_TIME = 12_000;
+const RANKING_TIME = 6000;
+
+const MAX_SPEED_BONUS = 50;
+
+const DOUBLE_TAP = 1000;
+
+export const canStart = ({ players, round }: Game) =>
+  players.length >= MIN_PLAYERS && (round === null || round.step === 'podium');
+
+const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) => {
+  if (question === undefined) {
+    return game;
+  }
+
+  const round: Round = {
+    step: 'question',
+    question,
+    upcoming,
+    beganAt: now,
+    endsAt: now + COUNTDOWNS[question.type],
+    pausedAt: null,
+    answers: new Map(game.players.map(player => [player.secret, null])),
+    accepted: [],
+  };
+
+  return { ...game, round };
+};
+
+export const startGame = (game: Game, questions: Question[], now: number) =>
+  askNext(
+    { ...game, players: game.players.map(player => ({ ...player, points: 0 })) },
+    questions,
+    now,
+  );
+
+/** Set or change a player's answer. The same answer again keeps its first time. */
+export function answerQuestion(
+  game: Game,
+  { secret, answer: value, now }: { secret: string; answer: AnswerValue; now: number },
+) {
+  const { round } = game;
+  const answer = round?.answers.get(secret);
+
+  if (round?.step !== 'question' || answer === undefined || answer?.value === value) {
+    return game;
+  }
+
+  const { question } = round;
+  const left = timeLeft(round, now);
+
+  if (round.pausedAt !== null || left === 0 || !isPossible(question, value)) {
+    return game;
+  }
+
+  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / COUNTDOWNS[question.type]);
+  const answers = new Map(round.answers).set(secret, { value, speedBonus });
+
+  return { ...game, round: { ...round, answers } };
+}
+
+const nextStep = (game: Game, round: Round, now: number) => {
+  if (round.step === 'question') {
+    const running: Round = {
+      ...round,
+      step: 'run',
+      beganAt: now,
+      endsAt: now + RUN_TIME + SUSPENSE,
+    };
+
+    return { ...game, round: running };
+  }
+
+  if (round.step === 'run') {
+    const revealTime = refusedAnswersOf(round).length > 0 ? CORRECTION_TIME : REVEAL_TIME;
+
+    return withGains(game, { ...round, step: 'reveal', beganAt: now, endsAt: now + revealTime });
+  }
+
+  if (round.step === 'ranking') {
+    return askNext(game, round.upcoming, now);
+  }
+
+  const ranked: Round =
+    round.upcoming.length > 0
+      ? { ...round, step: 'ranking', beganAt: now, endsAt: now + RANKING_TIME }
+      : { ...round, step: 'podium', beganAt: now, endsAt: null };
+
+  return { ...game, round: ranked };
+};
+
+/** Go to the next step of the round, if it is time. `connected` holds the secrets of the players. */
+export function moveOn(game: Game, { now, connected }: { now: number; connected: Set<string> }) {
+  const { round } = game;
+  const end = stepEndOf(game);
+
+  if (round === null || end === null) {
+    return game;
+  }
+
+  const awaited = [...round.answers].filter(([secret]) => connected.has(secret));
+
+  const isAnswered =
+    round.step === 'question' &&
+    awaited.length > 0 &&
+    awaited.every(([, answer]) => answer !== null);
+
+  return now >= end || isAnswered ? nextStep(game, round, now) : game;
+}
+
+/** Leave a question without points, or cut its reveal or its ranking short. */
+export function skipStep(game: Game, now: number) {
+  const { round } = game;
+
+  if (round === null || stepEndOf(game) === null || now < round.beganAt + DOUBLE_TAP) {
+    return game;
+  }
+
+  if (round.step === 'reveal' || round.step === 'ranking') {
+    return nextStep(game, round, now);
+  }
+
+  if (round.upcoming.length > 0) {
+    return askNext(game, round.upcoming, now);
+  }
+
+  const answers: Round['answers'] = new Map([...round.answers.keys()].map(key => [key, null]));
+
+  return {
+    ...game,
+    round: { ...round, step: 'podium' as const, beganAt: now, endsAt: null, answers },
+  };
+}

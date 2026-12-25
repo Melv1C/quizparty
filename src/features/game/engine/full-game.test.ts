@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { newGame, type Game, type Question } from './engine';
-import { answerQuestion, moveOn, startGame } from './round';
+import type { Game } from './game';
+import type { Question } from './question';
+import { answer, start, waitForSteps } from './test-game';
+import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const NAMES = ['Léa', 'Tom', 'Zoé'];
@@ -15,34 +17,11 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2', 'Question 3'].map(tex
   funFact: 'Bruxelles compte 19 communes.',
 }));
 
-const newStartedGame = () => {
-  const game: Game = {
-    ...newGame('4821', 'tv'),
-    captain: 'Léa',
-    players: NAMES.map(name => ({
-      secret: name,
-      name,
-      look: { colour: 'red', hat: 'crown', face: 'happy' },
-      points: 0,
-      leftAt: null,
-    })),
-  };
-
-  return startGame(game, { secret: 'Léa', questions: QUESTIONS, now: 0 });
-};
-
-const endOf = (game: Game) => game.round?.endsAt ?? 0;
-
-const waitForNextStep = (game: Game) =>
-  moveOn(game, { now: endOf(game), connected: new Set<string>() });
-
 const answerAtOnce = (game: Game, choices: number[]) => {
   let answered = game;
 
   for (const [index, choice] of choices.entries()) {
-    const secret = NAMES[index] ?? '';
-
-    answered = answerQuestion(answered, { secret, answer: choice, now: endOf(game) - 20_000 });
+    answered = answer(answered, [NAMES[index] ?? '', choice], game.round?.beganAt);
   }
 
   return answered;
@@ -50,7 +29,7 @@ const answerAtOnce = (game: Game, choices: number[]) => {
 
 describe('a full game', () => {
   it('plays a whole game by itself, up to the podium', () => {
-    let game = newStartedGame();
+    let game = start(lobbyWith(NAMES), QUESTIONS);
     const seen: unknown[] = [];
 
     for (const choices of [
@@ -59,8 +38,8 @@ describe('a full game', () => {
       [0, 0, 2],
     ]) {
       const { round: question } = tvView(game, 0);
-      const revealed = waitForNextStep(waitForNextStep(answerAtOnce(game, choices)));
-      const ranked = waitForNextStep(revealed);
+      const revealed = waitForSteps(answerAtOnce(game, choices), 2);
+      const ranked = waitForSteps(revealed);
       const { round, players } = tvView(ranked, 0);
 
       seen.push({
@@ -70,7 +49,7 @@ describe('a full game', () => {
         ranking: players.map(({ points, place, move }) => [points, place, move]),
       });
 
-      game = waitForNextStep(ranked);
+      game = waitForSteps(ranked);
     }
 
     expect(seen).toStrictEqual([
@@ -106,7 +85,7 @@ describe('a full game', () => {
       },
     ]);
 
-    expect(waitForNextStep(game)).toBe(game);
+    expect(waitForSteps(game)).toBe(game);
     expect(playerView(game, 'Zoé', 0)).toMatchObject({ place: 1, gain: 300 });
     expect(playerView(game, 'Léa', 0)).toMatchObject({ place: 3, canStart: true });
   });

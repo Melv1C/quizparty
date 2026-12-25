@@ -1,6 +1,6 @@
 import { lookSchema, type Look, type PickedLook } from '@/features/character/lib/look';
 
-import type { Game } from './engine';
+import type { Game } from './game';
 
 const COLOURS = lookSchema.shape.colour.options;
 

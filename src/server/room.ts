@@ -1,8 +1,9 @@
-import type { Game } from '@/features/game/lib/engine';
+import { stepEndOf } from '@/features/game/engine/clock';
+import type { Game } from '@/features/game/engine/game';
+import { handoverAt, updatePresence } from '@/features/game/engine/presence';
+import { moveOn } from '@/features/game/engine/round';
+import { playerView, tvView } from '@/features/game/engine/views';
 import type { ServerMessage } from '@/features/game/lib/messages';
-import { handoverAt, updatePresence } from '@/features/game/lib/presence';
-import { moveOn } from '@/features/game/lib/round';
-import { playerView, tvView } from '@/features/game/lib/views';
 
 export interface Connection {
   id: string;
@@ -12,7 +13,6 @@ export interface Connection {
 
 export type Screen = Connection & ({ role: 'tv' } | { role: 'phone'; secret: string | null });
 
-/** A live game, and the screens connected to it. */
 export interface Room {
   game: Game;
   screens: Map<string, Screen>;
@@ -20,7 +20,6 @@ export interface Room {
   nextStep?: NodeJS.Timeout;
 }
 
-/** Send a screen what it has to show. */
 export const show = (room: Room, screen: Screen) => {
   if (screen.role === 'tv') {
     screen.send(tvView(room.game, Date.now()));
@@ -48,9 +47,7 @@ export const moveOnAndShow = (room: Room) => {
 
   clearTimeout(room.nextStep);
 
-  const { round } = room.game;
-  const stepEnd = round === null || round.pausedAt !== null ? null : round.endsAt;
-  const times = [stepEnd, handoverAt(room.game)].filter(time => time !== null);
+  const times = [stepEndOf(room.game), handoverAt(room.game)].filter(time => time !== null);
 
   if (times.length > 0) {
     room.nextStep = setTimeout(

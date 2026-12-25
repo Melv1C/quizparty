@@ -1,7 +1,6 @@
 import type { TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf } from '@/features/game/lib/wording';
 
-/** Everyone's place and points on the TV, with the places won or lost. */
 export function Ranking({ title, players }: { title: string; players: TvPlayer[] }) {
   return (
     <div className="w-full max-w-3xl rounded-3xl border-4 bg-card px-8 py-6 text-left shadow-block">

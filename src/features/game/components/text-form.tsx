@@ -3,7 +3,6 @@ import { useId, useState, type ComponentProps } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
-/** A phone form with one big field. */
 export function TextForm({
   label,
   action,

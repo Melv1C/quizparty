@@ -46,10 +46,27 @@ export const lint = {
     { files: ['**/*.test.ts', 'e2e/**'], rules: TEST_RELAXED },
     { files: ['**/*.tsx', 'vite.config.ts'], rules: { 'eslint/max-lines-per-function': 'off' } },
     { files: ['src/server/questions.ts'], rules: { 'eslint/max-lines': 'off' } },
+    {
+      files: ['src/**'],
+      excludeFiles: ['src/server/**', 'src/features/game/engine/**', '**/*.test.ts'],
+      rules: {
+        'eslint/no-restricted-imports': [
+          'error',
+          {
+            patterns: [
+              {
+                group: ['**/engine/*', '@/server/*'],
+                message: 'The right answers stay on the server.',
+              },
+            ],
+          },
+        ],
+      },
+    },
     { files: ['src/routes/**'], rules: { 'react/only-export-components': 'off' } },
     { files: ['src/features/stage/**'], rules: { 'react/no-unknown-property': 'off' } },
     {
-      files: ['src/lib/env/**', 'scripts/**', '*.config.ts'],
+      files: ['scripts/**', '*.config.ts'],
       rules: { 'node/no-process-env': 'off' },
     },
     { files: ['*.config.ts', 'src/server/**'], rules: { 'import/no-default-export': 'off' } },

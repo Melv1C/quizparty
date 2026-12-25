@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import type { Question } from '@/features/game/lib/engine';
+import type { Question } from '@/features/game/engine/question';
 
 import { drawQuestions } from './deck';
 

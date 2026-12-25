@@ -1,0 +1,50 @@
+import type { ClientMessage } from '@/features/game/lib/messages';
+
+import { acceptAnswer, kickPlayer } from './captain';
+import { pauseGame, resumeGame } from './clock';
+import { isCaptain, type Game } from './game';
+import type { Question } from './question';
+import { answerQuestion, canStart, skipStep, startGame } from './round';
+import { changeLook } from './wardrobe';
+
+export type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' | 'ping' }>;
+
+type CaptainMessage = Exclude<PlayMessage, { type: 'answer' | 'look' }>;
+
+interface Moment {
+  now: number;
+  /** Take questions for a new game */
+  draw: (count: number) => Question[];
+}
+
+const command = (game: Game, message: CaptainMessage, { now, draw }: Moment) => {
+  if (message.type === 'start') {
+    return canStart(game) ? startGame(game, draw(message.length), now) : game;
+  }
+
+  if (message.type === 'kick') {
+    return kickPlayer(game, message.name);
+  }
+
+  if (message.type === 'accept') {
+    return acceptAnswer(game, message.answer);
+  }
+
+  return { pause: pauseGame, resume: resumeGame, skip: skipStep }[message.type](game, now);
+};
+
+/** The game after the player who holds `secret` did this, or the same game if they may not do it now. */
+export function play(
+  game: Game,
+  { secret, message, ...moment }: { secret: string; message: PlayMessage } & Moment,
+) {
+  if (message.type === 'look') {
+    return changeLook(game, { secret, change: message.change });
+  }
+
+  if (message.type === 'answer') {
+    return answerQuestion(game, { secret, answer: message.answer, now: moment.now });
+  }
+
+  return isCaptain(game, secret) ? command(game, message, moment) : game;
+}

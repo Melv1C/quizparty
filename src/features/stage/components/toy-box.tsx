@@ -1,10 +1,11 @@
-import { useMemo } from 'react';
+import { useCallback } from 'react';
 import { DoubleSide, RepeatWrapping } from 'three';
 
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
-import { drawTexture, useDisposal } from '@/features/stage/lib/texture';
+import { fontOf, useDrawnTexture } from '@/features/stage/lib/texture';
 import { PAINT } from '@/lib/paint';
+import { SITE_NAME } from '@/lib/site';
 
 const WALL_HEIGHT = 16;
 const WALL_TOP = WALL_HEIGHT - PIT.depth - 2;
@@ -12,64 +13,63 @@ const SIDE = 27;
 const FRONT = 14;
 const FLOOR = '#24359c';
 
-const TITLE = 'DERNIER MOT'.split('');
+const TITLE = SITE_NAME.toUpperCase().split('');
 const BLOCK_COLOURS = [PAINT.coral, PAINT.sun, PAINT.sky, PAINT.leaf, PAINT.candy];
 
-const drawDots = () => {
-  const texture = drawTexture({ width: 128, height: 128 }, context => {
-    context.fillStyle = PAINT.wall;
+const TILE = { width: 128, height: 128 };
 
-    context.fillRect(0, 0, 128, 128);
+const drawDots = (context: CanvasRenderingContext2D) => {
+  context.fillStyle = PAINT.wall;
 
-    context.fillStyle = '#4a6af7';
+  context.fillRect(0, 0, 128, 128);
 
-    for (const [x, y] of [
-      [32, 32],
-      [96, 96],
-    ] satisfies [number, number][]) {
-      context.beginPath();
+  context.fillStyle = '#4a6af7';
 
-      context.arc(x, y, 15, 0, 2 * Math.PI);
-
-      context.fill();
-    }
-  });
-
-  texture.wrapS = RepeatWrapping;
-  texture.wrapT = RepeatWrapping;
-
-  texture.repeat.set(14, 4);
-
-  return texture;
-};
-
-const drawLetter = (letter: string, colour: string) =>
-  drawTexture({ width: 128, height: 128 }, context => {
-    context.fillStyle = colour;
-
-    context.fillRect(0, 0, 128, 128);
-
-    context.fillStyle = PAINT.cream;
-
+  for (const [x, y] of [
+    [32, 32],
+    [96, 96],
+  ] satisfies [number, number][]) {
     context.beginPath();
 
-    context.roundRect(14, 14, 100, 100, 14);
+    context.arc(x, y, 15, 0, 2 * Math.PI);
 
     context.fill();
+  }
+};
 
-    context.font = "900 92px 'Rubik Variable', sans-serif";
-    context.fillStyle = PAINT.ink;
+const drawLetter = (context: CanvasRenderingContext2D, letter: string, colour: string) => {
+  context.fillStyle = colour;
 
-    context.fillText(letter, 64, 71);
-  });
+  context.fillRect(0, 0, 128, 128);
+
+  context.fillStyle = PAINT.cream;
+
+  context.beginPath();
+
+  context.roundRect(14, 14, 100, 100, 14);
+
+  context.fill();
+
+  context.font = fontOf(900, 92);
+  context.fillStyle = PAINT.ink;
+
+  context.fillText(letter, 64, 71);
+};
 
 /** The inside of the giant toy box: its walls, and the toys left along them. */
 export function ToyBox() {
-  const dots = useMemo(() => drawDots(), []);
+  const dots = useDrawnTexture(TILE, drawDots);
 
-  useDisposal(dots);
+  const wall = (
+    <meshLambertMaterial
+      map={dots}
+      map-wrapS={RepeatWrapping}
+      map-wrapT={RepeatWrapping}
+      map-repeat={[14, 4]}
+      side={DoubleSide}
+    />
+  );
 
-  const wall = <meshLambertMaterial map={dots} side={DoubleSide} />;
   const wallY = WALL_TOP - WALL_HEIGHT / 2;
 
   return (
@@ -124,7 +124,11 @@ function TitleBlocks() {
         key={index}
         letter={letter}
         colour={BLOCK_COLOURS[index % BLOCK_COLOURS.length] ?? PAINT.sun}
-        position={[(index - 5) * 2.85, -1.6 + (index % 2) * 0.35, PIT.back + 2.4]}
+        position={[
+          (index - (TITLE.length - 1) / 2) * 2.85,
+          -1.6 + (index % 2) * 0.35,
+          PIT.back + 2.4,
+        ]}
         turn={Math.sin(index * 2.4) * 0.16}
       />
     ),
@@ -142,9 +146,14 @@ function LetterBlock({
   position: [number, number, number];
   turn: number;
 }) {
-  const texture = useMemo(() => drawLetter(letter, colour), [letter, colour]);
+  const draw = useCallback(
+    (context: CanvasRenderingContext2D) => {
+      drawLetter(context, letter, colour);
+    },
+    [letter, colour],
+  );
 
-  useDisposal(texture);
+  const texture = useDrawnTexture(TILE, draw);
 
   return (
     <group position={position} rotation={[-0.12, turn, turn * 0.6]}>

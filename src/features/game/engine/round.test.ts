@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { joinGame, newGame, type Game, type Question } from './engine';
-import { answerQuestion, moveOn, startGame } from './round';
+import type { Game } from './game';
+import { joinGame } from './join';
+import type { Question } from './question';
+import { moveOn } from './round';
+import { answer as answerAt, start as startWith, waitForSteps } from './test-game';
+import { join, lobbyWith, LOOK } from './test-lobby';
 import { playerView, tvView } from './views';
-
-const LOOK = { colour: 'red', hat: 'crown', face: 'happy' } as const;
 
 const START = 1_000_000;
 const SECOND = 1000;
@@ -18,49 +20,24 @@ const QUESTION: Question = {
   funFact: 'La ville de Bruxelles n’est qu’une des 19 communes de sa région.',
 };
 
-const join = (game: Game, name: string) => {
-  const result = joinGame(game, { secret: `secret of ${name}`, name, look: LOOK });
+const gameWith = (...names: string[]) => lobbyWith(names);
 
-  if (typeof result === 'string') {
-    throw new TypeError(`${name} was refused: ${result}`);
-  }
+const start = (game: Game, { name = 'Léa', count = 2 } = {}) =>
+  startWith(
+    game,
+    Array.from({ length: count }, (_, i) => ({ ...QUESTION, text: `Question ${i + 1}` })),
+    { secret: name, now: START },
+  );
 
-  return result;
-};
+const answer = (game: Game, given: [string, number], now = START) => answerAt(game, given, now);
 
-const gameWith = (...names: string[]) => {
-  let game = newGame('4821', 'tv');
-
-  for (const name of names) {
-    game = join(game, name);
-  }
-
-  return game;
-};
-
-const start = (game: Game, { name = 'Léa', count = 2, now = START } = {}) =>
-  startGame(game, {
-    secret: `secret of ${name}`,
-    questions: Array.from({ length: count }, (_, i) => ({
-      ...QUESTION,
-      text: `Question ${i + 1}`,
-    })),
-    now,
-  });
-
-const answer = (game: Game, [name, value]: [string, number], now = START) =>
-  answerQuestion(game, { secret: `secret of ${name}`, answer: value, now });
-
-const connected = (...names: string[]) => new Set(names.map(name => `secret of ${name}`));
+const connected = (...names: string[]) => new Set(names);
 
 const reveal = (game: Game, now: number) => {
   const running = moveOn(game, { now, connected: connected() });
 
   return moveOn(running, { now: now + 10 * SECOND, connected: connected() });
 };
-
-const waitForNextStep = (game: Game) =>
-  moveOn(game, { now: game.round?.endsAt ?? 0, connected: connected() });
 
 const pointsOf = (game: Game, now = START) => tvView(game, now).players.map(({ points }) => points);
 
@@ -94,12 +71,12 @@ describe(joinGame, () => {
   it('makes the first player the captain', () => {
     const game = gameWith('Léa', 'Tom');
 
-    expect(playerView(game, 'secret of Léa', START)).toMatchObject({
+    expect(playerView(game, 'Léa', START)).toMatchObject({
       name: 'Léa',
       isCaptain: true,
     });
 
-    expect(playerView(game, 'secret of Tom', START)).toMatchObject({
+    expect(playerView(game, 'Tom', START)).toMatchObject({
       name: 'Tom',
       isCaptain: false,
     });
@@ -119,7 +96,7 @@ describe(joinGame, () => {
   });
 });
 
-describe(startGame, () => {
+describe('a start', () => {
   it('starts for the captain only, from 2 players on', () => {
     const [alone, together] = [gameWith('Léa'), gameWith('Léa', 'Tom')];
 
@@ -130,8 +107,8 @@ describe(startGame, () => {
 
   it('starts again only after the podium, with the same players and no points', () => {
     const asked = answer(start(gameWith('Léa', 'Tom'), { count: 1 }), ['Tom', 2]);
-    const revealed = waitForNextStep(waitForNextStep(asked));
-    const podium = waitForNextStep(revealed);
+    const revealed = waitForSteps(asked, 2);
+    const podium = waitForSteps(revealed);
 
     expect(start(asked)).toBe(asked);
     expect(start(revealed)).toBe(revealed);
@@ -151,13 +128,13 @@ describe(startGame, () => {
     const everyone = connected('Léa', 'Tom', 'Zoé');
     const answered = answer(answer(answer(game, ['Zoé', 2]), ['Léa', 2]), ['Tom', 2]);
 
-    expect(playerView(answered, 'secret of Zoé', START)).toMatchObject({ isWaiting: true });
+    expect(playerView(answered, 'Zoé', START)).toMatchObject({ isWaiting: true });
     expect(stepOf(moveOn(answered, { now: START, connected: everyone }))).toBe('run');
     expect(pointsOf(reveal(answered, START + 20 * SECOND))).toStrictEqual([150, 150, 0]);
   });
 });
 
-describe(answerQuestion, () => {
+describe('an answer', () => {
   it('keeps the choices and the right answer secret until the players run', () => {
     const game = answer(start(gameWith('Léa', 'Tom')), ['Tom', 3], START + SECOND);
 
@@ -194,12 +171,12 @@ describe(answerQuestion, () => {
       round,
     });
 
-    expect(playerView(game, 'secret of Léa', START + SECOND)).toMatchObject({
+    expect(playerView(game, 'Léa', START + SECOND)).toMatchObject({
       answer: null,
       round,
     });
 
-    expect(playerView(game, 'secret of Tom', START + SECOND)).toMatchObject({ answer: 3, round });
+    expect(playerView(game, 'Tom', START + SECOND)).toMatchObject({ answer: 3, round });
   });
 
   it('counts the last choice, with a bonus for its own time', () => {
@@ -278,7 +255,7 @@ describe(moveOn, () => {
       round: { step: 'reveal', rightAnswer: 2, funFact: QUESTION.funFact },
     });
 
-    expect(playerView(revealed, 'secret of Léa', START)).toMatchObject({ gain: 150, points: 150 });
-    expect(playerView(revealed, 'secret of Zoé', START)).toMatchObject({ gain: 0, answer: null });
+    expect(playerView(revealed, 'Léa', START)).toMatchObject({ gain: 150, points: 150 });
+    expect(playerView(revealed, 'Zoé', START)).toMatchObject({ gain: 0, answer: null });
   });
 });

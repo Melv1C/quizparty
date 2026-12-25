@@ -1,9 +1,9 @@
 import type { Page } from '@playwright/test';
 
-import type { Question } from '@/features/game/lib/engine';
+import type { Question } from '@/features/game/engine/question';
 import { QUESTIONS } from '@/server/questions';
 
-import { expect, join, openPhone, openTv, test as base } from './fixtures';
+import { expect, join, openPhone, openTv, scoresOn, test as base } from './fixtures';
 
 // WARNING: the default 5 seconds are shorter than the reveal and the ranking
 const NEXT_STEP = { timeout: 20_000 };
@@ -53,8 +53,6 @@ const giveText = async (phone: Page, text: string) => {
 const RIGHT_TEXT = /· \+1[0-5]\d$/u;
 
 const inFrench = (number: number) => String(number).replace('.', ',');
-
-const scoresOn = (tv: Page) => tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
 
 const expectationsOf = (question: Question) => {
   if (question.type === 'choice') {
@@ -198,7 +196,7 @@ test.describe('a full game', () => {
     );
   });
 
-  for (const number of QUESTIONS.slice(2, 10).map((_, index) => index + 2)) {
+  for (const number of [2, 3, 4, 5, 6, 7, 8, 9]) {
     test(`question ${number} comes by itself`, async ({
       screens: { tv, captain, second, asked },
     }) => {

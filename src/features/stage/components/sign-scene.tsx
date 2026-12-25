@@ -5,6 +5,7 @@ import { PAINT } from '@/lib/paint';
 
 import { Characters } from './characters';
 import { Platform } from './platform';
+import { Sign } from './sign';
 
 const BLOCK_SIZE = [2.6, 2.6] satisfies [number, number];
 const BLOCK_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, PAINT.candy, PAINT.grape];
@@ -42,7 +43,10 @@ export function SignScene({ players, step }: { players: TvPlayer[]; step: Part['
 
           return { home: block, target: block, outcome: isRight ? 'wins' : 'falls' };
         }}
-        shows="sign"
+        captions={players.map(
+          ({ name, answer, gain }) =>
+            answer !== null && <Sign key={name} text={String(answer)} isRight={gain > 0} />,
+        )}
       />
     </>
   );

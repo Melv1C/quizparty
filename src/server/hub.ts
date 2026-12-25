@@ -1,17 +1,12 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
-import {
-  acceptAnswer,
-  kickPlayer,
-  pauseGame,
-  resumeGame,
-  skipStep,
-} from '@/features/game/lib/captain';
-import { joinGame, newGame, type Game, type Question } from '@/features/game/lib/engine';
-import type { Length } from '@/features/game/lib/length';
+import { newGame } from '@/features/game/engine/game';
+import { joinGame } from '@/features/game/engine/join';
+import { play, type PlayMessage } from '@/features/game/engine/play';
+import type { Question } from '@/features/game/engine/question';
+import { allCodes } from '@/features/game/lib/code';
+import { MAX_SCREEN_SILENCE } from '@/features/game/lib/heartbeat';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
-import { answerQuestion, canStart, startGame } from '@/features/game/lib/round';
-import { changeLook } from '@/features/game/lib/wardrobe';
 
 import { drawQuestions } from './deck';
 import { QUESTIONS } from './questions';
@@ -20,12 +15,7 @@ import { moveOnAndShow, show, type Connection, type Room, type Screen } from './
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
 
-// WARNING: screens ping every 2 seconds (connection.ts): keep this well above
-const MAX_SILENCE = 10_000;
-
 type JoinMessage = Extract<ClientMessage, { type: 'join' }>;
-
-type PlayMessage = Exclude<ClientMessage, { type: 'host' | 'enter' | 'join' | 'ping' }>;
 
 const parseJson = (text: string) => {
   try {
@@ -110,7 +100,7 @@ export class Hub {
       this.leave(connection.id);
 
       connection.close();
-    }, MAX_SILENCE).unref();
+    }, MAX_SCREEN_SILENCE).unref();
 
     this.#silences.set(connection.id, silence);
   }
@@ -203,55 +193,25 @@ export class Hub {
     }
 
     const { game } = room;
-    const { secret } = phone;
 
-    room.game = this.#update(game, { secret, message, now: Date.now() });
+    room.game = play(game, {
+      secret: phone.secret,
+      message,
+      now: Date.now(),
+      draw: count => this.#draw(count),
+    });
 
     if (room.game !== game) {
       moveOnAndShow(room);
     }
   }
 
-  #update(
-    game: Game,
-    { secret, message, now }: { secret: string; message: PlayMessage; now: number },
-  ) {
-    if (message.type === 'start') {
-      return this.#start(game, { secret, length: message.length, now });
-    }
-
-    if (message.type === 'look') {
-      return changeLook(game, { secret, change: message.change });
-    }
-
-    if (message.type === 'answer') {
-      return answerQuestion(game, { secret, answer: message.answer, now });
-    }
-
-    if (message.type === 'accept') {
-      return acceptAnswer(game, { secret, answer: message.answer });
-    }
-
-    if (message.type === 'kick') {
-      return kickPlayer(game, { secret, name: message.name });
-    }
-
-    return { pause: pauseGame, resume: resumeGame, skip: skipStep }[message.type](game, {
-      secret,
-      now,
-    });
-  }
-
-  #start(game: Game, { secret, length, now }: { secret: string; length: Length; now: number }) {
-    if (!canStart(game, secret)) {
-      return game;
-    }
-
-    const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, length);
+  #draw(count: number) {
+    const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, count);
 
     this.#deck = deck;
 
-    return startGame(game, { secret, questions: drawn, now });
+    return drawn;
   }
 
   #connect(room: Room, screen: Screen) {
@@ -263,8 +223,7 @@ export class Hub {
   }
 
   #pickFreeCode() {
-    const codes = Array.from({ length: 10_000 }, (_, i) => String(i).padStart(4, '0'));
-    const free = codes.filter(code => !this.#rooms.has(code));
+    const free = allCodes().filter(code => !this.#rooms.has(code));
 
     return free.length > 0 ? free[randomInt(free.length)] : undefined;
   }

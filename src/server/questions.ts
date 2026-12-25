@@ -1,4 +1,4 @@
-import type { Question } from '@/features/game/lib/engine';
+import type { Question } from '@/features/game/engine/question';
 
 type Difficulty = 'easy' | 'medium' | 'hard';
 

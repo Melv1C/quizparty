@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { joinGame, newGame, type Game, type Question } from './engine';
-import type { ServerMessage } from './messages';
-import { answerQuestion, moveOn, startGame } from './round';
+import type { Game } from '@/features/game/engine/game';
+import type { Question } from '@/features/game/engine/question';
+import { answer, start, waitForSteps } from '@/features/game/engine/test-game';
+import { join, lobbyWith } from '@/features/game/engine/test-lobby';
+import { playerView } from '@/features/game/engine/views';
+
+import type { PlayerView } from './screen-view';
 import { lastPulses, MISS, START, vibrationBetween, WIN } from './vibration';
-import { playerView } from './views';
 
 const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   type: 'choice',
@@ -15,60 +18,49 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   funFact: 'Bruxelles a 19 communes.',
 }));
 
-const join = (game: Game, name: string) =>
-  joinGame(game, {
-    secret: name,
-    name,
-    look: { colour: 'red', hat: 'crown', face: 'happy' },
-  }) as Game;
+const lobby = lobbyWith(['Léa', 'Tom']);
 
-const lobby = join(join(newGame('4821', 'tv'), 'Léa'), 'Tom');
+const question = start(lobby, QUESTIONS);
 
-const question = startGame(lobby, { secret: 'Léa', questions: QUESTIONS, now: 0 });
+const answered = answer(question, ['Léa', 2]);
 
-const advance = (game: Game) =>
-  moveOn(game, { now: game.round?.endsAt ?? 0, connected: new Set(['Léa', 'Tom']) });
-
-const answered = answerQuestion(question, { secret: 'Léa', answer: 2, now: 0 });
-
-const viewOf = (game: Game, name: string) =>
-  playerView(game, name, 0) as Extract<ServerMessage, { type: 'player' }>;
+const viewOf = (game: Game, name: string) => playerView(game, name, 0) as PlayerView;
 
 const feel = (before: Game, after: Game, name = 'Léa') =>
   vibrationBetween(viewOf(before, name), viewOf(after, name));
 
 describe('the vibration of a phone', () => {
   it('announces each question once', () => {
-    const ranking = advance(advance(advance(question)));
+    const ranking = waitForSteps(question, 3);
 
     expect(feel(lobby, question)).toBe(START);
 
     expect(feel(question, answered)).toBeNull();
 
-    expect(feel(ranking, advance(ranking))).toBe(START);
+    expect(feel(ranking, waitForSteps(ranking))).toBe(START);
   });
 
   it('announces the question that follows a skipped one', () => {
-    const second = startGame(lobby, { secret: 'Léa', questions: QUESTIONS.slice(1), now: 0 });
+    const second = start(lobby, QUESTIONS.slice(1));
 
     expect(feel(question, second)).toBe(START);
   });
 
   it('tells each player their result at the reveal', () => {
-    const run = advance(answered);
+    const run = waitForSteps(answered);
 
     expect(feel(answered, run)).toBeNull();
 
-    expect(feel(run, advance(run))).toBe(WIN);
+    expect(feel(run, waitForSteps(run))).toBe(WIN);
 
-    expect(feel(run, advance(run), 'Tom')).toBe(MISS);
+    expect(feel(run, waitForSteps(run), 'Tom')).toBe(MISS);
   });
 
   it('leaves a latecomer alone until their first question', () => {
     const late = join(question, 'Zoé');
-    const run = advance(late);
+    const run = waitForSteps(late);
 
-    expect(feel(run, advance(run), 'Zoé')).toBeNull();
+    expect(feel(run, waitForSteps(run), 'Zoé')).toBeNull();
   });
 
   it('pulses in each of the last three seconds that remain', () => {

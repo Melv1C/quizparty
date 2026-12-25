@@ -1,7 +1,7 @@
 /** The colour of the outlines and the words, on every screen. */
 export const INK = '#1c1a2e';
 
-/** The paints of the toy box, on the TV and on the phones. `src/styles.css` holds the same ones as tokens. */
+/** The paints of the toy box, on the TV and on the phones. */
 export const PAINT = {
   wall: '#3557f0',
   sun: '#ffd23f',
