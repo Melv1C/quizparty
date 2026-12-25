@@ -18,7 +18,14 @@ export const send = (
     now?: number;
     questions?: Question[];
   },
-) => play(game, { secret, message, now, draw: () => questions });
+) =>
+  play(game, {
+    secret,
+    message,
+    now,
+    draw: () => questions,
+    drawWorld: ([first = 'toy-box']) => first,
+  });
 
 export const start = (game: Game, questions: Question[], { secret = 'Léa', now = 0 } = {}) =>
   send(game, { type: 'start', length: 10, secret, questions, now });

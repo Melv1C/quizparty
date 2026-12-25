@@ -1,11 +1,13 @@
-import { useCallback } from 'react';
 import { DoubleSide, RepeatWrapping } from 'three';
 
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
-import { fontOf, useDrawnTexture } from '@/features/stage/lib/texture';
+import type { Part } from '@/features/stage/lib/motion';
+import { useDrawnTexture } from '@/features/stage/lib/texture';
 import { PAINT } from '@/lib/paint';
-import { SITE_NAME } from '@/lib/site';
+
+import { BallPit } from './ball-pit';
+import { TitleBlocks } from './title-blocks';
 
 const WALL_HEIGHT = 16;
 const WALL_TOP = WALL_HEIGHT - PIT.depth - 2;
@@ -13,7 +15,6 @@ const SIDE = 27;
 const FRONT = 14;
 const FLOOR = '#24359c';
 
-const TITLE = SITE_NAME.toUpperCase().split('');
 const BLOCK_COLOURS = [PAINT.coral, PAINT.sun, PAINT.sky, PAINT.leaf, PAINT.candy];
 
 const TILE = { width: 128, height: 128 };
@@ -37,27 +38,8 @@ const drawDots = (context: CanvasRenderingContext2D) => {
   }
 };
 
-const drawLetter = (context: CanvasRenderingContext2D, letter: string, colour: string) => {
-  context.fillStyle = colour;
-
-  context.fillRect(0, 0, 128, 128);
-
-  context.fillStyle = PAINT.cream;
-
-  context.beginPath();
-
-  context.roundRect(14, 14, 100, 100, 14);
-
-  context.fill();
-
-  context.font = fontOf(900, 92);
-  context.fillStyle = PAINT.ink;
-
-  context.fillText(letter, 64, 71);
-};
-
-/** The inside of the giant toy box: its walls, and the toys left along them. */
-export function ToyBox() {
+/** The inside of the giant toy box: its walls, the toys left along them, and its ball pit. */
+export function ToyBox({ step }: { step: Part['step'] }) {
   const dots = useDrawnTexture(TILE, drawDots);
 
   const wall = (
@@ -96,8 +78,9 @@ export function ToyBox() {
         <meshBasicMaterial color={FLOOR} />
       </mesh>
       <Rim position={[0, WALL_TOP, PIT.back]} size={[2 * SIDE + 1.6, 1.6]} />
-      <TitleBlocks />
+      <TitleBlocks colours={BLOCK_COLOURS} />
       <Toys />
+      <BallPit step={step} />
     </>
   );
 }
@@ -113,58 +96,6 @@ function Rim({
     <mesh position={position} geometry={roundedBox([width, 1.4, depth])}>
       <meshLambertMaterial color={PAINT.sun} />
     </mesh>
-  );
-}
-
-function TitleBlocks() {
-  return TITLE.map((letter, index) =>
-    letter === ' ' ? null : (
-      <LetterBlock
-        // oxlint-disable-next-line react/no-array-index-key -- the title never changes
-        key={index}
-        letter={letter}
-        colour={BLOCK_COLOURS[index % BLOCK_COLOURS.length] ?? PAINT.sun}
-        position={[
-          (index - (TITLE.length - 1) / 2) * 2.85,
-          -1.6 + (index % 2) * 0.35,
-          PIT.back + 2.4,
-        ]}
-        turn={Math.sin(index * 2.4) * 0.16}
-      />
-    ),
-  );
-}
-
-function LetterBlock({
-  letter,
-  colour,
-  position,
-  turn,
-}: {
-  letter: string;
-  colour: string;
-  position: [number, number, number];
-  turn: number;
-}) {
-  const draw = useCallback(
-    (context: CanvasRenderingContext2D) => {
-      drawLetter(context, letter, colour);
-    },
-    [letter, colour],
-  );
-
-  const texture = useDrawnTexture(TILE, draw);
-
-  return (
-    <group position={position} rotation={[-0.12, turn, turn * 0.6]}>
-      <mesh geometry={roundedBox([2.6, 2.6, 2.6])}>
-        <meshLambertMaterial color={colour} />
-      </mesh>
-      <mesh position-z={1.31}>
-        <planeGeometry args={[2.15, 2.15]} />
-        <meshLambertMaterial map={texture} />
-      </mesh>
-    </group>
   );
 }
 

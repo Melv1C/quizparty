@@ -37,13 +37,14 @@ const isWaiting = (round: Round | null, secret: string) =>
   round !== null && !round.answers.has(secret);
 
 export function tvView(game: Game, now: number) {
-  const { code, tvSecret, players, round } = game;
+  const { code, tvSecret, players, world, round } = game;
   const ranking = rankingOf(game);
 
   return {
     type: 'tv',
     code,
     secret: tvSecret,
+    world,
     players: players.map(({ secret, name, look, points, leftAt }) => {
       const { place, placeBefore, move } = ranking(secret);
       const answer = round?.answers.get(secret) ?? null;
@@ -89,6 +90,7 @@ export function playerView(game: Game, secret: string, now: number) {
     isCaptain: isInCharge,
     secret,
     canStart: isInCharge && canStart(game),
+    pickedWorld: game.pickedWorld,
     isWaiting: isWaiting(round, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,

@@ -1,0 +1,27 @@
+import { createContext } from 'react';
+
+import type { World } from '@/features/game/lib/worlds';
+import { PAINT } from '@/lib/paint';
+
+export interface Ambience {
+  background: string;
+  light: { sky: string; ground: string; suspense: string };
+  /** What the platforms stand on */
+  tower: string;
+}
+
+/** The colours that a world gives to what every world has. */
+export const AMBIENCES: Record<World, Ambience> = {
+  'toy-box': {
+    background: '#bfe3ff',
+    light: { sky: '#ffffff', ground: '#8a86ff', suspense: '#ffffff' },
+    tower: PAINT.cream,
+  },
+  volcano: {
+    background: '#ffb27a',
+    light: { sky: '#fff0e6', ground: '#ff7a45', suspense: '#ff7f66' },
+    tower: '#5a4660',
+  },
+};
+
+export const WorldContext = createContext<World>('toy-box');

@@ -162,7 +162,7 @@ function PlayerScreen({
     return (
       <FullPageMessage
         title={`Bienvenue, ${player.name} !`}
-        actions={player.canStart && <StartForm action="Rejouer" canStart onSend={onSend} />}
+        actions={player.canStart && <StartForm action="Rejouer" player={player} onSend={onSend} />}
       >
         Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde la télé en attendant.
       </FullPageMessage>
@@ -188,7 +188,7 @@ function PlayerScreen({
             }}
           />
           {player.isCaptain && (
-            <StartForm action="Lancer la partie" canStart={player.canStart} onSend={onSend} />
+            <StartForm action="Lancer la partie" player={player} onSend={onSend} />
           )}
         </div>
       }

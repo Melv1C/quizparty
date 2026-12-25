@@ -72,7 +72,7 @@ function TvScreen({
     return <PageLoading />;
   }
 
-  const { code, players, round } = message;
+  const { code, world, players, round } = message;
 
   return (
     <main data-screen="tv" className="relative flex h-dvh">
@@ -109,7 +109,7 @@ function TvScreen({
             <span className="mt-4 text-3xl">Le jeu reprend quand le capitaine le décide.</span>
           </output>
         )}
-        <Stage key="canvas" players={players} round={round} />
+        <Stage key="canvas" world={world} players={players} round={round} />
         <TvSound key="sound" view={message} />
       </section>
       {round !== null && <StopGame key="stop" onSend={onSend} />}

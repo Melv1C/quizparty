@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import {
   AdditiveBlending,
+  Color,
   MathUtils,
   type DirectionalLight,
   type Group,
@@ -9,6 +10,7 @@ import {
   type SpotLight,
 } from 'three';
 
+import type { Ambience } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
 import { PLATFORM } from '@/features/stage/lib/layout';
 import { WINNER_DELAY } from '@/features/stage/lib/podium';
@@ -22,8 +24,16 @@ const SPEED = 4;
 const BRIGHT = { room: 1.7, sun: 2 };
 const DIM = { room: 0.75, sun: 0.9 };
 
-/** The light of the box: it dims for the suspense while a spotlight searches, then finds the right answer. */
-export function ShowLights({ scene: { step, focusX } }: { scene: Scene }) {
+const colour = new Color();
+
+/** The light of the world: it dims for the suspense while a spotlight searches, then finds the right answer. */
+export function ShowLights({
+  scene: { step, focusX },
+  light,
+}: {
+  scene: Scene;
+  light: Ambience['light'];
+}) {
   const roomRef = useRef<HemisphereLight>(null);
   const sunRef = useRef<DirectionalLight>(null);
   const spotRef = useRef<SpotLight>(null);
@@ -47,6 +57,11 @@ export function ShowLights({ scene: { step, focusX } }: { scene: Scene }) {
 
     roomRef.current.intensity = follow(roomRef.current.intensity, room);
 
+    roomRef.current.color.lerp(
+      colour.set(isSearching ? light.suspense : light.sky),
+      MathUtils.damp(0, 1, SPEED, delta),
+    );
+
     sunRef.current.intensity = follow(sunRef.current.intensity, sun);
 
     spotRef.current.intensity = follow(spotRef.current.intensity, shine * 1.3);
@@ -64,7 +79,7 @@ export function ShowLights({ scene: { step, focusX } }: { scene: Scene }) {
 
   return (
     <>
-      <hemisphereLight ref={roomRef} args={['#ffffff', '#8a86ff', BRIGHT.room]} />
+      <hemisphereLight ref={roomRef} args={[light.sky, light.ground, BRIGHT.room]} />
       <directionalLight
         ref={sunRef}
         castShadow

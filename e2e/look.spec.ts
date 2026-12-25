@@ -24,7 +24,9 @@ test('a player changes their look, and finds it again after a reload and in the 
 
   await first.reload();
 
-  await expect(first.getByRole('button', { pressed: true, name: /^(?!\d)/u })).toHaveCount(3);
+  const picker = first.getByRole('region', { name: 'Ton personnage' });
+
+  await expect(picker.getByRole('button', { pressed: true })).toHaveCount(3);
 
   for (const option of look.split(', ')) {
     await expect(first.getByRole('button', { name: option })).toHaveAttribute(

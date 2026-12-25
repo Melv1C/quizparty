@@ -138,6 +138,8 @@ describe(Hub, () => {
 
     second.send({ type: 'join', name: 'Tom', look: {} });
 
+    captain.send({ type: 'world', world: 'volcano' });
+
     const lobbies = [tv, captain, second].map(({ shows }) => shows());
 
     captain.send({ type: 'start', length: 10 });
