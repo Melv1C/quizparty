@@ -2,9 +2,9 @@ import { platesOf } from '@/features/stage/lib/flow-drawings';
 import type { Part } from '@/features/stage/lib/motion';
 import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 
-import { Flow } from './flow';
-import { Puffs } from './puffs';
-import { Splash } from './splash';
+import { Flow } from './parts/flow';
+import { Puffs } from './parts/puffs';
+import { Splash } from './parts/splash';
 
 const LAVA = { deep: '#b8301c', middle: '#ff7a1a', bright: '#ffc02e' };
 const drawLava = platesOf(LAVA);

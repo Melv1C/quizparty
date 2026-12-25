@@ -8,8 +8,8 @@ import { scatter } from '@/features/stage/lib/scatter';
 import { PAINT } from '@/lib/paint';
 
 import { ChocolateFall, HotChocolate } from './chocolate';
+import { TitleBlocks } from './parts/title-blocks';
 import { CandyCane, Cookie, Donut, Macaron } from './sweets';
-import { TitleBlocks } from './title-blocks';
 
 const BAR = '#ff9cc4';
 const ICING = '#fff6ea';

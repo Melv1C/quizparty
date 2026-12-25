@@ -4,9 +4,9 @@ import { scatter } from '@/features/stage/lib/scatter';
 import { PAINT } from '@/lib/paint';
 
 import { Lava, LavaFall } from './lava';
-import { Puffs } from './puffs';
-import { RockWall } from './rock-wall';
-import { TitleBlocks } from './title-blocks';
+import { Puffs } from './parts/puffs';
+import { RockWall } from './parts/rock-wall';
+import { TitleBlocks } from './parts/title-blocks';
 
 const ROCK = { dark: '#4a3850', light: '#7a5a72', low: '#ff6a2a' };
 const SMOKE = '#ffe3d0';

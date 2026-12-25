@@ -7,7 +7,7 @@ import { useDrawnTexture } from '@/features/stage/lib/texture';
 import { PAINT } from '@/lib/paint';
 
 import { BallPit } from './ball-pit';
-import { TitleBlocks } from './title-blocks';
+import { TitleBlocks } from './parts/title-blocks';
 
 const WALL_HEIGHT = 16;
 const WALL_TOP = WALL_HEIGHT - PIT.depth - 2;
