@@ -48,11 +48,18 @@ describe('the sounds of the TV', () => {
 
     expect(hear(question, run)).toStrictEqual(['run']);
 
-    expect(hear(run, reveal)).toStrictEqual(['fall', 'right']);
+    expect(hear(run, reveal)).toStrictEqual(['fall-toy-box', 'right']);
 
     expect(hear(reveal, reveal)).toStrictEqual([]);
 
     expect(hear(reveal, waitForSteps(reveal))).toStrictEqual(['podium']);
+  });
+
+  it('makes the fall sound like the world of the game', () => {
+    const picked = send(lobby, { type: 'world', world: 'volcano' });
+    const run = waitForSteps(start(picked, [QUESTION]));
+
+    expect(hear(run, waitForSteps(run))).toStrictEqual(['fall-volcano']);
   });
 
   it('goes from the reveal to the ranking when questions remain', () => {
@@ -66,7 +73,7 @@ describe('the sounds of the TV', () => {
     const run = waitForSteps(answer(question, ['Léa', 'La ville de la citadelle']));
     const reveal = waitForSteps(run);
 
-    expect(hear(run, reveal)).toStrictEqual(['fall']);
+    expect(hear(run, reveal)).toStrictEqual(['fall-toy-box']);
 
     const accepted = send(reveal, { type: 'accept', answer: 'La ville de la citadelle' });
 
