@@ -1,3 +1,4 @@
+import { platesOf } from '@/features/stage/lib/flow-drawings';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
@@ -12,6 +13,7 @@ import { Splash } from './splash';
 import { TitleBlocks } from './title-blocks';
 
 const WATER = { deep: '#1c9fc4', middle: '#3dbbd8', bright: '#a6ecf2' };
+const drawWater = platesOf(WATER);
 const FOAM = '#f2feff';
 const FIREFLY = '#fff2a0';
 
@@ -41,7 +43,7 @@ export function Jungle({ step }: { step: Part['step'] }) {
       <Foliage />
       {FALLS.map(x => (
         <group key={x} position={[x, SURFACE + FALL.height / 2, FALL.z]}>
-          <Flow size={[4.2, FALL.height]} tile={7} speed={0.22} colours={WATER} />
+          <Flow size={[4.2, FALL.height]} tile={7} speed={0.22} draw={drawWater} />
         </group>
       ))}
       <Puffs spots={FOAM_SPOTS} size={0.9} rise={0.7} seconds={1.6} colour={FOAM} />
@@ -53,7 +55,7 @@ export function Jungle({ step }: { step: Part['step'] }) {
       <Eyes position={[23, 3.8, PIT.back + 3]} />
       <TitleBlocks colours={BLOCK_COLOURS} />
       <group position-y={SURFACE} rotation-x={-Math.PI / 2}>
-        <Flow size={[60, 70]} tile={16} speed={0.03} colours={WATER} />
+        <Flow size={[60, 70]} tile={16} speed={0.03} draw={drawWater} />
       </group>
       <Puffs spots={FIREFLIES} size={0.13} rise={9} seconds={8} colour={FIREFLY} />
       <Splash step={step} colour={WATER.bright} glow={WATER.middle} />

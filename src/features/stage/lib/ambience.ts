@@ -27,6 +27,11 @@ export const AMBIENCES: Record<World, Ambience> = {
     light: { sky: '#f6ffe9', ground: '#4f9f86', suspense: '#b4f0c4' },
     tower: '#8a5a3c',
   },
+  snack: {
+    background: '#ffe6ef',
+    light: { sky: '#fff8f2', ground: '#ffc4b4', suspense: '#ffb8d6' },
+    tower: '#e0a65f',
+  },
 };
 
 export const WorldContext = createContext<World>('toy-box');

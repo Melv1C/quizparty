@@ -1,5 +1,5 @@
 /** The worlds that a game can take place in. */
-export const WORLDS = ['toy-box', 'volcano', 'jungle'] as const;
+export const WORLDS = ['toy-box', 'volcano', 'jungle', 'snack'] as const;
 
 export type World = (typeof WORLDS)[number];
 
