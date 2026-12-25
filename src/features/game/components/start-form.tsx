@@ -11,6 +11,7 @@ const WORLD_NAMES: Record<WorldChoice, string> = {
   'toy-box': 'Coffre à jouets',
   volcano: 'Volcan',
   jungle: 'Jungle',
+  snack: 'Goûter géant',
 };
 
 export function StartForm({
