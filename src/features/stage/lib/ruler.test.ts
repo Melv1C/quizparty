@@ -60,23 +60,27 @@ describe(standOn, () => {
     const ruler = layRuler([300, 340]);
 
     expect(standOn(ruler, [300, 300, 340, null])).toStrictEqual([
-      [ruler.xOf(300), -4],
-      [ruler.xOf(300), -5.4],
-      [ruler.xOf(340), -4],
+      [ruler.xOf(300), -3.5],
+      [ruler.xOf(300), -6],
+      [ruler.xOf(340), -3.5],
       null,
     ]);
   });
 
-  it('keeps 12 players with the same number on the ruler', () => {
+  it('spreads 12 players with the same number around it, without hiding a name', () => {
     const spots = standOn(
       layRuler([7]),
       Array.from({ length: 12 }, () => 7),
     );
 
-    const depths = spots.map(spot => spot?.[1]);
+    const [left, midLeft, midRight, right] = [-3.3, -1.1, 1.1, 3.3].map(x => expect.closeTo(x));
 
-    expect(new Set(depths).size).toBe(12);
-    expect(depths[0]).toBe(-4);
-    expect(depths[11]).toBeCloseTo(-8.4);
+    expect(spots).toStrictEqual(
+      [left, midLeft, midRight, right].flatMap(x => [
+        [x, -3.5],
+        [x, -6],
+        [x, -8.5],
+      ]),
+    );
   });
 });

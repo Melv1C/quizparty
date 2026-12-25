@@ -45,7 +45,7 @@ export function tvView(game: Game, now: number) {
     code,
     secret: tvSecret,
     players: players.map(({ secret, name, look, points, leftAt }) => {
-      const { place, move } = ranking(secret);
+      const { place, placeBefore, move } = ranking(secret);
       const answer = round?.answers.get(secret) ?? null;
 
       return {
@@ -58,6 +58,7 @@ export function tvView(game: Game, now: number) {
         answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
         gain: gainOf(round, secret),
         place,
+        placeBefore,
         move,
       };
     }),

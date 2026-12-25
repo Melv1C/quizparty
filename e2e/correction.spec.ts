@@ -55,8 +55,8 @@ test('the captain accepts a refused answer', async ({ screens: { tv, captain, se
 
   const scores = scoresOn(tv);
 
-  const refused = /Aucune idée · \+0$/u;
-  const accepted = /Aucune idée · \+1[0-5]\d$/u;
+  const refused = /Aucune idée · \+0 · \d+ points$/u;
+  const accepted = /Aucune idée · \+1[0-5]\d · \d+ points$/u;
 
   await expect(scores).toHaveText([refused, refused], { timeout: 10_000 });
 

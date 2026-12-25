@@ -1,5 +1,6 @@
 import { formatNumber } from '@/features/game/lib/number';
 
+import { keepApart } from './keep-apart';
 import { PLATFORM } from './layout';
 
 /** The blocks of the ruler: the scale in the middle, and one at each end for extreme numbers. */
@@ -14,9 +15,7 @@ const MARKS = 8;
 const MINOR_MARKS = 5;
 
 const NAME_WIDTH = 2.2;
-const FRONT_ROW = RULER.z + 2;
-const ROWS_DEPTH = 4.4;
-const ROW_GAP = 1.4;
+const ROWS = [2.5, 0, -2.5].map(offset => RULER.z + offset);
 
 const lowerMedianOf = (sorted: number[]) => sorted[Math.ceil(sorted.length / 2) - 1] ?? 0;
 
@@ -78,32 +77,44 @@ export function layRuler(numbers: number[]) {
   return { xOf, marks: numbers.length > 0 ? marksOf(centre, scale) : [] };
 }
 
-/** Where each player stands: at their number, behind those whose name they would hide. */
+/**
+ * Where each player stands: at their number, behind those whose name they would hide. When every
+ * row is taken there, they stand as close to it as the names allow.
+ */
 export function standOn({ xOf }: ReturnType<typeof layRuler>, answers: (number | null)[]) {
-  const placed: { x: number; row: number }[] = [];
+  const rows = ROWS.map(depth => ({
+    depth,
+    edge: -Infinity,
+    players: new Array<{ index: number; x: number }>(),
+  }));
 
-  const spots = answers.map(answer => {
-    if (answer === null) {
-      return null;
+  const placed = answers
+    .flatMap((answer, index) => (answer === null ? [] : [{ index, x: xOf(answer) }]))
+    .toSorted((a, b) => a.x - b.x);
+
+  for (const player of placed) {
+    const nearest = Math.min(...rows.map(({ edge }) => edge));
+    const row = rows.find(({ edge }) => edge <= Math.max(nearest, player.x - NAME_WIDTH));
+
+    if (row !== undefined) {
+      row.players.push(player);
+
+      row.edge = Math.max(player.x, row.edge + NAME_WIDTH);
     }
+  }
 
-    const x = xOf(answer);
+  const spots = new Map<number, [x: number, z: number]>();
 
-    const taken = new Set(
-      placed.filter(other => Math.abs(other.x - x) < NAME_WIDTH).map(({ row }) => row),
+  for (const { depth, players } of rows) {
+    const places = keepApart(
+      players.map(({ x }) => x),
+      NAME_WIDTH,
     );
 
-    const row = answers.findIndex((_, index) => !taken.has(index));
+    for (const [rank, { index, x }] of players.entries()) {
+      spots.set(index, [places[rank] ?? x, depth]);
+    }
+  }
 
-    placed.push({ x, row });
-
-    return { x, row };
-  });
-
-  const lastRow = Math.max(1, ...placed.map(({ row }) => row));
-  const gap = Math.min(ROW_GAP, ROWS_DEPTH / lastRow);
-
-  return spots.map(spot =>
-    spot === null ? null : ([spot.x, FRONT_ROW - spot.row * gap] satisfies [number, number]),
-  );
+  return answers.map((_, index) => spots.get(index) ?? null);
 }

@@ -47,6 +47,7 @@ export function SignScene({ players, step }: { players: TvPlayer[]; step: Part['
           ({ name, answer, gain }) =>
             answer !== null && <Sign key={name} text={String(answer)} isRight={gain > 0} />,
         )}
+        gainHeightOf={() => 5.2}
       />
     </>
   );

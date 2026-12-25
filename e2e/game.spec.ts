@@ -50,7 +50,7 @@ const giveText = async (phone: Page, text: string) => {
   await expect(phone.getByText(`Ta réponse : ${text}`)).toBeVisible();
 };
 
-const RIGHT_TEXT = /· \+1[0-5]\d$/u;
+const RIGHT_TEXT = /· \+1[0-5]\d · \d+ points$/u;
 
 const inFrench = (number: number) => String(number).replace('.', ',');
 
@@ -79,9 +79,9 @@ const expectationsOf = (question: Question) => {
       send: typeText,
       give: giveText,
       rightScore: RIGHT_TEXT,
-      wrongScore: /Aucune idée · \+0$/u,
+      wrongScore: /Aucune idée · \+0 · \d+ points$/u,
       wrongTitle: 'Raté !',
-      tiedScore: /Aucune idée · \+0$/u,
+      tiedScore: /Aucune idée · \+0 · \d+ points$/u,
     };
   }
 
@@ -94,10 +94,10 @@ const expectationsOf = (question: Question) => {
     wrong,
     send: typeNumber,
     give: giveNumber,
-    rightScore: new RegExp(`${right} · \\+150$`, 'u'),
-    wrongScore: new RegExp(`${wrong} · \\+60$`, 'u'),
+    rightScore: new RegExp(`${right} · \\+150 · `, 'u'),
+    wrongScore: new RegExp(`${wrong} · \\+60 · `, 'u'),
     wrongTitle: 'Bien joué ! +60 points',
-    tiedScore: new RegExp(`${wrong} · \\+100$`, 'u'),
+    tiedScore: new RegExp(`${wrong} · \\+100 · `, 'u'),
   };
 };
 
@@ -195,7 +195,7 @@ test.describe('a full game', () => {
     await expect(scoresOn(tv)).toHaveText([question.rightScore, question.wrongScore]);
 
     await expect(rankingOn(tv)).toHaveText(
-      [/^1er Léa 1[0-5]\d points$/u, /^2e Tom (?:0|60) points$/u],
+      [/^1er Léa \+(?<gain>1[0-5]\d) \k<gain> points$/u, /^2e Tom (?:0|\+60 60) points$/u],
       NEXT_STEP,
     );
 

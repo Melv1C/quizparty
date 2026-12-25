@@ -50,7 +50,7 @@ export function Ruler({
               <meshLambertMaterial color={PAINT.leaf} emissive={PAINT.leaf} />
             </mesh>
             <group position-z={LABEL_DEPTH}>
-              <Label text={right.text} width={9} height={-2.6} />
+              <Label text={right.text} width={9} height={-2} />
             </group>
           </group>
         )}

@@ -1,5 +1,7 @@
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
+import { GAIN_DELAY } from './gain';
+
 const GRAVITY = 30;
 const DROP_HEIGHT = 9;
 const HANG_SECONDS = 0.35;
@@ -43,6 +45,8 @@ const between = (from: Point, to: Point, progress: number) => {
 
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
 
+const calmBy = (seconds: number) => 1 - 0.7 * Math.min(1, seconds / GAIN_DELAY);
+
 /** The pose of a character, `seconds` after its step began. */
 export function poseOf(
   { step, home, ground = 0, delay = 0, target, runEnd = target, outcome }: Part,
@@ -73,7 +77,7 @@ export function poseOf(
     return {
       ...standing,
       ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
-      y: outcome === 'wins' ? hopOf(seconds) : 0,
+      y: outcome === 'wins' ? hopOf(seconds) * calmBy(seconds) : 0,
     };
   }
 

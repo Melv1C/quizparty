@@ -44,6 +44,8 @@ export const tvPlayerSchema = z.object({
   gain: z.number(),
   /** In the ranking: players with the same points share a place */
   place: z.int(),
+  /** Their place before this question */
+  placeBefore: z.int(),
   /** The places won with this question, or lost when negative */
   move: z.int(),
 });

@@ -1,6 +1,7 @@
 import { formatNumber } from '@/features/game/lib/number';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf, wordingOf } from '@/features/game/lib/wording';
+import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { PLATFORM, platformX } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { finishOf, playOnPlatforms, playOnRuler } from '@/features/stage/lib/parts';
@@ -14,7 +15,6 @@ import { Label } from './label';
 import { Platform } from './platform';
 import { Ruler } from './ruler';
 import { SignScene } from './sign-scene';
-import { StartPlatform } from './start-platform';
 
 const MEDALS = ['#ffc21a', '#c9ced9', '#e0915a'];
 
@@ -72,6 +72,9 @@ export function Scenery({
     const right = typeof rightAnswer === 'number' ? rightAnswer : null;
     const { ruler, partOf } = playOnRuler(players, right);
 
+    const isLastWith = (index: number) =>
+      index === players.findLastIndex(({ answer }) => answer === players[index]?.answer);
+
     return (
       <>
         <StartPlatform step={step} />
@@ -87,10 +90,11 @@ export function Scenery({
           captions={players.map(
             ({ name, answer }, index) =>
               typeof answer === 'number' &&
-              index === players.findLastIndex(other => other.answer === answer) && (
+              isLastWith(index) && (
                 <Label key={name} text={formatNumber(answer)} width={3.4} height={3.6} />
               ),
           )}
+          gainHeightOf={index => (isLastWith(index) ? 4 : GAIN_HEIGHT)}
         />
       </>
     );
@@ -119,5 +123,11 @@ export function Scenery({
       ))}
       <Characters players={players} step={step} partOf={playOnPlatforms(players, rightAnswer)} />
     </>
+  );
+}
+
+function StartPlatform({ step }: { step: Part['step'] }) {
+  return (
+    <Platform step={step} isSafe={false} position={[0, 3.9]} size={[14, 6]} colour={PAINT.sun} />
   );
 }

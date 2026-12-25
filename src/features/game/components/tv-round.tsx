@@ -20,21 +20,19 @@ const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer) => {
   );
 };
 
-const scoreOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) => {
-  if (type === 'choice' || answer === null) {
-    return `+${gain} · ${points} points`;
-  }
-
-  return (
-    <>
-      {type === 'text' && ': '}
-      <span className="inline-block max-w-56 truncate align-bottom">
-        {typeof answer === 'number' ? formatNumber(answer) : answer}
-      </span>
-      {` · +${gain}`}
-    </>
-  );
-};
+const resultOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) => (
+  <>
+    {type !== 'choice' && answer !== null && (
+      <>
+        {type === 'text' && ': '}
+        <span className="inline-block max-w-56 truncate align-bottom">
+          {typeof answer === 'number' ? formatNumber(answer) : answer}
+        </span>
+      </>
+    )}
+    <span className="sr-only">{` · +${gain} · ${points} points`}</span>
+  </>
+);
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
@@ -43,7 +41,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
   if (step === 'ranking') {
     return (
       <div className="absolute inset-0 z-10 flex items-center justify-center p-8">
-        <Ranking title="Classement" progress={progressOf(round)} players={players} />
+        <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />
       </div>
     );
   }
@@ -102,7 +100,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
                 key={player.name}
                 className="rounded-2xl border-2 bg-card px-4 py-1.5 text-2xl font-semibold"
               >
-                {player.name} {step === 'question' ? answeredMark(player) : scoreOf(player, round)}
+                {player.name} {step === 'question' ? answeredMark(player) : resultOf(player, round)}
                 {!player.isConnected && (
                   <span className="text-muted-foreground"> · déconnecté</span>
                 )}

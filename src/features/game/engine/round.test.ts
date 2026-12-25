@@ -53,6 +53,7 @@ describe(joinGame, () => {
       answer: null,
       gain: 0,
       place: 1,
+      placeBefore: 1,
       move: 0,
     };
 
@@ -159,6 +160,7 @@ describe('an answer', () => {
       answer: null,
       gain: 0,
       place: 1,
+      placeBefore: 1,
       move: 0,
     };
 
