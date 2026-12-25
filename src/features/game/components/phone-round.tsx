@@ -7,7 +7,13 @@ import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { LAST_QUESTION, letterOf, ordinalOf, wordingOf } from '@/features/game/lib/wording';
+import {
+  LAST_QUESTION,
+  letterOf,
+  ordinalOf,
+  progressOf,
+  wordingOf,
+} from '@/features/game/lib/wording';
 import { CHOICE_PAINTS, INK } from '@/lib/paint';
 import { cn } from '@/lib/utils';
 
@@ -60,7 +66,12 @@ export function PhoneRound({
     return (
       <FullPageMessage
         title="Regarde la télé !"
-        picture={<MovingCharacter look={player.look} move="run" />}
+        picture={
+          <>
+            <Progress round={round} />
+            <MovingCharacter look={player.look} move="run" />
+          </>
+        }
       >
         {round.type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.'}
       </FullPageMessage>
@@ -83,7 +94,12 @@ export function PhoneRound({
     return (
       <FullPageMessage
         title={resultTitle(player)}
-        picture={<MovingCharacter look={player.look} move={player.gain > 0 ? 'hop' : 'tumble'} />}
+        picture={
+          <>
+            <Progress round={round} />
+            <MovingCharacter look={player.look} move={player.gain > 0 ? 'hop' : 'tumble'} />
+          </>
+        }
         actions={
           player.refusedAnswers.length > 0 ? (
             <RefusedAnswers
@@ -110,9 +126,15 @@ export function PhoneRound({
       className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-6 py-16"
     >
       {round.isLast && <p className="text-center font-display text-balance">{LAST_QUESTION}</p>}
-      <p className="text-center text-5xl">
-        <Countdown timeLeft={round.timeLeft} isPaused={round.isPaused} />
-      </p>
+      <div className="flex items-center gap-3">
+        <div className="flex-1">
+          <Progress round={round} />
+        </div>
+        <p className="text-5xl">
+          <Countdown timeLeft={round.timeLeft} isPaused={round.isPaused} />
+        </p>
+        <div className="flex-1" />
+      </div>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
       <fieldset disabled={round.isPaused}>
         {round.type === 'number' && <NumberForm unit={round.unit} onSend={sendAnswer} />}
@@ -131,6 +153,10 @@ export function PhoneRound({
       <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
     </main>
   );
+}
+
+function Progress({ round }: { round: RoundView }) {
+  return <p className="text-sm font-semibold text-muted-foreground">{progressOf(round)}</p>;
 }
 
 const MOVES = {

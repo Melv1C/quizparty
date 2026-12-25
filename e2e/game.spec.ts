@@ -170,6 +170,10 @@ test.describe('a full game', () => {
 
     await expect(tv.getByText('Dernière question')).toBeHidden();
 
+    for (const screen of [tv, captain]) {
+      await expect(screen.getByText('Question 1 / 10')).toBeVisible();
+    }
+
     await question.give(captain, question.wrong);
 
     await expect(scoresOn(tv)).toHaveText(['Léa a répondu ✓', 'Tom …']);
@@ -194,6 +198,8 @@ test.describe('a full game', () => {
       [/^1er Léa 1[0-5]\d points$/u, /^2e Tom (?:0|60) points$/u],
       NEXT_STEP,
     );
+
+    await expect(tv.getByText('Question 1 / 10')).toBeVisible();
   });
 
   for (const number of [2, 3, 4, 5, 6, 7, 8, 9]) {
@@ -238,8 +244,8 @@ test.describe('a full game', () => {
     await expect(tv.getByRole('heading', { name: 'Podium' })).toBeVisible();
 
     await expect(rankingOn(tv)).toHaveText([
-      /^1er Tom ▲monte de 1 \d+ points$/u,
-      /^2e Léa ▼descend de 1 \d+ points$/u,
+      /^1er ▲monte de 1 Tom \d+ points$/u,
+      /^2e ▼descend de 1 Léa \d+ points$/u,
     ]);
   });
 

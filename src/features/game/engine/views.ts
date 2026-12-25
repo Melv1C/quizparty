@@ -8,7 +8,7 @@ import { gainOf, isRevealed, rankingOf, refusedAnswersOf } from './score';
 import { takenColours } from './wardrobe';
 
 const roundView = (round: Round, now: number) => {
-  const { step, question, upcoming } = round;
+  const { step, question, position, upcoming } = round;
 
   const view = {
     step,
@@ -17,6 +17,8 @@ const roundView = (round: Round, now: number) => {
     isPaused: round.pausedAt !== null,
     rightAnswer: isRevealed(round) ? question.rightAnswer : null,
     funFact: isRevealed(round) ? question.funFact : null,
+    position,
+    total: position + upcoming.length,
     isLast: upcoming.length === 0,
   };
 
