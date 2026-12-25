@@ -1,4 +1,14 @@
-export const CUES = ['join', 'answer', 'run', 'fall', 'right', 'ranking', 'podium'] as const;
+import { WORLDS } from '@/features/game/lib/worlds';
+
+export const CUES = [
+  'join',
+  'answer',
+  'run',
+  'right',
+  'ranking',
+  'podium',
+  ...WORLDS.map(world => `fall-${world}` as const),
+] as const;
 
 export const MUSICS = ['lobby', 'countdown'] as const;
 

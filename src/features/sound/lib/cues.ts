@@ -1,6 +1,7 @@
 import { enteredStep } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { TvView } from '@/features/game/lib/screen-view';
+import type { World } from '@/features/game/lib/worlds';
 
 import type { Cue, Music } from './sounds';
 
@@ -18,13 +19,14 @@ const isAnyNew = (
   return after.some(player => matches(player) && !known.has(player.name));
 };
 
-const STEP_CUES = {
-  question: [],
-  run: ['run'],
-  reveal: ['fall'],
-  ranking: ['ranking'],
-  podium: ['podium'],
-} satisfies Record<RoundView['step'], Cue[]>;
+const stepCues = (world: World) =>
+  ({
+    question: [],
+    run: ['run'],
+    reveal: [`fall-${world}`],
+    ranking: ['ranking'],
+    podium: ['podium'],
+  }) satisfies Record<RoundView['step'], Cue[]>;
 
 /** The sounds to play when the TV goes from `before` to `after`. */
 export function cuesBetween(before: TvView, after: TvView) {
@@ -45,7 +47,7 @@ export function cuesBetween(before: TvView, after: TvView) {
   }
 
   if (newStep !== null) {
-    cues.push(...STEP_CUES[newStep]);
+    cues.push(...stepCues(after.world)[newStep]);
   }
 
   if (
