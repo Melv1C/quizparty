@@ -12,6 +12,7 @@ import { CameraMove } from './camera-move';
 import { KeepSmooth } from './keep-smooth';
 import { Scenery } from './scenery';
 import { ShowLights } from './show-lights';
+import { Ice } from './worlds/ice';
 import { Jungle } from './worlds/jungle';
 import { Snack } from './worlds/snack';
 import { ToyBox } from './worlds/toy-box';
@@ -22,6 +23,7 @@ const DECORS = {
   volcano: Volcano,
   jungle: Jungle,
   snack: Snack,
+  ice: Ice,
 } satisfies Record<World, unknown>;
 
 const MAX_DPR = 1.5;

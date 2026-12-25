@@ -1,6 +1,3 @@
-import { useMemo } from 'react';
-import { BufferAttribute, Color, DoubleSide, PlaneGeometry } from 'three';
-
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
@@ -8,9 +5,10 @@ import { PAINT } from '@/lib/paint';
 
 import { Lava, LavaFall } from './lava';
 import { Puffs } from './puffs';
+import { RockWall } from './rock-wall';
 import { TitleBlocks } from './title-blocks';
 
-const ROCK = { dark: '#4a3850', light: '#7a5a72', glow: '#ff6a2a' };
+const ROCK = { dark: '#4a3850', light: '#7a5a72', low: '#ff6a2a' };
 const SMOKE = '#ffe3d0';
 
 const WALL_HEIGHT = 16;
@@ -20,38 +18,6 @@ const FRONT = 14;
 const BUMP = 2.2;
 
 const BLOCK_COLOURS = [PAINT.coral, PAINT.sun, PAINT.candy, PAINT.grape];
-
-const rockWall = (width: number) => {
-  const geometry = new PlaneGeometry(width, WALL_HEIGHT, Math.round(width / 3), 5);
-  const { position } = geometry.attributes;
-  const colours = new Float32Array((position?.count ?? 0) * 3);
-  const glow = new Color(ROCK.glow);
-
-  for (let index = 0; index < (position?.count ?? 0); index += 1) {
-    const height = (position?.getY(index) ?? 0) / WALL_HEIGHT + 0.5;
-
-    position?.setZ(index, scatter(index + width) * BUMP);
-
-    new Color(ROCK.dark)
-      .lerp(new Color(ROCK.light), scatter(index + 0.5))
-      .lerp(glow, Math.max(0, 0.9 - height * 1.9))
-      .toArray(colours, index * 3);
-  }
-
-  geometry.setAttribute('color', new BufferAttribute(colours, 3));
-
-  return geometry;
-};
-
-function RockWall({ width }: { width: number }) {
-  const geometry = useMemo(() => rockWall(width), [width]);
-
-  return (
-    <mesh renderOrder={2} geometry={geometry}>
-      <meshLambertMaterial vertexColors flatShading side={DoubleSide} />
-    </mesh>
-  );
-}
 
 const RIM = Array.from({ length: 34 }, (_, index) => {
   const size = 1.5 + scatter(index + 0.3) * 1.3;
@@ -70,7 +36,7 @@ export function Volcano({ step }: { step: Part['step'] }) {
   return (
     <>
       <group position={[0, WALL_Y, PIT.back - 1]}>
-        <RockWall width={2 * SIDE} />
+        <RockWall size={[2 * SIDE, WALL_HEIGHT]} bump={BUMP} colours={ROCK} />
         {[-17, 17].map(x => (
           <group key={x} position={[x, 0, BUMP]}>
             <LavaFall size={[3.4, WALL_HEIGHT]} />
@@ -83,7 +49,7 @@ export function Volcano({ step }: { step: Part['step'] }) {
           position={[side * SIDE, WALL_Y, (PIT.back + FRONT) / 2]}
           rotation-y={(-side * Math.PI) / 2}
         >
-          <RockWall width={FRONT - PIT.back + 2} />
+          <RockWall size={[FRONT - PIT.back + 2, WALL_HEIGHT]} bump={BUMP} colours={ROCK} />
         </group>
       ))}
       {RIM.map(({ x, z, size, turn }) => (
@@ -121,7 +87,7 @@ function SmokingCone({ position }: { position: [number, number, number] }) {
       </mesh>
       <mesh position-y={CONE.height} scale-y={0.45}>
         <sphereGeometry args={[CONE.top * 1.12, 16, 10]} />
-        <meshBasicMaterial color={ROCK.glow} />
+        <meshBasicMaterial color={ROCK.low} />
       </mesh>
       <Puffs spots={SMOKE_SPOTS} size={0.9} rise={5} seconds={5} colour={SMOKE} />
     </group>
