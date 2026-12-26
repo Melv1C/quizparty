@@ -9,3 +9,6 @@ export const PODIUM = [
 
 /** When the winner drops, in seconds. */
 export const WINNER_DELAY = Math.max(...PODIUM.map(({ delay }) => delay));
+
+/** When everyone has seen the winner land, in milliseconds: no screen writes the final ranking before. */
+export const WINNER_TOLD_AT = (WINNER_DELAY + 1) * 1000;

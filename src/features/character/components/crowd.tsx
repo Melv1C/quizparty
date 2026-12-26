@@ -13,7 +13,7 @@ export function Crowd() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-x-0 bottom-4 -z-10 flex justify-center gap-8 sm:gap-16"
+      className="pointer-events-none absolute inset-x-0 bottom-4 -z-10 flex justify-center gap-8 sm:gap-16 lying:hidden"
     >
       {CROWD.map(look => (
         <CharacterDrawing key={look.colour} look={look} className="h-36 even:-mt-3" />

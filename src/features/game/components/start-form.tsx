@@ -31,7 +31,7 @@ const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
 
 /** The settings of the next game, and the button to start it. */
 export function StartForm({
-  player: { canStart, pickedWorld },
+  player: { canStart, pickedWorld, round },
   isSticky = false,
   onSend,
 }: {
@@ -40,7 +40,9 @@ export function StartForm({
   isSticky?: boolean;
   onSend: (message: ClientMessage) => void;
 }) {
-  const [length, setLength] = useState<Length>(15);
+  const [length, setLength] = useState<Length>(
+    () => LENGTHS.find(option => option === round?.total) ?? 15,
+  );
 
   return (
     <>
@@ -90,19 +92,26 @@ export function StartForm({
       </Panel>
       <div
         className={cn(
-          isSticky && 'sticky bottom-0 z-10 -mx-4 border-t-3 bg-background px-4 pt-3 pb-safe-4',
+          isSticky &&
+            'sticky bottom-0 z-10 -mx-4 border-t-3 bg-background px-4 pt-3 pb-safe-4 lying:mx-0 lying:px-0 lying:pt-2 lying:pb-safe-2',
         )}
       >
         <Button
-          size="lg"
-          className="w-full"
+          size="start"
           disabled={!canStart}
           onClick={() => {
             onSend({ type: 'start', length });
           }}
         >
-          <Play aria-hidden />
-          Lancer la partie
+          <span className="flex items-center gap-2">
+            <Play aria-hidden className="size-5 fill-current" />
+            Lancer la partie
+          </span>{' '}
+          <span className="text-sm font-semibold">
+            {canStart
+              ? `${length} questions · ${WORLD_OPTIONS[pickedWorld].name}`
+              : 'Il faut être au moins deux'}
+          </span>
         </Button>
       </div>
     </>

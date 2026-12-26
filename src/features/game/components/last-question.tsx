@@ -29,10 +29,12 @@ export function NextQuestion({
   if (position + 1 === total) {
     return (
       <div className="@container w-full max-w-4xl">
-        <div className="mx-auto flex w-fit animate-in items-center gap-2 rounded-full border-4 bg-card py-2 pr-4 pl-2 text-card-foreground shadow-block delay-1500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 @2xl:gap-5 @2xl:pr-10 @2xl:pl-4">
+        <div className="mx-auto flex w-fit items-center gap-2 rounded-full border-4 bg-card py-2 pr-4 pl-2 text-card-foreground shadow-block delay-1500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 motion-safe:animate-in @2xl:gap-5 @2xl:pr-10 @2xl:pl-4">
           <DoubleBadge className="size-10 border-2 text-lg @2xl:size-18 @2xl:border-4 @2xl:text-4xl" />
           <div>
-            <p className="font-display @2xl:text-4xl">Prochaine question : la dernière !</p>
+            <p className="font-display @2xl:text-4xl">
+              {'Prochaine question\u00A0: la\u00A0dernière\u00A0!'}
+            </p>
             {!isCaptain && <p className="text-sm font-semibold @2xl:text-2xl">{wait}</p>}
           </div>
         </div>

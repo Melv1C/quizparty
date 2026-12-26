@@ -15,6 +15,10 @@ const CHANGES: Record<Gesture, Partial<ShownLook>> = {
   wave: { face: 'happy' },
 };
 
+/** What a character looks like once its player knows their result. */
+export const lookAfter = (look: Look, isHappy: boolean) =>
+  ({ ...look, face: isHappy ? 'laughing' : 'sad' }) satisfies ShownLook;
+
 /** What a character looks like during a gesture. */
 export const lookDuring = (look: Look, gesture: Gesture | undefined) =>
   (gesture === undefined ? look : { ...look, ...CHANGES[gesture] }) satisfies ShownLook;

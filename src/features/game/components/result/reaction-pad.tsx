@@ -29,21 +29,28 @@ export function ReactionPad({
   onSend: (message: ClientMessage) => void;
 }) {
   const moment = momentOf(step, gain);
+  const fade = cn('transition-opacity duration-300', !canReact && 'opacity-0');
 
   return (
     <div
       inert={!canReact}
       className={cn(
-        'flex flex-col transition-opacity duration-300',
+        'flex flex-col',
+        fade,
         isCompact
-          ? 'sticky bottom-0 z-10 -mx-4 gap-3 border-t-3 bg-background px-4 pt-3 pb-safe-3 short:static'
+          ? 'sticky bottom-0 z-10 -mx-4 gap-3 border-t-3 bg-background px-4 pt-3 pb-safe-3 short:contents'
           : 'gap-4',
-        !canReact && 'opacity-0',
       )}
     >
       <section
         aria-label="Gestes"
-        className={cn('grid gap-2', isCompact ? 'grid-cols-6' : 'grid-cols-3')}
+        className={cn(
+          'grid gap-2',
+          fade,
+          isCompact
+            ? 'grid-cols-6 short:sticky short:bottom-0 short:z-10 short:-mx-4 short:border-t-3 short:bg-background short:px-4 short:pt-2 short:pb-safe-3'
+            : 'grid-cols-3',
+        )}
       >
         {gestureSchema.options.map(option => {
           const { icon, label } = GESTURES[option];
@@ -72,6 +79,7 @@ export function ReactionPad({
         aria-label="Répliques"
         className={cn(
           'flex gap-2',
+          fade,
           isCompact
             ? '-mx-4 overflow-x-auto px-4 pb-1 landscape:min-h-37 landscape:flex-wrap landscape:content-start'
             : 'min-h-37 flex-wrap content-start',

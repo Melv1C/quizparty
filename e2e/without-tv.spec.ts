@@ -21,7 +21,7 @@ test.describe('a group without a TV', () => {
   test.describe.configure({ mode: 'serial' });
 
   test('creates a game and joins it', async ({ screens: { captain, second } }) => {
-    await captain.getByRole('link', { name: 'Créer une partie' }).click();
+    await captain.getByRole('link', { name: 'Jouer sans télé' }).click();
 
     await expect(captain).toHaveURL(/\/jouer\/\d{4}$/u);
 

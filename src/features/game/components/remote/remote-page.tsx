@@ -1,5 +1,7 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 
+import { Panel } from '@/components/panel';
+import { TopOfStep } from '@/components/top-of-step';
 import { CaptainControls } from '@/features/game/components/captain-controls';
 import { LeaveGame } from '@/features/game/components/leave-game';
 import { Lobby } from '@/features/game/components/lobby/lobby';
@@ -53,67 +55,91 @@ export function RemotePage({
       data-screen="remote"
       className={cn(
         'flex min-h-dvh flex-col',
-        hasStage && 'landscape:h-dvh landscape:flex-row landscape:items-center',
+        hasStage && 'landscape:h-dvh landscape:flex-row landscape:items-center landscape:px-safe',
       )}
     >
       <Reacting players={players} />
-      {hasStage ? (
-        <section
-          aria-label="Scène"
-          className="relative aspect-video max-h-dvh w-full border-b-3 bg-secondary landscape:min-w-0 landscape:flex-1 landscape:border-y-3"
-        >
-          {(round === null || round.step === 'podium') && <Looks players={players} />}
-          {round?.isPaused === true && (
-            <output className="absolute inset-0 z-20 flex items-center justify-center bg-background/90 text-5xl font-display">
-              Pause
-            </output>
-          )}
-          <Suspense>
-            <Stage
-              world={world}
-              players={players}
-              round={round}
-              mine={name}
-              onTooSlow={
-                choice === 'kept'
-                  ? undefined
-                  : () => {
-                      choose('dropped');
-                    }
-              }
-            />
-          </Suspense>
-        </section>
-      ) : (
-        <NoStage
-          canDraw={canDraw}
-          isPaused={round?.isPaused === true}
-          onTurnOn={() => {
-            choose('kept');
-          }}
-        />
-      )}
-      <div
+      <section
+        aria-label={hasStage ? 'Scène' : undefined}
         className={cn(
-          'flex flex-1 flex-col',
           hasStage &&
-            'landscape:h-full landscape:w-96 landscape:flex-none landscape:scroll-pb-60 landscape:overflow-y-auto landscape:border-l-3 xl:landscape:w-md',
+            'relative aspect-video max-h-dvh min-h-0 w-full border-b-3 bg-secondary landscape:min-w-0 landscape:flex-1 landscape:border-y-3 roomy:mx-6 roomy:overflow-hidden roomy:rounded-3xl roomy:border-4 roomy:shadow-platform',
         )}
       >
-        <div className="flex h-12 shrink-0 items-center justify-end px-3">
-          <GameSound view={{ world, players, round }} screen="remote" />
+        {hasStage ? (
+          <>
+            {(round === null || round.step === 'podium') && <Looks players={players} />}
+            <output className="contents">
+              {round?.isPaused === true && (
+                <div className="absolute inset-0 z-20 flex items-center justify-center bg-border/70">
+                  <Panel className="px-8 py-4 text-4xl font-display">Pause</Panel>
+                </div>
+              )}
+            </output>
+            <Suspense>
+              <Stage
+                world={world}
+                players={players}
+                round={round}
+                mine={name}
+                onTooSlow={
+                  choice === 'kept'
+                    ? undefined
+                    : () => {
+                        choose('dropped');
+                      }
+                }
+              />
+            </Suspense>
+          </>
+        ) : (
+          <NoStage
+            canDraw={canDraw}
+            isPaused={round?.isPaused === true}
+            onTurnOn={() => {
+              choose('kept');
+            }}
+          />
+        )}
+        <div
+          className={
+            hasStage
+              ? 'absolute bottom-2 left-2 z-30 roomy:bottom-4 roomy:left-4'
+              : 'flex justify-end p-2'
+          }
+        >
+          <GameSound
+            view={{ world, players, round }}
+            screen="remote"
+            isOverStage={hasStage && round !== null}
+          />
         </div>
+      </section>
+      <div
+        className={cn(
+          'relative flex flex-1 flex-col',
+          hasStage &&
+            'landscape:h-full landscape:w-96 landscape:flex-none landscape:scroll-pb-60 landscape:overflow-y-auto landscape:border-l-3 roomy:w-md',
+        )}
+      >
+        <TopOfStep key={`${round?.step} ${round?.text}`} />
         {isCaptain && <CaptainControls player={player} onSend={onSend} />}
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-3">
+        <div className="isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 overflow-clip px-4 pt-4 pb-2 flat:landscape:pt-2 roomy:justify-center">
           {round === null ? (
             <Lobby player={player} onSend={onSend}>
               Prépare ton personnage : la partie commence bientôt.
             </Lobby>
           ) : (
-            <RemoteRound player={player} players={players} round={round} onSend={onSend} />
+            <RemoteRound
+              hasStage={hasStage}
+              player={player}
+              players={players}
+              round={round}
+              onSend={onSend}
+            />
           )}
         </div>
-        <LeaveGame hasTv={player.hasTv} isRemote onSend={onSend} />
+        <LeaveGame player={player} isRemote onSend={onSend} />
       </div>
     </main>
   );

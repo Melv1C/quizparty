@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { FullPageMessage, Message } from '@/components/full-page-message';
 import { HomeButton } from '@/components/home-button';
 import { PageLoading } from '@/components/layout/page-loading';
+import { TopOfStep } from '@/components/top-of-step';
 import { Button } from '@/components/ui/button';
 import { CharacterDrawing } from '@/features/character/components/drawings';
 import { Mascot } from '@/features/character/components/mascot';
@@ -23,6 +24,7 @@ import { Lobby } from './lobby/lobby';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
+import { Announcement } from './result/announcement';
 import { GoOn } from './result/go-on';
 
 const secretKey = (code: string) => `secret-${code}`;
@@ -90,26 +92,49 @@ function PhoneScreen({
     return <PageLoading />;
   }
 
-  if (message.stage !== undefined) {
-    return <RemotePage player={message} stage={message.stage} onSend={onSend} />;
-  }
+  return (
+    <>
+      {message.stage === undefined ? (
+        <NearPage player={message} onSend={onSend} />
+      ) : (
+        <RemotePage player={message} stage={message.stage} onSend={onSend} />
+      )}
+      <output className="sr-only">
+        <Announcement key={`${message.round?.step} ${message.round?.text}`} player={message} />
+      </output>
+    </>
+  );
+}
+
+function NearPage({
+  player,
+  onSend,
+}: {
+  player: PlayerView;
+  onSend: (message: ClientMessage) => void;
+}) {
+  const { round, isWaiting } = player;
+  const hasDial = round?.step === 'question' && !isWaiting;
 
   return (
-    <div data-floor={floorOf(message)} className="flex min-h-dvh flex-col pt-safe">
-      {message.isCaptain && <CaptainControls player={message} onSend={onSend} />}
-      {message.round?.isPaused === true && (
-        <output className="mt-2 flex h-12 shrink-0 items-center justify-center gap-2 bg-foreground text-xl font-display text-background">
-          <Pause aria-hidden />
-          Pause
+    <div
+      data-floor={floorOf(player)}
+      className="flex min-h-dvh flex-col overflow-clip pt-safe px-safe"
+    >
+      <TopOfStep key={`${round?.step} ${round?.text}`} />
+      {player.isCaptain && <CaptainControls player={player} onSend={onSend} />}
+      <main className="relative isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 short:gap-3 short:pt-1 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:content-center">
+        <output className="contents">
+          {round?.isPaused === true && !hasDial && (
+            <div className="mx-auto flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-lg font-display text-background lying:col-span-2">
+              <Pause aria-hidden className="size-5 fill-current" />
+              Pause
+            </div>
+          )}
         </output>
-      )}
-      <main
-        key="screen"
-        className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 short:gap-3 short:pt-2"
-      >
-        <PlayerScreen player={message} onSend={onSend} />
+        <PlayerScreen player={player} onSend={onSend} />
       </main>
-      <LeaveGame key="leave" hasTv={message.hasTv} isRemote={false} onSend={onSend} />
+      <LeaveGame player={player} isRemote={false} onSend={onSend} />
     </div>
   );
 }
@@ -136,9 +161,13 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
       <FullPageMessage
         title="Partie introuvable"
         picture={<Mascot face="sad" />}
-        actions={<HomeButton />}
+        actions={
+          <Button asChild size="lg">
+            <Link to="/">Taper un autre code</Link>
+          </Button>
+        }
       >
-        Aucune partie n’a le code {code}. Vérifie-le, puis réessaie.
+        {typeset(`Aucune partie n’a le code ${code}. Vérifie-le, puis réessaie.`)}
       </FullPageMessage>
     );
   }
@@ -181,10 +210,10 @@ function PlayerScreen({
     const isOver = player.round?.step === 'podium' || player.round?.isLast === true;
 
     return (
-      <div className="my-auto">
+      <div className="my-auto lying:col-span-2 lying:mx-auto">
         <Message
           title={typeset(`Bienvenue, ${player.name} !`)}
-          picture={<CharacterDrawing look={player.look} className="h-52" />}
+          picture={<CharacterDrawing look={player.look} className="h-52 short:h-32" />}
           actions={<GoOn player={player} onSend={onSend} />}
         >
           Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)}{' '}

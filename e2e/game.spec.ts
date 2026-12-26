@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 import type { Question } from '@/features/game/engine/question';
 import { formatNumber } from '@/features/game/lib/number';
-import { typeset } from '@/features/game/lib/wording';
+import { letterOf, typeset } from '@/features/game/lib/wording';
 import { QUESTIONS } from '@/server/questions';
 
 import {
@@ -75,7 +75,7 @@ const expectationsOf = (question: Question) => {
 
     return {
       right,
-      rightWording: right,
+      rightWording: `${letterOf(question.rightAnswer)} · ${right}`,
       wrong: question.choices[(question.rightAnswer + 1) % question.choices.length] ?? '',
       send: clickOn,
       give: giveChoice,
@@ -109,10 +109,10 @@ const expectationsOf = (question: Question) => {
     wrong,
     send: typeNumber,
     give: giveNumber,
-    rightScore: new RegExp(`${right} · \\+150 · `, 'u'),
-    wrongScore: new RegExp(`${wrong} · \\+0 · `, 'u'),
+    rightScore: new RegExp(`: ${right}[^·]* · \\+150 · `, 'u'),
+    wrongScore: new RegExp(`: ${wrong}[^·]* · \\+0 · `, 'u'),
     wrongTitle: 'Raté !',
-    tiedScore: new RegExp(`${wrong} · \\+50 · `, 'u'),
+    tiedScore: new RegExp(`: ${wrong}[^·]* · \\+50 · `, 'u'),
   };
 };
 
@@ -166,7 +166,7 @@ test.describe('a full game', () => {
 
     await expect(second.getByRole('button', { name: 'Lancer la partie' })).toHaveCount(0);
 
-    await expect(captain.getByRole('button', { name: '15' })).toHaveAttribute(
+    await expect(captain.getByRole('button', { name: '15', exact: true })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -199,7 +199,7 @@ test.describe('a full game', () => {
 
     await expect(captain.getByRole('heading', { name: 'Regarde la télé !' })).toBeVisible();
 
-    await expect(captain.getByRole('heading', { name: 'Bien joué !' })).toBeVisible();
+    await expect(captain.getByRole('heading', { name: /^(?:Bien joué|Pile) !$/u })).toBeVisible();
 
     await expect(second.getByRole('heading', { name: question.wrongTitle })).toBeVisible();
 
