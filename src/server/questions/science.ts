@@ -214,7 +214,7 @@ export const SCIENCE: ThemeQuestion[] = [
     type: 'text',
     text: 'Quelle scientifique a gagné deux prix Nobel, en physique puis en chimie ?',
     rightAnswer: 'Marie Curie',
-    variants: ['Curie', 'Marie Sklodowska-Curie'],
+    variants: ['Curie', 'Madame Curie', 'Marie Sklodowska-Curie'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     funFact: 'Ses carnets sont encore radioactifs : on a scellé les pages les plus contaminées.',

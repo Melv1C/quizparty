@@ -168,7 +168,7 @@ export const HISTORY: ThemeQuestion[] = [
     type: 'text',
     text: 'Quel président américain a été assassiné à Dallas, en 1963 ?',
     rightAnswer: 'John F. Kennedy',
-    variants: ['Kennedy', 'JFK', 'John Fitzgerald Kennedy'],
+    variants: ['Kennedy', 'JFK', 'JF Kennedy', 'John Fitzgerald Kennedy'],
     difficulty: 'easy',
     funFact:
       'Lee Harvey Oswald, arrêté pour ce meurtre, a été abattu deux jours plus tard, en direct à la télé.',
