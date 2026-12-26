@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { answer, expect, join, openPhone, scoresOn, test } from './fixtures';
+import { answer, expect, join, openPhone, scoresOn, test as base } from './fixtures';
 
 const expectNoTv = async (...pages: Page[]) => {
   for (const page of pages) {
@@ -8,66 +8,77 @@ const expectNoTv = async (...pages: Page[]) => {
   }
 };
 
-test('a group creates, plays, stops and restarts a game without a TV', async ({ browser }) => {
-  const captain = await openPhone(browser, '/');
+const test = base.extend<object, { screens: Record<'captain' | 'second', Page> }>({
+  screens: [
+    async ({ browser }, use) => {
+      await use({ captain: await openPhone(browser, '/'), second: await openPhone(browser, '/') });
+    },
+    { scope: 'worker' },
+  ],
+});
 
-  await captain.getByRole('link', { name: 'Créer une partie' }).click();
+test.describe('a group without a TV', () => {
+  test.describe.configure({ mode: 'serial' });
 
-  await expect(captain).toHaveURL(/\/jouer\/\d{4}$/u);
+  test('creates a game and joins it', async ({ screens: { captain, second } }) => {
+    await captain.getByRole('link', { name: 'Créer une partie' }).click();
 
-  const code = captain.url().slice(-4);
+    await expect(captain).toHaveURL(/\/jouer\/\d{4}$/u);
 
-  await join(captain, 'Léa');
+    const code = captain.url().slice(-4);
 
-  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
+    await join(captain, 'Léa');
 
-  const second = await openPhone(browser, '/');
+    await expect(captain.getByText('Tu es capitaine')).toBeVisible();
 
-  await second.getByLabel('Le code de la partie').fill(code);
+    await second.getByLabel('Le code de la partie').fill(code);
 
-  await second.getByRole('button', { name: 'Rejoindre' }).click();
+    await second.getByRole('button', { name: 'Rejoindre' }).click();
 
-  await expect(second.getByRole('button', { name: 'À distance' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+    await expect(second.getByRole('button', { name: 'À distance' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
 
-  await expectNoTv(second);
+    await expectNoTv(second);
 
-  await join(second, 'Tom');
+    await join(second, 'Tom');
 
-  for (const player of [captain, second]) {
-    await expect(player.getByText(code)).toBeVisible();
+    for (const player of [captain, second]) {
+      await expect(player.getByText(code)).toBeVisible();
 
-    await expect(player.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
-  }
+      await expect(player.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
+    }
 
-  await expectNoTv(captain, second);
+    await expectNoTv(captain, second);
+  });
 
-  const start = captain.getByRole('button', { name: 'Lancer la partie' });
-  const timer = second.getByRole('timer');
+  test('plays, stops and restarts the game', async ({ screens: { captain, second } }) => {
+    const start = captain.getByRole('button', { name: 'Lancer la partie' });
+    const timer = second.getByRole('timer');
 
-  await start.click();
+    await start.click();
 
-  await expect(timer).toBeVisible();
+    await expect(timer).toBeVisible();
 
-  await answer(second);
+    await answer(second);
 
-  await expect(scoresOn(captain)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+    await expect(scoresOn(captain)).toHaveText(['Léa …', 'Tom a répondu ✓']);
 
-  await expect(second.getByRole('button', { name: 'Arrêter' })).toHaveCount(0);
+    await expect(second.getByRole('button', { name: 'Arrêter' })).toHaveCount(0);
 
-  await captain.getByRole('button', { name: 'Arrêter' }).click();
+    await captain.getByRole('button', { name: 'Arrêter' }).click();
 
-  await expect(timer).toBeVisible();
+    await expect(timer).toBeVisible();
 
-  await captain.getByRole('button', { name: 'Oui, arrêter' }).click();
+    await captain.getByRole('button', { name: 'Oui, arrêter' }).click();
 
-  await expect(second.getByRole('heading', { name: 'Bienvenue, Tom !' })).toBeVisible();
+    await expect(second.getByRole('heading', { name: 'Bienvenue, Tom !' })).toBeVisible();
 
-  await start.click();
+    await start.click();
 
-  await expect(timer).toBeVisible();
+    await expect(timer).toBeVisible();
 
-  await expectNoTv(captain, second);
+    await expectNoTv(captain, second);
+  });
 });
