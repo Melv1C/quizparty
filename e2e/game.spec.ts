@@ -5,9 +5,6 @@ import { QUESTIONS } from '@/server/questions';
 
 import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
 
-// WARNING: the default 5 seconds are shorter than the reveal and the ranking
-const NEXT_STEP = { timeout: 20_000 };
-
 const clickOn = async (phone: Page, name: string) => {
   await phone.getByRole('button', { name, exact: true }).click();
 };
@@ -111,7 +108,7 @@ const expectationsOf = (question: Question) => {
 };
 
 const readQuestion = async (phone: Page) => {
-  await expect(phone.getByRole('timer')).toBeVisible(NEXT_STEP);
+  await expect(phone.getByRole('timer')).toBeVisible();
 
   const text = await phone.getByRole('heading').textContent();
 
@@ -193,7 +190,7 @@ test.describe('a full game', () => {
 
     await expect(captain.getByRole('heading', { name: 'Regarde la télé !' })).toBeVisible();
 
-    await expect(captain.getByRole('heading', { name: 'Bien joué !' })).toBeVisible(NEXT_STEP);
+    await expect(captain.getByRole('heading', { name: 'Bien joué !' })).toBeVisible();
 
     await expect(second.getByRole('heading', { name: question.wrongTitle })).toBeVisible();
 
@@ -203,10 +200,10 @@ test.describe('a full game', () => {
 
     await expect(scoresOn(tv)).toHaveText([question.rightScore, question.wrongScore]);
 
-    await expect(rankingOn(tv)).toHaveText(
-      [/^1er Léa \+(?<gain>1[0-5]\d) \k<gain> points$/u, /^2e Tom 0 points$/u],
-      NEXT_STEP,
-    );
+    await expect(rankingOn(tv)).toHaveText([
+      /^1er Léa \+(?<gain>1[0-5]\d) \k<gain> points$/u,
+      /^2e Tom 0 points$/u,
+    ]);
 
     await expect(tv.getByText('Question 1 / 10')).toBeVisible();
   });
@@ -225,9 +222,9 @@ test.describe('a full game', () => {
 
       await question.send(second, question.wrong);
 
-      await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
+      await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
 
-      await expect(rankingOn(tv)).toHaveCount(2, NEXT_STEP);
+      await expect(rankingOn(tv)).toHaveCount(2);
     });
   }
 
@@ -250,11 +247,11 @@ test.describe('a full game', () => {
 
     await question.send(second, question.right);
 
-    await expect(second.getByText(/^1[0-5]\d ×2 = [23]\d\d$/u)).toBeVisible(NEXT_STEP);
+    await expect(second.getByText(/^1[0-5]\d ×2 = [23]\d\d$/u)).toBeVisible();
 
     await expect(scoresOn(tv).filter({ hasText: 'Tom' })).toContainText(/1[0-5]\d ×2/u);
 
-    await expect(second.getByRole('heading', { name: 'Tu as gagné !' })).toBeVisible(NEXT_STEP);
+    await expect(second.getByRole('heading', { name: 'Tu as gagné !' })).toBeVisible();
 
     await expect(captain.getByRole('heading', { name: 'Tu finis 2e !' })).toBeVisible();
 
@@ -279,6 +276,6 @@ test.describe('a full game', () => {
 
     await question.send(second, question.wrong);
 
-    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
+    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
   });
 });

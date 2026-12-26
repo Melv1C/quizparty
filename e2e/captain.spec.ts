@@ -1,4 +1,4 @@
-import { expect, join, openPhone, openTv, pathByTv, scoresOn, test } from './fixtures';
+import { expect, join, openPhone, openTv, pathByTv, scoresOn, skip, test } from './fixtures';
 
 test('the captain pauses the game, skips a question and kicks a player', async ({
   page: tv,
@@ -73,7 +73,7 @@ test('the captain pauses the game, skips a question and kicks a player', async (
     stranger.getByRole('heading', { name: 'Tu ne fais plus partie du jeu' }),
   ).toBeVisible();
 
-  await captain.getByRole('button', { name: 'Passer' }).click();
+  await skip(captain);
 
   await expect(question).not.toHaveText(text);
 

@@ -54,7 +54,7 @@ export const moveOnAndShow = (room: Room) => {
   const times = [
     stepEndOf(room.game),
     handoverAt(room.game),
-    reactionsChangeAt(room.game, Date.now()),
+    reactionsChangeAt(room.game, presence.now),
   ].filter(time => time !== null);
 
   if (times.length > 0) {

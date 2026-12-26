@@ -12,8 +12,10 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  // WARNING: each TV page renders 3D in software: more workers starve them all until they time out
+  // WARNING: stage.spec.ts renders 3D in software: more workers starve it until it times out
   workers: 1,
+  // WARNING: the default 5 seconds are shorter than the reveal and the ranking
+  expect: { timeout: 20_000 },
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     ...devices['Desktop Chrome'],
@@ -21,6 +23,8 @@ export default defineConfig({
     locale: 'fr-BE',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // WARNING: without a graphics chip, the 3D slows every page down until the tests miss what they wait for
+    launchOptions: { args: ['--disable-3d-apis'] },
   },
   webServer: {
     command: 'vp build && node .output/server/index.mjs',

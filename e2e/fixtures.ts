@@ -9,15 +9,19 @@ export const open = async (page: Page, path: string) => {
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
 };
 
-const drawSlowly = () => {
-  const draw = globalThis.requestAnimationFrame;
+/** Draw 2 frames a second on `page`. */
+export const drawSlowly = async (page: Page) => {
+  // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
+  await page.addInitScript(() => {
+    const draw = globalThis.requestAnimationFrame;
 
-  globalThis.requestAnimationFrame = step =>
-    Number(
-      setTimeout(() => {
-        draw(step);
-      }, 500),
-    );
+    globalThis.requestAnimationFrame = step =>
+      Number(
+        setTimeout(() => {
+          draw(step);
+        }, 500),
+      );
+  });
 };
 
 const blockSound = () => {
@@ -32,9 +36,6 @@ const blockSound = () => {
 
 /** Open the TV page and read the code of its game. */
 export const openTv = async (page: Page) => {
-  // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
-  await page.addInitScript(drawSlowly);
-
   // WARNING: the browser takes the calls of Playwright for clicks, so it would allow the sound at once
   await page.addInitScript(blockSound);
 
@@ -50,13 +51,17 @@ export const openTv = async (page: Page) => {
 /** Where the QR code of the TV leads: the player is in front of it. */
 export const pathByTv = (code: string) => `/jouer/${code}?ecran=tele`;
 
-/** Open `path` on a phone of its own. */
-export const openPhone = async (browser: Browser, path: string) => {
+/** Open `path` on a phone of its own, after `setUp`. */
+export const openPhone = async (
+  browser: Browser,
+  path: string,
+  setUp?: (phone: Page) => Promise<void>,
+) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
 
   const phone = await context.newPage();
 
-  await phone.addInitScript(drawSlowly);
+  await setUp?.(phone);
 
   await phone.addInitScript(blockSound);
 
@@ -70,6 +75,20 @@ export const join = async (phone: Page, name: string) => {
   await phone.getByLabel('Ton prénom').fill(name);
 
   await phone.getByRole('button', { name: 'Rejoindre la partie' }).click();
+};
+
+/** Skip what the captain sees. */
+export const skip = async (captain: Page) => {
+  const title = captain.getByRole('heading');
+
+  const text = (await title.textContent()) ?? '';
+
+  // WARNING: the server ignores a skip that comes too soon after another
+  await expect(async () => {
+    await captain.getByRole('button', { name: 'Passer' }).click();
+
+    await expect(title).not.toHaveText(text, { timeout: 500 });
+  }).toPass();
 };
 
 /** What the TV says about each player during a question and its reveal. */
