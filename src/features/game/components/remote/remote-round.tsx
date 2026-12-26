@@ -1,6 +1,6 @@
 import { Message } from '@/components/full-page-message';
 import { Panel } from '@/components/panel';
-import { CaptainGoesOn, NextIsLast } from '@/features/game/components/last-question';
+import { NextQuestion } from '@/features/game/components/last-question';
 import { Question } from '@/features/game/components/question';
 import { Ranking } from '@/features/game/components/ranking';
 import { GoOn } from '@/features/game/components/result/go-on';
@@ -56,8 +56,7 @@ export function RemoteRound({
     ranking: (
       <>
         <Ranking title="Classement" players={players} mine={player.name} hasGains />
-        <NextIsLast round={round} />
-        {!player.isCaptain && <CaptainGoesOn />}
+        <NextQuestion round={round} isCaptain={player.isCaptain} />
       </>
     ),
     podium: <Ranking title="Podium" players={players} mine={player.name} />,
