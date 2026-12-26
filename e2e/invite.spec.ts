@@ -10,7 +10,7 @@ const pasteFrom = async (page: Page) => {
 
   await notes.setContent('<textarea></textarea>');
 
-  await notes.getByRole('textbox').press('Control+V');
+  await notes.getByRole('textbox').press('ControlOrMeta+V');
 
   const text = await notes.getByRole('textbox').inputValue();
 
