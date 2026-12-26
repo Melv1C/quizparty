@@ -74,7 +74,7 @@ export function RemoteRound({
       <h1 className="text-xl/tight font-display">{text}</h1>
       {player.isWaiting && (
         <p>
-          Tu joues à la prochaine {isLast ? 'partie' : 'question'}. Regarde la scène en attendant.
+          Tu joues à la prochaine {isLast ? 'partie' : 'question'}. Regarde la partie en attendant.
         </p>
       )}
       {step === 'question' && !player.isWaiting && (

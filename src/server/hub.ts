@@ -66,6 +66,8 @@ export class Hub {
     } else if (room !== undefined) {
       if (message.type === 'join') {
         Hub.#join(room, connection, message);
+      } else if (message.type === 'place') {
+        Hub.#place(room, connection, message.isRemote);
       } else if (message.type === 'stop') {
         Hub.#stop(room, connection);
       } else {
@@ -194,6 +196,18 @@ export class Hub {
     room.game = joined;
 
     moveOnAndShow(room);
+  }
+
+  static #place(room: Room, connection: Connection, isRemote: boolean) {
+    const phone = room.screens.get(connection.id);
+
+    if (phone?.role !== 'phone') {
+      return;
+    }
+
+    phone.isRemote = isRemote;
+
+    show(room, phone);
   }
 
   static #stop(room: Room, connection: Connection) {

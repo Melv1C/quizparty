@@ -88,4 +88,24 @@ describe('a remote player of a Hub', () => {
 
     expect(back.shows()).toMatchObject({ name: 'Tom', answer, stage: { players: [{}, {}] } });
   });
+
+  it('switches place in the middle of a question, and keeps their answer', () => {
+    const { phone, remote } = startMixedGame();
+
+    phone.send({ type: 'start', length: 10 });
+
+    const answer = answerOn(remote.shows());
+
+    remote.send({ type: 'answer', answer });
+
+    remote.send({ type: 'place', isRemote: false });
+
+    expect(remote.shows()).toMatchObject({ name: 'Tom', answer, round: { step: 'question' } });
+    expect(remote.shows()).not.toHaveProperty('stage');
+
+    remote.send({ type: 'place', isRemote: true });
+
+    expect(remote.shows()).toMatchObject({ name: 'Tom', answer, stage: { players: [{}, {}] } });
+    expect(phone.shows()).not.toHaveProperty('stage');
+  });
 });

@@ -12,7 +12,7 @@ import { enterWorld, pickWorld } from './world';
 
 export type PlayMessage = Exclude<
   ClientMessage,
-  { type: 'host' | 'enter' | 'join' | 'stop' | 'ping' }
+  { type: 'host' | 'enter' | 'join' | 'place' | 'stop' | 'ping' }
 >;
 
 type CaptainMessage = Exclude<PlayMessage, { type: 'answer' | 'look' | 'leave' }>;

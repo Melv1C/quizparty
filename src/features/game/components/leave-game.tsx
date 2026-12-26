@@ -3,8 +3,14 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import type { ClientMessage } from '@/features/game/lib/messages';
 
-/** The player's way out, in the bottom margin of their screen. The question takes the place of the button, so a double tap does nothing. */
-export function LeaveGame({ onSend }: { onSend: (message: ClientMessage) => void }) {
+/** The player's ways out and to the other place, in the bottom margin of their screen. The question takes the place of the button, so a double tap does nothing. */
+export function LeaveGame({
+  isRemote,
+  onSend,
+}: {
+  isRemote: boolean;
+  onSend: (message: ClientMessage) => void;
+}) {
   const [isAsking, setIsAsking] = useState(false);
 
   return (
@@ -30,14 +36,25 @@ export function LeaveGame({ onSend }: { onSend: (message: ClientMessage) => void
           </Button>
         </>
       ) : (
-        <Button
-          variant="ghost"
-          onClick={() => {
-            setIsAsking(true);
-          }}
-        >
-          Quitter
-        </Button>
+        <>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setIsAsking(true);
+            }}
+          >
+            Quitter
+          </Button>
+          <Button
+            variant="ghost"
+            className="ml-auto"
+            onClick={() => {
+              onSend({ type: 'place', isRemote: !isRemote });
+            }}
+          >
+            {isRemote ? 'Je suis devant la télé' : 'Je suis à distance'}
+          </Button>
+        </>
       )}
     </footer>
   );

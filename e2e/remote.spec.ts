@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Browser, Page } from '@playwright/test';
 
 import { expect, join, openPhone, openTv, pathByTv, scoresOn, test } from './fixtures';
 
@@ -77,8 +77,6 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
 
-  await expectStage(remote);
-
   await answer(phone);
 
   await expect(phone.getByRole('heading', { name: 'Regarde la télé !' })).toBeVisible();
@@ -92,11 +90,89 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await expect(scoresOn(tv)).toHaveText(await scoresOn(remote).allTextContents());
 
-  await expect(remote.getByText(/télé/u)).toHaveCount(0);
+  await expect(remote.getByText(/Regarde la télé|sur la télé/u)).toHaveCount(0);
 
   await expect(remote.getByRole('list', { name: 'Classement' })).toContainText('Tom', NEXT_STEP);
 
   await expect(phone.locator('canvas')).toHaveCount(0);
 
   await expect(phone.getByRole('region', { name: 'Son', exact: true })).toHaveCount(0);
+});
+
+const startMixedGame = async (tv: Page, browser: Browser) => {
+  const code = await openTv(tv);
+
+  const phone = await openPhone(browser, pathByTv(code));
+
+  await join(phone, 'Léa');
+
+  await expect(phone.getByText('Tu es capitaine')).toBeVisible();
+
+  const remote = await openPhone(browser, `/jouer/${code}`);
+
+  await join(remote, 'Tom');
+
+  const start = phone.getByRole('button', { name: 'Lancer la partie' });
+
+  await expect(start).toBeEnabled();
+
+  return { phone, remote, start };
+};
+
+test('a player switches place in the middle of a question, and keeps their answer', async ({
+  page: tv,
+  browser,
+}) => {
+  const { remote, start } = await startMixedGame(tv, browser);
+
+  await start.click();
+
+  await answer(remote);
+
+  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+
+  await remote.getByRole('button', { name: 'Je suis devant la télé' }).click();
+
+  await expect(scoresOn(remote)).toHaveCount(0);
+
+  await expect(remote.locator('canvas')).toHaveCount(0);
+
+  await expect(remote.getByRole('timer')).toBeVisible();
+
+  await remote.getByRole('button', { name: 'Je suis à distance' }).click();
+
+  await expectStage(remote);
+
+  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+});
+
+test('a slow device drops the 3D and plays on, until the player turns it back on', async ({
+  page: tv,
+  browser,
+}) => {
+  const { remote, start } = await startMixedGame(tv, browser);
+
+  const turnOn = remote.getByRole('button', { name: 'Remettre la 3D' });
+
+  await expect(turnOn).toBeVisible(NEXT_STEP);
+
+  await expect(remote.getByText('La 3D est trop lente sur ton appareil.')).toBeVisible();
+
+  await expect(remote.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
+
+  await start.click();
+
+  await answer(remote);
+
+  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+
+  await expect(remote.getByText(/Regarde la télé|sur la télé/u)).toHaveCount(0);
+
+  await turnOn.click();
+
+  await expectStage(remote);
+
+  await remote.reload();
+
+  await expectStage(remote);
 });
