@@ -47,15 +47,14 @@ export const startGame = (game: Game, questions: Question[], now: number) =>
     now,
   );
 
-/** Set or change a player's answer. The same answer again keeps its first time. */
+/** Set a player's answer, once per question. */
 export function answerQuestion(
   game: Game,
   { secret, answer: value, now }: { secret: string; answer: AnswerValue; now: number },
 ) {
   const { round } = game;
-  const answer = round?.answers.get(secret);
 
-  if (round?.step !== 'question' || answer === undefined || answer?.value === value) {
+  if (round?.step !== 'question' || round.answers.get(secret) !== null) {
     return game;
   }
 

@@ -79,8 +79,7 @@ describe('a pause', () => {
   });
 
   it('refuses answers until the game goes on', () => {
-    const { question } = phasesOf();
-    const paused = pause(question, 1000);
+    const paused = pause(start(lobby(), QUESTIONS), 1000);
 
     expect(answer(paused, ['Tom', 10], 1000)).toBe(paused);
 

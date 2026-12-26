@@ -73,14 +73,15 @@ describe('a closest-number question', () => {
     expect(gainsAfter(ask({ count: 1 }), [226, 225])).toStrictEqual([300, 196, 0, 0, 0]);
   });
 
-  it('lasts 30 seconds, and the last answer counts, whenever it came', () => {
-    const asked = answerAll(ask(), [226, 200]);
-    const changed = answer(asked, ['Tom', 226], 29_999);
+  it('lasts 30 seconds, and the first answer counts, whenever it came', () => {
+    const asked = answerAll(ask(), [226]);
+    const answered = answer(asked, ['Tom', 226], 29_999);
 
     expect(tvView(asked, 0).round?.timeLeft).toBe(30_000);
-    expect(moveOn(changed, { now: 29_999, connected: new Set(NAMES) })).toBe(changed);
-    expect(answer(changed, ['Tom', 1], 30_000)).toBe(changed);
-    expect(gainsAfter(changed, [])).toStrictEqual([150, 150, 0, 0, 0]);
+    expect(moveOn(answered, { now: 29_999, connected: new Set(NAMES) })).toBe(answered);
+    expect(answer(answered, ['Tom', 1], 29_999)).toBe(answered);
+    expect(answer(answered, ['Zoé', 226], 30_000)).toBe(answered);
+    expect(gainsAfter(answered, [])).toStrictEqual([150, 150, 0, 0, 0]);
   });
 
   it('keeps the answers secret until the players run, and the right one until the reveal', () => {

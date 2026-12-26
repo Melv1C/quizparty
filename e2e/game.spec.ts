@@ -174,11 +174,15 @@ test.describe('a full game', () => {
       await expect(screen.getByText('Question 1 / 10')).toBeVisible();
     }
 
-    await question.give(captain, question.wrong);
+    await question.give(captain, question.right);
+
+    await expect(captain.getByText('C’est validé !')).toBeVisible();
+
+    await expect(captain.getByRole('group').getByRole('button', { disabled: false })).toHaveCount(
+      0,
+    );
 
     await expect(scoresOn(tv)).toHaveText(['Léa a répondu ✓', 'Tom …']);
-
-    await question.give(captain, question.right);
 
     await question.send(second, question.wrong);
 

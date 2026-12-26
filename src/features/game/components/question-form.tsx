@@ -12,24 +12,26 @@ import { NumberForm } from './number-form';
 import { TextForm } from './text-form';
 
 const hintOf = ({ answer }: PlayerView, round: RoundView) => {
+  if (answer !== null) {
+    return round.type === 'choice'
+      ? 'C’est validé !'
+      : `Ta réponse : ${wordingOf(round, answer)}. C’est validé !`;
+  }
+
   if (round.isPaused) {
     return 'Tu pourras répondre après la pause.';
   }
 
   if (round.type === 'choice') {
-    return answer === null ? 'Choisis ta plateforme.' : 'Tu peux changer d’avis jusqu’à la fin.';
+    return 'Choisis ta plateforme. Ton choix est définitif.';
   }
 
-  if (answer === null) {
-    return round.type === 'number'
-      ? 'Plus tu es proche, plus tu marques.'
-      : 'Les accents et les petites fautes ne comptent pas.';
-  }
-
-  return `Ta réponse : ${wordingOf(round, answer)}. Tu peux la changer jusqu’à la fin.`;
+  return round.type === 'number'
+    ? 'Plus tu es proche, plus tu marques.'
+    : 'Les accents et les petites fautes ne comptent pas.';
 };
 
-/** Where a player answers the question, with a hint about what they can still do. */
+/** Where a player answers the question, once, with a hint about what they can do. */
 export function QuestionForm({
   player,
   round,
@@ -46,27 +48,31 @@ export function QuestionForm({
     onSend({ type: 'answer', answer });
   };
 
+  const hasAnswered = player.answer !== null;
+
   return (
     <>
-      <fieldset disabled={round.isPaused}>
-        {round.type === 'number' && <NumberForm unit={round.unit} onSend={sendAnswer} />}
-        {round.type === 'text' && (
-          <TextForm
-            label="Ta réponse"
-            action="Valider"
-            maxLength={MAX_TEXT_LENGTH}
-            onSend={sendAnswer}
-          />
-        )}
-        {round.type === 'choice' && (
-          <Choices
-            choices={round.choices}
-            chosen={player.answer}
-            isCompact={isCompact}
-            onChoose={sendAnswer}
-          />
-        )}
-      </fieldset>
+      {(round.type === 'choice' || !hasAnswered) && (
+        <fieldset disabled={round.isPaused || hasAnswered}>
+          {round.type === 'number' && <NumberForm unit={round.unit} onSend={sendAnswer} />}
+          {round.type === 'text' && (
+            <TextForm
+              label="Ta réponse"
+              action="Valider"
+              maxLength={MAX_TEXT_LENGTH}
+              onSend={sendAnswer}
+            />
+          )}
+          {round.type === 'choice' && (
+            <Choices
+              choices={round.choices}
+              chosen={player.answer}
+              isCompact={isCompact}
+              onChoose={sendAnswer}
+            />
+          )}
+        </fieldset>
+      )}
       <output className="text-center text-muted-foreground">{hintOf(player, round)}</output>
     </>
   );
