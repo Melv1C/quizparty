@@ -16,8 +16,7 @@ export function LobbyActions({
   return (
     <div className="flex flex-col gap-8">
       <p className="font-semibold">
-        Code de la partie{' '}
-        <strong className="block text-5xl font-display font-normal">{player.code}</strong>
+        Code de la partie <strong className="block text-5xl font-display">{player.code}</strong>
       </p>
       <LookPicker
         look={player.look}

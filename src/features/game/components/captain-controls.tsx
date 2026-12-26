@@ -30,7 +30,7 @@ export function CaptainControls({
 
   return (
     <nav aria-label="Commandes du capitaine">
-      <div className="flex h-16 items-center justify-center gap-2 px-3">
+      <div className="mx-auto flex h-16 max-w-sm items-center justify-center gap-2 px-3">
         {round === null ? (
           playersButton
         ) : (
@@ -73,7 +73,7 @@ function GameControls({
   if (isAsking) {
     return (
       <>
-        <p className="text-sm/tight font-semibold">Arrêter ? Les points repartent à zéro.</p>
+        <p className="flex-1 text-sm/tight font-semibold">Arrêter ? Les points repartent à zéro.</p>
         <Button
           variant="destructive"
           onClick={() => {
@@ -122,6 +122,7 @@ function GameControls({
       {children}
       <Button
         variant="secondary"
+        className="ml-auto"
         onClick={() => {
           setIsAsking(true);
         }}
