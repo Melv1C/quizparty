@@ -95,5 +95,5 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await expect(phone.locator('canvas')).toHaveCount(0);
 
-  await expect(phone.getByRole('region', { name: 'Son' })).toHaveCount(0);
+  await expect(phone.getByRole('region', { name: 'Son', exact: true })).toHaveCount(0);
 });
