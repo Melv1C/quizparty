@@ -52,6 +52,7 @@ export function Foliage() {
       ref={bushesRef}
       args={[undefined, undefined, BUSHES.length]}
       frustumCulled={false}
+      renderOrder={1}
     >
       <icosahedronGeometry args={[1, 1]} />
       <meshLambertMaterial flatShading />

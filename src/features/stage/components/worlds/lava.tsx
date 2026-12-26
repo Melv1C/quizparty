@@ -14,7 +14,7 @@ const SPARKS = Array.from({ length: 40 }, (_, index) => somewhere(index + 0.7));
 
 /** Lava that runs down a wall. */
 export function LavaFall({ size }: { size: [width: number, height: number] }) {
-  return <Flow size={size} tile={7} speed={0.12} draw={drawLava} />;
+  return <Flow size={size} tile={7} speed={0.12} draw={drawLava} glows />;
 }
 
 /** The lake of lava at the bottom of the crater, which splashes when the wrong platforms land in it. */
@@ -22,7 +22,7 @@ export function Lava({ step }: { step: Part['step'] }) {
   return (
     <>
       <group position-y={SURFACE} rotation-x={-Math.PI / 2}>
-        <Flow size={[60, 70]} tile={14} speed={0.02} draw={drawLava} />
+        <Flow size={[60, 70]} tile={14} speed={0.02} draw={drawLava} glows />
       </group>
       <Puffs spots={BUBBLES} size={0.8} rise={0.3} seconds={3} colour={LAVA.bright} />
       <Puffs spots={SPARKS} size={0.13} rise={13} seconds={6} colour={LAVA.bright} />

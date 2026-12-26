@@ -135,7 +135,7 @@ function Cannon({ x }: { x: number }) {
       </mesh>
       <mesh position-z={1.72}>
         <circleGeometry args={[0.28, 16]} />
-        <meshBasicMaterial color={IRON.dark} />
+        <meshLambertMaterial color={IRON.dark} />
       </mesh>
     </group>
   );

@@ -3,6 +3,7 @@ import { use, useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
 import { toldAt } from '@/features/game/lib/fall/times';
+import { Foam } from '@/features/stage/components/ground/foam';
 import { Label } from '@/features/stage/components/label';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import { BLOCKS, type Cut, type Piece } from '@/features/stage/lib/fall/break-ruler';
@@ -18,7 +19,7 @@ import { PAINT } from '@/lib/paint';
 type Marks = ReturnType<typeof layRuler>['marks'];
 
 const INLAY = 0.35;
-const FOOT = { height: PIT.depth - THICKNESS, inset: 0.07 };
+const FOOT = { height: PIT.depth - THICKNESS, inset: 0.07, depth: 0.86 };
 const HOLD_SECONDS = 0.6;
 const SINK_SECONDS = 0.45;
 const TOLD_AT = toldAt({ type: 'number' });
@@ -54,6 +55,7 @@ export function Ruler({
       {pieces.map(piece => (
         <FallingPiece key={piece.from} step={step} piece={piece} marks={marks} />
       ))}
+      <RulerFoam step={step} safe={safe} pieces={pieces} isTold={isTold} />
     </>
   );
 }
@@ -135,9 +137,11 @@ function Moving({
   );
 }
 
+const isIn = (block: Cut, { from, to }: Cut) =>
+  (from + to) / 2 > block.from && (from + to) / 2 < block.to;
+
 const insideBlock = ({ from, to }: Cut, insetOf: (block: Cut) => number) => {
-  const middle = (from + to) / 2;
-  const block = BLOCKS.find(other => middle > other.from && middle < other.to) ?? { from, to };
+  const block = BLOCKS.find(other => isIn(other, { from, to })) ?? { from, to };
   const inset = insetOf(block);
   const [start, end] = [Math.max(from, block.from + inset), Math.min(to, block.to - inset)];
 
@@ -190,17 +194,57 @@ function Mark({ mark: { x, label } }: { mark: Marks[number] }) {
   );
 }
 
+const footOf = (cut: Cut) => insideBlock(cut, ({ from, to }) => (to - from) * FOOT.inset);
+
+// WARNING: foam around each piece would show the cuts, so the right answer, before the pieces fall
+function RulerFoam({
+  step,
+  safe,
+  pieces,
+  isTold,
+}: {
+  step: Part['step'];
+  safe: Cut[];
+  pieces: Piece[];
+  isTold: boolean;
+}) {
+  const blocks = BLOCKS.map(block => ({
+    cut: block,
+    fallsAt: pieces.find(piece => isIn(block, piece))?.fallsAt ?? null,
+  }));
+
+  const kept = safe.filter(cut =>
+    blocks.some(({ fallsAt, cut: block }) => fallsAt !== null && isIn(block, cut)),
+  );
+
+  return [...blocks, ...(isTold ? kept.map(cut => ({ cut, fallsAt: null })) : [])].map(
+    ({ cut, fallsAt }) => {
+      const { x, width } = footOf(cut);
+
+      return (
+        <Foam
+          key={`${cut.from} ${cut.to}`}
+          step={step}
+          fallsAt={fallsAt}
+          position={[x, RULER.z]}
+          size={[width, RULER.depth * FOOT.depth]}
+        />
+      );
+    },
+  );
+}
+
 function Foot({ cut }: { cut: Cut }) {
   const { tower } = AMBIENCES[use(WorldContext)];
-  const { x, width } = insideBlock(cut, ({ from, to }) => (to - from) * FOOT.inset);
+  const { x, width } = footOf(cut);
 
   return (
     <mesh
       receiveShadow
       position={[x, -THICKNESS - FOOT.height / 2, 0]}
-      geometry={barOf([width, FOOT.height, RULER.depth * 0.86])}
+      geometry={barOf([width, FOOT.height, RULER.depth * FOOT.depth])}
     >
-      <meshLambertMaterial color={tower} />
+      <meshLambertMaterial vertexColors color={tower} />
     </mesh>
   );
 }

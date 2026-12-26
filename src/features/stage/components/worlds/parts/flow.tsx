@@ -1,9 +1,12 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
-import { RepeatWrapping, type MeshBasicMaterial } from 'three';
+import { use, useRef } from 'react';
+import { MathUtils, RepeatWrapping, type MeshBasicMaterial } from 'three';
 
+import { SuspenseContext } from '@/features/stage/lib/ambience';
 import { TILE } from '@/features/stage/lib/flow-drawings';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
+
+const DIM = 0.5;
 
 /** A surface of lava, water or chocolate, which flows along its height. */
 export function Flow({
@@ -11,6 +14,7 @@ export function Flow({
   tile,
   speed,
   draw,
+  glows = false,
 }: {
   size: [width: number, height: number];
   /** The size of one tile of the drawing */
@@ -19,12 +23,19 @@ export function Flow({
   speed: number;
   /** One tile, whose edges match */
   draw: (context: CanvasRenderingContext2D) => void;
+  /** Whether it stays bright when the light is low */
+  glows?: boolean;
 }) {
   const materialRef = useRef<MeshBasicMaterial>(null);
+  const suspenseRef = use(SuspenseContext);
   const texture = useDrawnTexture(TILE, draw);
 
   useFrame(({ clock }) => {
-    materialRef.current?.map?.offset.setY((clock.elapsedTime * speed) % 1);
+    const { color, map } = materialRef.current ?? {};
+
+    color?.setScalar(glows ? 1 : MathUtils.lerp(1, DIM, suspenseRef.current));
+
+    map?.offset.setY((clock.elapsedTime * speed) % 1);
   });
 
   return (

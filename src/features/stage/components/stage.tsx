@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
-import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
+import { AMBIENCES, SuspenseContext, WorldContext } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
 import { FallsContext, fallsIn } from '@/features/stage/lib/fall/falls';
 import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
@@ -15,10 +15,10 @@ import { loadFont } from '@/features/stage/lib/texture';
 import { CameraMove } from './camera-move';
 import { GiveUp } from './give-up';
 import { KeepSmooth } from './keep-smooth';
+import { ShowLights } from './lights/show-lights';
 import { BubbleMove } from './reactions/bubble-move';
 import { Bubbles } from './reactions/bubbles';
 import { Scenery } from './scenery';
-import { ShowLights } from './show-lights';
 import { Ice } from './worlds/ice';
 import { Jungle } from './worlds/jungle';
 import { Pirates } from './worlds/pirates';
@@ -74,12 +74,13 @@ export function Stage({
   /** Drawing fewer pixels was not enough */
   onTooSlow?: (() => void) | undefined;
 }) {
-  const { background, light, float } = AMBIENCES[world];
+  const { float } = AMBIENCES[world];
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
   const [hasShadows, setHasShadows] = useState(true);
   const [maxDpr, setMaxDpr] = useState(MAX_DPR);
   const bubblesRef = useRef<HTMLDivElement>(null);
+  const suspenseRef = useRef(0);
   const speakers = speakersOf(players);
   const step = partStepOf(round?.step ?? 'lobby');
   const falls = fallsIn(players, round);
@@ -99,13 +100,11 @@ export function Stage({
     <>
       <Canvas
         aria-hidden
-        shadows
+        shadows="percentage"
         flat
         dpr={[Math.min(1, maxDpr), maxDpr]}
         camera={{ fov: FIELD_OF_VIEW }}
       >
-        <color attach="background" args={[background]} />
-        <ShowLights key={world} scene={scene} light={light} hasShadows={hasShadows} />
         <CameraMove scene={scene} shocks={falls} />
         <KeepSmooth
           onSlow={() => {
@@ -117,16 +116,24 @@ export function Stage({
           }}
         />
         {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
-        <FallsContext value={falls}>
-          <Decor step={step} />
-        </FallsContext>
-        <group key={round?.step === 'podium' ? 'podium' : round?.text}>
-          <WorldContext value={world}>
-            <MineContext value={mine}>
-              <Scenery players={players} round={round} step={step} />
-            </MineContext>
-          </WorldContext>
-        </group>
+        <SuspenseContext value={suspenseRef}>
+          <ShowLights
+            key={world}
+            scene={scene}
+            ambience={AMBIENCES[world]}
+            hasShadows={hasShadows}
+          />
+          <FallsContext value={falls}>
+            <Decor step={step} />
+          </FallsContext>
+          <group key={round?.step === 'podium' ? 'podium' : round?.text}>
+            <WorldContext value={world}>
+              <MineContext value={mine}>
+                <Scenery players={players} round={round} step={step} />
+              </MineContext>
+            </WorldContext>
+          </group>
+        </SuspenseContext>
         <BubbleMove speakers={speakers} bubblesRef={bubblesRef} frame={scene.frame} />
       </Canvas>
       <Bubbles ref={bubblesRef} speakers={speakers} />

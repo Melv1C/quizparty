@@ -4,6 +4,7 @@ import {
   Color,
   CylinderGeometry,
   ExtrudeGeometry,
+  MathUtils,
   Shape,
   Sphere,
   SphereGeometry,
@@ -20,10 +21,29 @@ type Size = [width: number, height: number, depth: number];
 
 const boxes = new Map<string, RoundedBoxGeometry>();
 
-/** A box with soft edges, like a wooden toy. Boxes of the same size share one geometry. */
+const FOOT_SHADE = 0.45;
+
+const shadedDown = <Box extends BufferGeometry>(box: Box, height: number) => {
+  const position = box.getAttribute('position');
+  const colours = new BufferAttribute(new Float32Array(position.count * 3), 3);
+
+  for (let index = 0; index < position.count; index += 1) {
+    const shade = MathUtils.lerp(FOOT_SHADE, 1, position.getY(index) / height + 0.5);
+
+    colours.setXYZ(index, shade, shade, shade);
+  }
+
+  box.setAttribute('color', colours);
+
+  return box;
+};
+
+/** A box with soft edges, like a wooden toy. Boxes of the same size share one geometry. With `vertexColors`, it gets darker towards its foot. */
 export const roundedBox = ([width, height, depth]: Size, radius = 0.3) => {
   const key = [width, height, depth, radius].join(' ');
-  const box = boxes.get(key) ?? new RoundedBoxGeometry(width, height, depth, 2, radius);
+
+  const box =
+    boxes.get(key) ?? shadedDown(new RoundedBoxGeometry(width, height, depth, 2, radius), height);
 
   boxes.set(key, box);
 
@@ -54,7 +74,7 @@ const bars = new Map<string, ExtrudeGeometry>();
 /** A box with soft long edges and flat ends: put end to end, bars look like a single one. */
 export const barOf = (size: Size, radius = 0.3) => {
   const key = [...size, radius].join(' ');
-  const bar = bars.get(key) ?? extrude(size, radius);
+  const bar = bars.get(key) ?? shadedDown(extrude(size, radius), size[1]);
 
   bars.set(key, bar);
 

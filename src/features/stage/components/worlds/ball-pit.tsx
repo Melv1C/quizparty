@@ -5,6 +5,7 @@ import { Color, Matrix4, type InstancedMesh } from 'three';
 import { FallsContext } from '@/features/stage/lib/fall/falls';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
+import { addGloss } from '@/features/stage/lib/render/shine';
 import { scatter } from '@/features/stage/lib/scatter';
 import { splashOf } from '@/features/stage/lib/surface';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
@@ -73,7 +74,7 @@ export function BallPit({ step }: { step: Part['step'] }) {
       renderOrder={1}
     >
       <sphereGeometry args={[RADIUS, 14, 5, 0, 2 * Math.PI, 0, SEEN_FROM_ABOVE]} />
-      <meshPhongMaterial shininess={60} specular="#555555" />
+      <meshLambertMaterial onBeforeCompile={addGloss} />
     </instancedMesh>
   );
 }

@@ -1,3 +1,4 @@
+import { Still } from '@/features/stage/components/still';
 import { platesOf } from '@/features/stage/lib/flow-drawings';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
@@ -46,8 +47,10 @@ export function Jungle({ step }: { step: Part['step'] }) {
           <Flow size={[4.2, FALL.height]} tile={7} speed={0.22} draw={drawWater} />
         </group>
       ))}
-      <Puffs spots={FOAM_SPOTS} size={0.9} rise={0.7} seconds={1.6} colour={FOAM} />
-      <Plants />
+      <Puffs spots={FOAM_SPOTS} size={0.9} rise={0.7} seconds={1.6} colour={FOAM} isLit />
+      <Still>
+        <Plants />
+      </Still>
       <Eyes position={[-10.5, 2.6, PIT.back + 2.6]} />
       <Eyes position={[4.5, 4.2, PIT.back + 2.6]} />
       <Eyes position={[12, 1.8, PIT.back + 2.6]} />

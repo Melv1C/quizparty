@@ -1,5 +1,6 @@
 import { Color, Euler } from 'three';
 
+import { Still } from '@/features/stage/components/still';
 import { wavesOf } from '@/features/stage/lib/flow-drawings';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
@@ -59,15 +60,17 @@ function Barrels({ step }: { step: Part['step'] }) {
 export function Pirates({ step }: { step: Part['step'] }) {
   return (
     <>
-      <group position-z={PIT.back - 1}>
-        <PirateShip />
-      </group>
+      <Still>
+        <group position-z={PIT.back - 1}>
+          <PirateShip />
+        </group>
+        <Island position={[-20, -10]} radius={5.4} />
+        <PalmTree position={[-22.5, SURFACE + 0.6, -12]} lean={-1.4} />
+        <PalmTree position={[-18.5, SURFACE + 0.4, -9.5]} lean={1.4} />
+        <Island position={[20, -10]} radius={5.4} />
+        <TreasureChest position={[19.6, SURFACE + 0.9, -9.6]} turn={-0.45} />
+      </Still>
       <TitleBlocks colours={BLOCK_COLOURS} />
-      <Island position={[-20, -10]} radius={5.4} />
-      <PalmTree position={[-22.5, SURFACE + 0.6, -12]} lean={-1.4} />
-      <PalmTree position={[-18.5, SURFACE + 0.4, -9.5]} lean={1.4} />
-      <Island position={[20, -10]} radius={5.4} />
-      <TreasureChest position={[19.6, SURFACE + 0.9, -9.6]} turn={-0.45} />
       <SharkFin position={[-18, -1.5]} radius={2} seconds={9} />
       <SharkFin position={[16, 0.5]} radius={3} seconds={11} />
       <SharkFin position={[-3.5, -14]} radius={1.8} seconds={8} />
