@@ -1,3 +1,4 @@
+import { Pause } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { COUNTDOWNS } from '@/features/game/lib/answer';
@@ -15,7 +16,7 @@ const HURRY_AT_SECONDS = 5;
 
 const secondsIn = (time: number) => Math.max(0, Math.ceil(time / 1000));
 
-/** A dial that empties, with the seconds left: counted down from the last time the server gave, except during a pause. `className` gives its size and its place. */
+/** A dial that empties, with the seconds left: counted down from the last time the server gave, and replaced by the sign of a pause. `className` gives its size and its place. */
 export function Countdown({
   round: { type, timeLeft, isPaused },
   className,
@@ -76,7 +77,14 @@ export function Countdown({
           }}
         />
       </svg>
-      {seconds}
+      {isPaused ? (
+        <>
+          <Pause aria-hidden className="size-1/2 fill-current" />
+          <span className="sr-only">{seconds}</span>
+        </>
+      ) : (
+        seconds
+      )}
     </div>
   );
 }

@@ -18,6 +18,8 @@ export function TextForm({
 } & ComponentProps<typeof Input>) {
   const id = useId();
   const [text, setText] = useState('');
+  const [sent, setSent] = useState('');
+  const shownError = text === sent ? error : undefined;
 
   return (
     <form
@@ -25,6 +27,8 @@ export function TextForm({
       className="flex w-full flex-col gap-2.5 text-left"
       onSubmit={event => {
         event.preventDefault();
+
+        setSent(text);
 
         onSend(text);
       }}
@@ -39,13 +43,15 @@ export function TextForm({
           setText(event.target.value);
         }}
         autoComplete="off"
+        autoCorrect="off"
+        spellCheck={false}
         enterKeyHint="go"
-        aria-invalid={error !== undefined}
+        aria-invalid={shownError !== undefined}
         aria-describedby={`${id}-error`}
         {...input}
       />
       <p id={`${id}-error`} role="alert" className="font-medium text-destructive empty:hidden">
-        {error}
+        {shownError}
       </p>
       {children}
       <Button type="submit" size="lg">

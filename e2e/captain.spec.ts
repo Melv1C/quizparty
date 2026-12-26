@@ -22,7 +22,7 @@ test('the captain pauses the game, skips a question and kicks a player', async (
 
   await expect(stranger.getByRole('heading', { name: 'Bienvenue, Max !' })).toBeVisible();
 
-  const volcano = captain.getByRole('button', { name: 'Volcan' });
+  const volcano = captain.getByRole('button', { name: 'Volcan', exact: true });
 
   await volcano.click();
 

@@ -3,35 +3,32 @@ import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import type { ClientMessage } from '@/features/game/lib/messages';
+import type { PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
 
-/** The player's way out, and to the other place, at the bottom of their screen. The question takes the place of "Quitter", so a double tap there does nothing. */
+const show = (button: HTMLElement | null) => {
+  button?.scrollIntoView({ block: 'nearest' });
+};
+
+/** The player's way out, and to the other place, at the bottom of their screen. "Annuler" takes the place of "Quitter", so a double tap there does nothing. */
 export function LeaveGame({
-  hasTv,
+  player: { points, round, hasTv },
   isRemote,
   onSend,
 }: {
-  hasTv: boolean;
+  player: PlayerView;
   isRemote: boolean;
   onSend: (message: ClientMessage) => void;
 }) {
   const [isAsking, setIsAsking] = useState(false);
 
   return (
-    <footer className="mx-auto w-full max-w-md px-1.5 pb-safe-0">
-      <div className="flex h-14 items-center gap-2">
+    <footer className="mx-auto w-full max-w-md px-1.5 pb-safe-1 lying:max-w-3xl">
+      <div className="flex min-h-14 flex-wrap items-center gap-x-2">
         {isAsking ? (
           <>
-            <p className="px-1.5 text-sm font-semibold">Quitter ?</p>
             <Button
-              variant="destructive"
-              onClick={() => {
-                onSend({ type: 'leave' });
-              }}
-            >
-              Oui, quitter
-            </Button>
-            <Button
+              key="ask"
               variant="ghost"
               onClick={() => {
                 setIsAsking(false);
@@ -39,10 +36,25 @@ export function LeaveGame({
             >
               Annuler
             </Button>
+            <p className="order-first w-full pt-2 text-center text-sm font-semibold">
+              Quitter ?{points > 0 && round?.step !== 'podium' && ' Tu perds tes points.'}
+            </p>
+            <Button
+              key="confirm"
+              ref={show}
+              variant="destructive"
+              className="ml-auto"
+              onClick={() => {
+                onSend({ type: 'leave' });
+              }}
+            >
+              Oui, quitter
+            </Button>
           </>
         ) : (
           <>
             <Button
+              key="ask"
               variant="ghost"
               onClick={() => {
                 setIsAsking(true);

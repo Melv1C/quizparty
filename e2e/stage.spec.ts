@@ -10,6 +10,7 @@ import {
   pathByTv,
   scoresOn,
   skip,
+  skipButton,
   test as base,
 } from './fixtures';
 
@@ -90,9 +91,7 @@ test.describe('the stage on the TV', () => {
   });
 
   test('goes on to the podium', async ({ screens: { tv, captain } }) => {
-    const replay = captain.getByRole('button', { name: 'Rejouer' });
-
-    while (await replay.isHidden()) {
+    while (await skipButton(captain).isVisible()) {
       await skip(captain);
     }
 

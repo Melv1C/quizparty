@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 
 import { Panel } from '@/components/panel';
@@ -48,9 +49,9 @@ export function LookPicker({
   return (
     <section aria-label="Ton personnage">
       <Panel className="overflow-hidden">
-        <div className="relative flex h-48 items-end justify-center border-b-3 bg-primary bg-spots text-primary-foreground">
+        <div className="relative flex h-38 items-end justify-center border-b-3 bg-primary bg-spots text-primary-foreground short:h-36">
           <div className="absolute inset-x-0 bottom-0 h-8 border-t-3 bg-sun" />
-          <CharacterDrawing look={look} className="relative mb-3 h-42" />
+          <CharacterDrawing look={look} className="relative mb-3 h-32 short:h-30" />
         </div>
         <div role="tablist" aria-label="Ce que tu changes" className="flex gap-1 px-3 pt-3">
           {PARTS.map(({ part, title }, index) => (
@@ -91,7 +92,7 @@ export function LookPicker({
                   onPick({ colour });
                 }}
               >
-                <svg aria-hidden viewBox="0 0 2 2" className="size-7">
+                <svg aria-hidden viewBox="0 0 2 2" className="size-7 group-disabled:opacity-30">
                   <circle
                     cx={1}
                     cy={1}
@@ -154,10 +155,12 @@ function Option({
       size="swatch"
       aria-label={isTaken ? `${name}, déjà pris` : name}
       aria-pressed={isPicked}
+      className="group relative"
       disabled={isTaken}
       onClick={onPick}
     >
       {children}
+      {isTaken && <X aria-hidden className="absolute size-9" />}
     </Button>
   );
 }

@@ -24,7 +24,7 @@ export function Message({ title, children, actions, picture }: MessageProps) {
     <div className="w-full max-w-md text-center">
       {picture !== undefined && <div className="mb-6 flex justify-center">{picture}</div>}
       <h1 className="text-4xl/none font-display wrap-break-word">{title}</h1>
-      <p className="mt-3 text-lg/snug text-muted-foreground">{children}</p>
+      <p className="mt-3 text-lg/snug font-medium text-muted-foreground">{children}</p>
       {actions !== undefined && (
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">{actions}</div>
       )}

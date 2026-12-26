@@ -20,18 +20,28 @@ export function PhoneRound({
   onSend: (message: ClientMessage) => void;
 }) {
   if (round.step === 'question') {
-    return <Question key={round.text} player={player} round={round} onSend={onSend} />;
+    return (
+      <>
+        <Question key={round.text} player={player} round={round} onSend={onSend} />
+        {round.type !== 'choice' && player.answer !== null && (
+          <CharacterDrawing
+            look={player.look}
+            className="mx-auto mt-6 h-40 short:h-32 lying:hidden"
+          />
+        )}
+      </>
+    );
   }
 
   if (round.step === 'run' || round.step === 'fall') {
     return (
-      <div className="my-auto text-center">
-        <p className="mb-6 font-semibold text-muted-foreground">{progressOf(round)}</p>
+      <div className="my-auto text-center lying:col-span-2 lying:mx-auto">
+        <p className="mb-6 font-semibold text-muted-foreground short:mb-2">{progressOf(round)}</p>
         <Message
           title={typeset(`Regarde ${sharedScreen(player)} !`)}
           picture={
             <div className="motion-safe:animate-run">
-              <CharacterDrawing look={player.look} className="h-52" />
+              <CharacterDrawing look={player.look} className="h-52 short:h-32" />
             </div>
           }
         >

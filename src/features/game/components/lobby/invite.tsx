@@ -13,11 +13,13 @@ export function Invite({
   action,
   canShare,
   size,
+  variant = 'outline',
 }: {
   code: string;
   action: string;
   canShare: boolean;
   size: ComponentProps<typeof Button>['size'];
+  variant?: ComponentProps<typeof Button>['variant'];
 }) {
   const { href } = useRouter().buildLocation({ to: '/jouer/$code', params: { code } });
   const [copy, setCopy] = useState<'done' | 'failed'>();
@@ -53,7 +55,7 @@ export function Invite({
     <div className="flex flex-col items-center gap-3">
       <Button
         size={size}
-        variant="outline"
+        variant={variant}
         onClick={() => {
           void invite();
         }}

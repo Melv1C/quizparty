@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -12,8 +12,9 @@ export function NumberForm({
   onSend: (number: number) => void;
 }) {
   const id = useId();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState('');
-  const [isRefused, setIsRefused] = useState(false);
+  const [error, setError] = useState<string>();
 
   return (
     <form
@@ -24,15 +25,19 @@ export function NumberForm({
 
         const number = parseNumber(text);
 
-        setIsRefused(number === null);
-
-        if (number !== null) {
+        if (number === null) {
+          setError(
+            text.includes('.')
+              ? 'Écris ton nombre sans point, comme 1500 ou 3,5.'
+              : 'Écris un nombre, comme 12, -5 ou 3,5.',
+          );
+        } else {
           onSend(number);
         }
       }}
     >
       <label htmlFor={id} className="font-semibold">
-        Ton nombre
+        Ton nombre{unit !== null && ` (${unit})`}
       </label>
       <div className="flex items-center gap-2.5">
         <Button
@@ -42,29 +47,31 @@ export function NumberForm({
           aria-label="Changer le signe"
           onClick={() => {
             setText(text.startsWith('-') ? text.slice(1) : `-${text}`);
+
+            inputRef.current?.focus();
           }}
         >
           ±
         </Button>
         <Input
+          ref={inputRef}
           id={id}
           value={text}
           onChange={event => {
-            setText(event.target.value.replaceAll('.', ','));
+            setText(event.target.value);
+
+            setError(undefined);
           }}
           inputMode="decimal"
           enterKeyHint="send"
           autoComplete="off"
           maxLength={MAX_NUMBER_LENGTH}
-          aria-invalid={isRefused}
-          aria-describedby={`${id}-unit ${id}-error`}
+          aria-invalid={error !== undefined}
+          aria-describedby={`${id}-error`}
         />
-        <span id={`${id}-unit`} className="text-xl font-semibold empty:hidden">
-          {unit}
-        </span>
       </div>
       <p id={`${id}-error`} role="alert" className="font-medium text-destructive empty:hidden">
-        {isRefused && 'Écris un nombre, comme 12, -5 ou 3,5.'}
+        {error}
       </p>
       <Button type="submit" size="lg">
         Valider

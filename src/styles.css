@@ -4,7 +4,20 @@
 @import '@fontsource-variable/rubik/index.css';
 
 @custom-variant dark (&:is(.dark *));
-@custom-variant short (@media (max-height: 38rem));
+@custom-variant short (@media (max-height: 42rem));
+@custom-variant flat (@media (max-height: 30rem));
+
+/* A phone lying down, in front of the TV: a remote player has the stage beside a narrow column */
+@custom-variant lying {
+  @media (min-width: 35rem) and (max-height: 30rem) {
+    :root:not(:has([data-screen='remote'])) & {
+      @slot;
+    }
+  }
+}
+
+/* A window with room for bigger words beside the stage */
+@custom-variant roomy (@media (min-width: 80rem) and (min-height: 45rem));
 
 :root {
   /* The paints of the toy box, as in src/lib/paint.ts */
@@ -28,6 +41,9 @@
   --border: #1c1a2e;
   --input: #1c1a2e;
   --ring: #3557f0;
+  --gold: #ffc21a;
+  --silver: #c9ced9;
+  --bronze: #e0915a;
 }
 
 /* The floor under a player's screen tells how their game goes, from across the room */
@@ -50,6 +66,15 @@
   --ring: #1c1a2e;
 }
 
+:root:has([data-floor='podium']) {
+  --background: #6d2cc0;
+  --foreground: #ffffff;
+  --muted-foreground: #f0e4ff;
+  --primary: #ffd23f;
+  --primary-foreground: #1c1a2e;
+  --ring: #ffffff;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -64,6 +89,9 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-sun: var(--sun);
   --color-hurry: var(--hurry);
+  --color-gold: var(--gold);
+  --color-silver: var(--silver);
+  --color-bronze: var(--bronze);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -75,7 +103,7 @@
   --font-sans: 'Rubik Variable', system-ui, sans-serif;
 
   --spacing-platform: clamp(3.25rem, 9dvh, 5.5rem);
-  --spacing-gesture: clamp(3.25rem, 9dvh, 4.5rem);
+  --spacing-gesture: clamp(3.125rem, 8.5dvh, 4.5rem);
   --spacing-code: 0.3em;
   --tracking-code: 0.3em;
 
@@ -86,6 +114,8 @@
   --animate-drain: drain var(--time-left) linear forwards;
   --animate-hurry: hurry 0.5s ease-in-out infinite alternate;
   --animate-hop: hop 0.6s ease-in-out infinite alternate;
+  --animate-slump: slump 0.7s ease-in-out both;
+  --animate-rays: rays 24s linear infinite;
   --animate-run: run 0.35s ease-in-out infinite alternate;
   --animate-dance: dance 0.24s ease-in-out infinite alternate;
   --animate-laugh: laugh 0.1s ease-in-out infinite alternate;
@@ -112,8 +142,19 @@
   --spot: color-mix(in oklab, currentcolor 6%, transparent);
 }
 
+/* The rays of a star, behind the winner */
+@utility bg-rays {
+  background-image: repeating-conic-gradient(var(--foreground) 0deg 15deg, transparent 15deg 30deg);
+  mask-image: radial-gradient(circle, black 45%, transparent 70%);
+}
+
 @utility pt-safe {
   padding-top: env(safe-area-inset-top);
+}
+
+@utility px-safe {
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
 }
 
 @utility pb-safe-* {
@@ -150,6 +191,24 @@
   }
   to {
     transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes slump {
+  from {
+    transform: translateY(-0.75rem);
+  }
+  50% {
+    transform: translateY(0.25rem) scaleY(0.86);
+  }
+  to {
+    transform: translateY(0.125rem) scaleY(0.95);
+  }
+}
+
+@keyframes rays {
+  to {
+    transform: rotate(1turn);
   }
 }
 
@@ -239,6 +298,8 @@
   [data-slot='panel'] {
     --foreground: var(--card-foreground);
     --muted-foreground: #4a4763;
+    --primary: #3557f0;
+    --primary-foreground: #ffffff;
     --ring: var(--primary);
   }
   h1,

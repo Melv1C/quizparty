@@ -1,5 +1,5 @@
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import { letterOf, progressOf, typeset, wordingOf } from '@/features/game/lib/wording';
+import { progressOf, typeset, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
@@ -9,8 +9,9 @@ import { Scores } from './scores';
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, text, rightAnswer, funFact, isLast } = round;
+  const { step, rightAnswer, funFact, isLast } = round;
 
+  const isOver = step !== 'question';
   const isShownByScene = step === 'reveal' && round.type === 'choice' && !isLast;
 
   if (step === 'ranking') {
@@ -23,29 +24,13 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
   }
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 text-center">
-      <div
-        className={cn(
-          'relative flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 py-6 shadow-block',
-          isLast && 'mt-4 pl-32',
-        )}
-      >
-        {isLast && <DoubleBadge className="absolute -top-8 -left-16 size-44 border-6 text-8xl" />}
-        <div>
-          <p className="mb-2 text-3xl font-semibold text-muted-foreground">{progressOf(round)}</p>
-          <h2
-            className={cn(
-              'font-display',
-              step === 'fall' || step === 'reveal' ? 'text-4xl/tight' : 'text-6xl/tight',
-            )}
-          >
-            {typeset(text)}
-          </h2>
-        </div>
-        {step === 'question' && (
-          <Countdown round={round} className="relative -my-1 -mr-3 size-44 text-7xl" />
-        )}
-      </div>
+    <div
+      className={cn(
+        'pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 pb-12 text-center',
+        isOver && 'pt-4',
+      )}
+    >
+      <QuestionCard round={round} isOver={isOver} />
       {round.type === 'choice' && (
         <ol className="sr-only">
           {round.choices.map(choice => (
@@ -57,17 +42,12 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         className={cn(
           'flex flex-col items-center gap-4',
           step === 'reveal' &&
-            'animate-in delay-500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8',
+            'delay-500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 motion-safe:animate-in',
         )}
       >
         {step === 'reveal' && rightAnswer !== null && (
           <div className="max-w-5xl rounded-3xl border-4 bg-success px-10 py-4 text-success-foreground shadow-block">
-            <p className="text-5xl font-display">
-              {typeof rightAnswer === 'number' &&
-                round.type === 'choice' &&
-                `${letterOf(rightAnswer)} · `}
-              {wordingOf(round, rightAnswer)}
-            </p>
+            <p className="text-5xl font-display">{wordingOf(round, rightAnswer)}</p>
             <p className="mt-2 text-4xl font-medium text-balance">
               {funFact === null ? null : typeset(funFact)}
             </p>
@@ -79,6 +59,47 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) {
+  const { step, text, isLast } = round;
+
+  return (
+    <div
+      className={cn(
+        'relative flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 shadow-block',
+        isOver ? 'py-3' : 'py-6',
+        isLast && 'mt-4 pl-32',
+      )}
+    >
+      {isLast && (
+        <DoubleBadge
+          className={cn(
+            'absolute',
+            isOver
+              ? '-top-2 -left-10 size-32 border-6 text-6xl'
+              : '-top-8 -left-16 size-44 border-6 text-8xl',
+          )}
+        />
+      )}
+      <div>
+        <p
+          className={cn(
+            'font-semibold text-muted-foreground',
+            isOver ? 'text-2xl' : 'mb-2 text-3xl',
+          )}
+        >
+          {progressOf(round)}
+        </p>
+        <h2 className={cn('font-display', isOver ? 'text-3xl/tight' : 'text-6xl/tight')}>
+          {typeset(text)}
+        </h2>
+      </div>
+      {step === 'question' && (
+        <Countdown round={round} className="relative -my-1 -mr-3 size-44 text-7xl" />
+      )}
     </div>
   );
 }

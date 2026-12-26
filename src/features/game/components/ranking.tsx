@@ -7,6 +7,8 @@ import type { TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
+import { titleOnRanking } from './result/titles';
+
 declare module 'react' {
   interface CSSProperties {
     '--shift'?: string;
@@ -54,11 +56,18 @@ export function Ranking({
   title: string;
   progress?: string;
   players: TvPlayer[];
-  /** The player whose screen this is */
+  /** The player whose screen this is: without one, the winners stand out once the game is over */
   mine?: string;
   hasGains?: boolean;
 }) {
-  const lines = rankingLines(players, useElapsed(hasGains));
+  const elapsed = useElapsed(hasGains);
+  const lines = rankingLines(players, elapsed);
+  const me = players.find(({ name, isWaiting }) => name === mine && !isWaiting);
+
+  const hasOrder =
+    players.some(({ points }) => points > 0) &&
+    (!hasGains || lines.some(({ place, hasMoved }) => hasMoved || place > 1));
+
   const hasMoves = players.some(({ move }) => move !== 0);
 
   return (
@@ -69,18 +78,23 @@ export function Ranking({
             {progress}
           </p>
         )}
-        <h2 className="mb-2 text-center text-3xl font-display @2xl:mb-4 @2xl:text-5xl">{title}</h2>
+        <h2 className="mb-2 text-center text-3xl font-display @2xl:mb-4 @2xl:text-5xl">
+          {hasGains && me !== undefined && elapsed >= LINES_MOVE_AT ? titleOnRanking(me) : title}
+        </h2>
         <ol aria-label="Classement">
           {lines.map(({ player, place, points, shift, hasMoved }) => (
             <li
               key={player.name}
               className={cn(
-                'flex translate-y-(--shift) items-center gap-1.5 rounded-xl px-2 py-1 font-semibold transition-transform duration-600 @2xl:gap-3 @2xl:py-1.5 @2xl:text-3xl',
-                player.name === mine ? 'bg-sun' : 'bg-card',
+                'flex translate-y-(--shift) items-center gap-1.5 rounded-xl px-2 py-1 font-semibold transition-transform duration-600 @sm:py-1.5 @sm:text-lg @2xl:gap-3 @2xl:py-1.5 @2xl:text-3xl',
+                player.name === mine ||
+                  (mine === undefined && !hasGains && player.place === 1 && player.points > 0)
+                  ? 'bg-sun'
+                  : 'bg-card',
               )}
               style={{ '--shift': `${shift * 100}%` }}
             >
-              <span className="w-8 shrink-0 font-display @2xl:w-14">
+              <span className={cn('w-8 shrink-0 font-display @2xl:w-14', !hasOrder && 'opacity-0')}>
                 <Moving shown={ordinalOf(place)} final={ordinalOf(player.place)} />
               </span>{' '}
               {hasMoves && (

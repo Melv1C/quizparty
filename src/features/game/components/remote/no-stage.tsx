@@ -1,3 +1,5 @@
+import { Pause } from 'lucide-react';
+
 import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
 
@@ -26,7 +28,8 @@ export function NoStage({
         </div>
       </Panel>
       {isPaused && (
-        <output className="flex h-16 items-center justify-center bg-foreground text-2xl font-display text-background">
+        <output className="mx-auto mt-3 flex h-10 w-fit items-center gap-2 rounded-full bg-foreground px-5 text-lg font-display text-background">
+          <Pause aria-hidden className="size-5 fill-current" />
           Pause
         </output>
       )}
