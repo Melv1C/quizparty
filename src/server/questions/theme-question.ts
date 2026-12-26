@@ -21,7 +21,14 @@ export type Theme =
   | 'Mots et expressions'
   | 'Actualité';
 
-type WithoutTheme<Q> = Q extends unknown ? Omit<Q, 'theme'> : never;
+interface NearMisses {
+  /** Wrong answers that a player could believe in, which the typo rule must refuse */
+  nearMisses: [string, ...string[]];
+}
+
+type WithoutTheme<Q> = Q extends { type: 'text' }
+  ? Omit<Q, 'theme'> & NearMisses
+  : Omit<Q, 'theme'>;
 
 /** A question in the file of its theme. */
 export type ThemeQuestion = WithoutTheme<Question> & {
