@@ -38,7 +38,15 @@ export function handsOf(part: Part, seconds: number) {
     return onSides(0.7, [2.4 + pump, 0.1], [2.4 - pump, 0.1]);
   }
 
-  const swing = poseOf(part, seconds).stride * 0.75;
+  const { stride, isLeaping } = poseOf(part, seconds);
+
+  if (isLeaping) {
+    const flap = Math.sin(seconds * 26) * 0.2;
+
+    return onSides(0.8, [2.1 + flap, -0.1]);
+  }
+
+  const swing = stride * 0.75;
 
   return onSides(0.64, [0.85, swing], [0.85, -swing]);
 }
