@@ -15,7 +15,7 @@ import { useVibration } from '@/features/game/lib/use-vibration';
 import { CaptainControls } from './captain-controls';
 import { JoinForm } from './join-form';
 import { LeaveGame } from './leave-game';
-import { LobbyActions } from './lobby-actions';
+import { LobbyActions } from './lobby/lobby-actions';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
