@@ -1,5 +1,9 @@
 import { formatNumber } from '@/features/game/lib/number';
-import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import {
+  LAST_QUESTION_FACTOR,
+  type RoundView,
+  type TvPlayer,
+} from '@/features/game/lib/round-view';
 import { cn } from '@/lib/utils';
 
 const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer) => {
@@ -44,7 +48,7 @@ export function Scores({
           {round.step === 'question' ? (
             answeredMark(player)
           ) : (
-            <Result player={player} type={round.type} isUpClose={isUpClose} />
+            <Result player={player} round={round} isUpClose={isUpClose} />
           )}
           {!player.isConnected && <span className="text-muted-foreground"> · déconnecté</span>}
         </li>
@@ -55,11 +59,11 @@ export function Scores({
 
 function Result({
   player: { answer, gain, points },
-  type,
+  round: { type, isLast },
   isUpClose,
 }: {
   player: TvPlayer;
-  type: RoundView['type'];
+  round: RoundView;
   isUpClose: boolean;
 }) {
   return (
@@ -75,6 +79,11 @@ function Result({
             {typeof answer === 'number' ? formatNumber(answer) : answer}
           </span>
         </>
+      )}
+      {isLast && !isUpClose && gain > 0 && (
+        <span aria-hidden className="font-display text-primary">
+          {` · ${gain / LAST_QUESTION_FACTOR} ×${LAST_QUESTION_FACTOR}`}
+        </span>
       )}
       <span className={isUpClose ? 'text-primary' : 'sr-only'}>{` · +${gain}`}</span>
       <span className="sr-only">{` · ${points} points`}</span>

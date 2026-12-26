@@ -9,12 +9,9 @@ export const ordinalOf = (place: number) => (place === 1 ? '1er' : `${place}e`);
 /** What names a choice on every screen. */
 export const letterOf = (choice: number) => 'ABCD'.charAt(choice);
 
-/** How far the game is, on every screen: "Question 8 / 10". */
-export const progressOf = ({ position, total }: RoundView) =>
-  `Question ${position}\u00A0/\u00A0${total}`;
-
-/** How every screen announces the last question. */
-export const LAST_QUESTION = 'Dernière question : elle compte double !';
+/** How far the game is, on every screen: "Question 8 / 10", up to the last question. */
+export const progressOf = ({ position, total, isLast }: RoundView) =>
+  isLast ? 'Dernière question, points doublés' : `Question ${position}\u00A0/\u00A0${total}`;
 
 /** An answer to this question, in words: the choice, the number with its unit, or the text. */
 export const wordingOf = (round: RoundView, answer: AnswerValue) => {
@@ -31,10 +28,10 @@ export const wordingOf = (round: RoundView, answer: AnswerValue) => {
     : `${formatNumber(answer)}\u00A0${round.unit}`;
 };
 
-/** How a player's own screen tells them their result. */
-export const resultTitle = ({ gain, answer }: PlayerView) => {
+/** How a player's own screen tells them their result. The points of the last question come apart, as they double. */
+export const resultTitle = ({ gain, answer }: PlayerView, { isLast }: RoundView) => {
   if (gain > 0) {
-    return `Bien joué ! +${gain} points`;
+    return isLast ? 'Bien joué !' : `Bien joué ! +${gain} points`;
   }
 
   return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';

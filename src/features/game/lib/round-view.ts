@@ -7,6 +7,9 @@ import { answerSchema } from './answer';
 /** How long the characters take to reach their place, in milliseconds. */
 export const RUN_TIME = 2400;
 
+/** What the last question multiplies the points by. */
+export const LAST_QUESTION_FACTOR = 2;
+
 const anyRoundSchema = z.object({
   step: z.enum(['question', 'run', 'reveal', 'ranking', 'podium']),
   text: z.string(),

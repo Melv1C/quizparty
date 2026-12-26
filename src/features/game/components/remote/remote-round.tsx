@@ -1,5 +1,6 @@
 import { Message } from '@/components/full-page-message';
 import { Countdown } from '@/features/game/components/countdown';
+import { DoubleBadge, DoubledGain, NextIsLast } from '@/features/game/components/last-question';
 import { QuestionForm } from '@/features/game/components/question-form';
 import { Ranking } from '@/features/game/components/ranking';
 import { RefusedAnswers } from '@/features/game/components/refused-answers';
@@ -9,7 +10,6 @@ import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import {
-  LAST_QUESTION,
   letterOf,
   ordinalOf,
   progressOf,
@@ -57,13 +57,18 @@ export function RemoteRound({
   }
 
   if (step === 'ranking') {
-    return <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />;
+    return (
+      <div className="flex flex-col gap-4">
+        <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />
+        <NextIsLast round={round} />
+      </div>
+    );
   }
 
   return (
     <div key={text} className="flex flex-col gap-3 text-center">
-      {isLast && step === 'question' && <p className="font-display">{LAST_QUESTION}</p>}
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-3">
+        {isLast && <DoubleBadge className="size-12 text-xl" />}
         <p className="text-sm font-semibold text-muted-foreground">{progressOf(round)}</p>
         {step === 'question' && (
           <p className="text-4xl/none">
@@ -111,7 +116,8 @@ function Reveal({
 
   return (
     <>
-      {!player.isWaiting && <p className="text-3xl font-display">{resultTitle(player)}</p>}
+      {!player.isWaiting && <p className="text-3xl font-display">{resultTitle(player, round)}</p>}
+      {round.isLast && player.gain > 0 && <DoubledGain gain={player.gain} />}
       {rightAnswer !== null && (
         <div className="rounded-2xl border-2 bg-success px-4 py-3 text-success-foreground shadow-block">
           <p className="text-xl font-display">
