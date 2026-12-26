@@ -1,6 +1,7 @@
 import { use, type ReactNode } from 'react';
 
 import type { TvPlayer } from '@/features/game/lib/round-view';
+import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { homeOf, isCrowd } from '@/features/stage/lib/layout';
 import { MineContext } from '@/features/stage/lib/mine';
@@ -30,6 +31,7 @@ export function Characters({
   gainHeightOf?: (index: number) => number;
 }) {
   const mine = use(MineContext);
+  const { float } = AMBIENCES[use(WorldContext)];
 
   return players.map((player, index) => {
     const gain = hasGains ? player.gain : 0;
@@ -46,6 +48,7 @@ export function Characters({
           home: homeOf(index),
           target: homeOf(index),
           outcome: 'falls',
+          surface: float,
           ...partOf?.(index),
         }}
       >

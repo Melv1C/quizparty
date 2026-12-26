@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import { MathUtils, Vector3 } from 'three';
 
 import { shotAt, type Scene } from '@/features/stage/lib/camera';
-import { shakeOf } from '@/features/stage/lib/motion';
+import { shakeOf } from '@/features/stage/lib/surface';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 const SPEED = 2.6;
@@ -15,9 +15,9 @@ export function CameraMove({ scene }: { scene: Scene }) {
   const targetRef = useRef(new Vector3());
   const secondsAt = useStepClock(scene.step);
 
-  useFrame(({ camera, clock }, delta) => {
+  useFrame(({ camera, clock, size }, delta) => {
     const seconds = secondsAt(clock.elapsedTime);
-    const shot = shotAt(scene, seconds);
+    const shot = shotAt(scene, seconds, size.width / size.height);
     const wanted = { position: new Vector3(...shot.camera), target: new Vector3(...shot.target) };
 
     if (positionRef.current === null) {

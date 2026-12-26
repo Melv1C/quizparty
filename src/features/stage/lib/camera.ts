@@ -1,13 +1,7 @@
 import { RUN_TIME, type RoundView } from '@/features/game/lib/round-view';
 
+import { closestShot, type Frame, type Shot } from './framing';
 import { PODIUM } from './podium';
-
-type Vector = [x: number, y: number, z: number];
-
-interface Shot {
-  camera: Vector;
-  target: Vector;
-}
 
 const LOBBY: Shot = { camera: [0, 12.5, 19], target: [0, 0.4, 1.4] };
 const QUESTION: Shot = { camera: [0, 17, 17.6], target: [0, 0.3, -1.1] };
@@ -45,16 +39,22 @@ export interface Scene {
   step: RoundView['step'] | 'lobby';
   type: RoundView['type'];
   focusX: number | null;
+  /** On the TV, whose texts cover a part of the scene */
+  frame: Frame | null;
 }
 
 /** Where the camera is and what it looks at, `seconds` after the step began. */
-export function shotAt({ step, type, focusX }: Scene, seconds: number) {
+export function shotAt({ step, type, focusX, frame }: Scene, seconds: number, aspect = 16 / 9) {
   if (step === 'lobby') {
     return LOBBY;
   }
 
   if (step === 'podium') {
     return podiumShot(seconds);
+  }
+
+  if (frame !== null && (step === 'ranking' || (step === 'reveal' && seconds > FALL_SECONDS))) {
+    return closestShot(frame, aspect);
   }
 
   if (step === 'ranking') {

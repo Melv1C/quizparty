@@ -22,6 +22,10 @@ export interface Part {
   /** Where the run ended, when the reveal moves the target */
   runEnd?: Point;
   outcome: 'wins' | 'stays' | 'falls';
+  /** Where they come back up after a fall, when it is not the target */
+  afloat?: Point;
+  /** The height of their feet when they float at the bottom of the world */
+  surface: number;
   /** Whether their hands hold a sign over their head */
   isHolding?: boolean;
 }
@@ -47,11 +51,41 @@ const between = (from: Point, to: Point, progress: number) => {
 
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
 
+/** When those who fell come back up, in seconds after the reveal began. */
+export const RISE_DELAY = 1.7;
+
+const RISE_SECONDS = 0.45;
+const RISE_DEPTH = 4;
+const RISE_LEAP = 1.2;
+
+const floatOf = (seconds: number, seed: number) => {
+  const progress = Math.min(1, (seconds - RISE_DELAY) / RISE_SECONDS);
+
+  return {
+    height:
+      Math.sin(progress * Math.PI) * RISE_LEAP -
+      RISE_DEPTH * (1 - progress) +
+      Math.sin(seconds * 2.2 + seed) * 0.18,
+    lean: -0.12,
+    roll: Math.sin(seconds * 1.7 + seed) * 0.12,
+  };
+};
+
 const calmBy = (seconds: number) => 1 - 0.7 * Math.min(1, seconds / GAIN_DELAY);
 
 /** The pose of a character, `seconds` after its step began. */
 export function poseOf(
-  { step, home, ground = 0, delay = 0, target, runEnd = target, outcome }: Part,
+  {
+    step,
+    home,
+    ground = 0,
+    delay = 0,
+    target,
+    runEnd = target,
+    outcome,
+    afloat = target,
+    surface,
+  }: Part,
   seconds: number,
 ) {
   const standing = { x: target[0], y: 0, z: target[1], lean: 0, roll: 0, stride: 0 };
@@ -84,6 +118,13 @@ export function poseOf(
     };
   }
 
+  if (seconds >= RISE_DELAY) {
+    const [x, z] = afloat;
+    const { height, lean, roll } = floatOf(seconds, x);
+
+    return { ...standing, x, y: surface + height, z, lean, roll };
+  }
+
   return {
     ...standing,
     y: -fallOf(seconds, HANG_SECONDS),
@@ -91,21 +132,3 @@ export function poseOf(
     roll: Math.sin(seconds * 25) * 0.25,
   };
 }
-
-const LANDING_SECONDS = 0.55;
-const SPLASH_SECONDS = 1.3;
-const SPLASH_HEIGHT = 5;
-
-/** How high the balls jump, `seconds` after the platforms began to fall into them. */
-export const splashOf = (seconds: number) => {
-  const progress = (seconds - LANDING_SECONDS) / SPLASH_SECONDS;
-
-  return progress > 0 && progress < 1 ? SPLASH_HEIGHT * 4 * progress * (1 - progress) : 0;
-};
-
-/** How far the camera shakes when the platforms land, `seconds` after they began to fall. */
-export const shakeOf = (seconds: number) => {
-  const landed = seconds - LANDING_SECONDS;
-
-  return landed > 0 ? Math.sin(landed * 45) * 0.35 * Math.exp(-landed * 5) : 0;
-};

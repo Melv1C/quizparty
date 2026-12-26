@@ -1,38 +1,9 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import { choiceRound, playerWith } from '@/features/game/lib/test-round';
 
-import { focusOf, playOnPlatforms } from './parts';
-
-const roundWith = (choices: string[], rightAnswer: number) =>
-  ({
-    type: 'choice' as const,
-    step: 'reveal' as const,
-    text: 'Question',
-    choices,
-    rightAnswer,
-    timeLeft: 0,
-    isPaused: false,
-    funFact: null,
-    position: 1,
-    total: 10,
-    isLast: false,
-  }) satisfies RoundView;
-
-const playerOn = (answer: number) =>
-  ({
-    name: 'Léa',
-    look: { colour: 'red', hat: 'crown', face: 'happy' },
-    points: 0,
-    isConnected: true,
-    isWaiting: false,
-    hasAnswered: true,
-    answer,
-    gain: 0,
-    place: 1,
-    placeBefore: 1,
-    move: 0,
-  }) satisfies TvPlayer;
+import { PLATFORM, platformX } from './layout';
+import { focusOf, playOnBlocks, playOnPlatforms, playOnRuler } from './parts';
 
 const FIRST_IN_ROW = -1.95;
 
@@ -43,11 +14,60 @@ describe('the platforms of the choices', () => {
     { choices: ['A', 'B', 'C', 'D'], places: [-9.9, -3.3, 3.3, 9.9] },
   ])('stand in the middle of the stage: $choices', ({ choices, places }) => {
     for (const [choice, x] of places.entries()) {
-      const round = roundWith(choices, choice);
-      const { target } = playOnPlatforms([playerOn(choice)], round)(0);
+      const round = choiceRound(choices, choice);
+      const { target } = playOnPlatforms([playerWith(choice)], round)(0);
 
       expect(focusOf([], round)).toBeCloseTo(x);
       expect(target?.[0]).toBeCloseTo(x + FIRST_IN_ROW);
     }
+  });
+});
+
+describe('those who did not answer', () => {
+  it.each([
+    { choices: ['Vrai', 'Faux'], rightAnswer: 0, wrong: 1 },
+    { choices: ['A', 'B', 'C', 'D'], rightAnswer: 2, wrong: 0 },
+  ])('come back up where a wrong platform stood: $choices', ({ choices, rightAnswer, wrong }) => {
+    const players = [...Array.from({ length: 11 }, () => playerWith(null)), playerWith(wrong)];
+    const partOf = playOnPlatforms(players, choiceRound(choices, rightAnswer));
+
+    const spots = players.flatMap((_, index) => {
+      const { target, afloat = target } = partOf(index);
+
+      return [afloat].filter(spot => spot !== undefined);
+    });
+
+    const platforms = spots.map(([x]) =>
+      choices.findIndex(
+        (_, choice) => Math.abs(x - platformX(choice, choices.length)) < PLATFORM.size[0] / 2,
+      ),
+    );
+
+    expect(new Set(spots.map(String)).size).toBe(players.length);
+    expect(platforms).not.toContain(rightAnswer);
+    expect(platforms).not.toContain(-1);
+  });
+
+  it('come back up side by side in front of the ruler', () => {
+    const { partOf } = playOnRuler(
+      [null, 12, null].map(answer => playerWith(answer)),
+      12,
+    );
+
+    expect([0, 2].map(index => partOf(index).afloat)).toStrictEqual([
+      [-1.1, 0],
+      [1.1, 0],
+    ]);
+  });
+});
+
+describe('the blocks of a free-text question', () => {
+  it('hide nobody who fell: all come back up at the front, each in their own place', () => {
+    const players = Array.from({ length: 12 }, () => playerWith('non'));
+    const spots = players.map((_, index) => playOnBlocks(players)(index).afloat);
+    const front = playOnBlocks(players)(0).target;
+
+    expect(new Set(spots.map(String)).size).toBe(players.length);
+    expect(Math.min(...spots.map(([, z]) => z))).toBe(front[1]);
   });
 });

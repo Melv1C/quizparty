@@ -2,7 +2,8 @@ import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Matrix4, Vector3, type Color, type Euler, type InstancedMesh, type Texture } from 'three';
 
-import { splashOf, type Part } from '@/features/stage/lib/motion';
+import type { Part } from '@/features/stage/lib/motion';
+import { splashOf } from '@/features/stage/lib/surface';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 interface Floater {

@@ -7,7 +7,7 @@ const HEAD_HEIGHT = 1.75;
 const NAME_HEIGHT = 2.95;
 
 const partIn = (step: Part['step'], outcome: Part['outcome']) =>
-  ({ step, home: [0, 0], target: [0, 0], outcome }) satisfies Part;
+  ({ step, home: [0, 0], target: [0, 0], outcome, surface: -5 }) satisfies Part;
 
 describe(handsOf, () => {
   it('swing in turn during the run, then rest once everyone has arrived', () => {
@@ -33,6 +33,15 @@ describe(handsOf, () => {
 
     expect(left[1]).toBeGreaterThan(right[1] + 0.5);
     expect(leftNext[1]).toBeLessThan(rightNext[1] - 0.5);
+  });
+
+  it('paddle softly once their player is back up', () => {
+    const heights = [2.5, 2.6, 2.7, 2.8, 2.9, 3].flatMap(seconds =>
+      handsOf(partIn('reveal', 'falls'), seconds).map(([, y]) => y),
+    );
+
+    expect(Math.max(...heights)).toBeLessThan(HEAD_HEIGHT);
+    expect(Math.max(...heights) - Math.min(...heights)).toBeLessThan(0.5);
   });
 
   it('hold the sign of a free-text answer, until its player falls', () => {
