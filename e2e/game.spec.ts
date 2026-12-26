@@ -5,7 +5,16 @@ import { formatNumber } from '@/features/game/lib/number';
 import { typeset } from '@/features/game/lib/wording';
 import { QUESTIONS } from '@/server/questions';
 
-import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
+import {
+  expect,
+  join,
+  openPhone,
+  openTv,
+  pathByTv,
+  scoresOn,
+  skip,
+  test as base,
+} from './fixtures';
 
 const clickOn = async (phone: Page, name: string) => {
   await phone.getByRole('button', { name, exact: true }).click();
@@ -206,12 +215,18 @@ test.describe('a full game', () => {
     ]);
 
     await expect(tv.getByText('Question 1 / 10')).toBeVisible();
+
+    await expect(tv.getByText('Le capitaine lance la prochaine question')).toBeVisible();
+
+    await expect(second.getByRole('button', { name: 'Prochaine question' })).toHaveCount(0);
   });
 
   for (const number of [2, 3, 4, 5, 6, 7, 8, 9]) {
-    test(`question ${number} comes by itself`, async ({
+    test(`question ${number} comes once the captain asks for it`, async ({
       screens: { tv, captain, second, asked },
     }) => {
+      await skip(captain);
+
       const question = await readQuestion(captain);
 
       expect(asked).not.toContain(question.text);
@@ -232,6 +247,10 @@ test.describe('a full game', () => {
     screens: { tv, captain, second, asked },
   }) => {
     await expect(tv.getByText('Prochaine question : la dernière !')).toBeVisible();
+
+    await expect(captain.getByRole('button', { name: 'Dernière question' })).toBeVisible();
+
+    await skip(captain);
 
     const question = await readQuestion(captain);
 

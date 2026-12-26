@@ -77,7 +77,7 @@ export const join = async (phone: Page, name: string) => {
   await phone.getByRole('button', { name: 'Rejoindre la partie' }).click();
 };
 
-/** Skip what the captain sees. */
+/** Skip what the captain sees, or go on from the ranking. */
 export const skip = async (captain: Page) => {
   const title = captain.getByRole('heading');
 
@@ -85,7 +85,9 @@ export const skip = async (captain: Page) => {
 
   // WARNING: the server ignores a skip that comes too soon after another
   await expect(async () => {
-    await captain.getByRole('button', { name: 'Passer' }).click();
+    await captain
+      .getByRole('button', { name: /^(?:Passer|Prochaine question|Dernière question)$/u })
+      .click();
 
     await expect(title).not.toHaveText(text, { timeout: 500 });
   }).toPass();

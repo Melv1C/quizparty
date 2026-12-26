@@ -3,7 +3,7 @@ import { letterOf, progressOf, typeset, wordingOf } from '@/features/game/lib/wo
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
-import { DoubleBadge, NextIsLast } from './last-question';
+import { CaptainGoesOn, DoubleBadge, NextIsLast } from './last-question';
 import { Ranking } from './ranking';
 import { Scores } from './scores';
 
@@ -18,6 +18,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
       <div className="absolute inset-y-0 left-0 z-10 flex w-2/5 flex-col justify-center gap-6 p-4">
         <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />
         <NextIsLast round={round} />
+        <CaptainGoesOn />
       </div>
     );
   }

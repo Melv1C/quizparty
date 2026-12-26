@@ -33,12 +33,17 @@ export const start = (game: Game, questions: Question[], { secret = 'Léa', now 
 export const answer = (game: Game, [secret, value]: [string, AnswerValue], now = 0) =>
   send(game, { type: 'answer', answer: value, secret, now });
 
-/** The game once the time of this many steps is up. A question goes on with the run, the fall, the reveal, then the ranking. */
+/** The game this many steps later. A question goes on with the run, the fall, the reveal, then the ranking, which the captain ends. */
 export const waitForSteps = (game: Game, count = 1) => {
   let next = game;
 
   for (let i = 0; i < count; i += 1) {
-    next = moveOn(next, { now: next.round?.endsAt ?? 0, connected: new Set() });
+    const { round, captain } = next;
+
+    next =
+      round?.step === 'ranking'
+        ? send(next, { type: 'skip', secret: captain ?? '', now: round.beganAt + 1000 })
+        : moveOn(next, { now: round?.endsAt ?? 0, connected: new Set() });
   }
 
   return next;

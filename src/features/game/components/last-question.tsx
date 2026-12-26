@@ -29,6 +29,17 @@ export function NextIsLast({ round: { position, total } }: { round: RoundView })
   );
 }
 
+/** Under the ranking, which stays until the captain goes on. */
+export function CaptainGoesOn() {
+  return (
+    <div className="@container w-full max-w-4xl">
+      <p className="mx-auto w-fit rounded-full bg-card px-4 py-1 font-semibold text-card-foreground @2xl:px-8 @2xl:py-2 @2xl:text-3xl">
+        Le capitaine lance la prochaine question
+      </p>
+    </div>
+  );
+}
+
 /** How the last question made a player's points: "138 ×2 = 276". */
 export function DoubledGain({ gain }: { gain: number }) {
   return (

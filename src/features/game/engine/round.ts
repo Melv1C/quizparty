@@ -11,7 +11,6 @@ import { refusedAnswersOf, withGains } from './score';
 const SUSPENSE = 1800;
 const REVEAL_TIME = 8500;
 const CORRECTION_TIME = 11_500;
-const RANKING_TIME = 6000;
 
 const REVEAL_REACTIONS_DELAY = 1000;
 const PODIUM_REACTIONS_DELAY = 5500;
@@ -124,17 +123,13 @@ const nextStep = (game: Game, round: Round, now: number) => {
     });
   }
 
-  if (round.step === 'ranking') {
-    return askNext(game, round.upcoming, now);
-  }
-
   const ranked: Round =
     round.upcoming.length > 0
       ? {
           ...round,
           step: 'ranking',
           beganAt: now,
-          endsAt: now + RANKING_TIME,
+          endsAt: null,
           reactionsAt: now,
         }
       : onPodium(round, now);
@@ -161,15 +156,20 @@ export function moveOn(game: Game, { now, connected }: { now: number; connected:
   return now >= end || isAnswered ? nextStep(game, round, now) : game;
 }
 
-/** Leave a question without points, or cut its fall, its reveal or its ranking short. */
+/** Leave a question without points, cut its fall or its reveal short, or go on from the ranking. */
 export function skipStep(game: Game, now: number) {
   const { round } = game;
 
-  if (round === null || stepEndOf(game) === null || now < round.beganAt + DOUBLE_TAP) {
+  if (
+    round === null ||
+    round.step === 'podium' ||
+    round.pausedAt !== null ||
+    now < round.beganAt + DOUBLE_TAP
+  ) {
     return game;
   }
 
-  if (round.step === 'fall' || round.step === 'reveal' || round.step === 'ranking') {
+  if (round.step === 'fall' || round.step === 'reveal') {
     return nextStep(game, round, now);
   }
 

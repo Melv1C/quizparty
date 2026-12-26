@@ -31,7 +31,7 @@ describe(Hub, () => {
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
   });
 
-  it('goes on by itself to the next question once the captain has started it', () => {
+  it('goes on by itself to the ranking, then waits for the captain', () => {
     vi.useFakeTimers();
 
     const { openTv, openPhone, wait } = startHub();
@@ -59,9 +59,13 @@ describe(Hub, () => {
 
     expect(tv.shows()).toMatchObject({ round: { step: 'reveal' } });
 
-    wait(25_000);
+    wait(HOUR);
 
-    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
+    expect(tv.shows()).toMatchObject({ round: { step: 'ranking' } });
+
+    captain.send({ type: 'skip' });
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question', position: 2 } });
   });
 
   it('stands still during a pause, then goes on', () => {

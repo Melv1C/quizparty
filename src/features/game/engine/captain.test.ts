@@ -31,13 +31,14 @@ const phasesOf = (count = 2) => {
 };
 
 const timedPhases = () => {
-  const { question, run, fall, reveal, next: ranking } = phasesOf();
+  const { question, run, fall, reveal } = phasesOf();
 
-  return Object.entries({ question, run, fall, reveal, ranking });
+  return Object.entries({ question, run, fall, reveal });
 };
 
 const allPhases = () => [
   ...timedPhases(),
+  ['ranking', phasesOf().next] as const,
   ['lobby', lobby()] as const,
   ['podium', phasesOf(1).next] as const,
 ];
@@ -97,8 +98,8 @@ describe('a pause', () => {
     expect(pause(paused, 5000)).toBe(paused);
   });
 
-  it('does nothing in the lobby and on the podium', () => {
-    for (const game of [lobby(), phasesOf(1).next]) {
+  it('does nothing in the lobby, at the ranking and on the podium', () => {
+    for (const game of [lobby(), phasesOf().next, phasesOf(1).next]) {
       expect(pause(game, 0)).toBe(game);
     }
   });
@@ -135,14 +136,12 @@ describe('a skip', () => {
     expect(pointsOf(reveal)).toStrictEqual([70, 140, 80]);
   });
 
-  it('shortens the reveal and the ranking, and keeps the points', () => {
+  it('cuts the reveal short, and keeps the points', () => {
     const ranking = skip(phasesOf().reveal);
-    const next = skip(ranking);
     const podium = skip(phasesOf(1).reveal);
 
     expect(tvView(ranking, 0).round).toMatchObject({ step: 'ranking' });
-    expect(tvView(next, 0).round).toMatchObject({ step: 'question', text: 'Question 2' });
-    expect(pointsOf(next)).toStrictEqual([70, 140, 80]);
+    expect(pointsOf(ranking)).toStrictEqual([70, 140, 80]);
     expect(tvView(podium, 0).round).toMatchObject({ step: 'podium' });
   });
 
@@ -160,6 +159,21 @@ describe('a skip', () => {
     for (const game of [lobby(), phasesOf(1).next, paused]) {
       expect(skip(game, 1e9)).toBe(game);
     }
+  });
+});
+
+describe('the ranking', () => {
+  it('stays until the captain asks for the next question', () => {
+    const { next: ranking } = phasesOf();
+    const later = 3_600_000;
+
+    expect(moveOn(ranking, { now: later, connected: everyone })).toBe(ranking);
+    expect(skip(ranking, later, 'Tom')).toBe(ranking);
+
+    expect(tvView(skip(ranking, later), later)).toMatchObject({
+      players: [{ points: 70 }, { points: 140 }, { points: 80 }],
+      round: { step: 'question', text: 'Question 2', timeLeft: 30_000 },
+    });
   });
 });
 
