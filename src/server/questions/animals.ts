@@ -179,6 +179,7 @@ export const ANIMALS: ThemeQuestion[] = [
     text: 'Quel animal noir et blanc passe ses journées à manger du bambou ?',
     rightAnswer: 'Le panda',
     variants: ['Panda géant', 'Grand panda'],
+    nearMisses: ['Panda roux', 'Koala'],
     difficulty: 'easy',
     funFact: 'À Pairi Daiza, un petit est né en 2016, puis des jumeaux en 2019.',
   },
@@ -230,6 +231,7 @@ export const ANIMALS: ThemeQuestion[] = [
     text: 'Quel animal minuscule, à huit pattes, peut survivre dans le vide de l’espace ?',
     rightAnswer: 'Le tardigrade',
     variants: ['Ourson d’eau'],
+    nearMisses: ['Acarien', 'Tique'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
     funFact:
