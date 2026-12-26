@@ -110,7 +110,7 @@ export function Scenery({
           key={choice}
           step={step}
           isSafe={index === rightAnswer}
-          position={[platformX(index), PLATFORM.z]}
+          position={[platformX(index, round.choices.length), PLATFORM.z]}
           size={PLATFORM.size}
           colour={index === rightAnswer ? PAINT.leaf : (CHOICE_PAINTS[index] ?? PAINT.sun)}
         >
@@ -126,7 +126,7 @@ export function Scenery({
       <Characters
         players={players}
         step={step}
-        partOf={playOnPlatforms(players, rightAnswer)}
+        partOf={playOnPlatforms(players, round)}
         hasGains={hasGains}
       />
     </>

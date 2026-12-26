@@ -35,18 +35,27 @@ describe('the questions', () => {
 });
 
 describe('the multiple-choice questions', () => {
-  it.each(choiceQuestions)('have 4 different choices: $text', ({ choices }) => {
-    expect(new Set(choices).size).toBe(4);
-  });
+  it.each(choiceQuestions)(
+    'have different choices, with the right one: $text',
+    ({ choices, rightAnswer }) => {
+      expect(new Set(choices).size).toBe(choices.length);
+      expect(choices[rightAnswer]).toBeDefined();
+    },
+  );
 
   it.each(choiceQuestions)('have choices that fit on the platforms: $text', ({ choices }) => {
     expect(choices.map(choice => signLines(choice).join(' '))).toStrictEqual(choices);
   });
 
-  it('put the right answer in every place about as often', () => {
-    const counts = [0, 1, 2, 3].map(
-      place => choiceQuestions.filter(({ rightAnswer }) => rightAnswer === place).length,
+  it.each([2, 4])('put the right answer in every place about as often: %i choices', count => {
+    const questions = choiceQuestions.filter(({ choices }) => choices.length === count);
+
+    const counts = Array.from(
+      { length: count },
+      (_, place) => questions.filter(({ rightAnswer }) => rightAnswer === place).length,
     );
+
+    expect(Math.min(...counts)).toBeGreaterThan(0);
 
     expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(2);
   });

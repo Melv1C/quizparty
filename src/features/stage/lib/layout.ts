@@ -17,4 +17,5 @@ export const PIT = { depth: 6, back: -19 };
 /** The platforms of the choices, and the blocks of the podium. */
 export const PLATFORM = { size: [6, 6] satisfies Point, gap: 6.6, z: -6 };
 
-export const platformX = (choice: number) => spread(choice, 4, PLATFORM.gap);
+/** The x of the platform of a choice, among the `count` choices of its question. */
+export const platformX = (choice: number, count: number) => spread(choice, count, PLATFORM.gap);
