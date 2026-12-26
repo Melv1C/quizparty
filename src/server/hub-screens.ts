@@ -63,6 +63,20 @@ export const startHub = () => {
     return { ...tv, code: view.code, secret: view.secret };
   };
 
+  const createGame = () => {
+    const creator = openScreen();
+
+    creator.send({ type: 'create' });
+
+    const view = creator.shows();
+
+    if (view?.type !== 'created') {
+      throw new TypeError('The player got no game');
+    }
+
+    return { ...creator, code: view.code };
+  };
+
   const openPhone = (code: string, secret: string | null = null) => {
     const phone = openScreen();
 
@@ -89,7 +103,7 @@ export const startHub = () => {
     }
   };
 
-  return { openScreen, openTv, openPhone, openRemote, wait };
+  return { openScreen, openTv, createGame, openPhone, openRemote, wait };
 };
 
 /** An answer that the question on this phone accepts. */

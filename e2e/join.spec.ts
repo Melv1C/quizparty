@@ -40,7 +40,7 @@ test('two phones join the game on the TV, and a reload keeps the captain', async
 
   const second = await openPhone(browser, '/');
 
-  await second.getByLabel('Le code affiché sur la télé').fill(code);
+  await second.getByLabel('Le code de la partie').fill(code);
 
   await second.getByRole('button', { name: 'Rejoindre' }).click();
 

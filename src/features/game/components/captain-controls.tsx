@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { Pause, Play } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import type { ClientMessage } from '@/features/game/lib/messages';
+import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 
-/** The captain's bar, in the top margin of their screen: opening the players pushes the screen down. */
+/** The captain's bar, in the top margin of their screen: opening the players pushes the screen down. "Annuler" takes the place of "Arrêter", so a double tap there does nothing. */
 export function CaptainControls({
   player: { round, kickable },
   onSend,
@@ -13,42 +15,28 @@ export function CaptainControls({
   onSend: (message: ClientMessage) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const isPlaying = round !== null && round.step !== 'podium';
+
+  const playersButton = kickable.length > 0 && (
+    <Button
+      variant="secondary"
+      aria-expanded={isOpen}
+      onClick={() => {
+        setIsOpen(!isOpen);
+      }}
+    >
+      Joueurs
+    </Button>
+  );
 
   return (
     <nav aria-label="Commandes du capitaine">
       <div className="flex h-16 items-center justify-center gap-2 px-3">
-        {isPlaying && (
-          <>
-            <Button
-              variant="secondary"
-              onClick={() => {
-                onSend({ type: round.isPaused ? 'resume' : 'pause' });
-              }}
-            >
-              {round.isPaused ? 'Reprendre' : 'Pause'}
-            </Button>
-            <Button
-              variant="secondary"
-              disabled={round.isPaused}
-              onClick={() => {
-                onSend({ type: 'skip' });
-              }}
-            >
-              Passer
-            </Button>
-          </>
-        )}
-        {kickable.length > 0 && (
-          <Button
-            variant="secondary"
-            aria-expanded={isOpen}
-            onClick={() => {
-              setIsOpen(!isOpen);
-            }}
-          >
-            Joueurs
-          </Button>
+        {round === null ? (
+          playersButton
+        ) : (
+          <GameControls round={round} onSend={onSend}>
+            {playersButton}
+          </GameControls>
         )}
       </div>
       {isOpen && (
@@ -68,6 +56,79 @@ export function CaptainControls({
         </ul>
       )}
     </nav>
+  );
+}
+
+function GameControls({
+  round,
+  children,
+  onSend,
+}: {
+  round: RoundView;
+  children: ReactNode;
+  onSend: (message: ClientMessage) => void;
+}) {
+  const [isAsking, setIsAsking] = useState(false);
+
+  if (isAsking) {
+    return (
+      <>
+        <p className="text-sm/tight font-semibold">Arrêter ? Les points repartent à zéro.</p>
+        <Button
+          variant="destructive"
+          onClick={() => {
+            onSend({ type: 'stop' });
+          }}
+        >
+          Oui, arrêter
+        </Button>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setIsAsking(false);
+          }}
+        >
+          Annuler
+        </Button>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {round.step !== 'podium' && (
+        <>
+          <Button
+            size="icon"
+            variant="secondary"
+            aria-label={round.isPaused ? 'Reprendre' : 'Pause'}
+            onClick={() => {
+              onSend({ type: round.isPaused ? 'resume' : 'pause' });
+            }}
+          >
+            {round.isPaused ? <Play aria-hidden /> : <Pause aria-hidden />}
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={round.isPaused}
+            onClick={() => {
+              onSend({ type: 'skip' });
+            }}
+          >
+            Passer
+          </Button>
+        </>
+      )}
+      {children}
+      <Button
+        variant="secondary"
+        onClick={() => {
+          setIsAsking(true);
+        }}
+      >
+        Arrêter
+      </Button>
+    </>
   );
 }
 

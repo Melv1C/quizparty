@@ -3,7 +3,7 @@ import type { World } from '@/features/game/lib/worlds';
 
 import { acceptAnswer, kickPlayer } from './captain';
 import { pauseGame, resumeGame } from './clock';
-import { leaveGame } from './ending';
+import { leaveGame, stopGame } from './ending';
 import { isCaptain, type Game } from './game';
 import type { Question } from './question';
 import { answerQuestion, canStart, isBetweenGames, skipStep, startGame } from './round';
@@ -12,7 +12,7 @@ import { enterWorld, pickWorld } from './world';
 
 export type PlayMessage = Exclude<
   ClientMessage,
-  { type: 'host' | 'enter' | 'join' | 'place' | 'stop' | 'ping' }
+  { type: 'host' | 'create' | 'enter' | 'join' | 'place' | 'ping' }
 >;
 
 type CaptainMessage = Exclude<PlayMessage, { type: 'answer' | 'look' | 'leave' }>;
@@ -42,6 +42,10 @@ const command = (game: Game, message: CaptainMessage, { now, draw, drawWorld }: 
 
   if (message.type === 'accept') {
     return acceptAnswer(game, message.answer);
+  }
+
+  if (message.type === 'stop') {
+    return stopGame(game);
   }
 
   return { pause: pauseGame, resume: resumeGame, skip: skipStep }[message.type](game, now);

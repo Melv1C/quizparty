@@ -27,7 +27,7 @@ describe('the connections of a Hub', () => {
 
     wait(HOUR);
 
-    expect(phone.shows()).toStrictEqual({ type: 'name-needed', refusal: null });
+    expect(phone.shows()).toStrictEqual({ type: 'name-needed', refusal: null, hasTv: true });
     expect(openPhone(tv.code).shows()).toStrictEqual({ type: 'unknown-game' });
   });
 

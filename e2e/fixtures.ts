@@ -75,3 +75,23 @@ export const join = async (phone: Page, name: string) => {
 /** What the TV says about each player during a question and its reveal. */
 export const scoresOn = (tv: Page) =>
   tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
+
+/** Send any answer to the question on this page. */
+export const answer = async (page: Page) => {
+  const number = page.getByLabel('Ton nombre');
+  const text = page.getByLabel('Ta réponse');
+
+  await expect(page.getByRole('timer')).toBeVisible();
+
+  if (await number.isVisible()) {
+    await number.fill('12');
+  } else if (await text.isVisible()) {
+    await text.fill('Bonjour');
+  } else {
+    await page.getByRole('group').getByRole('button').first().click();
+
+    return;
+  }
+
+  await page.getByRole('button', { name: 'Valider' }).click();
+};

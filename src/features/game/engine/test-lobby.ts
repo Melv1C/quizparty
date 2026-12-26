@@ -18,7 +18,7 @@ export const join = (game: Game, name: string, look = LOOK) => {
 
 /** A game that has not started. The first player is the captain. */
 export const lobbyWith = (names: string[], look = LOOK) => {
-  let game: Game = newGame('4821', 'tv');
+  let game: Game = newGame('4821', 'tv', true);
 
   for (const name of names) {
     game = join(game, name, look);

@@ -5,7 +5,7 @@ import type { PlayerView } from '@/features/game/lib/screen-view';
 
 import { StartForm } from './start-form';
 
-/** What a player does before the game: pick a look, and start it when they are the captain. */
+/** What a player does before the game: give its code to the others, pick a look, and start it when they are the captain. */
 export function LobbyActions({
   player,
   onSend,
@@ -15,6 +15,10 @@ export function LobbyActions({
 }) {
   return (
     <div className="flex flex-col gap-8">
+      <p className="font-semibold">
+        Code de la partie{' '}
+        <strong className="block text-5xl font-display font-normal">{player.code}</strong>
+      </p>
       <LookPicker
         look={player.look}
         takenColours={player.takenColours}

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { stopGame } from './ending';
 import type { Game } from './game';
 import { updatePresence } from './presence';
 import type { Question } from './question';
@@ -54,9 +53,15 @@ const isCaptain = (game: Game, secret: string) => {
   return view.type === 'player' && view.isCaptain;
 };
 
-describe(stopGame, () => {
-  it.each(phases())('goes back from the %s to the same lobby', (_step, game) => {
-    expect(stopGame(game)).toStrictEqual({ ...lobby(), playedWorld: game.world });
+const stop = (game: Game, secret: string) => send(game, { type: 'stop', secret });
+
+describe('the stop of a game', () => {
+  it.each(phases())('brings the captain back from the %s to the same lobby', (_step, game) => {
+    expect(stop(game, 'Léa')).toStrictEqual({ ...lobby(), playedWorld: game.world });
+  });
+
+  it.each(phases())('is refused to another player during the %s', (_step, game) => {
+    expect(stop(game, 'Tom')).toBe(game);
   });
 });
 

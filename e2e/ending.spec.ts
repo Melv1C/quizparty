@@ -50,7 +50,7 @@ test('the laptop stops a game, the captain starts another one, then leaves it', 
 
   await captain.getByRole('link', { name: 'Rejoindre une partie' }).click();
 
-  await captain.getByLabel('Le code affiché sur la télé').fill(code);
+  await captain.getByLabel('Le code de la partie').fill(code);
 
   await captain.getByRole('button', { name: 'Rejoindre' }).click();
 

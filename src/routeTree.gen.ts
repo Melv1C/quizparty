@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CreerRouteImport } from './routes/creer'
 import { Route as TvRouteImport } from './routes/tv'
 import { Route as ApiVersionRouteImport } from './routes/api/version'
 import { Route as JouerCodeRouteImport } from './routes/jouer/$code'
@@ -17,6 +18,11 @@ import { Route as JouerCodeRouteImport } from './routes/jouer/$code'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreerRoute = CreerRouteImport.update({
+  id: '/creer',
+  path: '/creer',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TvRoute = TvRouteImport.update({
@@ -37,12 +43,14 @@ const JouerCodeRoute = JouerCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/creer': typeof CreerRoute
   '/tv': typeof TvRoute
   '/api/version': typeof ApiVersionRoute
   '/jouer/$code': typeof JouerCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/creer': typeof CreerRoute
   '/tv': typeof TvRoute
   '/api/version': typeof ApiVersionRoute
   '/jouer/$code': typeof JouerCodeRoute
@@ -50,20 +58,22 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/creer': typeof CreerRoute
   '/tv': typeof TvRoute
   '/api/version': typeof ApiVersionRoute
   '/jouer/$code': typeof JouerCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/tv' | '/api/version' | '/jouer/$code'
+  fullPaths: '/' | '/creer' | '/tv' | '/api/version' | '/jouer/$code'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/tv' | '/api/version' | '/jouer/$code'
-  id: '__root__' | '/' | '/tv' | '/api/version' | '/jouer/$code'
+  to: '/' | '/creer' | '/tv' | '/api/version' | '/jouer/$code'
+  id: '__root__' | '/' | '/creer' | '/tv' | '/api/version' | '/jouer/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CreerRoute: typeof CreerRoute
   TvRoute: typeof TvRoute
   ApiVersionRoute: typeof ApiVersionRoute
   JouerCodeRoute: typeof JouerCodeRoute
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/creer': {
+      id: '/creer'
+      path: '/creer'
+      fullPath: '/creer'
+      preLoaderRoute: typeof CreerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tv': {
@@ -104,6 +121,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CreerRoute: CreerRoute,
   TvRoute: TvRoute,
   ApiVersionRoute: ApiVersionRoute,
   JouerCodeRoute: JouerCodeRoute,

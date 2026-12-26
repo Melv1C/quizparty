@@ -53,13 +53,15 @@ export class Hub {
       return;
     }
 
-    if (message.type === 'host' || message.type === 'enter') {
+    if (message.type === 'host' || message.type === 'create' || message.type === 'enter') {
       if (room !== undefined) {
         return;
       }
 
       if (message.type === 'host') {
         this.#host(connection, message.secret);
+      } else if (message.type === 'create') {
+        this.#create(connection);
       } else {
         this.#enter(connection, message);
       }
@@ -68,8 +70,8 @@ export class Hub {
         Hub.#join(room, connection, message);
       } else if (message.type === 'place') {
         Hub.#place(room, connection, message.isRemote);
-      } else if (message.type === 'stop') {
-        Hub.#stop(room, connection);
+      } else if (message.type === 'stop' && room.screens.get(connection.id)?.role === 'tv') {
+        Hub.#stop(room);
       } else {
         this.#play(room, connection, message);
       }
@@ -131,19 +133,41 @@ export class Hub {
       return;
     }
 
-    const code = this.#pickFreeCode();
+    const room = this.#open({ hasTv: true });
 
-    if (code === undefined) {
+    if (room === null) {
       return;
     }
-
-    const room: Room = { game: newGame(code, randomUUID()), screens: new Map() };
-
-    this.#rooms.set(code, room);
 
     this.#connect(room, tv);
 
     show(room, tv);
+  }
+
+  #create(connection: Connection) {
+    const room = this.#open({ hasTv: false });
+
+    if (room === null) {
+      return;
+    }
+
+    this.#connect(room, { ...connection, role: 'phone', secret: null, isRemote: true });
+
+    connection.send({ type: 'created', code: room.game.code });
+  }
+
+  #open({ hasTv }: { hasTv: boolean }) {
+    const code = this.#pickFreeCode();
+
+    if (code === undefined) {
+      return null;
+    }
+
+    const room: Room = { game: newGame(code, randomUUID(), hasTv), screens: new Map() };
+
+    this.#rooms.set(code, room);
+
+    return room;
   }
 
   #enter(connection: Connection, { code, secret, isRemote }: EnterMessage) {
@@ -155,7 +179,7 @@ export class Hub {
       return;
     }
 
-    const { players, kicked } = room.game;
+    const { players, kicked, hasTv } = room.game;
 
     const isKnown =
       players.some(player => player.secret === secret) || kicked.some(other => other === secret);
@@ -170,7 +194,7 @@ export class Hub {
     if (isKnown) {
       moveOnAndShow(room);
     } else {
-      connection.send({ type: 'name-needed', refusal: null });
+      connection.send({ type: 'name-needed', refusal: null, hasTv });
     }
   }
 
@@ -185,7 +209,7 @@ export class Hub {
     const joined = joinGame(room.game, { secret, name, look: { ...randomLook(), ...look } });
 
     if (typeof joined === 'string') {
-      connection.send({ type: 'name-needed', refusal: joined });
+      connection.send({ type: 'name-needed', refusal: joined, hasTv: room.game.hasTv });
 
       return;
     }
@@ -210,11 +234,7 @@ export class Hub {
     show(room, phone);
   }
 
-  static #stop(room: Room, connection: Connection) {
-    if (room.screens.get(connection.id)?.role !== 'tv') {
-      return;
-    }
-
+  static #stop(room: Room) {
     room.game = stopGame(room.game);
 
     moveOnAndShow(room);

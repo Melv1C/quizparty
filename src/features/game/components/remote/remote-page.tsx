@@ -115,7 +115,7 @@ export function RemotePage({
             <RemoteRound player={player} players={players} round={round} onSend={onSend} />
           )}
         </div>
-        <LeaveGame isRemote onSend={onSend} />
+        <LeaveGame hasTv={player.hasTv} isRemote onSend={onSend} />
       </div>
     </main>
   );

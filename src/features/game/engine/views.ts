@@ -78,7 +78,7 @@ export function tvView(game: Game, now: number) {
 }
 
 export function playerView(game: Game, secret: string, now: number) {
-  const { players, kicked, round } = game;
+  const { code, hasTv, players, kicked, round } = game;
 
   if (kicked.includes(secret)) {
     return { type: 'kicked' } satisfies ServerMessage;
@@ -94,6 +94,8 @@ export function playerView(game: Game, secret: string, now: number) {
 
   return {
     type: 'player',
+    code,
+    hasTv,
     name: player.name,
     look: player.look,
     takenColours: takenColours(game, secret),

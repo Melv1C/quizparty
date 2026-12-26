@@ -17,6 +17,7 @@ const textSchema = z.string().trim().min(1).max(MAX_TEXT_LENGTH);
 /** What a screen sends to the server. */
 export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('host'), secret: z.string().nullable() }),
+  z.object({ type: z.literal('create') }),
   z.object({
     type: z.literal('enter'),
     code: z.string(),
@@ -68,12 +69,19 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     round: roundSchema.nullable(),
   }),
   z.object({ type: z.literal('pong') }),
+  z.object({ type: z.literal('created'), code: z.string() }),
   z.object({ type: z.literal('unknown-game') }),
   z.object({ type: z.literal('kicked') }),
   z.object({ type: z.literal('left') }),
-  z.object({ type: z.literal('name-needed'), refusal: refusalSchema.nullable() }),
+  z.object({
+    type: z.literal('name-needed'),
+    refusal: refusalSchema.nullable(),
+    hasTv: z.boolean(),
+  }),
   z.object({
     type: z.literal('player'),
+    code: z.string(),
+    hasTv: z.boolean(),
     name: z.string(),
     look: lookSchema,
     /** The colours of the others, which they cannot pick */
