@@ -1,9 +1,13 @@
-import { CUES, MUSICS, type Cue, type Music } from './sounds';
+import { CUES, MUSICS, REACTION_CUES, type Cue, type Music } from './sounds';
 
 type Sound = Cue | Music;
 
 const LOW = 0.25;
+const REACTION_VOLUME = 0.4;
+const MAX_REACTIONS = 3;
 const FADE_SECONDS = 0.15;
+
+const REACTIONS: ReadonlySet<Cue> = new Set(REACTION_CUES);
 
 const load = async (context: AudioContext, sound: Sound) => {
   const response = await fetch(`/sounds/${sound}.mp3`);
@@ -25,6 +29,35 @@ const start = (buffer: AudioBuffer | undefined, output: AudioNode, loop: boolean
   return source;
 };
 
+const openEffects = (output: AudioNode) => {
+  const low = new GainNode(output.context, { gain: REACTION_VOLUME });
+  const playing = new Set<Cue>();
+
+  low.connect(output);
+
+  return (cue: Cue, buffer: AudioBuffer | undefined) => {
+    if (!REACTIONS.has(cue)) {
+      start(buffer, output, false);
+
+      return;
+    }
+
+    if (playing.has(cue) || playing.size >= MAX_REACTIONS) {
+      return;
+    }
+
+    const source = start(buffer, low, false);
+
+    if (source !== null) {
+      playing.add(cue);
+
+      source.addEventListener('ended', () => {
+        playing.delete(cue);
+      });
+    }
+  };
+};
+
 /** Everything a screen plays. It stays silent, without an error, until the browser allows sound. */
 export function openPlayer(onChange: (isBlocked: boolean) => void) {
   const context = new AudioContext();
@@ -37,6 +70,8 @@ export function openPlayer(onChange: (isBlocked: boolean) => void) {
   volume.connect(context.destination);
 
   musicVolume.connect(volume);
+
+  const playEffect = openEffects(volume);
 
   const isBlocked = () => context.state !== 'running';
 
@@ -81,7 +116,7 @@ export function openPlayer(onChange: (isBlocked: boolean) => void) {
     play: (cue: Cue) => {
       // WARNING: a blocked browser keeps what starts now, and would play it all at once later
       if (!isBlocked()) {
-        start(buffers.get(cue), volume, false);
+        playEffect(cue, buffers.get(cue));
       }
     },
     close: () => {

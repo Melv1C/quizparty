@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { newGame, type Game } from '@/features/game/engine/game';
+import type { PlayMessage } from '@/features/game/engine/play';
 import type { Question } from '@/features/game/engine/question';
 import { answer, send, start, waitForSteps } from '@/features/game/engine/test-game';
 import { join, lobbyWith } from '@/features/game/engine/test-lobby';
@@ -21,7 +22,8 @@ const lobby = lobbyWith(['Léa', 'Tom']);
 
 const question = start(lobby, [QUESTION]);
 
-const hear = (before: Game, after: Game) => cuesBetween(tvView(before, 0), tvView(after, 0));
+const hear = (before: Game, after: Game, now = 0) =>
+  cuesBetween(tvView(before, now), tvView(after, now));
 
 const musicIn = (game: Game) => musicOf(tvView(game, 0));
 
@@ -88,6 +90,52 @@ describe('the sounds of the TV', () => {
       'countdown',
       null,
       null,
+    ]);
+  });
+});
+
+describe('the sounds of the reactions', () => {
+  const reveal = waitForSteps(answer(question, ['Léa', 'Namur']), 2);
+  const now = (reveal.round?.beganAt ?? 0) + 2500;
+
+  const GESTURES = [
+    ['dance', 'gesture-dance'],
+    ['laugh', 'gesture-laugh'],
+    ['clap', 'gesture-clap'],
+    ['rage', 'gesture-rage'],
+    ['cry', 'gesture-cry'],
+    ['wave', 'gesture-wave'],
+  ] as const;
+
+  const react = (game: Game, message: PlayMessage, at = now) => send(game, { ...message, now: at });
+
+  it.each(GESTURES)('gives its own sound to the gesture %s', (gesture, cue) => {
+    expect(hear(reveal, react(reveal, { type: 'gesture', gesture }), now)).toStrictEqual([cue]);
+  });
+
+  it('gives the same pop to every line, also next to a gesture', () => {
+    const say = (index: number) =>
+      react(reveal, { type: 'line', line: { moment: 'right', index } });
+
+    expect(hear(reveal, say(0), now)).toStrictEqual(['line']);
+    expect(hear(reveal, say(5), now)).toStrictEqual(['line']);
+
+    const both = react(say(5), { type: 'gesture', gesture: 'clap' });
+
+    expect(hear(reveal, both, now)).toStrictEqual(['gesture-clap', 'line']);
+  });
+
+  it('plays a reaction once, and again when its player starts it over', () => {
+    const wave: PlayMessage = { type: 'gesture', gesture: 'wave' };
+    const waving = react(reveal, wave);
+    const again = react(waving, wave, now + 2400);
+
+    expect(hear(waving, waving, now + 100)).toStrictEqual([]);
+
+    expect(hear(waving, waitForSteps(waving), now + 100)).toStrictEqual(['podium']);
+
+    expect(cuesBetween(tvView(waving, now), tvView(again, now + 2400))).toStrictEqual([
+      'gesture-wave',
     ]);
   });
 });

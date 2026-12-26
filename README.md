@@ -29,7 +29,7 @@ vp run dev              # the URL worktree:setup printed
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
 - **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. The game never waits for a missing phone beyond the timer.
 - **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
-- **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound. Phones vibrate where they can.
+- **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound, and each gesture its own short sound, below the effects. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
 
 Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (blind test, bluff, mini-games, a presenter voice), then coins and a shop.
