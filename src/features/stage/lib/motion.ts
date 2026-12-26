@@ -150,13 +150,29 @@ const CALM_SECONDS = 1.4;
 
 const joyOf = (seconds: number) => hopOf(seconds) * (1 - 0.7 * Math.min(1, seconds / CALM_SECONDS));
 
+const DROP_SECONDS = Math.sqrt((2 * DROP_HEIGHT) / GRAVITY);
+
+const waitPoseOf = ({ home: [x, z], ground = 0, delay = 0, outcome }: Part, seconds: number) => {
+  const landed = seconds - delay - DROP_SECONDS;
+
+  if (landed < 0) {
+    return { ...STILL, x, y: ground + DROP_HEIGHT - fallOf(seconds, delay), z };
+  }
+
+  return {
+    ...STILL,
+    x,
+    y: ground + (outcome === 'wins' ? hopOf(Math.max(0, landed - LANDING_SECONDS)) : 0),
+    z,
+    squash: squashOf(Math.min(1, landed / LANDING_SECONDS)),
+  };
+};
+
 /** The pose of a character, `seconds` after its step began. */
-export function poseOf(
-  {
+export function poseOf(part: Part, seconds: number) {
+  const {
     step,
     home,
-    ground = 0,
-    delay = 0,
     target,
     turn = 0,
     runEnd = target,
@@ -166,16 +182,12 @@ export function poseOf(
     piece,
     afloat = target,
     surface,
-  }: Part,
-  seconds: number,
-) {
+  } = part;
+
   const standing = { ...STILL, x: target[0], z: target[1] };
 
   if (step === 'lobby' || step === 'question' || step === 'podium') {
-    const above = Math.max(0, DROP_HEIGHT - fallOf(seconds, delay));
-    const hop = outcome === 'wins' && above === 0 ? hopOf(seconds) : 0;
-
-    return { ...standing, x: home[0], z: home[1], y: ground + above + hop };
+    return waitPoseOf(part, seconds);
   }
 
   if (step === 'run') {

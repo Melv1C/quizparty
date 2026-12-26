@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
 
+import { Still } from '@/features/stage/components/still';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
 import { INK, PAINT } from '@/lib/paint';
 
@@ -22,38 +23,40 @@ export function Penguin({ position, size, turn }: { position: Spot; size: number
 
   return (
     <group ref={bodyRef} position={position} scale={size}>
-      <mesh position-y={1.05}>
-        <capsuleGeometry args={[0.62, 0.8, 6, 18]} />
-        <meshLambertMaterial color={FEATHERS} />
-      </mesh>
-      <mesh position={[0, 0.9, 0.22]} scale={[0.48, 0.72, 0.46]}>
-        <sphereGeometry args={[1, 18, 14]} />
-        <meshLambertMaterial color={SNOW} />
-      </mesh>
-      <mesh position={[0, 1.5, 0.68]} rotation-x={Math.PI / 2}>
-        <coneGeometry args={[0.15, 0.36, 10]} />
-        <meshLambertMaterial color={BEAK} />
-      </mesh>
-      {[-1, 1].map(side => (
-        <group key={side}>
-          <mesh position={[side * 0.24, 1.7, 0.53]}>
-            <sphereGeometry args={[0.13, 10, 8]} />
-            <meshBasicMaterial color={SNOW} />
-          </mesh>
-          <mesh position={[side * 0.24, 1.7, 0.63]}>
-            <sphereGeometry args={[0.07, 8, 6]} />
-            <meshBasicMaterial color={INK} />
-          </mesh>
-          <mesh position={[side * 0.66, 1, 0]} rotation-z={side * 0.45} scale={[0.12, 0.5, 0.26]}>
-            <sphereGeometry args={[1, 10, 8]} />
-            <meshLambertMaterial color={FEATHERS} />
-          </mesh>
-          <mesh position={[side * 0.28, 0.05, 0.28]} scale={[0.22, 0.1, 0.34]}>
-            <sphereGeometry args={[1, 10, 8]} />
-            <meshLambertMaterial color={BEAK} />
-          </mesh>
-        </group>
-      ))}
+      <Still>
+        <mesh position-y={1.05}>
+          <capsuleGeometry args={[0.62, 0.8, 6, 18]} />
+          <meshLambertMaterial color={FEATHERS} />
+        </mesh>
+        <mesh position={[0, 0.9, 0.22]} scale={[0.48, 0.72, 0.46]}>
+          <sphereGeometry args={[1, 18, 14]} />
+          <meshLambertMaterial color={SNOW} />
+        </mesh>
+        <mesh position={[0, 1.5, 0.68]} rotation-x={Math.PI / 2}>
+          <coneGeometry args={[0.15, 0.36, 10]} />
+          <meshLambertMaterial color={BEAK} />
+        </mesh>
+        {[-1, 1].map(side => (
+          <group key={side}>
+            <mesh position={[side * 0.24, 1.7, 0.53]}>
+              <sphereGeometry args={[0.13, 10, 8]} />
+              <meshLambertMaterial color={SNOW} />
+            </mesh>
+            <mesh position={[side * 0.24, 1.7, 0.63]}>
+              <sphereGeometry args={[0.07, 8, 6]} />
+              <meshLambertMaterial color={INK} />
+            </mesh>
+            <mesh position={[side * 0.66, 1, 0]} rotation-z={side * 0.45} scale={[0.12, 0.5, 0.26]}>
+              <sphereGeometry args={[1, 10, 8]} />
+              <meshLambertMaterial color={FEATHERS} />
+            </mesh>
+            <mesh position={[side * 0.28, 0.05, 0.28]} scale={[0.22, 0.1, 0.34]}>
+              <sphereGeometry args={[1, 10, 8]} />
+              <meshLambertMaterial color={BEAK} />
+            </mesh>
+          </group>
+        ))}
+      </Still>
     </group>
   );
 }
@@ -92,7 +95,7 @@ export function Igloo({ position, turn }: { position: Spot; turn: number }) {
       </mesh>
       <mesh position={[0, 0, 4.02]}>
         <circleGeometry args={[1.1, 20]} />
-        <meshBasicMaterial color={INK} />
+        <meshLambertMaterial color={INK} />
       </mesh>
       <mesh position={[0, 3.9, 0]} rotation-z={-0.1}>
         <cylinderGeometry args={[0.07, 0.07, 2, 6]} />

@@ -10,8 +10,12 @@ import { fallOf, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
 
+import { Foam } from './ground/foam';
+import { Bulbs } from './lights/bulbs';
+
 const TOP = 2;
 const INLAY = 0.35;
+const TOWER = { scale: 0.86, turn: 0.12 };
 
 /** A tower of toy blocks that characters stand on. At the reveal it shakes with the others, and collapses unless it is safe. */
 export function Platform({
@@ -21,6 +25,7 @@ export function Platform({
   position: [x, z],
   size: [width, depth],
   top = 0,
+  hasBulbs = true,
   colour,
   children,
 }: {
@@ -33,6 +38,7 @@ export function Platform({
   size: [width: number, depth: number];
   /** The height of its top, for a tower that stands taller than the others */
   top?: number;
+  hasBulbs?: boolean;
   colour: string;
   /** What hangs on it, and falls with it */
   children?: ReactNode;
@@ -58,31 +64,45 @@ export function Platform({
   });
 
   return (
-    <group ref={groupRef} position={[x, top, z]}>
-      <mesh
-        castShadow
-        receiveShadow
-        position-y={-TOP / 2 - 0.02}
-        geometry={roundedBox([width, TOP, depth])}
-      >
-        <meshLambertMaterial color={colour} />
-      </mesh>
-      <mesh
-        receiveShadow
-        position-y={-0.1}
-        geometry={roundedBox([width - 2 * INLAY, 0.2, depth - 2 * INLAY], 0.09)}
-      >
-        <meshLambertMaterial color={PAINT.cream} />
-      </mesh>
-      <mesh
-        receiveShadow
-        position-y={-TOP - baseHeight / 2}
-        rotation-y={0.12}
-        geometry={roundedBox([width * 0.86, baseHeight, depth * 0.86])}
-      >
-        <meshLambertMaterial color={tower} />
-      </mesh>
-      {children}
-    </group>
+    <>
+      <group ref={groupRef} position={[x, top, z]}>
+        <mesh
+          castShadow
+          receiveShadow
+          position-y={-TOP / 2 - 0.02}
+          geometry={roundedBox([width, TOP, depth])}
+        >
+          <meshLambertMaterial color={colour} />
+        </mesh>
+        <mesh
+          receiveShadow
+          position-y={-0.1}
+          geometry={roundedBox([width - 2 * INLAY, 0.2, depth - 2 * INLAY], 0.09)}
+        >
+          <meshLambertMaterial color={PAINT.cream} />
+        </mesh>
+        <mesh
+          receiveShadow
+          position-y={-TOP - baseHeight / 2}
+          rotation-y={TOWER.turn}
+          geometry={roundedBox([width * TOWER.scale, baseHeight, depth * TOWER.scale])}
+        >
+          <meshLambertMaterial vertexColors color={tower} />
+        </mesh>
+        {hasBulbs && (
+          <group position-y={0.02}>
+            <Bulbs size={[width - INLAY, depth - INLAY]} />
+          </group>
+        )}
+        {children}
+      </group>
+      <Foam
+        step={step}
+        fallsAt={fallsAt}
+        position={[x, z]}
+        size={[width * TOWER.scale, depth * TOWER.scale]}
+        turn={TOWER.turn}
+      />
+    </>
   );
 }

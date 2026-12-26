@@ -12,9 +12,11 @@ import { handsOf } from '@/features/stage/lib/hands';
 import { poseOf, type Part } from '@/features/stage/lib/motion';
 import { gestureHandsOf, moveOf } from '@/features/stage/lib/reactions/gestures';
 import { useReactionClock } from '@/features/stage/lib/reactions/use-reaction-clock';
+import { addRim } from '@/features/stage/lib/render/shine';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 import { Face } from './face';
+import { Footing } from './ground/footing';
 import { Label } from './label';
 import { Tears } from './reactions/tears';
 
@@ -44,6 +46,7 @@ export function Character({
   const groupRef = useRef<Group>(null);
   const bodyRef = useRef<Group>(null);
   const handsRef = useRef<Group>(null);
+  const restRef = useRef(0);
   const secondsAt = useStepClock(part.step);
   const gestureSecondsAt = useReactionClock(gesture, REACTION_TIMES.gesture);
 
@@ -53,7 +56,15 @@ export function Character({
 
     groupRef.current?.position.set(pose.x, pose.y, pose.z);
 
-    groupRef.current?.rotation.set(pose.lean, 0, pose.roll);
+    const isAtRest = pose.lean === 0 && pose.stride === 0;
+
+    restRef.current = MathUtils.damp(restRef.current, isAtRest ? 1 : 0, 6, delta);
+
+    const sway = Math.sin(clock.elapsedTime * 1.5) * Math.sin(part.home[0]) * 0.04;
+    const breath = Math.sin(clock.elapsedTime * 3 + part.home[0]) * 0.025;
+    const squash = pose.squash + breath * restRef.current;
+
+    groupRef.current?.rotation.set(pose.lean, 0, pose.roll + sway * restRef.current);
 
     const gestureSeconds = gestureSecondsAt(clock.elapsedTime);
     const move = moveOf(gesture?.gesture ?? null, gestureSeconds);
@@ -62,9 +73,9 @@ export function Character({
 
     bodyRef.current?.rotation.set(move.lean, move.turn, move.roll);
 
-    const width = move.size / Math.sqrt(pose.squash);
+    const width = move.size / Math.sqrt(squash);
 
-    bodyRef.current?.scale.set(width, move.size * move.squash * pose.squash, width);
+    bodyRef.current?.scale.set(width, move.size * move.squash * squash, width);
 
     const hands =
       gesture === null ? handsOf(part, seconds) : gestureHandsOf(gesture.gesture, gestureSeconds);
@@ -83,26 +94,39 @@ export function Character({
   });
 
   return (
-    <group ref={groupRef} position={[part.home[0], 100, part.home[1]]}>
-      <group ref={bodyRef}>
-        <mesh castShadow geometry={bodyOf(paint, hat)}>
-          <meshLambertMaterial vertexColors transparent opacity={opacity} />
-        </mesh>
-        <group position-y={HEAD.y} rotation-x={HEAD.tilt} scale={HEAD.scale}>
-          <Face face={face} opacity={opacity} />
+    <>
+      <Footing part={part} opacity={opacity} />
+      <group ref={groupRef} position={[part.home[0], 100, part.home[1]]}>
+        <group ref={bodyRef}>
+          <mesh castShadow geometry={bodyOf(paint, hat)}>
+            <meshLambertMaterial
+              vertexColors
+              transparent
+              opacity={opacity}
+              onBeforeCompile={addRim}
+            />
+          </mesh>
+          <group position-y={HEAD.y} rotation-x={HEAD.tilt} scale={HEAD.scale}>
+            <Face face={face} opacity={opacity} />
+          </group>
+          <group ref={handsRef}>
+            {['left', 'right'].map(side => (
+              <mesh key={side} position-y={0.85}>
+                <sphereGeometry args={[0.23, 12, 10]} />
+                <meshLambertMaterial
+                  color={paint}
+                  transparent
+                  opacity={opacity}
+                  onBeforeCompile={addRim}
+                />
+              </mesh>
+            ))}
+          </group>
+          {gesture?.gesture === 'cry' && <Tears secondsAt={gestureSecondsAt} />}
         </group>
-        <group ref={handsRef}>
-          {['left', 'right'].map(side => (
-            <mesh key={side} castShadow position-y={0.85}>
-              <sphereGeometry args={[0.23, 12, 10]} />
-              <meshLambertMaterial color={paint} transparent opacity={opacity} />
-            </mesh>
-          ))}
-        </group>
-        {gesture?.gesture === 'cry' && <Tears secondsAt={gestureSecondsAt} />}
+        <Label text={name} width={2.2} height={2.95} />
+        {children}
       </group>
-      <Label text={name} width={2.2} height={2.95} />
-      {children}
-    </group>
+    </>
   );
 }

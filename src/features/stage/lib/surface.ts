@@ -12,7 +12,8 @@ export const somewhere = (seed: number) =>
     number,
   ];
 
-const LANDING_SECONDS = 0.55;
+/** From when a platform begins to fall to when it lands on that surface. */
+export const LANDING_SECONDS = 0.55;
 const SPLASH_SECONDS = 1.3;
 const SPLASH_HEIGHT = 3;
 

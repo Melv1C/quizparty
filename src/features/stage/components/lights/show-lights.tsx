@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { use, useRef } from 'react';
 import {
   AdditiveBlending,
   Color,
@@ -10,10 +10,11 @@ import {
   type SpotLight,
 } from 'three';
 
-import type { Ambience } from '@/features/stage/lib/ambience';
+import { SuspenseContext, type Ambience } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
 import { PLATFORM } from '@/features/stage/lib/layout';
 import { WINNER_DELAY } from '@/features/stage/lib/podium';
+import { beamOf } from '@/features/stage/lib/render/soft';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 const HEIGHT = 20;
@@ -21,29 +22,31 @@ const WARM = '#fff1d0';
 const RADIUS = 3.6;
 const SPEED = 4;
 
-const BRIGHT = { room: 1.7, sun: 2 };
-const DIM = { room: 0.75, sun: 0.9 };
+const BRIGHT = { room: 1.7, sun: 2, sky: 1 };
+const DIM = { room: 0.75, sun: 0.9, sky: 0.35 };
+const BEAM = beamOf(0.6, RADIUS, HEIGHT);
 
 const colour = new Color();
 
 /** The light of the world: it dims for the suspense while a spotlight searches, until the last wrong answer has fallen. */
 export function ShowLights({
   scene: { step, focusX },
-  light,
+  ambience: { background, light },
   hasShadows,
 }: {
   scene: Scene;
-  light: Ambience['light'];
+  ambience: Ambience;
   hasShadows: boolean;
 }) {
   const roomRef = useRef<HemisphereLight>(null);
   const sunRef = useRef<DirectionalLight>(null);
   const spotRef = useRef<SpotLight>(null);
   const beamRef = useRef<Group>(null);
+  const suspenseRef = use(SuspenseContext);
   const isSuspense = step === 'run' || step === 'fall';
   const secondsAt = useStepClock(isSuspense ? 'run' : step);
 
-  useFrame(({ clock }, delta) => {
+  useFrame(({ clock, scene: world }, delta) => {
     const seconds = secondsAt(clock.elapsedTime);
 
     if (!roomRef.current || !sunRef.current || !spotRef.current || !beamRef.current) {
@@ -52,11 +55,13 @@ export function ShowLights({
 
     const isSearching = isSuspense || (step === 'podium' && seconds < WINNER_DELAY);
     const isFound = (step === 'reveal' || step === 'podium') && !isSearching && focusX !== null;
-    const { room, sun } = isSearching ? DIM : BRIGHT;
+    const { room, sun, sky } = isSearching ? DIM : BRIGHT;
     const x = isSearching ? Math.sin(seconds * 2.4) * 10 : (focusX ?? 0);
     const shine = isSearching || isFound ? 1 : 0;
 
     const follow = (from: number, to: number) => MathUtils.damp(from, to, SPEED, delta);
+
+    suspenseRef.current = follow(suspenseRef.current, isSearching ? 1 : 0);
 
     roomRef.current.intensity = follow(roomRef.current.intensity, room);
 
@@ -66,6 +71,13 @@ export function ShowLights({
     );
 
     sunRef.current.intensity = follow(sunRef.current.intensity, sun);
+
+    if (world.background instanceof Color) {
+      world.background.lerp(
+        colour.set(background).multiplyScalar(sky),
+        MathUtils.damp(0, 1, SPEED, delta),
+      );
+    }
 
     spotRef.current.intensity = follow(spotRef.current.intensity, shine * 1.3);
 
@@ -82,6 +94,7 @@ export function ShowLights({
 
   return (
     <>
+      <color attach="background" args={[background]} />
       <hemisphereLight ref={roomRef} args={[light.sky, light.ground, BRIGHT.room]} />
       <directionalLight
         ref={sunRef}
@@ -92,8 +105,9 @@ export function ShowLights({
         shadow-mapSize={[1024, 1024]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.04}
+        shadow-radius={2}
       >
-        <orthographicCamera attach="shadow-camera" args={[-18, 18, 18, -18]} />
+        <orthographicCamera attach="shadow-camera" args={[-17, 18.5, 18, -14, 5, 40]} />
       </directionalLight>
       <spotLight
         ref={spotRef}
@@ -104,12 +118,12 @@ export function ShowLights({
         intensity={0}
       />
       <group ref={beamRef} position-z={PLATFORM.z} scale={0.001}>
-        <mesh position-y={HEIGHT / 2}>
-          <cylinderGeometry args={[0.6, RADIUS, HEIGHT, 32, 1, true]} />
+        <mesh position-y={HEIGHT / 2} geometry={BEAM}>
           <meshBasicMaterial
             color={WARM}
             transparent
-            opacity={0.1}
+            vertexColors
+            opacity={0.35}
             blending={AdditiveBlending}
             depthWrite={false}
           />

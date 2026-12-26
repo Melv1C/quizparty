@@ -1,5 +1,6 @@
 import { Color, Euler } from 'three';
 
+import { Still } from '@/features/stage/components/still';
 import { wavesOf } from '@/features/stage/lib/flow-drawings';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
@@ -54,24 +55,26 @@ export function Ice({ step }: { step: Part['step'] }) {
       <group position={[0, 6, PIT.back - 14]}>
         <Aurora size={[90, 15]} />
       </group>
-      {ICEBERGS.map(({ x, height, width }) => (
-        <mesh key={x} position={[x, height / 2 - PIT.depth, PIT.back - 7]} rotation-y={x}>
-          <coneGeometry args={[width, height, 5]} />
-          <meshLambertMaterial color={ICE.dark} flatShading />
-        </mesh>
-      ))}
-      <group position={[0, CLIFF_Y, PIT.back - 1]}>
-        <RockWall size={[2 * CLIFF.side, CLIFF.height]} bump={2.2} colours={ICE} />
-      </group>
-      {[-1, 1].map(side => (
-        <group
-          key={side}
-          position={[side * CLIFF.side, CLIFF_Y, (PIT.back + CLIFF.front) / 2]}
-          rotation-y={(-side * Math.PI) / 2}
-        >
-          <RockWall size={[CLIFF.front - PIT.back + 2, CLIFF.height]} bump={2.2} colours={ICE} />
+      <Still>
+        {ICEBERGS.map(({ x, height, width }) => (
+          <mesh key={x} position={[x, height / 2 - PIT.depth, PIT.back - 7]} rotation-y={x}>
+            <coneGeometry args={[width, height, 5]} />
+            <meshLambertMaterial color={ICE.dark} flatShading />
+          </mesh>
+        ))}
+        <group position={[0, CLIFF_Y, PIT.back - 1]}>
+          <RockWall size={[2 * CLIFF.side, CLIFF.height]} bump={2.2} colours={ICE} />
         </group>
-      ))}
+        {[-1, 1].map(side => (
+          <group
+            key={side}
+            position={[side * CLIFF.side, CLIFF_Y, (PIT.back + CLIFF.front) / 2]}
+            rotation-y={(-side * Math.PI) / 2}
+          >
+            <RockWall size={[CLIFF.front - PIT.back + 2, CLIFF.height]} bump={2.2} colours={ICE} />
+          </group>
+        ))}
+      </Still>
       <TitleBlocks colours={BLOCK_COLOURS} />
       <Banks />
       <group position-y={SURFACE} rotation-x={-Math.PI / 2}>
@@ -91,18 +94,20 @@ const BANK_TOP = SURFACE + 0.8;
 function Banks() {
   return (
     <>
-      {[
-        { x: -20, z: -11, radius: 5.6 },
-        { x: 20, z: -11, radius: 5.2 },
-        { x: -18.5, z: -1.5, radius: 3 },
-        { x: 18.5, z: -1.5, radius: 3 },
-      ].map(({ x, z, radius }) => (
-        <mesh key={`${x} ${z}`} position={[x, BANK_TOP - 0.7, z]} rotation-y={x}>
-          <cylinderGeometry args={[radius, radius + 0.4, 1.4, 9]} />
-          <meshLambertMaterial color={SNOW} flatShading />
-        </mesh>
-      ))}
-      <Igloo position={[-20, BANK_TOP, -11.5]} turn={0.5} />
+      <Still>
+        {[
+          { x: -20, z: -11, radius: 5.6 },
+          { x: 20, z: -11, radius: 5.2 },
+          { x: -18.5, z: -1.5, radius: 3 },
+          { x: 18.5, z: -1.5, radius: 3 },
+        ].map(({ x, z, radius }) => (
+          <mesh key={`${x} ${z}`} position={[x, BANK_TOP - 0.7, z]} rotation-y={x}>
+            <cylinderGeometry args={[radius, radius + 0.4, 1.4, 9]} />
+            <meshLambertMaterial color={SNOW} flatShading />
+          </mesh>
+        ))}
+        <Igloo position={[-20, BANK_TOP, -11.5]} turn={0.5} />
+      </Still>
       <Penguin position={[-19.3, BANK_TOP, -1.4]} size={1.5} turn={0.7} />
       <Penguin position={[-17.4, BANK_TOP, -0.6]} size={1.1} turn={0.4} />
       <Penguin position={[18.4, BANK_TOP, -1.2]} size={1.6} turn={-0.6} />

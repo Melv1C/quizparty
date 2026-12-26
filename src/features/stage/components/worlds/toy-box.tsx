@@ -1,5 +1,6 @@
 import { DoubleSide, RepeatWrapping } from 'three';
 
+import { Still } from '@/features/stage/components/still';
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
@@ -61,25 +62,32 @@ export function ToyBox({ step }: { step: Part['step'] }) {
         {wall}
       </mesh>
       {[-1, 1].map(side => (
-        <group key={side}>
-          <mesh
-            renderOrder={2}
-            position={[side * SIDE, wallY, (PIT.back + FRONT) / 2]}
-            rotation-y={(-side * Math.PI) / 2}
-          >
-            <planeGeometry args={[FRONT - PIT.back, WALL_HEIGHT]} />
-            {wall}
-          </mesh>
-          <Rim position={[side * SIDE, WALL_TOP, (PIT.back + FRONT) / 2]} size={[1.6, 34]} />
-        </group>
+        <mesh
+          key={side}
+          renderOrder={2}
+          position={[side * SIDE, wallY, (PIT.back + FRONT) / 2]}
+          rotation-y={(-side * Math.PI) / 2}
+        >
+          <planeGeometry args={[FRONT - PIT.back, WALL_HEIGHT]} />
+          {wall}
+        </mesh>
       ))}
       <mesh renderOrder={2} position-y={-PIT.depth - 1} rotation-x={-Math.PI / 2}>
         <planeGeometry args={[2 * SIDE, 70]} />
         <meshBasicMaterial color={FLOOR} />
       </mesh>
-      <Rim position={[0, WALL_TOP, PIT.back]} size={[2 * SIDE + 1.6, 1.6]} />
+      <Still>
+        <Rim position={[0, WALL_TOP, PIT.back]} size={[2 * SIDE + 1.6, 1.6]} />
+        {[-1, 1].map(side => (
+          <Rim
+            key={side}
+            position={[side * SIDE, WALL_TOP, (PIT.back + FRONT) / 2]}
+            size={[1.6, 34]}
+          />
+        ))}
+        <Toys />
+      </Still>
       <TitleBlocks colours={BLOCK_COLOURS} />
-      <Toys />
       <BallPit step={step} />
     </>
   );

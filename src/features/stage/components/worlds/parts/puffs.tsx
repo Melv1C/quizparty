@@ -4,6 +4,8 @@ import { Matrix4, type InstancedMesh } from 'three';
 
 import { scatter } from '@/features/stage/lib/scatter';
 
+const TINY = 0.2;
+
 const matrix = new Matrix4();
 
 /** Little balls that swell, rise and shrink again, over and over: bubbles, sparks or smoke. */
@@ -13,6 +15,7 @@ export function Puffs({
   rise,
   seconds,
   colour,
+  isLit = false,
 }: {
   spots: [x: number, y: number, z: number][];
   size: number;
@@ -21,6 +24,8 @@ export function Puffs({
   /** How long one lives */
   seconds: number;
   colour: string;
+  /** Whether it follows the light of the show, and does not glow */
+  isLit?: boolean;
 }) {
   const puffsRef = useRef<InstancedMesh>(null);
 
@@ -43,8 +48,8 @@ export function Puffs({
 
   return (
     <instancedMesh ref={puffsRef} args={[undefined, undefined, spots.length]} frustumCulled={false}>
-      <sphereGeometry args={[1, 12, 8]} />
-      <meshBasicMaterial color={colour} />
+      <sphereGeometry args={size < TINY ? [1, 6, 4] : [1, 12, 8]} />
+      {isLit ? <meshLambertMaterial color={colour} /> : <meshBasicMaterial color={colour} />}
     </instancedMesh>
   );
 }

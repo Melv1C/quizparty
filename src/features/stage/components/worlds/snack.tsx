@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Matrix4, type InstancedMesh } from 'three';
 
+import { Still } from '@/features/stage/components/still';
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
@@ -106,19 +107,21 @@ export function Snack({ step }: { step: Part['step'] }) {
           <ChocolateBar wall={FLANK} />
         </group>
       ))}
-      <Cookie position={[-11.5, 3.6, PIT.back + 0.8]} size={1.5} />
-      <Cookie position={[-2, 4.4, PIT.back + 0.8]} size={1.2} />
-      <Cookie position={[9.5, 3.8, PIT.back + 0.8]} size={1.6} />
+      <Still>
+        <Cookie position={[-11.5, 3.6, PIT.back + 0.8]} size={1.5} />
+        <Cookie position={[-2, 4.4, PIT.back + 0.8]} size={1.2} />
+        <Cookie position={[9.5, 3.8, PIT.back + 0.8]} size={1.6} />
+        <Donut position={[-20, -4.6, -11]} icing={PAINT.candy} />
+        <Donut position={[-19.6, -2.4, -11.2]} icing="#7a4326" />
+        <Donut position={[-20.2, -0.2, -10.9]} icing={PAINT.sky} />
+        <Macaron position={[-18, -4.6, -2]} colour="#b79bff" />
+        <Macaron position={[-17.7, -2.2, -2.2]} colour={PAINT.sun} />
+        <Macaron position={[18, -4.6, -2]} colour="#8fd8ff" />
+        <Macaron position={[17.7, -2.2, -2.2]} colour={PAINT.candy} />
+      </Still>
       <TitleBlocks colours={BLOCK_COLOURS} />
-      <Donut position={[-20, -4.6, -11]} icing={PAINT.candy} />
-      <Donut position={[-19.6, -2.4, -11.2]} icing="#7a4326" />
-      <Donut position={[-20.2, -0.2, -10.9]} icing={PAINT.sky} />
       <CandyCane position={[21.5, -PIT.depth, -12]} turn={Math.PI} tilt={0.1} />
       <CandyCane position={[19, -PIT.depth, -9]} turn={0.4} tilt={-0.12} />
-      <Macaron position={[-18, -4.6, -2]} colour="#b79bff" />
-      <Macaron position={[-17.7, -2.2, -2.2]} colour={PAINT.sun} />
-      <Macaron position={[18, -4.6, -2]} colour="#8fd8ff" />
-      <Macaron position={[17.7, -2.2, -2.2]} colour={PAINT.candy} />
       <HotChocolate step={step} />
     </>
   );

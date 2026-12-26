@@ -1,3 +1,4 @@
+import { Still } from '@/features/stage/components/still';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
@@ -35,28 +36,30 @@ const RIM = Array.from({ length: 34 }, (_, index) => {
 export function Volcano({ step }: { step: Part['step'] }) {
   return (
     <>
-      <group position={[0, WALL_Y, PIT.back - 1]}>
-        <RockWall size={[2 * SIDE, WALL_HEIGHT]} bump={BUMP} colours={ROCK} />
-        {[-17, 17].map(x => (
-          <group key={x} position={[x, 0, BUMP]}>
-            <LavaFall size={[3.4, WALL_HEIGHT]} />
+      <Still>
+        <group position={[0, WALL_Y, PIT.back - 1]}>
+          <RockWall size={[2 * SIDE, WALL_HEIGHT]} bump={BUMP} colours={ROCK} />
+        </group>
+        {[-1, 1].map(side => (
+          <group
+            key={side}
+            position={[side * SIDE, WALL_Y, (PIT.back + FRONT) / 2]}
+            rotation-y={(-side * Math.PI) / 2}
+          >
+            <RockWall size={[FRONT - PIT.back + 2, WALL_HEIGHT]} bump={BUMP} colours={ROCK} />
           </group>
         ))}
-      </group>
-      {[-1, 1].map(side => (
-        <group
-          key={side}
-          position={[side * SIDE, WALL_Y, (PIT.back + FRONT) / 2]}
-          rotation-y={(-side * Math.PI) / 2}
-        >
-          <RockWall size={[FRONT - PIT.back + 2, WALL_HEIGHT]} bump={BUMP} colours={ROCK} />
+        {RIM.map(({ x, z, size, turn }) => (
+          <mesh key={`${x} ${z}`} position={[x, WALL_Y + WALL_HEIGHT / 2, z]} rotation-y={turn}>
+            <dodecahedronGeometry args={[size]} />
+            <meshLambertMaterial color={ROCK.dark} flatShading />
+          </mesh>
+        ))}
+      </Still>
+      {[-17, 17].map(x => (
+        <group key={x} position={[x, WALL_Y, PIT.back - 1 + BUMP]}>
+          <LavaFall size={[3.4, WALL_HEIGHT]} />
         </group>
-      ))}
-      {RIM.map(({ x, z, size, turn }) => (
-        <mesh key={`${x} ${z}`} position={[x, WALL_Y + WALL_HEIGHT / 2, z]} rotation-y={turn}>
-          <dodecahedronGeometry args={[size]} />
-          <meshLambertMaterial color={ROCK.dark} flatShading />
-        </mesh>
       ))}
       <TitleBlocks colours={BLOCK_COLOURS} />
       <SmokingCone position={[-19, -PIT.depth, -11]} />

@@ -37,6 +37,7 @@ export function SignScene({
           steadyAt={toldAt({ type: 'text' })}
           position={blockOf(index, players.length)}
           size={BLOCK_SIZE}
+          hasBulbs={false}
           colour={
             isRight(player) ? PAINT.leaf : (BLOCK_PAINTS[index % BLOCK_PAINTS.length] ?? PAINT.sun)
           }
