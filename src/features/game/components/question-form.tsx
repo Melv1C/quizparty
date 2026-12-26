@@ -22,7 +22,7 @@ const hintOf = ({ answer }: PlayerView, round: RoundView) => {
 
   if (answer === null) {
     return round.type === 'number'
-      ? 'Le plus proche gagne.'
+      ? 'Plus tu es proche, plus tu marques.'
       : 'Les accents et les petites fautes ne comptent pas.';
   }
 

@@ -14,6 +14,7 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   type: 'number',
   text,
   rightAnswer: 10,
+  margin: 10,
   theme: 'Géographie',
   funFact: 'Dix.',
 }));
@@ -103,13 +104,13 @@ describe('a player who leaves', () => {
     const reveal = waitForSteps(leave(run, 'Tom'));
 
     expect(tvView(reveal, 0).players).toMatchObject([
-      { name: 'Léa', points: 120 },
-      { name: 'Zoé', points: 200 },
+      { name: 'Léa', points: 140 },
+      { name: 'Zoé', points: 260 },
     ]);
 
     expect(tvView(leave(podium, 'Tom'), 0).players).toMatchObject([
-      { name: 'Léa', gain: 60, points: 60 },
-      { name: 'Zoé', gain: 120, points: 120 },
+      { name: 'Léa', gain: 140, points: 140 },
+      { name: 'Zoé', gain: 160, points: 160 },
     ]);
   });
 

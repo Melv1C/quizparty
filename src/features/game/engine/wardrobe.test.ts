@@ -13,6 +13,7 @@ const QUESTION: Question = {
   type: 'number',
   text: 'Combien de doigts ?',
   rightAnswer: 10,
+  margin: 10,
   theme: 'Corps',
   funFact: 'Dix.',
 };

@@ -13,6 +13,7 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   type: 'number',
   text,
   rightAnswer: 10,
+  margin: 10,
   theme: 'Géographie',
   funFact: 'Dix.',
 }));
@@ -134,7 +135,7 @@ describe('a skip', () => {
 
     expect(tvView(ranking, 0).round).toMatchObject({ step: 'ranking' });
     expect(tvView(next, 0).round).toMatchObject({ step: 'question', text: 'Question 2' });
-    expect(pointsOf(next)).toStrictEqual([30, 100, 60]);
+    expect(pointsOf(next)).toStrictEqual([70, 140, 80]);
     expect(tvView(podium, 0).round).toMatchObject({ step: 'podium' });
   });
 
@@ -168,8 +169,8 @@ describe('a kick', () => {
     const kicked = kick(phasesOf().reveal);
 
     expect(tvView(kicked, 0).players).toMatchObject([
-      { name: 'Léa', gain: 60, points: 60 },
-      { name: 'Zoé', gain: 100, points: 100 },
+      { name: 'Léa', gain: 70, points: 70 },
+      { name: 'Zoé', gain: 130, points: 130 },
     ]);
   });
 

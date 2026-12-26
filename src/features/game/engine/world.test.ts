@@ -9,7 +9,14 @@ import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const QUESTIONS: Question[] = [
-  { type: 'number', text: 'Question', rightAnswer: 10, theme: 'Géographie', funFact: 'Dix.' },
+  {
+    type: 'number',
+    text: 'Question',
+    rightAnswer: 10,
+    margin: 10,
+    theme: 'Géographie',
+    funFact: 'Dix.',
+  },
 ];
 
 const lobby = () => lobbyWith(['Léa', 'Tom']);
