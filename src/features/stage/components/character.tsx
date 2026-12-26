@@ -1,9 +1,10 @@
 import { useFrame } from '@react-three/fiber';
 import { useRef, type ReactNode } from 'react';
-import type { Group } from 'three';
+import { MathUtils, type Group } from 'three';
 
 import { COLOURS } from '@/features/character/lib/drawing';
 import type { Look } from '@/features/character/lib/look';
+import { handsOf } from '@/features/stage/lib/hands';
 import { poseOf, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
@@ -12,6 +13,7 @@ import { Hat } from './hat';
 import { Label } from './label';
 
 const HEAD = 0.55;
+const GLIDE = 12;
 
 export function Character({
   name,
@@ -31,14 +33,26 @@ export function Character({
   const { paint } = COLOURS[colour];
   const opacity = isGhost ? 0.3 : 1;
   const groupRef = useRef<Group>(null);
+  const handsRef = useRef<Group>(null);
   const secondsAt = useStepClock(part.step);
 
-  useFrame(({ clock }) => {
-    const pose = poseOf(part, secondsAt(clock.elapsedTime));
+  useFrame(({ clock }, delta) => {
+    const seconds = secondsAt(clock.elapsedTime);
+    const pose = poseOf(part, seconds);
 
     groupRef.current?.position.set(pose.x, pose.y, pose.z);
 
     groupRef.current?.rotation.set(pose.lean, 0, pose.roll);
+
+    for (const [index, [x, y, z]] of handsOf(part, seconds).entries()) {
+      const at = handsRef.current?.children[index]?.position;
+
+      at?.set(
+        MathUtils.damp(at.x, x, GLIDE, delta),
+        MathUtils.damp(at.y, y, GLIDE, delta),
+        MathUtils.damp(at.z, z, GLIDE, delta),
+      );
+    }
   });
 
   return (
@@ -54,6 +68,14 @@ export function Character({
         </mesh>
         <Face face={face} opacity={opacity} />
         <Hat hat={hat} opacity={opacity} />
+      </group>
+      <group ref={handsRef}>
+        {['left', 'right'].map(side => (
+          <mesh key={side} castShadow position-y={0.85}>
+            <sphereGeometry args={[0.23, 12, 10]} />
+            <meshLambertMaterial color={paint} transparent opacity={opacity} />
+          </mesh>
+        ))}
       </group>
       <Label text={name} width={2.2} height={2.95} />
       {children}

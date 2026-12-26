@@ -62,6 +62,8 @@ export function CharacterDrawing({ look: { colour, hat, face } }: { look: Look }
 
   return (
     <svg aria-hidden viewBox="-1.6 -2.2 3.2 4.9" className="h-36">
+      <circle cx={-1.12} cy={1.35} r={0.34} fill={paint} {...OUTLINE} />
+      <circle cx={1.12} cy={1.35} r={0.34} fill={paint} {...OUTLINE} />
       <rect x={-0.82} y={0.4} width={1.64} height={2.2} rx={0.8} fill={paint} {...OUTLINE} />
       <circle r={1} fill={paint} {...OUTLINE} />
       <g transform="translate(-0.78 -0.65) scale(0.0156)">
