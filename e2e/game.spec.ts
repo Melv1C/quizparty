@@ -277,6 +277,6 @@ test.describe('a full game', () => {
 
     await question.send(second, question.wrong);
 
-    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
+    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
   });
 });
