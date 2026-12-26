@@ -162,7 +162,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Louis XIV', 'Louis XV', 'Henri IV', 'François Ier'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Avec 72 ans de règne, il bat même Élisabeth II.',
+    funFact: 'Avec 72 ans de règne, Louis XIV bat même Élisabeth II.',
   },
   {
     type: 'text',
@@ -201,7 +201,7 @@ export const HISTORY: ThemeQuestion[] = [
   },
   {
     type: 'text',
-    text: 'Quelle base américaine le Japon a-t-il attaquée en décembre 1941 ?',
+    text: 'Quelle base navale d’Hawaï le Japon a-t-il attaquée en décembre 1941 ?',
     rightAnswer: 'Pearl Harbor',
     variants: [],
     difficulty: 'medium',

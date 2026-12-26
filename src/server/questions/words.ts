@@ -191,7 +191,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: [],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Chez La Fontaine, il renifle un chasseur qui fait le mort, puis s’en va.',
+    funFact: 'L’ours de La Fontaine renifle un chasseur qui fait le mort, puis s’en va.',
   },
   {
     type: 'choice',
@@ -207,7 +207,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['De l’allemand', 'Du néerlandais', 'Du breton', 'De l’anglais'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'À l’origine, il désigne la messe de l’église, et la fête qui la suivait.',
+    funFact: 'En néerlandais, « kerk » veut dire « église », et « mis » veut dire « messe ».',
   },
   {
     type: 'number',
@@ -241,7 +241,7 @@ export const WORDS: ThemeQuestion[] = [
     type: 'text',
     text: 'Comment s’appelle le signe « & » ?',
     rightAnswer: 'L’esperluette',
-    variants: ['Perluète', 'Et commercial'],
+    variants: ['Perluète', 'Et commercial', 'Et américain', 'Ampersand'],
     difficulty: 'hard',
     funFact: 'Le signe vient des lettres « e » et « t », écrites attachées.',
   },
@@ -261,6 +261,6 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: '« Quatorze », « simple » et « triomphe » sont tout aussi seuls.',
+    funFact: '« Quatorze » est presque aussi seul : essaie de lui trouver une rime !',
   },
 ];

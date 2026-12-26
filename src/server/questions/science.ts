@@ -173,9 +173,14 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: [
       'Gravitation',
       'Pesanteur',
+      'Poids',
       'Attraction',
       'Attraction terrestre',
+      'Attraction gravitationnelle',
       'Force de gravité',
+      'Force de pesanteur',
+      'Force d’attraction',
+      'Force gravitationnelle',
     ],
     difficulty: 'easy',
     funFact: 'Newton a raconté lui-même avoir vu tomber une pomme, mais pas sur sa tête.',
@@ -212,7 +217,7 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Curie', 'Marie Sklodowska-Curie'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Ses carnets sont encore radioactifs : on les garde dans des boîtes en plomb.',
+    funFact: 'Ses carnets sont encore radioactifs : on a scellé les pages les plus contaminées.',
   },
   {
     type: 'number',

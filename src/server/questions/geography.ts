@@ -166,7 +166,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'La Meuse coulait déjà là avant que l’Ardenne ne se soulève autour d’elle.',
+    funFact: 'La Meuse naît en France et se jette dans la mer du Nord, 950 km plus loin.',
   },
   {
     type: 'text',
@@ -184,7 +184,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     unit: 'km',
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'En train, on va plus vite de Bruxelles à Paris que de Bruxelles à Arlon.',
+    funFact: 'En Eurostar, on va plus vite de Bruxelles à Paris qu’en train de Bruxelles à Arlon.',
   },
   {
     type: 'choice',
@@ -219,7 +219,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'hard',
     funFact:
-      'Les anguilles de nos rivières naissent toutes là-bas, de l’autre côté de l’Atlantique.',
+      'Les anguilles de nos rivières naîtraient toutes là-bas, de l’autre côté de l’Atlantique.',
   },
   {
     type: 'choice',
@@ -246,6 +246,6 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Burkina'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Son nom veut dire « pays des hommes intègres ».',
+    funFact: '« Burkina Faso » veut dire « pays des hommes intègres ».',
   },
 ];

@@ -164,7 +164,7 @@ export const FOOD: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Avec quelle viande fait-on les carbonnades flamandes ?',
+    text: 'Avec quelle viande fait-on le plus souvent les carbonnades flamandes ?',
     choices: ['Le porc', 'Le veau', 'Le bœuf', 'L’agneau'],
     rightAnswer: 2,
     otherThemes: ['Belgique'],
@@ -251,6 +251,6 @@ export const FOOD: ThemeQuestion[] = [
     unit: 'œufs',
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Il faut environ une heure et demie pour le cuire dur.',
+    funFact: 'Un œuf d’autruche met environ une heure et demie à devenir dur.',
   },
 ];

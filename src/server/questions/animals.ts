@@ -176,7 +176,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 'Le panda',
     variants: ['Panda géant', 'Grand panda'],
     difficulty: 'easy',
-    funFact: 'Trois petits sont nés à Pairi Daiza : un en 2016, puis des jumeaux en 2019.',
+    funFact: 'À Pairi Daiza, un petit est né en 2016, puis des jumeaux en 2019.',
   },
   {
     type: 'number',
@@ -201,7 +201,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le lamantin', 'Le phoque', 'La loutre de mer', 'Le manchot'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Sa fourrure est la plus dense du monde animal.',
+    funFact: 'La loutre de mer a la fourrure la plus dense du monde animal.',
   },
   {
     type: 'number',
