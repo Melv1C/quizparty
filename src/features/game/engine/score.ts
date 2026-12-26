@@ -1,11 +1,12 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
 
 import type { Game, Round } from './game';
+import type { NumberQuestion } from './question';
 import { isSameText, matchesText } from './text-answer';
 
 const RIGHT_ANSWER_POINTS = 100;
-const CLOSEST_POINTS = [100, 60, 30];
-const EXACT_BONUS = 50;
+const MAX_CLOSENESS_POINTS = 100;
+const CLOSEST_BONUS = 50;
 
 export const isRevealed = ({ step }: Round) => step !== 'question' && step !== 'run';
 
@@ -13,16 +14,22 @@ export const answersWithout = ({ answers }: Round, secret: string) =>
   new Map([...answers].filter(([other]) => other !== secret));
 
 // WARNING: without rounding, 0.1 and 0.3 are not at the same distance of 0.2
-const distanceBetween = (a: number, b: number) => Math.round(Math.abs(a - b) * 1e6);
+const distanceBetween = (a: number, b: number) => Math.round(Math.abs(a - b) * 1e6) / 1e6;
 
-const closenessPoints = ({ answers }: Round, value: AnswerValue, rightAnswer: number) => {
+const closenessPoints = (
+  { answers }: Round,
+  value: AnswerValue,
+  { rightAnswer, margin }: NumberQuestion,
+) => {
   const distance = distanceBetween(Number(value), rightAnswer);
 
-  const closer = [...answers.values()].filter(
-    other => other !== null && distanceBetween(Number(other.value), rightAnswer) < distance,
+  const isClosest = [...answers.values()].every(
+    other => other === null || distanceBetween(Number(other.value), rightAnswer) >= distance,
   );
 
-  return (CLOSEST_POINTS[closer.length] ?? 0) + (value === rightAnswer ? EXACT_BONUS : 0);
+  const closeness = Math.max(0, 1 - distance / margin);
+
+  return Math.round(MAX_CLOSENESS_POINTS * closeness) + (isClosest ? CLOSEST_BONUS : 0);
 };
 
 const isRight = ({ question, accepted }: Round, value: AnswerValue) => {
@@ -65,9 +72,7 @@ export const gainOf = (round: Round | null, secret: string) => {
   const rightPoints = isRight(round, answer.value) ? RIGHT_ANSWER_POINTS + answer.speedBonus : 0;
 
   const points =
-    question.type === 'number'
-      ? closenessPoints(round, answer.value, question.rightAnswer)
-      : rightPoints;
+    question.type === 'number' ? closenessPoints(round, answer.value, question) : rightPoints;
 
   return points * (upcoming.length === 0 ? 2 : 1);
 };

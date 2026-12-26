@@ -86,7 +86,7 @@ const expectationsOf = (question: Question) => {
   }
 
   const right = inFrench(question.rightAnswer);
-  const wrong = inFrench(question.rightAnswer + 1);
+  const wrong = inFrench(question.rightAnswer + question.margin);
 
   return {
     right,
@@ -95,9 +95,9 @@ const expectationsOf = (question: Question) => {
     send: typeNumber,
     give: giveNumber,
     rightScore: new RegExp(`${right} · \\+150 · `, 'u'),
-    wrongScore: new RegExp(`${wrong} · \\+60 · `, 'u'),
-    wrongTitle: 'Bien joué ! +60 points',
-    tiedScore: new RegExp(`${wrong} · \\+100 · `, 'u'),
+    wrongScore: new RegExp(`${wrong} · \\+0 · `, 'u'),
+    wrongTitle: 'Raté !',
+    tiedScore: new RegExp(`${wrong} · \\+50 · `, 'u'),
   };
 };
 
@@ -195,7 +195,7 @@ test.describe('a full game', () => {
     await expect(scoresOn(tv)).toHaveText([question.rightScore, question.wrongScore]);
 
     await expect(rankingOn(tv)).toHaveText(
-      [/^1er Léa \+(?<gain>1[0-5]\d) \k<gain> points$/u, /^2e Tom (?:0|\+60 60) points$/u],
+      [/^1er Léa \+(?<gain>1[0-5]\d) \k<gain> points$/u, /^2e Tom 0 points$/u],
       NEXT_STEP,
     );
 

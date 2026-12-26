@@ -15,10 +15,12 @@ interface ChoiceQuestion extends AnyQuestion {
   rightAnswer: 0 | 1 | 2 | 3;
 }
 
-/** The closest number wins. */
-interface NumberQuestion extends AnyQuestion {
+/** The closer the number, the more points, and the closest wins a bonus. */
+export interface NumberQuestion extends AnyQuestion {
   type: 'number';
   rightAnswer: number;
+  /** How far from the right answer a number stops giving points for being close */
+  margin: number;
   /** Written after every number, such as "km" */
   unit?: string;
 }

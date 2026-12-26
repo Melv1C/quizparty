@@ -13,6 +13,7 @@ const STEPS: Question = {
   type: 'number',
   text: 'Combien de marches ?',
   rightAnswer: 226,
+  margin: 50,
   unit: 'marches',
   theme: 'Géographie',
   funFact: 'Le lion pèse 28 tonnes.',
@@ -43,30 +44,33 @@ const gainsAfter = (game: Game, answers: (number | null)[]) => {
 };
 
 describe('a closest-number question', () => {
-  it('pays 100, 60 and 30 points to the three closest, above or below', () => {
-    expect(gainsAfter(ask(), [500, 220, 200, 230, 0])).toStrictEqual([0, 60, 30, 100, 0]);
+  it('pays up to 100 points for being close, above or below, and 50 more to the closest', () => {
+    expect(gainsAfter(ask(), [231, 211, 266, 176, 500])).toStrictEqual([140, 70, 20, 0, 0]);
   });
 
-  it('pays 50 more for the exact number', () => {
-    expect(gainsAfter(ask(), [226, 225, 300, 400, 500])).toStrictEqual([150, 60, 30, 0, 0]);
+  it('pays the most for the exact number', () => {
+    expect(gainsAfter(ask(), [226, 225, 300, 400, 500])).toStrictEqual([150, 98, 0, 0, 0]);
   });
 
-  it('gives the same rank and points at the same distance', () => {
-    expect(gainsAfter(ask(), [216, 236, 246, 300, 400])).toStrictEqual([100, 100, 30, 0, 0]);
-    expect(gainsAfter(ask(), [226, 216, 236, 246, 0])).toStrictEqual([150, 60, 60, 0, 0]);
+  it('pays only the closest when everyone is far', () => {
+    expect(gainsAfter(ask(), [1000, 2000, 3000, 4000, 5000])).toStrictEqual([50, 0, 0, 0, 0]);
+  });
 
-    expect(gainsAfter(ask({ rightAnswer: 0.2 }), [0.1, 0.3, 5, 6, 7])).toStrictEqual([
-      100, 100, 30, 0, 0,
+  it('gives the same points at the same distance', () => {
+    expect(gainsAfter(ask(), [216, 236, 246, 300, 400])).toStrictEqual([130, 130, 60, 0, 0]);
+
+    expect(gainsAfter(ask({ rightAnswer: 0.2 }), [0.1, 0.3, 5, 60, 70])).toStrictEqual([
+      150, 150, 90, 0, 0,
     ]);
   });
 
   it('gives nothing without an answer, and does not count it in the ranks', () => {
-    expect(gainsAfter(ask(), [null, -5, null, null, null])).toStrictEqual([0, 100, 0, 0, 0]);
+    expect(gainsAfter(ask(), [null, -5, null, null, null])).toStrictEqual([0, 50, 0, 0, 0]);
     expect(gainsAfter(ask(), [])).toStrictEqual([0, 0, 0, 0, 0]);
   });
 
   it('counts double when it is the last one', () => {
-    expect(gainsAfter(ask({ count: 1 }), [226, 225])).toStrictEqual([300, 120, 0, 0, 0]);
+    expect(gainsAfter(ask({ count: 1 }), [226, 225])).toStrictEqual([300, 196, 0, 0, 0]);
   });
 
   it('lasts 30 seconds, and the last answer counts, whenever it came', () => {
