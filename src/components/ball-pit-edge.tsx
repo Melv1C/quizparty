@@ -8,14 +8,14 @@ const BALLS = Array.from({ length: 34 }, (_, index) => ({
   colour: COLOURS[(index * 3 + (index < 17 ? 1 : 0)) % COLOURS.length],
 }));
 
-/** The balls of the toy box, along the bottom of a page. */
+/** The balls of the toy box, along the bottom of the nearest `relative` parent, which keeps `pb-28` free for them. */
 export function BallPitEdge() {
   return (
     <svg
       aria-hidden
       viewBox="0 0 192 34"
       preserveAspectRatio="xMidYMax slice"
-      className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-24 w-full"
+      className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 w-full"
     >
       {BALLS.map(({ x, y, colour }) => (
         <circle
