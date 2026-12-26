@@ -45,7 +45,6 @@ export const lint = {
   overrides: [
     { files: ['**/*.test.ts', 'e2e/**'], rules: TEST_RELAXED },
     { files: ['**/*.tsx', 'vite.config.ts'], rules: { 'eslint/max-lines-per-function': 'off' } },
-    { files: ['src/server/questions.ts'], rules: { 'eslint/max-lines': 'off' } },
     {
       files: ['src/**'],
       excludeFiles: ['src/server/**', 'src/features/game/engine/**', '**/*.test.ts'],
