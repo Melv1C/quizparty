@@ -1,5 +1,5 @@
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import { letterOf, progressOf, wordingOf } from '@/features/game/lib/wording';
+import { letterOf, progressOf, typeset, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
@@ -9,7 +9,7 @@ import { Scores } from './scores';
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, text, timeLeft, isPaused, rightAnswer, funFact, isLast } = round;
+  const { step, text, rightAnswer, funFact, isLast } = round;
 
   const isShownByScene = step === 'reveal' && round.type === 'choice' && !isLast;
 
@@ -39,13 +39,11 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
               step === 'fall' || step === 'reveal' ? 'text-4xl/tight' : 'text-6xl/tight',
             )}
           >
-            {text}
+            {typeset(text)}
           </h2>
         </div>
         {step === 'question' && (
-          <p className="w-40 shrink-0 text-9xl">
-            <Countdown timeLeft={timeLeft} isPaused={isPaused} />
-          </p>
+          <Countdown round={round} className="relative -my-1 -mr-3 size-44 text-7xl" />
         )}
       </div>
       {round.type === 'choice' && (
@@ -70,7 +68,9 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
                 `${letterOf(rightAnswer)} · `}
               {wordingOf(round, rightAnswer)}
             </p>
-            <p className="mt-2 text-4xl font-medium">{funFact}</p>
+            <p className="mt-2 text-4xl font-medium text-balance">
+              {funFact === null ? null : typeset(funFact)}
+            </p>
           </div>
         )}
         {step !== 'run' && step !== 'fall' && (

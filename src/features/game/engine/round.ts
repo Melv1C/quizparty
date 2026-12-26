@@ -1,11 +1,11 @@
-import type { AnswerValue } from '@/features/game/lib/answer';
+import { COUNTDOWNS, type AnswerValue } from '@/features/game/lib/answer';
 import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
 import { stepEndOf, timeLeft } from './clock';
 import type { Game, Round } from './game';
-import { COUNTDOWNS, isPossible, type Question } from './question';
+import { isPossible, type Question } from './question';
 import { refusedAnswersOf, withGains } from './score';
 
 const SUSPENSE = 1800;

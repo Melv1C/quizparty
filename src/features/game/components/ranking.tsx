@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 
+import { Panel } from '@/components/panel';
+import { HeadDrawing } from '@/features/character/components/drawings';
 import { LINES_MOVE_AT, rankingLines } from '@/features/game/lib/ranking-lines';
 import type { TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf } from '@/features/game/lib/wording';
@@ -46,18 +48,22 @@ export function Ranking({
   title,
   progress,
   players,
+  mine,
   hasGains = false,
 }: {
   title: string;
   progress?: string;
   players: TvPlayer[];
+  /** The player whose screen this is */
+  mine?: string;
   hasGains?: boolean;
 }) {
   const lines = rankingLines(players, useElapsed(hasGains));
+  const hasMoves = players.some(({ move }) => move !== 0);
 
   return (
     <div className="@container w-full max-w-4xl">
-      <div className="rounded-3xl border-4 bg-card px-3 py-4 text-left shadow-block @2xl:px-8 @2xl:py-6">
+      <Panel className="px-2 py-3 text-left @2xl:border-4 @2xl:p-6">
         {progress !== undefined && (
           <p className="text-center font-semibold text-muted-foreground @2xl:text-3xl">
             {progress}
@@ -68,28 +74,43 @@ export function Ranking({
           {lines.map(({ player, place, points, shift, hasMoved }) => (
             <li
               key={player.name}
-              className="flex translate-y-(--shift) items-baseline gap-1.5 bg-card py-1 font-semibold transition-transform duration-600 @2xl:gap-3 @2xl:text-3xl"
+              className={cn(
+                'flex translate-y-(--shift) items-center gap-1.5 rounded-xl px-2 py-1 font-semibold transition-transform duration-600 @2xl:gap-3 @2xl:py-1.5 @2xl:text-3xl',
+                player.name === mine ? 'bg-sun' : 'bg-card',
+              )}
               style={{ '--shift': `${shift * 100}%` }}
             >
               <span className="w-8 shrink-0 font-display @2xl:w-14">
                 <Moving shown={ordinalOf(place)} final={ordinalOf(player.place)} />
               </span>{' '}
-              <span className={cn('w-11 shrink-0 @2xl:w-20', !hasMoved && 'opacity-0')}>
-                {player.move !== 0 && <Move places={player.move} />}
-              </span>
+              {hasMoves && (
+                <span className={cn('w-10 shrink-0 @2xl:w-20', !hasMoved && 'opacity-0')}>
+                  {player.move !== 0 && <Move places={player.move} />}
+                </span>
+              )}
+              <HeadDrawing
+                look={player.look}
+                className={cn('size-7 @2xl:size-12', hasMoves && '@max-sm:hidden')}
+              />
               <span className="min-w-0 flex-1 truncate">{player.name}</span>{' '}
               {hasGains && (
-                <span className="w-11 shrink-0 text-right font-display text-primary tabular-nums @2xl:w-24">
+                <span
+                  className={cn(
+                    'w-12 shrink-0 text-right font-display tabular-nums @2xl:w-24',
+                    player.name !== mine && 'text-primary',
+                  )}
+                >
                   {player.gain > 0 && `+${player.gain} `}
                 </span>
               )}
-              <span className="w-23 shrink-0 text-right whitespace-nowrap tabular-nums @2xl:w-48">
-                <Moving shown={`${points} points`} final={`${player.points} points`} />
+              <span className="w-12 shrink-0 text-right font-display tabular-nums @2xl:w-24">
+                <Moving shown={String(points)} final={String(player.points)} />
+                <span className="sr-only"> points</span>
               </span>
             </li>
           ))}
         </ol>
-      </div>
+      </Panel>
     </div>
   );
 }

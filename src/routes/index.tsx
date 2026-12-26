@@ -1,9 +1,12 @@
 import { Link, createFileRoute } from '@tanstack/react-router';
+import { Smartphone, Tv, type LucideIcon } from 'lucide-react';
 import { useState } from 'react';
 
 import { BallPitEdge } from '@/components/ball-pit-edge';
 import { GameTitle } from '@/components/game-title';
+import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
+import { Crowd } from '@/features/character/components/crowd';
 import { TextForm } from '@/features/game/components/text-form';
 import { CODE_LENGTH, isCode } from '@/features/game/lib/code';
 
@@ -16,40 +19,69 @@ function HomePage() {
   const [error, setError] = useState<string>();
 
   return (
-    <div className="relative">
-      <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 pt-16 pb-28 text-center">
-        <GameTitle />
-        <p className="mt-3 mb-10 font-medium">
-          Le quiz en 3D à jouer entre amis, sur la télé ou à distance.
-        </p>
-        <TextForm
-          label="Le code de la partie"
-          action="Rejoindre"
-          inputMode="numeric"
-          maxLength={CODE_LENGTH}
-          error={error}
-          onSend={code => {
-            if (isCode(code)) {
-              void navigate({ to: '/jouer/$code', params: { code }, search: { ecran: 'tele' } });
-            } else {
-              setError(`Le code a ${CODE_LENGTH} chiffres.`);
-            }
-          }}
-        />
-        <nav aria-label="Nouvelle partie" className="mt-10 flex flex-col gap-2 border-t-2 pt-8">
-          <Button asChild size="lg" variant="secondary">
-            <Link to="/creer">Créer une partie</Link>
-          </Button>
-          <p className="mb-4 text-sm">Pour jouer ici, à distance, sans télé.</p>
-          <Button asChild size="lg" variant="outline">
-            <Link to="/tv">Afficher une partie</Link>
-          </Button>
-          <p className="text-sm">
-            Pour cet écran relié à la télé : chacun répond sur son téléphone.
+    <div className="relative isolate">
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-7 px-5 pt-8 pb-44 lg:max-w-4xl lg:gap-10">
+        <header className="mx-auto w-full max-w-sm text-center lg:max-w-md">
+          <GameTitle />
+          <p className="mt-3 text-lg/snug font-medium text-balance">
+            Le quiz en 3D à jouer entre amis, sur la télé ou à distance.
           </p>
-        </nav>
+        </header>
+        <div className="grid items-center gap-7 lg:grid-cols-2">
+          <Panel className="p-5">
+            <TextForm
+              label="Le code de la partie"
+              action="Rejoindre"
+              variant="code"
+              placeholder="0000"
+              inputMode="numeric"
+              maxLength={CODE_LENGTH}
+              error={error}
+              onSend={code => {
+                if (isCode(code)) {
+                  void navigate({
+                    to: '/jouer/$code',
+                    params: { code },
+                    search: { ecran: 'tele' },
+                  });
+                } else {
+                  setError(`Le code a ${CODE_LENGTH} chiffres.`);
+                }
+              }}
+            />
+          </Panel>
+          <nav aria-label="Nouvelle partie" className="flex flex-col gap-4">
+            <Button asChild size="path" variant="outline">
+              <Link to="/tv">
+                <Path Icon={Tv} name="Afficher une partie">
+                  Sur cet écran relié à la télé : chacun répond sur son téléphone.
+                </Path>
+              </Link>
+            </Button>
+            <Button asChild size="path" variant="outline">
+              <Link to="/creer">
+                <Path Icon={Smartphone} name="Créer une partie">
+                  Pour jouer ici, à distance, sans télé.
+                </Path>
+              </Link>
+            </Button>
+          </nav>
+        </div>
       </main>
+      <Crowd />
       <BallPitEdge />
     </div>
+  );
+}
+
+function Path({ Icon, name, children }: { Icon: LucideIcon; name: string; children: string }) {
+  return (
+    <>
+      <Icon aria-hidden />
+      <span className="flex-1">
+        <strong className="block text-lg font-bold">{name}</strong>{' '}
+        <span className="block font-medium text-card-foreground/75">{children}</span>
+      </span>
+    </>
   );
 }

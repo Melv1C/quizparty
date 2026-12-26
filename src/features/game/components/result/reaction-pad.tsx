@@ -15,14 +15,17 @@ const GESTURES: Record<Gesture, { icon: string; label: string }> = {
   wave: { icon: '👋', label: 'Coucou' },
 };
 
-/** The gestures and the lines of a player: each block rests while one of its reactions plays. It keeps its place before it opens, and its height when the lines change. */
+/** The gestures and the lines of a player: each block rests while one of its reactions plays. It keeps its place at the bottom before it opens, and its height when the lines change. */
 export function ReactionPad({
   player: { canReact, gesture, line, gain },
   round: { step, isPaused },
+  isCompact,
   onSend,
 }: {
   player: PlayerView;
   round: RoundView;
+  /** Stays in reach below a longer page */
+  isCompact: boolean;
   onSend: (message: ClientMessage) => void;
 }) {
   const moment = momentOf(step, gain);
@@ -31,11 +34,17 @@ export function ReactionPad({
     <div
       inert={!canReact}
       className={cn(
-        'flex flex-col gap-4 transition-opacity duration-300',
+        'flex flex-col transition-opacity duration-300',
+        isCompact
+          ? 'sticky bottom-0 z-10 -mx-4 gap-3 border-t-3 bg-background px-4 pt-3 pb-safe-3 short:static'
+          : 'gap-4',
         !canReact && 'opacity-0',
       )}
     >
-      <section aria-label="Gestes" className="grid grid-cols-3 gap-2">
+      <section
+        aria-label="Gestes"
+        className={cn('grid gap-2', isCompact ? 'grid-cols-6' : 'grid-cols-3')}
+      >
         {gestureSchema.options.map(option => {
           const { icon, label } = GESTURES[option];
           const isPlaying = gesture?.gesture === option;
@@ -43,7 +52,7 @@ export function ReactionPad({
           return (
             <Button
               key={option}
-              size="gesture"
+              size={isCompact ? 'swatch' : 'gesture'}
               variant={isPlaying ? 'playing' : 'outline'}
               aria-pressed={isPlaying}
               disabled={gesture !== null || isPaused}
@@ -51,15 +60,23 @@ export function ReactionPad({
                 onSend({ type: 'gesture', gesture: option });
               }}
             >
-              <span aria-hidden className="text-3xl leading-none">
+              <span aria-hidden className="text-2xl leading-none">
                 {icon}
               </span>
-              {label}
+              <span className={cn(isCompact && 'sr-only')}>{label}</span>
             </Button>
           );
         })}
       </section>
-      <section aria-label="Répliques" className="flex min-h-37 flex-wrap content-start gap-2">
+      <section
+        aria-label="Répliques"
+        className={cn(
+          'flex gap-2',
+          isCompact
+            ? '-mx-4 overflow-x-auto px-4 pb-1 landscape:min-h-37 landscape:flex-wrap landscape:content-start'
+            : 'min-h-37 flex-wrap content-start',
+        )}
+      >
         {LINES[moment].map((text, index) => {
           const isPlaying = line?.line.moment === moment && line.line.index === index;
 

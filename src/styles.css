@@ -4,6 +4,7 @@
 @import '@fontsource-variable/rubik/index.css';
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant short (@media (max-height: 38rem));
 
 :root {
   /* The paints of the toy box, as in src/lib/paint.ts */
@@ -18,6 +19,8 @@
   --secondary: #fff3d6;
   --secondary-foreground: #1c1a2e;
   --muted-foreground: #4a4763;
+  --sun: #ffd23f;
+  --hurry: #ff5d4d;
   --accent: #fff3d6;
   --accent-foreground: #1c1a2e;
   --destructive: #a3124b;
@@ -25,6 +28,26 @@
   --border: #1c1a2e;
   --input: #1c1a2e;
   --ring: #3557f0;
+}
+
+/* The floor under a player's screen tells how their game goes, from across the room */
+:root:has([data-floor='question']) {
+  --background: #3557f0;
+  --foreground: #ffffff;
+  --muted-foreground: #e4e9ff;
+  --ring: #ffffff;
+}
+
+:root:has([data-floor='right']) {
+  --background: #1fd673;
+  --muted-foreground: #1c1a2e;
+  --ring: #1c1a2e;
+}
+
+:root:has([data-floor='wrong']) {
+  --background: #ff5d4d;
+  --muted-foreground: #1c1a2e;
+  --ring: #1c1a2e;
 }
 
 @theme inline {
@@ -39,6 +62,8 @@
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted-foreground: var(--muted-foreground);
+  --color-sun: var(--sun);
+  --color-hurry: var(--hurry);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
@@ -49,9 +74,17 @@
 
   --font-sans: 'Rubik Variable', system-ui, sans-serif;
 
+  --spacing-platform: clamp(3.25rem, 9dvh, 5.5rem);
+  --spacing-gesture: clamp(3.25rem, 9dvh, 4.5rem);
+  --spacing-code: 0.3em;
+  --tracking-code: 0.3em;
+
   --shadow-block: 0 0.25rem 0 var(--border);
+  --shadow-platform: 0 0.375rem 0 var(--border);
 
   --animate-loading-bar: loading-bar 1.1s ease-in-out infinite;
+  --animate-drain: drain var(--time-left) linear forwards;
+  --animate-hurry: hurry 0.5s ease-in-out infinite alternate;
   --animate-hop: hop 0.6s ease-in-out infinite alternate;
   --animate-run: run 0.35s ease-in-out infinite alternate;
   --animate-dance: dance 0.24s ease-in-out infinite alternate;
@@ -65,6 +98,41 @@
 @utility font-display {
   font-weight: 800;
   letter-spacing: -0.03em;
+}
+
+/* The spots on the wall of the toy box, in a tone of the floor */
+@utility bg-spots {
+  background-image:
+    radial-gradient(circle, var(--spot) 0.5rem, transparent 0.55rem),
+    radial-gradient(circle, var(--spot) 0.5rem, transparent 0.55rem);
+  background-position:
+    0 0,
+    2.25rem 2.25rem;
+  background-size: 4.5rem 4.5rem;
+  --spot: color-mix(in oklab, currentcolor 6%, transparent);
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe-* {
+  padding-bottom: calc(env(safe-area-inset-bottom) + --spacing(--value(integer)));
+}
+
+@keyframes drain {
+  from {
+    stroke-dashoffset: var(--spent);
+  }
+  to {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes hurry {
+  to {
+    transform: scale(1.12);
+  }
 }
 
 @keyframes loading-bar {
@@ -153,11 +221,25 @@
   html:has([data-screen='tv']) {
     font-size: min(100vw / 120, 100vh / 67.5);
   }
+  html {
+    /* The bars at the bottom never cover what has the focus */
+    @apply scroll-pb-36;
+  }
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background font-sans text-foreground;
+    @apply bg-background bg-spots font-sans text-foreground transition-colors duration-300;
+  }
+  /* The stage of a remote player tells the result first */
+  :root:has([data-screen='remote']:is([data-floor='right'], [data-floor='wrong'])) body {
+    @apply delay-500;
+  }
+  /* A sheet of paper on any floor */
+  [data-slot='panel'] {
+    --foreground: var(--card-foreground);
+    --muted-foreground: #4a4763;
+    --ring: var(--primary);
   }
   h1,
   h2,

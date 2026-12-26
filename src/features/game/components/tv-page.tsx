@@ -5,6 +5,7 @@ import { useEffect, useMemo } from 'react';
 import { FullPageMessage } from '@/components/full-page-message';
 import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
+import { Mascot } from '@/features/character/components/mascot';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import type { TvView } from '@/features/game/lib/screen-view';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
@@ -53,6 +54,7 @@ function TvScreen({
     return (
       <FullPageMessage
         title="La partie est finie"
+        picture={<Mascot face="happy" />}
         actions={
           <Button
             size="lg"

@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { FullPageMessage } from '@/components/full-page-message';
 import { HomeButton } from '@/components/home-button';
 import { Button } from '@/components/ui/button';
+import { Mascot } from '@/features/character/components/mascot';
 
 /**
  * Default error page for every route. Shows a French message, never the error itself, which can
@@ -20,6 +21,7 @@ export function RouteError({ error }: ErrorComponentProps) {
   return (
     <FullPageMessage
       title="La page n’a pas pu être chargée"
+      picture={<Mascot face="sad" />}
       actions={
         <>
           <Button

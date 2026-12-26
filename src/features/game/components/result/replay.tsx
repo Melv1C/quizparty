@@ -5,7 +5,11 @@ import { StartForm } from '@/features/game/components/start-form';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 
-/** The way to the next game on the podium: its settings open below what the captain was doing. */
+const show = (form: HTMLElement | null) => {
+  form?.scrollIntoView({ block: 'nearest' });
+};
+
+/** The way to the next game on the podium: its settings open in place of the button. */
 export function Replay({
   player,
   onSend,
@@ -16,12 +20,7 @@ export function Replay({
   const [isOpen, setIsOpen] = useState(false);
 
   return isOpen ? (
-    <div
-      ref={form => {
-        form?.scrollIntoView({ block: 'nearest' });
-      }}
-      className="text-center"
-    >
+    <div ref={show} className="flex flex-col gap-4">
       <StartForm player={player} onSend={onSend} />
     </div>
   ) : (

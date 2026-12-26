@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 
+import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
 import { COLOURS, FACES } from '@/features/character/lib/drawing';
 import { HATS } from '@/features/character/lib/hats';
@@ -11,6 +12,17 @@ import { CharacterDrawing, FaceDrawing, HatDrawing } from './drawings';
 
 const { colour: colours, hat: hats, face: faces } = lookSchema.shape;
 
+const PARTS = [
+  { part: 'colour', title: 'Couleur' },
+  { part: 'hat', title: 'Chapeau' },
+  { part: 'face', title: 'Visage' },
+] as const;
+
+const COLUMNS = { colour: 'grid-cols-6', hat: 'grid-cols-4', face: 'grid-cols-3' };
+
+const STEPS: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1 };
+
+/** The dressing room of a player: their character, and one part of its look at a time. */
 export function LookPicker({
   look,
   takenColours,
@@ -20,79 +32,106 @@ export function LookPicker({
   takenColours: Look['colour'][];
   onPick: (change: PickedLook) => void;
 }) {
-  return (
-    <section aria-label="Ton personnage" className="flex flex-col items-center gap-5">
-      <CharacterDrawing look={look} />
-      <Options title="Couleur" columns="grid-cols-6">
-        {colours.options.map(colour => (
-          <Option
-            key={colour}
-            name={COLOURS[colour].name}
-            isPicked={colour === look.colour}
-            isTaken={takenColours.includes(colour)}
-            onPick={() => {
-              onPick({ colour });
-            }}
-          >
-            <svg aria-hidden viewBox="0 0 2 2" className="size-9">
-              <circle
-                cx={1}
-                cy={1}
-                r={0.95}
-                fill={COLOURS[colour].paint}
-                stroke={INK}
-                strokeWidth={0.06}
-              />
-            </svg>
-          </Option>
-        ))}
-      </Options>
-      <Options title="Chapeau" columns="grid-cols-4">
-        {hats.options.map(hat => (
-          <Option
-            key={hat}
-            name={HATS[hat].name}
-            isPicked={hat === look.hat}
-            onPick={() => {
-              onPick({ hat });
-            }}
-          >
-            <HatDrawing hat={hat} />
-          </Option>
-        ))}
-      </Options>
-      <Options title="Visage" columns="grid-cols-6">
-        {faces.options.map(face => (
-          <Option
-            key={face}
-            name={FACES[face].name}
-            isPicked={face === look.face}
-            onPick={() => {
-              onPick({ face });
-            }}
-          >
-            <FaceDrawing face={face} />
-          </Option>
-        ))}
-      </Options>
-    </section>
-  );
-}
+  const id = useId();
+  const [shown, setShown] = useState<keyof Look>('colour');
 
-function Options({
-  title,
-  columns,
-  children,
-}: {
-  title: string;
-  columns: string;
-  children: ReactNode;
-}) {
+  const moveOn = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const next = PARTS[(index + (STEPS[event.key] ?? 0) + PARTS.length) % PARTS.length];
+
+    if (next !== undefined && next.part !== shown) {
+      setShown(next.part);
+
+      document.querySelector<HTMLElement>(`#${CSS.escape(`${id}-${next.part}`)}`)?.focus();
+    }
+  };
+
   return (
-    <fieldset className="w-full">
-      <legend className="mx-auto mb-2 font-semibold">{title}</legend>
-      <div className={cn('grid gap-2', columns)}>{children}</div>
-    </fieldset>
+    <section aria-label="Ton personnage">
+      <Panel className="overflow-hidden">
+        <div className="relative flex h-48 items-end justify-center border-b-3 bg-primary bg-spots text-primary-foreground">
+          <div className="absolute inset-x-0 bottom-0 h-8 border-t-3 bg-sun" />
+          <CharacterDrawing look={look} className="relative mb-3 h-42" />
+        </div>
+        <div role="tablist" aria-label="Ce que tu changes" className="flex gap-1 px-3 pt-3">
+          {PARTS.map(({ part, title }, index) => (
+            <Button
+              key={part}
+              id={`${id}-${part}`}
+              role="tab"
+              size="tab"
+              variant="tab"
+              aria-selected={part === shown}
+              aria-controls={`${id}-options`}
+              tabIndex={part === shown ? 0 : -1}
+              onKeyDown={event => {
+                moveOn(event, index);
+              }}
+              onClick={() => {
+                setShown(part);
+              }}
+            >
+              {title}
+            </Button>
+          ))}
+        </div>
+        <div
+          id={`${id}-options`}
+          role="tabpanel"
+          aria-labelledby={`${id}-${shown}`}
+          className={cn('grid min-h-34 content-center gap-2 p-3 pb-4', COLUMNS[shown])}
+        >
+          {shown === 'colour' &&
+            colours.options.map(colour => (
+              <Option
+                key={colour}
+                name={COLOURS[colour].name}
+                isPicked={colour === look.colour}
+                isTaken={takenColours.includes(colour)}
+                onPick={() => {
+                  onPick({ colour });
+                }}
+              >
+                <svg aria-hidden viewBox="0 0 2 2" className="size-7">
+                  <circle
+                    cx={1}
+                    cy={1}
+                    r={0.95}
+                    fill={COLOURS[colour].paint}
+                    stroke={INK}
+                    strokeWidth={0.1}
+                  />
+                </svg>
+              </Option>
+            ))}
+          {shown === 'hat' &&
+            hats.options.map(hat => (
+              <Option
+                key={hat}
+                name={HATS[hat].name}
+                isPicked={hat === look.hat}
+                onPick={() => {
+                  onPick({ hat });
+                }}
+              >
+                <HatDrawing hat={hat} />
+              </Option>
+            ))}
+          {shown === 'face' &&
+            faces.options.map(face => (
+              <Option
+                key={face}
+                name={FACES[face].name}
+                isPicked={face === look.face}
+                onPick={() => {
+                  onPick({ face });
+                }}
+              >
+                <FaceDrawing face={face} />
+              </Option>
+            ))}
+        </div>
+      </Panel>
+    </section>
   );
 }
 
@@ -111,7 +150,7 @@ function Option({
 }) {
   return (
     <Button
-      variant="swatch"
+      variant="option"
       size="swatch"
       aria-label={isTaken ? `${name}, déjà pris` : name}
       aria-pressed={isPicked}

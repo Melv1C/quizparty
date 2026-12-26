@@ -1,21 +1,25 @@
 import { Link, useNavigate } from '@tanstack/react-router';
+import { Pause } from 'lucide-react';
 import { useEffect } from 'react';
 
-import { FullPageMessage } from '@/components/full-page-message';
+import { FullPageMessage, Message } from '@/components/full-page-message';
 import { HomeButton } from '@/components/home-button';
 import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
+import { CharacterDrawing } from '@/features/character/components/drawings';
+import { Mascot } from '@/features/character/components/mascot';
 import { readPickedLook } from '@/features/character/lib/picked-look';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
-import type { PlayerView } from '@/features/game/lib/screen-view';
+import { floorOf, type PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { useVibration } from '@/features/game/lib/use-vibration';
+import { typeset } from '@/features/game/lib/wording';
 
 import { CaptainControls } from './captain-controls';
 import { JoinForm } from './join-form';
 import { LeaveGame } from './leave-game';
-import { LobbyActions } from './lobby/lobby-actions';
+import { Lobby } from './lobby/lobby';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
@@ -90,23 +94,23 @@ function PhoneScreen({
     return <RemotePage player={message} stage={message.stage} onSend={onSend} />;
   }
 
-  const isPaused = message.round?.isPaused === true;
-
   return (
-    <>
-      {(message.isCaptain || isPaused) && (
-        <header className="relative z-10 -mb-16">
-          {message.isCaptain && <CaptainControls player={message} onSend={onSend} />}
-          {isPaused && (
-            <output className="flex h-16 items-center justify-center bg-primary text-2xl font-display text-primary-foreground">
-              Pause
-            </output>
-          )}
-        </header>
+    <div data-floor={floorOf(message)} className="flex min-h-dvh flex-col pt-safe">
+      {message.isCaptain && <CaptainControls player={message} onSend={onSend} />}
+      {message.round?.isPaused === true && (
+        <output className="mt-2 flex h-12 shrink-0 items-center justify-center gap-2 bg-foreground text-xl font-display text-background">
+          <Pause aria-hidden />
+          Pause
+        </output>
       )}
-      <PlayerScreen key="screen" player={message} onSend={onSend} />
+      <main
+        key="screen"
+        className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 short:gap-3 short:pt-2"
+      >
+        <PlayerScreen player={message} onSend={onSend} />
+      </main>
       <LeaveGame key="leave" hasTv={message.hasTv} isRemote={false} onSend={onSend} />
-    </>
+    </div>
   );
 }
 
@@ -115,6 +119,7 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
     return (
       <FullPageMessage
         title="La partie est finie"
+        picture={<Mascot face="happy" />}
         actions={
           <Button asChild size="lg">
             <Link to="/">Rejoindre une autre partie</Link>
@@ -128,7 +133,11 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
 
   if (reason === 'unknown-game') {
     return (
-      <FullPageMessage title="Partie introuvable" actions={<HomeButton />}>
+      <FullPageMessage
+        title="Partie introuvable"
+        picture={<Mascot face="sad" />}
+        actions={<HomeButton />}
+      >
         Aucune partie n’a le code {code}. Vérifie-le, puis réessaie.
       </FullPageMessage>
     );
@@ -136,7 +145,11 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
 
   if (reason === 'kicked') {
     return (
-      <FullPageMessage title="Tu ne fais plus partie du jeu" actions={<HomeButton />}>
+      <FullPageMessage
+        title="Tu ne fais plus partie du jeu"
+        picture={<Mascot face="sad" />}
+        actions={<HomeButton />}
+      >
         Le capitaine a retiré ton personnage de cette partie.
       </FullPageMessage>
     );
@@ -145,6 +158,7 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
   return (
     <FullPageMessage
       title="Tu as quitté la partie"
+      picture={<Mascot face="happy" />}
       actions={
         <Button asChild size="lg">
           <Link to="/">Rejoindre une partie</Link>
@@ -167,13 +181,16 @@ function PlayerScreen({
     const isOver = player.round?.step === 'podium' || player.round?.isLast === true;
 
     return (
-      <FullPageMessage
-        title={`Bienvenue, ${player.name} !`}
-        actions={player.canStart && <Replay player={player} onSend={onSend} />}
-      >
-        Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)} en
-        attendant.
-      </FullPageMessage>
+      <div className="my-auto">
+        <Message
+          title={typeset(`Bienvenue, ${player.name} !`)}
+          picture={<CharacterDrawing look={player.look} className="h-52" />}
+          actions={player.canStart && <Replay player={player} onSend={onSend} />}
+        >
+          Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)}{' '}
+          en attendant.
+        </Message>
+      </div>
     );
   }
 
@@ -182,13 +199,8 @@ function PlayerScreen({
   }
 
   return (
-    <FullPageMessage
-      title={`Bienvenue, ${player.name} !`}
-      actions={<LobbyActions player={player} onSend={onSend} />}
-    >
-      {player.isCaptain
-        ? 'Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.'
-        : `Prépare ton personnage : il t’attend sur ${sharedScreen(player)}.`}
-    </FullPageMessage>
+    <Lobby player={player} onSend={onSend}>
+      {`Prépare ton personnage : il t’attend sur ${sharedScreen(player)}.`}
+    </Lobby>
   );
 }

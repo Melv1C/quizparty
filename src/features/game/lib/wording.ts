@@ -1,7 +1,13 @@
 import type { AnswerValue } from './answer';
 import { formatNumber } from './number';
 import type { RoundView } from './round-view';
-import type { PlayerView } from './screen-view';
+
+/** A sentence as French sets it: no line starts with a "?", ends with a "«" or cuts "est-ce" or "a-t-il". */
+export const typeset = (text: string) =>
+  text
+    .replaceAll(/ (?=[:;?!»])/gu, '\u00A0')
+    .replaceAll('« ', '«\u00A0')
+    .replaceAll(/-(?=t-|(?:ils?|elles?|on|ce)\b)/gu, '-\u2060');
 
 /** A place in the ranking: "1er", "2e". */
 export const ordinalOf = (place: number) => (place === 1 ? '1er' : `${place}e`);
@@ -35,13 +41,4 @@ export const suspenseOf = ({ step, type }: RoundView) => {
   }
 
   return type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.';
-};
-
-/** How a player's own screen tells them their result. The points of the last question come apart, as they double. */
-export const resultTitle = ({ gain, answer }: PlayerView, { isLast }: RoundView) => {
-  if (gain > 0) {
-    return isLast ? 'Bien joué !' : `Bien joué ! +${gain} points`;
-  }
-
-  return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';
 };

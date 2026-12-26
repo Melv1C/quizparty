@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 
 import type { Question } from '@/features/game/engine/question';
+import { formatNumber } from '@/features/game/lib/number';
+import { typeset } from '@/features/game/lib/wording';
 import { QUESTIONS } from '@/server/questions';
 
 import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
@@ -58,8 +60,6 @@ const giveText = async (phone: Page, text: string) => {
 
 const RIGHT_TEXT = /· \+1[0-5]\d · \d+ points$/u;
 
-const inFrench = (number: number) => String(number).replace('.', ',');
-
 const expectationsOf = (question: Question) => {
   if (question.type === 'choice') {
     const right = question.choices[question.rightAnswer] ?? '';
@@ -91,8 +91,8 @@ const expectationsOf = (question: Question) => {
     };
   }
 
-  const right = inFrench(question.rightAnswer);
-  const wrong = inFrench(question.rightAnswer + question.margin);
+  const right = formatNumber(question.rightAnswer);
+  const wrong = formatNumber(question.rightAnswer + question.margin);
 
   return {
     right,
@@ -110,11 +110,11 @@ const expectationsOf = (question: Question) => {
 const readQuestion = async (phone: Page) => {
   await expect(phone.getByRole('timer')).toBeVisible();
 
-  const text = await phone.getByRole('heading').textContent();
+  const text = (await phone.getByRole('heading').textContent()) ?? '';
 
-  const question = QUESTIONS.find(other => other.text === text)!;
+  const question = QUESTIONS.find(other => typeset(other.text) === text)!;
 
-  return { ...question, ...expectationsOf(question) };
+  return { ...question, ...expectationsOf(question), text };
 };
 
 interface Screens {
@@ -194,9 +194,9 @@ test.describe('a full game', () => {
 
     await expect(second.getByRole('heading', { name: question.wrongTitle })).toBeVisible();
 
-    await expect(second.getByText(`La bonne réponse : ${question.rightWording}.`)).toBeVisible();
+    await expect(second.getByText(`La bonne réponse : ${question.rightWording}`)).toBeVisible();
 
-    await expect(tv.getByText(question.funFact)).toBeVisible();
+    await expect(tv.getByText(typeset(question.funFact))).toBeVisible();
 
     await expect(scoresOn(tv)).toHaveText([question.rightScore, question.wrongScore]);
 
