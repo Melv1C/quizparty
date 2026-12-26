@@ -56,12 +56,12 @@ const inFrench = (number: number) => String(number).replace('.', ',');
 
 const expectationsOf = (question: Question) => {
   if (question.type === 'choice') {
-    const right = question.choices[question.rightAnswer];
+    const right = question.choices[question.rightAnswer] ?? '';
 
     return {
       right,
       rightWording: right,
-      wrong: question.choices[(question.rightAnswer + 1) % 4] ?? '',
+      wrong: question.choices[(question.rightAnswer + 1) % question.choices.length] ?? '',
       send: clickOn,
       give: choose,
       rightScore: /\+1[0-5]\d · /u,

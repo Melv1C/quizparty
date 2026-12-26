@@ -9,7 +9,8 @@ interface AnyQuestion {
 
 interface ChoiceQuestion extends AnyQuestion {
   type: 'choice';
-  choices: [string, string, string, string];
+  /** From 2, such as "Vrai" and "Faux", to 4 */
+  choices: [string, string] | [string, string, string] | [string, string, string, string];
   /** Index in `choices` */
   rightAnswer: 0 | 1 | 2 | 3;
 }

@@ -1,15 +1,14 @@
-import type { AnswerValue } from '@/features/game/lib/answer';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
 import { homeOf, isCrowd, PLATFORM, platformX, spread } from './layout';
 import { PODIUM } from './podium';
 import { layRuler, standOn } from './ruler';
 
-const spotOn = (choice: number, rank: number, [perRow, gap]: [perRow: number, gap: number]) =>
-  [
-    platformX(choice) + spread(rank, perRow, gap),
-    PLATFORM.z + 2.5 - Math.floor(rank / perRow) * 2.45,
-  ] satisfies [number, number];
+const spotOn = (x: number, rank: number, [perRow, gap]: [perRow: number, gap: number]) =>
+  [x + spread(rank, perRow, gap), PLATFORM.z + 2.5 - Math.floor(rank / perRow) * 2.45] satisfies [
+    number,
+    number,
+  ];
 
 /** The part of a player on the podium, or in front of it. */
 export const finishOf = (players: TvPlayer[], index: number) => {
@@ -61,7 +60,8 @@ export const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => 
 
 /** The part of each player on the platforms of the choices. */
 export const playOnPlatforms =
-  (players: TvPlayer[], rightAnswer: AnswerValue | null) => (index: number) => {
+  (players: TvPlayer[], { choices, rightAnswer }: Extract<RoundView, { type: 'choice' }>) =>
+  (index: number) => {
     const answer = players[index]?.answer ?? null;
 
     if (typeof answer !== 'number') {
@@ -71,14 +71,20 @@ export const playOnPlatforms =
     const rank = players.slice(0, index).filter(other => other.answer === answer).length;
 
     return {
-      target: spotOn(answer, rank, isCrowd(players.length) ? [4, 1.55] : [3, 1.95]),
+      target: spotOn(
+        platformX(answer, choices.length),
+        rank,
+        isCrowd(players.length) ? [4, 1.55] : [3, 1.95],
+      ),
       outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
     };
   };
 
 /** Where the right answer of this round is, when it has one place. */
-export const focusOf = (players: TvPlayer[], { type, step, rightAnswer }: RoundView) => {
-  if (step === 'podium') {
+export const focusOf = (players: TvPlayer[], round: RoundView) => {
+  const { rightAnswer } = round;
+
+  if (round.step === 'podium') {
     return 0;
   }
 
@@ -86,7 +92,7 @@ export const focusOf = (players: TvPlayer[], { type, step, rightAnswer }: RoundV
     return null;
   }
 
-  return type === 'number'
-    ? playOnRuler(players, rightAnswer).ruler.xOf(rightAnswer)
-    : platformX(rightAnswer);
+  return round.type === 'choice'
+    ? platformX(rightAnswer, round.choices.length)
+    : playOnRuler(players, rightAnswer).ruler.xOf(rightAnswer);
 };
