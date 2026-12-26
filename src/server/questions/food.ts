@@ -180,6 +180,7 @@ export const FOOD: ThemeQuestion[] = [
     text: 'Quel petit légume rond et vert porte le nom de notre capitale ?',
     rightAnswer: 'Le chou de Bruxelles',
     variants: ['Chou', 'Choux'],
+    nearMisses: ['Petit pois', 'Chou-fleur', 'Brocoli'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
     funFact:
@@ -208,6 +209,7 @@ export const FOOD: ThemeQuestion[] = [
     text: 'Quel fromage belge à l’odeur forte est le seul du pays à avoir une AOP ?',
     rightAnswer: 'Le herve',
     variants: ['Fromage de Herve'],
+    nearMisses: ['Maredsous', 'Passendale', 'Orval'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     funFact: 'Les Liégeois le mangent volontiers avec du sirop.',

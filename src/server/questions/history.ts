@@ -174,6 +174,7 @@ export const HISTORY: ThemeQuestion[] = [
     text: 'Quel président américain a été assassiné à Dallas, en 1963 ?',
     rightAnswer: 'John F. Kennedy',
     variants: ['Kennedy', 'JFK', 'JF Kennedy', 'John Fitzgerald Kennedy'],
+    nearMisses: ['Robert Kennedy', 'Abraham Lincoln'],
     difficulty: 'easy',
     funFact:
       'Lee Harvey Oswald, arrêté pour ce meurtre, a été abattu deux jours plus tard, en direct à la télé.',
@@ -209,6 +210,7 @@ export const HISTORY: ThemeQuestion[] = [
     text: 'Quelle base navale d’Hawaï le Japon a-t-il attaquée en décembre 1941 ?',
     rightAnswer: 'Pearl Harbor',
     variants: [],
+    nearMisses: ['Midway', 'Guam'],
     difficulty: 'medium',
     funFact: 'Du pétrole remonte encore de l’épave du cuirassé Arizona, coulé ce jour-là.',
   },
@@ -250,6 +252,7 @@ export const HISTORY: ThemeQuestion[] = [
     text: 'Quel chef des Éburons a écrasé une légion de Jules César, en 54 avant J.-C. ?',
     rightAnswer: 'Ambiorix',
     variants: [],
+    nearMisses: ['Vercingétorix', 'Boduognat'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     funFact: 'Ambiorix s’est enfui, et César ne l’a jamais attrapé. Sa statue est à Tongres.',
