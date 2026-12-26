@@ -1,9 +1,12 @@
 import { enteredStep } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import type { TvView } from '@/features/game/lib/screen-view';
+import type { StageView } from '@/features/game/lib/screen-view';
 import type { World } from '@/features/game/lib/worlds';
 
 import type { Cue, Music } from './sounds';
+
+/** What the sounds follow: the TV and a remote page hear the same. */
+export type HeardView = StageView & { round: RoundView | null };
 
 const isAnswering = ({ hasAnswered }: TvPlayer) => hasAnswered;
 
@@ -28,8 +31,8 @@ const stepCues = (world: World) =>
     podium: ['podium'],
   }) satisfies Record<RoundView['step'], Cue[]>;
 
-/** The sounds to play when the TV goes from `before` to `after`. */
-export function cuesBetween(before: TvView, after: TvView) {
+/** The sounds to play when a screen goes from `before` to `after`. */
+export function cuesBetween(before: HeardView, after: HeardView) {
   const cues: Cue[] = [];
   const step = after.round?.step;
   const newStep = enteredStep(before.round, after.round);
@@ -60,7 +63,7 @@ export function cuesBetween(before: TvView, after: TvView) {
   return cues;
 }
 
-export const musicOf = ({ round }: TvView) => {
+export const musicOf = ({ round }: HeardView) => {
   if (round === null) {
     return 'lobby' satisfies Music;
   }

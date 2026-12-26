@@ -7,6 +7,7 @@ import { LobbyActions } from '@/features/game/components/lobby-actions';
 import { Looks } from '@/features/game/components/looks';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView, StageView } from '@/features/game/lib/screen-view';
+import { GameSound } from '@/features/sound/components/game-sound';
 
 import { RemoteRound } from './remote-round';
 
@@ -46,6 +47,9 @@ export function RemotePage({
         </Suspense>
       </section>
       <div className="flex flex-1 flex-col landscape:h-full landscape:w-96 landscape:flex-none landscape:overflow-y-auto landscape:border-l-2 xl:landscape:w-md">
+        <div className="flex h-12 shrink-0 items-center justify-end px-3">
+          <GameSound view={{ world, players, round }} screen="remote" />
+        </div>
         {isCaptain && <CaptainControls player={player} onSend={onSend} />}
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pt-3 pb-20 landscape:justify-center">
           {round === null ? (

@@ -1,4 +1,4 @@
-import { expect, open, openTv, test } from './fixtures';
+import { expect, join, open, openPhone, openTv, test } from './fixtures';
 
 test('the TV asks for the sound, then keeps its volume after a reload', async ({ page: tv }) => {
   await openTv(tv);
@@ -24,4 +24,28 @@ test('the TV asks for the sound, then keeps its volume after a reload', async ({
   await mute.click();
 
   await expect(mute).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('a remote page starts low, then keeps its own volume after a reload', async ({
+  page: tv,
+  browser,
+}) => {
+  const remote = await openPhone(browser, `/jouer/${await openTv(tv)}`);
+
+  await join(remote, 'Tom');
+
+  const ask = remote.getByRole('button', { name: 'Active le son' });
+  const volume = remote.getByRole('slider', { name: 'Volume' });
+
+  await ask.click();
+
+  await expect(volume).toHaveValue('0.2');
+
+  await volume.fill('0.4');
+
+  await remote.reload();
+
+  await ask.click();
+
+  await expect(volume).toHaveValue('0.4');
 });

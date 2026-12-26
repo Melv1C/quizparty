@@ -25,7 +25,7 @@ const start = (buffer: AudioBuffer | undefined, output: AudioNode, loop: boolean
   return source;
 };
 
-/** Everything the TV plays. It stays silent, without an error, until the browser allows sound. */
+/** Everything a screen plays. It stays silent, without an error, until the browser allows sound. */
 export function openPlayer(onChange: (isBlocked: boolean) => void) {
   const context = new AudioContext();
   const volume = new GainNode(context);
