@@ -3,7 +3,7 @@ import { lazy, Suspense, useMemo, useState } from 'react';
 import { Message } from '@/components/full-page-message';
 import { CaptainControls } from '@/features/game/components/captain-controls';
 import { LeaveGame } from '@/features/game/components/leave-game';
-import { LobbyActions } from '@/features/game/components/lobby-actions';
+import { LobbyActions } from '@/features/game/components/lobby/lobby-actions';
 import { Looks } from '@/features/game/components/looks';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView, StageView } from '@/features/game/lib/screen-view';

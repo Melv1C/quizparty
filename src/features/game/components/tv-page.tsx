@@ -11,6 +11,7 @@ import { GameSound } from '@/features/sound/components/game-sound';
 import { Stage } from '@/features/stage/components/stage';
 import { SITE_NAME } from '@/lib/site';
 
+import { Invite } from './lobby/invite';
 import { Looks } from './looks';
 import { Ranking } from './ranking';
 import { Reconnecting } from './reconnecting';
@@ -133,6 +134,9 @@ function JoinPanel({ code }: { code: string }) {
         ou va sur <strong>{location.host}</strong> et tape le code
       </p>
       <p className="text-8xl font-display">{code}</p>
+      <div className="text-2xl">
+        <Invite code={code} action="Copier le lien d’invitation" canShare={false} size="tv" />
+      </div>
     </section>
   );
 }
