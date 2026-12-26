@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
+import { Flights } from '@/features/reactions-prototype/on-stage';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
 import { MineContext } from '@/features/stage/lib/mine';
@@ -57,6 +58,7 @@ export function Stage({
   round,
   mine = null,
   onTooSlow,
+  isAside = false,
 }: {
   world: World;
   players: TvPlayer[];
@@ -65,6 +67,7 @@ export function Stage({
   mine?: string | null;
   /** Drawing fewer pixels was not enough */
   onTooSlow?: (() => void) | undefined;
+  isAside?: boolean;
 }) {
   const { background, light } = AMBIENCES[world];
   const Decor = DECORS[world];
@@ -76,6 +79,7 @@ export function Stage({
     step: round?.step ?? 'lobby',
     type: round?.type ?? 'choice',
     focusX: round === null ? null : focusOf(players, round),
+    isAside,
   };
 
   if (!isFontReady) {
@@ -94,6 +98,7 @@ export function Stage({
       />
       {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
       <Decor step={step} />
+      <Flights />
       <group key={round?.step === 'podium' ? 'podium' : round?.text}>
         <WorldContext value={world}>
           <MineContext value={mine}>

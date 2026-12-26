@@ -41,6 +41,7 @@ export function Characters({
         name={player.name}
         look={player.look}
         isGhost={!player.isConnected}
+        bubbleHeight={gainHeight + (gain > 0 ? 0.85 : 0.1)}
         part={{
           step,
           home: homeOf(index),

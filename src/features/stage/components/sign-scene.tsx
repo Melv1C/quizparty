@@ -50,14 +50,30 @@ export function SignScene({
           const block = blockOf(index, players.length);
           const isRight = (players[index]?.gain ?? 0) > 0;
 
-          return { home: block, target: block, outcome: isRight ? 'wins' : 'falls' };
+          return {
+            home: block,
+            target: block,
+            outcome: isRight ? 'wins' : 'falls',
+            isHolding: (players[index]?.answer ?? null) !== null,
+          };
         }}
         captions={players.map(
           ({ name, answer, gain }) =>
-            answer !== null && <Sign key={name} text={String(answer)} isRight={gain > 0} />,
+            answer !== null && (
+              <Sign
+                key={name}
+                text={String(answer)}
+                isRight={gain > 0}
+                isDropped={step === 'reveal' && gain === 0}
+              />
+            ),
         )}
         hasGains={hasGains}
-        gainHeightOf={index => (players[index]?.answer === null ? GAIN_HEIGHT : 5.2)}
+        gainHeightOf={index =>
+          players[index]?.answer === null || (step === 'reveal' && players[index]?.gain === 0)
+            ? GAIN_HEIGHT
+            : 5.2
+        }
       />
     </>
   );

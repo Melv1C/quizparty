@@ -16,6 +16,7 @@ const SUSPENSE: Shot = { camera: [0, 11.5, 12], target: [0, 0, -5] };
 const RULER: Shot = { camera: [0, 13, 15], target: [0, 0, -4.6] };
 const SIGNS: Shot = { camera: [0, 16, 20], target: [0, 1.5, -1.4] };
 const RANKING: Shot = { camera: [0, 15, 24], target: [0, -2, -8] };
+const RANKING_ASIDE: Shot = { camera: [-7.5, 13.5, 17], target: [-7.5, -1.5, -6] };
 const PODIUM_ALL: Shot = { camera: [0, 12.5, 21], target: [0, 1.2, -2] };
 
 const nearerTo = (x: number) =>
@@ -45,10 +46,12 @@ export interface Scene {
   step: RoundView['step'] | 'lobby';
   type: RoundView['type'];
   focusX: number | null;
+  /** The ranking leaves the right of the screen to the scene */
+  isAside?: boolean;
 }
 
 /** Where the camera is and what it looks at, `seconds` after the step began. */
-export function shotAt({ step, type, focusX }: Scene, seconds: number) {
+export function shotAt({ step, type, focusX, isAside = false }: Scene, seconds: number) {
   if (step === 'lobby') {
     return LOBBY;
   }
@@ -58,7 +61,7 @@ export function shotAt({ step, type, focusX }: Scene, seconds: number) {
   }
 
   if (step === 'ranking') {
-    return RANKING;
+    return isAside ? RANKING_ASIDE : RANKING;
   }
 
   if (step === 'reveal' && focusX !== null && seconds > FALL_SECONDS) {

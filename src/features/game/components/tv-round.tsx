@@ -7,7 +7,15 @@ import { Ranking } from './ranking';
 import { Scores } from './scores';
 
 /** What the TV writes over the 3D scene during a question. */
-export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
+export function TvRound({
+  players,
+  round,
+  isLight = false,
+}: {
+  players: TvPlayer[];
+  round: RoundView;
+  isLight?: boolean;
+}) {
   const { step, text, timeLeft, isPaused, rightAnswer, funFact, isLast } = round;
 
   if (step === 'ranking') {
@@ -65,7 +73,11 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             <p className="mt-2 text-4xl font-medium">{funFact}</p>
           </div>
         )}
-        {step !== 'run' && <Scores players={players} round={round} />}
+        {step !== 'run' && (
+          <div className={cn(isLight && step === 'reveal' && round.type === 'choice' && 'sr-only')}>
+            <Scores players={players} round={round} />
+          </div>
+        )}
       </div>
     </div>
   );

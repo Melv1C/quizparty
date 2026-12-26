@@ -40,9 +40,18 @@ const drawSign = (context: CanvasRenderingContext2D, text: string, isRight: bool
 };
 
 /** The answer of a player, lifted above their head. It lights up when it is right. */
-export function Sign({ text, isRight }: { text: string; isRight: boolean }) {
+export function Sign({
+  text,
+  isRight,
+  isDropped,
+}: {
+  text: string;
+  isRight: boolean;
+  isDropped: boolean;
+}) {
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock('lift');
+  const secondsDroppedAt = useStepClock(String(isDropped));
 
   const draw = useCallback(
     (context: CanvasRenderingContext2D) => {
@@ -56,7 +65,9 @@ export function Sign({ text, isRight }: { text: string; isRight: boolean }) {
 
     groupRef.current?.position.setY(HEIGHT * lift);
 
-    groupRef.current?.scale.setScalar(Math.max(0.01, lift));
+    const isGone = secondsDroppedAt(clock.elapsedTime) > 1 && isDropped;
+
+    groupRef.current?.scale.setScalar(isGone ? 0.001 : Math.max(0.01, lift));
   });
 
   return (

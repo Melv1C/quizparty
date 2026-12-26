@@ -22,6 +22,8 @@ export interface Part {
   /** Where the run ended, when the reveal moves the target */
   runEnd?: Point;
   outcome: 'wins' | 'stays' | 'falls';
+  /** Both hands lift a sign */
+  isHolding?: boolean;
 }
 
 /** How far something has fallen after `seconds`, once it has hung in the air for a moment. */

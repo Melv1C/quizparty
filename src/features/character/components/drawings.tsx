@@ -62,8 +62,26 @@ export function CharacterDrawing({ look: { colour, hat, face } }: { look: Look }
 
   return (
     <svg aria-hidden viewBox="-1.6 -2.2 3.2 4.9" className="h-36">
+      {[-1.12, 1.12].map(x => (
+        <circle key={x} cx={x} cy={1.35} r={0.34} fill={paint} {...OUTLINE} />
+      ))}
       <rect x={-0.82} y={0.4} width={1.64} height={2.2} rx={0.8} fill={paint} {...OUTLINE} />
       <circle r={1} fill={paint} {...OUTLINE} />
+      <g transform="translate(-0.78 -0.65) scale(0.0156)">
+        <FacePaths fill={fill} line={line} />
+      </g>
+      <HatShapes hat={hat} />
+    </svg>
+  );
+}
+
+/** PROTOTYPE, throwaway: only the head, for a small button. */
+export function HeadDrawing({ look: { colour, hat, face } }: { look: Look }) {
+  const { fill, line } = FACES[face];
+
+  return (
+    <svg aria-hidden viewBox="-1.6 -2.2 3.2 3.3" className="size-12">
+      <circle r={1} fill={COLOURS[colour].paint} {...OUTLINE} />
       <g transform="translate(-0.78 -0.65) scale(0.0156)">
         <FacePaths fill={fill} line={line} />
       </g>

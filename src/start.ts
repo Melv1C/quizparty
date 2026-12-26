@@ -4,7 +4,8 @@ import { setResponseHeader } from '@tanstack/react-start/server';
 const SECURITY_HEADERS = {
   'Strict-Transport-Security': 'max-age=31536000',
   'X-Content-Type-Options': 'nosniff',
-  'X-Frame-Options': 'DENY',
+  // PROTOTYPE, throwaway: the page of the reactions shows the TV and a phone in frames
+  'X-Frame-Options': import.meta.env.DEV ? 'SAMEORIGIN' : 'DENY',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
 };
 
