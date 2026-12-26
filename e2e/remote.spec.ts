@@ -85,7 +85,10 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await expect(remote.getByText(/^(?:Tout le monde court|Les réponses sortent)\.$/u)).toBeVisible();
 
-  await expect(scoresOn(remote)).toHaveText([/^Léa.* · \+\d+ · /u, /^Tom.* · \+\d+ · /u]);
+  await expect(scoresOn(remote)).toHaveText(
+    [/^Léa.* · \+\d+ · /u, /^Tom.* · \+\d+ · /u],
+    NEXT_STEP,
+  );
 
   await expect(scoresOn(tv)).toHaveText(await scoresOn(remote).allTextContents());
 
