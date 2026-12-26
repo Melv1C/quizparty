@@ -30,9 +30,11 @@ const colour = new Color();
 export function ShowLights({
   scene: { step, focusX },
   light,
+  hasShadows,
 }: {
   scene: Scene;
   light: Ambience['light'];
+  hasShadows: boolean;
 }) {
   const roomRef = useRef<HemisphereLight>(null);
   const sunRef = useRef<DirectionalLight>(null);
@@ -83,7 +85,7 @@ export function ShowLights({
       <hemisphereLight ref={roomRef} args={[light.sky, light.ground, BRIGHT.room]} />
       <directionalLight
         ref={sunRef}
-        castShadow
+        castShadow={hasShadows}
         position={[7, 18, 9]}
         color={WARM}
         intensity={BRIGHT.sun}

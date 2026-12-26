@@ -77,6 +77,7 @@ export function Stage({
   const { background, light, float } = AMBIENCES[world];
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
+  const [hasShadows, setHasShadows] = useState(true);
   const [maxDpr, setMaxDpr] = useState(MAX_DPR);
   const bubblesRef = useRef<HTMLDivElement>(null);
   const speakers = speakersOf(players);
@@ -104,11 +105,15 @@ export function Stage({
         camera={{ fov: FIELD_OF_VIEW }}
       >
         <color attach="background" args={[background]} />
-        <ShowLights key={world} scene={scene} light={light} />
+        <ShowLights key={world} scene={scene} light={light} hasShadows={hasShadows} />
         <CameraMove scene={scene} shocks={falls} />
         <KeepSmooth
           onSlow={() => {
-            setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
+            if (hasShadows) {
+              setHasShadows(false);
+            } else {
+              setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
+            }
           }}
         />
         {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}

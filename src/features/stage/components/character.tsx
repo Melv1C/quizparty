@@ -7,6 +7,7 @@ import { lookDuring } from '@/features/character/lib/gesture-look';
 import type { Look } from '@/features/character/lib/look';
 import { REACTION_TIMES } from '@/features/game/lib/reactions';
 import type { TvPlayer } from '@/features/game/lib/round-view';
+import { bodyOf, HEAD } from '@/features/stage/lib/geometry';
 import { handsOf } from '@/features/stage/lib/hands';
 import { poseOf, type Part } from '@/features/stage/lib/motion';
 import { gestureHandsOf, moveOf } from '@/features/stage/lib/reactions/gestures';
@@ -14,11 +15,9 @@ import { useReactionClock } from '@/features/stage/lib/reactions/use-reaction-cl
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 
 import { Face } from './face';
-import { Hat } from './hat';
 import { Label } from './label';
 import { Tears } from './reactions/tears';
 
-const HEAD = 0.55;
 const GLIDE = 12;
 const GESTURE_GLIDE = 24;
 
@@ -86,17 +85,11 @@ export function Character({
   return (
     <group ref={groupRef} position={[part.home[0], 100, part.home[1]]}>
       <group ref={bodyRef}>
-        <mesh castShadow position-y={0.75}>
-          <capsuleGeometry args={[0.45, 0.6, 5, 14]} />
-          <meshLambertMaterial color={paint} transparent opacity={opacity} />
+        <mesh castShadow geometry={bodyOf(paint, hat)}>
+          <meshLambertMaterial vertexColors transparent opacity={opacity} />
         </mesh>
-        <group position-y={1.75} rotation-x={-0.25} scale={HEAD}>
-          <mesh castShadow>
-            <sphereGeometry args={[1, 20, 14]} />
-            <meshLambertMaterial color={paint} transparent opacity={opacity} />
-          </mesh>
+        <group position-y={HEAD.y} rotation-x={HEAD.tilt} scale={HEAD.scale}>
           <Face face={face} opacity={opacity} />
-          <Hat hat={hat} opacity={opacity} />
         </group>
         <group ref={handsRef}>
           {['left', 'right'].map(side => (

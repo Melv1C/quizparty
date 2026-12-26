@@ -5,7 +5,7 @@ const SLOW_FRAME = 1 / 28;
 const PATIENCE = 20;
 const WORST_FRAME = 10;
 
-/** Says when a slow graphics chip falls behind, so that the scene can be drawn with fewer pixels. */
+/** Says when a slow graphics chip falls behind, so that the scene can be drawn without shadows, then with fewer pixels. */
 export function KeepSmooth({ onSlow }: { onSlow: () => void }) {
   const slownessRef = useRef(0);
 
