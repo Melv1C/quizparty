@@ -13,7 +13,13 @@ import {
   test as base,
 } from './fixtures';
 
-const test = base.extend<object, { screens: Record<'tv' | 'captain' | 'second', Page> }>({
+const test = base.extend<
+  object,
+  {
+    screens: Record<'tv' | 'captain' | 'second', Page>;
+    slow: Record<'phone' | 'remote', Page>;
+  }
+>({
   screens: [
     async ({ browser }, use) => {
       const tv = await browser.newPage();
@@ -30,6 +36,22 @@ const test = base.extend<object, { screens: Record<'tv' | 'captain' | 'second', 
     },
     { scope: 'worker' },
   ],
+  slow: [
+    async ({ browser }, use) => {
+      const tv = await browser.newPage();
+
+      await drawSlowly(tv);
+
+      const code = await openTv(tv);
+
+      const phone = await openPhone(browser, pathByTv(code));
+
+      await tv.close();
+
+      await use({ phone, remote: await openPhone(browser, `/jouer/${code}`, drawSlowly) });
+    },
+    { scope: 'worker' },
+  ],
 });
 
 test.use({ launchOptions: {} });
@@ -37,9 +59,7 @@ test.use({ launchOptions: {} });
 test.describe('the stage on the TV', () => {
   test.describe.configure({ mode: 'serial' });
 
-  test('goes from the lobby to the ranking', async ({ screens: { tv, captain, second } }) => {
-    const stage = tv.locator('canvas');
-
+  test('shows the lobby', async ({ screens: { tv, captain, second } }) => {
     await join(captain, 'Léa');
 
     await expect(captain.getByText('Tu es capitaine')).toBeVisible();
@@ -48,8 +68,10 @@ test.describe('the stage on the TV', () => {
 
     await captain.getByRole('button', { name: '10', exact: true }).click();
 
-    await expect(stage).toBeVisible();
+    await expect(tv.locator('canvas')).toBeVisible();
+  });
 
+  test('goes on to the reveal', async ({ screens: { tv, captain, second } }) => {
     await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 
     await answer(captain);
@@ -57,12 +79,14 @@ test.describe('the stage on the TV', () => {
     await answer(second);
 
     await expect(scoresOn(tv)).toHaveText([/points$/u, /points$/u]);
+  });
 
+  test('goes on to the ranking', async ({ screens: { tv, captain } }) => {
     await captain.getByRole('button', { name: 'Passer' }).click();
 
     await expect(tv.getByRole('list', { name: 'Classement' })).toBeVisible();
 
-    await expect(stage).toBeVisible();
+    await expect(tv.locator('canvas')).toBeVisible();
   });
 
   test('goes on to the podium', async ({ screens: { tv, captain } }) => {
@@ -78,50 +102,42 @@ test.describe('the stage on the TV', () => {
   });
 });
 
-test('a slow device drops the 3D and plays on, until the player turns it back on', async ({
-  page: tv,
-  browser,
-}) => {
-  await drawSlowly(tv);
+test.describe('a slow device', () => {
+  test.describe.configure({ mode: 'serial' });
 
-  const code = await openTv(tv);
+  test('drops the 3D and plays on', async ({ slow: { phone, remote } }) => {
+    await join(phone, 'Léa');
 
-  const phone = await openPhone(browser, pathByTv(code));
+    await expect(phone.getByText('Tu es capitaine')).toBeVisible();
 
-  await join(phone, 'Léa');
+    await join(remote, 'Tom');
 
-  await expect(phone.getByText('Tu es capitaine')).toBeVisible();
+    await expect(remote.getByRole('button', { name: 'Remettre la 3D' })).toBeVisible();
 
-  const remote = await openPhone(browser, `/jouer/${code}`, drawSlowly);
+    await expect(remote.getByText('La 3D ralentit ton appareil.')).toBeVisible();
 
-  await join(remote, 'Tom');
+    await expect(remote.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
 
-  await tv.close();
+    await phone.getByRole('button', { name: 'Lancer la partie' }).click();
 
-  const stage = remote.getByRole('region', { name: 'Scène' }).locator('canvas');
-  const turnOn = remote.getByRole('button', { name: 'Remettre la 3D' });
+    await answer(remote);
 
-  await expect(turnOn).toBeVisible();
+    await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
 
-  await expect(remote.getByText('La 3D ralentit ton appareil.')).toBeVisible();
+    await expect(remote.getByText(/Regarde la télé|sur la télé/u)).toHaveCount(0);
+  });
 
-  await expect(remote.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
+  test('keeps the 3D once the player turns it back on', async ({ slow: { remote } }) => {
+    const stage = remote.getByRole('region', { name: 'Scène' }).locator('canvas');
 
-  await phone.getByRole('button', { name: 'Lancer la partie' }).click();
+    await remote.getByRole('button', { name: 'Remettre la 3D' }).click();
 
-  await answer(remote);
+    await expect(stage).toBeVisible();
 
-  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+    await remote.reload();
 
-  await expect(remote.getByText(/Regarde la télé|sur la télé/u)).toHaveCount(0);
+    await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
 
-  await turnOn.click();
-
-  await expect(stage).toBeVisible();
-
-  await remote.reload();
-
-  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
-
-  await expect(stage).toBeVisible();
+    await expect(stage).toBeVisible();
+  });
 });
