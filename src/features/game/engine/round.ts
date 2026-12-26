@@ -12,6 +12,9 @@ const REVEAL_TIME = 9000;
 const CORRECTION_TIME = 12_000;
 const RANKING_TIME = 6000;
 
+const REVEAL_REACTIONS_DELAY = 2500;
+const PODIUM_REACTIONS_DELAY = 5500;
+
 const MAX_SPEED_BONUS = 50;
 
 const DOUBLE_TAP = 1000;
@@ -35,6 +38,9 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     pausedAt: null,
     answers: new Map(game.players.map(player => [player.secret, null])),
     accepted: [],
+    reactionsAt: null,
+    gestures: new Map(),
+    lines: new Map(),
   };
 
   return { ...game, round };
@@ -71,6 +77,17 @@ export function answerQuestion(
   return { ...game, round: { ...round, answers } };
 }
 
+const onPodium = (round: Round, now: number) =>
+  ({
+    ...round,
+    step: 'podium',
+    beganAt: now,
+    endsAt: null,
+    reactionsAt: now + PODIUM_REACTIONS_DELAY,
+    gestures: new Map(),
+    lines: new Map(),
+  }) satisfies Round;
+
 const nextStep = (game: Game, round: Round, now: number) => {
   if (round.step === 'question') {
     const running: Round = {
@@ -86,7 +103,13 @@ const nextStep = (game: Game, round: Round, now: number) => {
   if (round.step === 'run') {
     const revealTime = refusedAnswersOf(round).length > 0 ? CORRECTION_TIME : REVEAL_TIME;
 
-    return withGains(game, { ...round, step: 'reveal', beganAt: now, endsAt: now + revealTime });
+    return withGains(game, {
+      ...round,
+      step: 'reveal',
+      beganAt: now,
+      endsAt: now + revealTime,
+      reactionsAt: now + REVEAL_REACTIONS_DELAY,
+    });
   }
 
   if (round.step === 'ranking') {
@@ -95,8 +118,14 @@ const nextStep = (game: Game, round: Round, now: number) => {
 
   const ranked: Round =
     round.upcoming.length > 0
-      ? { ...round, step: 'ranking', beganAt: now, endsAt: now + RANKING_TIME }
-      : { ...round, step: 'podium', beganAt: now, endsAt: null };
+      ? {
+          ...round,
+          step: 'ranking',
+          beganAt: now,
+          endsAt: now + RANKING_TIME,
+          reactionsAt: now,
+        }
+      : onPodium(round, now);
 
   return { ...game, round: ranked };
 };
@@ -138,8 +167,5 @@ export function skipStep(game: Game, now: number) {
 
   const answers: Round['answers'] = new Map([...round.answers.keys()].map(key => [key, null]));
 
-  return {
-    ...game,
-    round: { ...round, step: 'podium' as const, beganAt: now, endsAt: null, answers },
-  };
+  return { ...game, round: onPodium({ ...round, answers }, now) };
 }

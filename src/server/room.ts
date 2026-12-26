@@ -1,6 +1,7 @@
 import { stepEndOf } from '@/features/game/engine/clock';
 import type { Game } from '@/features/game/engine/game';
 import { handoverAt, updatePresence } from '@/features/game/engine/presence';
+import { reactionsChangeAt } from '@/features/game/engine/reactions';
 import { moveOn } from '@/features/game/engine/round';
 import { playerView, stageView, tvView } from '@/features/game/engine/views';
 import type { ServerMessage } from '@/features/game/lib/messages';
@@ -28,7 +29,9 @@ export const show = (room: Room, screen: Screen) => {
     const view = playerView(room.game, screen.secret, Date.now());
 
     screen.send(
-      screen.isRemote && view.type === 'player' ? { ...view, stage: stageView(room.game) } : view,
+      screen.isRemote && view.type === 'player'
+        ? { ...view, stage: stageView(room.game, Date.now()) }
+        : view,
     );
   }
 };
@@ -40,7 +43,7 @@ const connectedPlayers = (room: Room) =>
     ),
   );
 
-/** Bring the game up to date, show it on every screen, and come back when it moves on by itself. */
+/** Bring the game up to date, show it on every screen, and come back when it changes by itself. */
 export const moveOnAndShow = (room: Room) => {
   const presence = { now: Date.now(), connected: connectedPlayers(room) };
 
@@ -52,7 +55,11 @@ export const moveOnAndShow = (room: Room) => {
 
   clearTimeout(room.nextStep);
 
-  const times = [stepEndOf(room.game), handoverAt(room.game)].filter(time => time !== null);
+  const times = [
+    stepEndOf(room.game),
+    handoverAt(room.game),
+    reactionsChangeAt(room.game, Date.now()),
+  ].filter(time => time !== null);
 
   if (times.length > 0) {
     room.nextStep = setTimeout(

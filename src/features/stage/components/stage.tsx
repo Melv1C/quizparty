@@ -1,5 +1,5 @@
 import { Canvas } from '@react-three/fiber';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
@@ -8,11 +8,14 @@ import type { Scene } from '@/features/stage/lib/camera';
 import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
 import { MineContext } from '@/features/stage/lib/mine';
 import { focusOf } from '@/features/stage/lib/parts';
+import { speakersOf } from '@/features/stage/lib/reactions/bubbles';
 import { loadFont } from '@/features/stage/lib/texture';
 
 import { CameraMove } from './camera-move';
 import { GiveUp } from './give-up';
 import { KeepSmooth } from './keep-smooth';
+import { BubbleMove } from './reactions/bubble-move';
+import { Bubbles } from './reactions/bubbles';
 import { Scenery } from './scenery';
 import { ShowLights } from './show-lights';
 import { Ice } from './worlds/ice';
@@ -74,6 +77,8 @@ export function Stage({
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
   const [maxDpr, setMaxDpr] = useState(MAX_DPR);
+  const bubblesRef = useRef<HTMLDivElement>(null);
+  const speakers = speakersOf(players);
   const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
 
   const scene: Scene = {
@@ -88,30 +93,34 @@ export function Stage({
   }
 
   return (
-    <Canvas
-      aria-hidden
-      shadows
-      flat
-      dpr={[Math.min(1, maxDpr), maxDpr]}
-      camera={{ fov: FIELD_OF_VIEW }}
-    >
-      <color attach="background" args={[background]} />
-      <ShowLights key={world} scene={scene} light={light} />
-      <CameraMove scene={scene} />
-      <KeepSmooth
-        onSlow={() => {
-          setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
-        }}
-      />
-      {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
-      <Decor step={step} />
-      <group key={round?.step === 'podium' ? 'podium' : round?.text}>
-        <WorldContext value={world}>
-          <MineContext value={mine}>
-            <Scenery players={players} round={round} step={step} />
-          </MineContext>
-        </WorldContext>
-      </group>
-    </Canvas>
+    <>
+      <Canvas
+        aria-hidden
+        shadows
+        flat
+        dpr={[Math.min(1, maxDpr), maxDpr]}
+        camera={{ fov: FIELD_OF_VIEW }}
+      >
+        <color attach="background" args={[background]} />
+        <ShowLights key={world} scene={scene} light={light} />
+        <CameraMove scene={scene} />
+        <KeepSmooth
+          onSlow={() => {
+            setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
+          }}
+        />
+        {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
+        <Decor step={step} />
+        <group key={round?.step === 'podium' ? 'podium' : round?.text}>
+          <WorldContext value={world}>
+            <MineContext value={mine}>
+              <Scenery players={players} round={round} step={step} />
+            </MineContext>
+          </WorldContext>
+        </group>
+        <BubbleMove speakers={speakers} bubblesRef={bubblesRef} frame={scene.frame} />
+      </Canvas>
+      <Bubbles ref={bubblesRef} speakers={speakers} />
+    </>
   );
 }

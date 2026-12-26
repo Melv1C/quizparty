@@ -32,8 +32,8 @@ export function NextIsLast({ round: { position, total } }: { round: RoundView })
 /** How the last question made a player's points: "138 ×2 = 276". */
 export function DoubledGain({ gain }: { gain: number }) {
   return (
-    <span className="flex items-center justify-center gap-3 text-4xl font-display text-foreground tabular-nums">
-      {gain / LAST_QUESTION_FACTOR} <DoubleBadge className="size-16 text-3xl" /> = {gain}
-    </span>
+    <p className="mt-1 flex items-center gap-2 text-2xl font-display tabular-nums">
+      {gain / LAST_QUESTION_FACTOR} <DoubleBadge className="size-11 text-xl" /> = {gain}
+    </p>
   );
 }

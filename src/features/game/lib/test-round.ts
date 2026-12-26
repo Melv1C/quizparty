@@ -33,4 +33,6 @@ export const playerWith = (answer: TvPlayer['answer'], gain = 0) =>
     place: 1,
     placeBefore: 1,
     move: 0,
+    gesture: null,
+    line: null,
   }) satisfies TvPlayer;

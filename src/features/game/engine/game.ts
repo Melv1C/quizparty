@@ -1,5 +1,6 @@
 import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import type { Gesture, Line } from '@/features/game/lib/reactions';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { World, WorldChoice } from '@/features/game/lib/worlds';
 
@@ -37,6 +38,12 @@ export interface Round {
   answers: Map<string, Answer | null>;
   /** The free-text answers that the captain accepted */
   accepted: string[];
+  /** When the players can react to this step: null when they cannot */
+  reactionsAt: number | null;
+  /** The last gesture of each player, by secret */
+  gestures: Map<string, { gesture: Gesture; beganAt: number }>;
+  /** The last line of each player, by secret */
+  lines: Map<string, { line: Line; beganAt: number }>;
 }
 
 export interface Game {

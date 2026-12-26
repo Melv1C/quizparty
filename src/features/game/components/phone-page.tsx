@@ -19,7 +19,7 @@ import { LobbyActions } from './lobby/lobby-actions';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
-import { StartForm } from './start-form';
+import { Replay } from './result/replay';
 
 const secretKey = (code: string) => `secret-${code}`;
 const remoteKey = (code: string) => `remote-${code}`;
@@ -169,7 +169,7 @@ function PlayerScreen({
     return (
       <FullPageMessage
         title={`Bienvenue, ${player.name} !`}
-        actions={player.canStart && <StartForm action="Rejouer" player={player} onSend={onSend} />}
+        actions={player.canStart && <Replay player={player} onSend={onSend} />}
       >
         Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)} en
         attendant.

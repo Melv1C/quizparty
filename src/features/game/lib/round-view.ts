@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { lookSchema } from '@/features/character/lib/look';
 
 import { answerSchema } from './answer';
+import { reactionsSchema } from './reactions';
 
 /** How long the characters take to reach their place, in milliseconds. */
 export const RUN_TIME = 2400;
@@ -51,6 +52,7 @@ export const tvPlayerSchema = z.object({
   placeBefore: z.int(),
   /** The places won with this question, or lost when negative */
   move: z.int(),
+  ...reactionsSchema.shape,
 });
 
 export type RoundView = z.infer<typeof roundSchema>;

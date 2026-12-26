@@ -19,6 +19,7 @@ const buttonVariants = cva(
           'border-2 bg-secondary text-secondary-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50',
         link: 'text-primary underline-offset-4 hover:underline',
+        playing: 'border-2 bg-primary text-primary-foreground disabled:opacity-100',
         swatch:
           'border-2 border-transparent bg-secondary aria-pressed:border-border aria-pressed:bg-card aria-pressed:shadow-block disabled:opacity-20',
       },
@@ -30,6 +31,8 @@ const buttonVariants = cva(
         tv: "h-16 px-6 text-2xl [&_svg:not([class*='size-'])]:size-8",
         corner: 'h-8 rounded-none rounded-tr-xl px-4 text-xl font-normal',
         icon: 'size-10 md:size-9',
+        gesture: 'h-18 flex-col gap-1 px-0',
+        line: 'h-11 grow rounded-full rounded-bl-none px-3.5',
         swatch: 'h-13 w-full rounded-2xl px-0',
         choice:
           'h-auto min-h-18 w-full justify-start gap-4 whitespace-normal rounded-2xl px-5 py-3 text-left text-lg shrink aria-pressed:opacity-100',

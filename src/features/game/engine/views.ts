@@ -4,6 +4,7 @@ import type { StageView } from '@/features/game/lib/screen-view';
 
 import { timeLeft } from './clock';
 import { isCaptain, type Game, type Round } from './game';
+import { canReact, reactionsOf } from './reactions';
 import { canStart } from './round';
 import { gainOf, isRevealed, rankingOf, refusedAnswersOf } from './score';
 import { takenColours } from './wardrobe';
@@ -38,7 +39,7 @@ const isWaiting = (round: Round | null, secret: string) =>
   round !== null && !round.answers.has(secret);
 
 /** What the TV and the remote players see: an answer appears once the characters move. */
-export function stageView(game: Game) {
+export function stageView(game: Game, now: number) {
   const { players, world, round } = game;
   const ranking = rankingOf(game);
 
@@ -47,6 +48,7 @@ export function stageView(game: Game) {
     players: players.map(({ secret, name, look, points, leftAt }) => {
       const { place, placeBefore, move } = ranking(secret);
       const answer = round?.answers.get(secret) ?? null;
+      const { gesture, line } = reactionsOf(round, secret, now);
 
       return {
         name,
@@ -60,6 +62,8 @@ export function stageView(game: Game) {
         place,
         placeBefore,
         move,
+        gesture,
+        line,
       };
     }),
   } satisfies StageView;
@@ -72,7 +76,7 @@ export function tvView(game: Game, now: number) {
     type: 'tv',
     code,
     secret: tvSecret,
-    ...stageView(game),
+    ...stageView(game, now),
     round: round === null ? null : roundView(round, now),
   } satisfies ServerMessage;
 }
@@ -91,6 +95,7 @@ export function playerView(game: Game, secret: string, now: number) {
   }
 
   const isInCharge = isCaptain(game, secret);
+  const { gesture, line } = reactionsOf(round, secret, now);
 
   return {
     type: 'player',
@@ -108,6 +113,9 @@ export function playerView(game: Game, secret: string, now: number) {
     place: rankingOf(game)(secret).place,
     answer: round?.answers.get(secret)?.value ?? null,
     gain: gainOf(round, secret),
+    canReact: canReact(round, secret, now),
+    gesture,
+    line,
     refusedAnswers: isInCharge && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
     kickable: isInCharge ? players.filter(other => other !== player).map(({ name }) => name) : [],
     round: round === null ? null : roundView(round, now),

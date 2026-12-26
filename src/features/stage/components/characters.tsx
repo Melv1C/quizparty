@@ -6,6 +6,7 @@ import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { homeOf, isCrowd } from '@/features/stage/lib/layout';
 import { MineContext } from '@/features/stage/lib/mine';
 import type { Part } from '@/features/stage/lib/motion';
+import { mouthOf } from '@/features/stage/lib/reactions/bubbles';
 
 import { Character } from './character';
 import { Gain } from './gain';
@@ -36,12 +37,15 @@ export function Characters({
   return players.map((player, index) => {
     const gain = hasGains ? player.gain : 0;
     const gainHeight = gainHeightOf?.(index) ?? GAIN_HEIGHT;
+    const gainWidth = isCrowd(players.length) ? 1.45 : 1.9;
+    const top = gainHeight + (gain > 0 ? gainWidth * 0.42 : 0);
 
     return (
       <Character
         key={player.name}
         name={player.name}
         look={player.look}
+        gesture={player.gesture}
         isGhost={!player.isConnected}
         part={{
           step,
@@ -53,13 +57,11 @@ export function Characters({
         }}
       >
         {captions?.[index]}
-        <Gain
-          gain={gain}
-          step={step}
-          width={isCrowd(players.length) ? 1.45 : 1.9}
-          height={gainHeight}
-        />
-        {player.name === mine && <Mark height={gainHeight + (gain > 0 ? 0.9 : 0)} />}
+        <Gain gain={gain} step={step} width={gainWidth} height={gainHeight} />
+        {player.name === mine && player.line === null && (
+          <Mark height={gainHeight + (gain > 0 ? 0.9 : 0)} />
+        )}
+        <group name={mouthOf(player.name)} position-y={top} />
       </Character>
     );
   });

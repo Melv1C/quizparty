@@ -25,13 +25,14 @@ vp run dev              # the URL worktree:setup printed
 - **Captain**: the first player to join. They play like everyone else, and also pick the length (10, 15 or 25 questions) and the world, start, pause, skip, stop, kick, and accept a refused free-text answer. After 30 seconds without them, the next player takes the role for good.
 - **Ways out**: the TV page and the captain can stop a game, which brings everyone back to the lobby with 0 points. Each player can leave from their phone: the next one becomes captain at once if needed, and whoever left can only come back as a new player.
 - **Points**: 100 for a right answer, up to 50 more for speed. Closest number: up to 100 for being close, down to 0 at the margin each question sets, and 50 more for the closest. The last question counts double, and every screen says so.
+- **Reactions**: from the reveal to the podium, each player makes their character play a gesture (dance, laugh, clap, rage, cry, wave) or say one of six ready-made lines that fit the moment, or both at once. They open once everyone has seen the result, never during a question or a pause, and each has a short rest. At most two lines show at a time. A reaction never changes the points.
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
 - **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. The game never waits for a missing phone beyond the timer.
 - **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
 
-Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), then coins and a shop.
+Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (blind test, bluff, mini-games, a presenter voice), then coins and a shop.
 
 ## Deployments
 
