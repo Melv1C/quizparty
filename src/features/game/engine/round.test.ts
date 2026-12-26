@@ -51,6 +51,7 @@ describe(joinGame, () => {
       isWaiting: false,
       hasAnswered: false,
       answer: null,
+      faster: 0,
       gain: 0,
       place: 1,
       placeBefore: 1,
@@ -161,6 +162,7 @@ describe('an answer', () => {
       isConnected: true,
       isWaiting: false,
       answer: null,
+      faster: 0,
       gain: 0,
       place: 1,
       placeBefore: 1,
@@ -202,6 +204,18 @@ describe('an answer', () => {
     game = answer(game, ['Zoé', 2], START + 10 * SECOND);
 
     expect(pointsOf(reveal(game, START + 20 * SECOND))).toStrictEqual([145, 0, 125]);
+  });
+
+  it('tells how many players were faster, even by a moment', () => {
+    let game = start(gameWith('Léa', 'Tom', 'Zoé', 'Max'));
+
+    game = answer(game, ['Zoé', 0], START + 2 * SECOND);
+
+    game = answer(game, ['Léa', 2], START + 2 * SECOND + 50);
+
+    game = answer(game, ['Max', 1], START + 9 * SECOND);
+
+    expect(tvView(game, START).players.map(({ faster }) => faster)).toStrictEqual([1, 0, 0, 2]);
   });
 
   it('refuses a choice that does not exist', () => {

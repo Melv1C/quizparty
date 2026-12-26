@@ -38,6 +38,15 @@ const roundView = (round: Round, now: number) => {
 const isWaiting = (round: Round | null, secret: string) =>
   round !== null && !round.answers.has(secret);
 
+const fasterThan = (round: Round | null, secret: string) => {
+  const own = round?.answers.get(secret) ?? null;
+
+  return round === null || own === null
+    ? 0
+    : [...round.answers.values()].filter(other => other !== null && other.timeLeft > own.timeLeft)
+        .length;
+};
+
 /** What the TV and the remote players see: an answer appears once the characters move. */
 export function stageView(game: Game, now: number) {
   const { players, world, round } = game;
@@ -58,6 +67,7 @@ export function stageView(game: Game, now: number) {
         isWaiting: isWaiting(round, secret),
         hasAnswered: answer !== null,
         answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
+        faster: fasterThan(round, secret),
         gain: gainOf(round, secret),
         place,
         placeBefore,

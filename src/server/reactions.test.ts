@@ -21,7 +21,7 @@ const startMixedReveal = () => {
     player.send({ type: 'answer', answer: answerOn(player.shows()) });
   }
 
-  wait(4200);
+  wait(4800);
 
   return { tv, phone, remote, openRemote, wait };
 };

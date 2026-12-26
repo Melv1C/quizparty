@@ -20,7 +20,7 @@ export const numberRound = (rightAnswer: number) =>
 export const textRound = (rightAnswer: string) =>
   ({ ...ROUND, type: 'text', rightAnswer }) satisfies RoundView;
 
-export const playerWith = (answer: TvPlayer['answer'], gain = 0) =>
+export const playerWith = (answer: TvPlayer['answer'], gain = 0, faster = 0) =>
   ({
     name: 'Léa',
     look: { colour: 'red', hat: 'crown', face: 'happy' },
@@ -29,6 +29,7 @@ export const playerWith = (answer: TvPlayer['answer'], gain = 0) =>
     isWaiting: false,
     hasAnswered: answer !== null,
     answer,
+    faster,
     gain,
     place: 1,
     placeBefore: 1,
