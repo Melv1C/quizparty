@@ -71,33 +71,37 @@ export const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => 
   return { ruler, partOf };
 };
 
-/** The part of each player on the platforms of the choices. Those who did not answer come back up where the wrong ones stood. */
+/** The part of each player on the platforms of the choices, the fastest at the front. Those who did not answer come back up where the wrong ones stood. */
 export const playOnPlatforms = (
   players: TvPlayer[],
   { choices, rightAnswer }: Extract<RoundView, { type: 'choice' }>,
 ) => {
   const row = isCrowd(players.length) ? CROWDED_ROW : ROW;
 
-  const countOn = (choice: number, end = players.length) =>
-    players.slice(0, end).filter(({ answer }) => answer === choice).length;
+  const fastestFirst = players.toSorted((a, b) => a.faster - b.faster);
+  const playersOn = (choice: number) => fastestFirst.filter(({ answer }) => answer === choice);
 
   const free = choices
     .map((_, choice) => ({ x: platformX(choice, choices.length), choice }))
     .filter(({ choice }) => choice !== rightAnswer)
-    .flatMap(({ x, choice }) => players.map((_, rank) => ({ x, rank: rank + countOn(choice) })))
+    .flatMap(({ x, choice }) =>
+      players.map((_, rank) => ({ x, rank: rank + playersOn(choice).length })),
+    )
     .toSorted((a, b) => a.rank - b.rank);
 
   return (index: number) => {
-    const answer = players[index]?.answer ?? null;
+    const player = players[index];
 
-    if (typeof answer !== 'number') {
+    if (typeof player?.answer !== 'number') {
       const spot = free[absentBefore(players, index)];
 
       return spot === undefined ? {} : { afloat: spotOn(spot.x, spot.rank, row) };
     }
 
+    const { answer } = player;
+
     return {
-      target: spotOn(platformX(answer, choices.length), countOn(answer, index), row),
+      target: spotOn(platformX(answer, choices.length), playersOn(answer).indexOf(player), row),
       outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
     };
   };

@@ -23,6 +23,21 @@ describe('the platforms of the choices', () => {
   });
 });
 
+describe('those who chose the same answer', () => {
+  it('stand from the fastest, at the front left, to the slowest, at the back', () => {
+    const players = [2, 0, 4, 1].map(faster => playerWith(0, 0, faster));
+    const partOf = playOnPlatforms(players, choiceRound(['Vrai', 'Faux'], 0));
+    const [front, back] = [-3.5, -5.95];
+
+    expect(players.map((_, index) => partOf(index).target)).toStrictEqual([
+      [expect.closeTo(-1.35), front],
+      [expect.closeTo(-5.25), front],
+      [expect.closeTo(-5.25), back],
+      [expect.closeTo(-3.3), front],
+    ]);
+  });
+});
+
 describe('those who did not answer', () => {
   it.each([
     { choices: ['Vrai', 'Faux'], rightAnswer: 0, wrong: 1 },
