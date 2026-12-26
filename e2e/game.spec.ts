@@ -9,13 +9,22 @@ import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } fro
 const NEXT_STEP = { timeout: 20_000 };
 
 const clickOn = async (phone: Page, name: string) => {
-  await phone.getByRole('button', { name }).click();
+  await phone.getByRole('button', { name, exact: true }).click();
 };
 
 const choose = async (phone: Page, choice: string) => {
   await clickOn(phone, choice);
 
-  await expect(phone.getByRole('button', { name: choice })).toHaveAttribute('aria-pressed', 'true');
+  await expect(phone.getByRole('button', { name: choice, exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+};
+
+const giveChoice = async (phone: Page, choice: string) => {
+  await choose(phone, choice);
+
+  await expect(phone.getByRole('button', { name: choice, exact: true })).toBeDisabled();
 };
 
 const typeNumber = async (phone: Page, number: string) => {
@@ -63,7 +72,7 @@ const expectationsOf = (question: Question) => {
       rightWording: right,
       wrong: question.choices[(question.rightAnswer + 1) % question.choices.length] ?? '',
       send: clickOn,
-      give: choose,
+      give: giveChoice,
       rightScore: /\+1[0-5]\d · /u,
       wrongScore: /\+0 · /u,
       wrongTitle: 'Raté !',
@@ -174,11 +183,11 @@ test.describe('a full game', () => {
       await expect(screen.getByText('Question 1 / 10')).toBeVisible();
     }
 
-    await question.give(captain, question.wrong);
+    await question.give(captain, question.right);
+
+    await expect(captain.getByText('C’est validé !')).toBeVisible();
 
     await expect(scoresOn(tv)).toHaveText(['Léa a répondu ✓', 'Tom …']);
-
-    await question.give(captain, question.right);
 
     await question.send(second, question.wrong);
 

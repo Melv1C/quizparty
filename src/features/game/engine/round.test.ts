@@ -185,18 +185,15 @@ describe('an answer', () => {
     expect(playerView(game, 'Tom', START + SECOND)).toMatchObject({ answer: 3, round });
   });
 
-  it('counts the last choice, with a bonus for its own time', () => {
+  it('keeps the first choice, with a bonus for its time', () => {
     let game = start(gameWith('Léa', 'Tom', 'Zoé'));
 
     game = answer(game, ['Léa', 2], START + 2 * SECOND);
 
-    game = answer(game, ['Léa', 2], START + 8 * SECOND);
-
-    game = answer(game, ['Tom', 2]);
-
     game = answer(game, ['Tom', 0], START + 4 * SECOND);
 
-    game = answer(game, ['Zoé', 1]);
+    expect(answer(game, ['Léa', 0], START + 8 * SECOND)).toBe(game);
+    expect(answer(game, ['Tom', 2], START + 8 * SECOND)).toBe(game);
 
     game = answer(game, ['Zoé', 2], START + 10 * SECOND);
 

@@ -32,9 +32,9 @@ const buttonVariants = cva(
         icon: 'size-10 md:size-9',
         swatch: 'h-13 w-full rounded-2xl px-0',
         choice:
-          'h-auto min-h-18 w-full justify-start gap-4 whitespace-normal rounded-2xl px-5 py-3 text-left text-lg shrink',
+          'h-auto min-h-18 w-full justify-start gap-4 whitespace-normal rounded-2xl px-5 py-3 text-left text-lg shrink aria-pressed:opacity-100',
         'choice-compact':
-          'h-auto min-h-14 w-full justify-start gap-3 whitespace-normal rounded-2xl px-3 py-1.5 text-left text-base shrink',
+          'h-auto min-h-14 w-full justify-start gap-3 whitespace-normal rounded-2xl px-3 py-1.5 text-left text-base shrink aria-pressed:opacity-100',
       },
     },
     defaultVariants: {
