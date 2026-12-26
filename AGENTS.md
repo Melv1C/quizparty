@@ -26,7 +26,7 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 - **Never send a secret early.** What each player chose leaves the server only when everyone runs, and the right answer only at the `fall`, for the screens with the stage: they must not tell it before the last fall. A phone in front of the TV gets only its own answer until the reveal.
 - **Everything about a game goes through the WebSocket.** The WebSocket handler and the TanStack routes are bundled apart: a module imported by both has two copies, so a server route or a server function never sees the games in memory.
 - **Phones in front of the TV stay light.** Three.js loads only on the TV page and for a remote player.
-- **Headless Chromium renders the 3D in software, slowly.** Check what the page says in E2E tests, not pixels, and look at the 3D itself in screenshots.
+- **Headless Chromium renders the 3D in software, slowly.** E2E tests run without 3D, except `e2e/stage.spec.ts`. Check what the page says, not pixels, and look at the 3D itself in screenshots.
 
 ## Conventions
 

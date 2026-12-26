@@ -1,21 +1,21 @@
 import type { Page } from '@playwright/test';
 
-import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
+import {
+  expect,
+  join,
+  openPhone,
+  openTv,
+  pathByTv,
+  scoresOn,
+  skip,
+  test as base,
+} from './fixtures';
 
 const skipToText = async (captain: Page) => {
-  const question = captain.getByRole('heading');
-
   await expect(captain.getByRole('timer')).toBeVisible();
 
   while (await captain.getByLabel('Ta réponse').isHidden()) {
-    const text = (await question.textContent()) ?? '';
-
-    // WARNING: the server ignores a skip that comes too soon after another
-    await expect(async () => {
-      await captain.getByRole('button', { name: 'Passer' }).click();
-
-      await expect(question).not.toHaveText(text, { timeout: 500 });
-    }).toPass();
+    await skip(captain);
   }
 };
 
@@ -58,7 +58,7 @@ test('the captain accepts a refused answer', async ({ screens: { tv, captain, se
   const refused = /Aucune idée · \+0 · \d+ points$/u;
   const accepted = /Aucune idée · \+1[0-5]\d · \d+ points$/u;
 
-  await expect(scores).toHaveText([refused, refused], { timeout: 10_000 });
+  await expect(scores).toHaveText([refused, refused]);
 
   await expect(second.getByRole('button', { name: 'Accepter' })).toHaveCount(0);
 

@@ -1,14 +1,16 @@
 import { useRouter } from '@tanstack/react-router';
 import { QRCodeSVG } from 'qrcode.react';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 
 import { FullPageMessage } from '@/components/full-page-message';
 import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
+import type { TvView } from '@/features/game/lib/screen-view';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { GameSound } from '@/features/sound/components/game-sound';
 import { Stage } from '@/features/stage/components/stage';
+import { canDrawStage } from '@/features/stage/lib/stage-choice';
 import { SITE_NAME } from '@/lib/site';
 
 import { Invite } from './lobby/invite';
@@ -103,7 +105,7 @@ function TvScreen({
           </output>
         )}
         <Reacting key="reacting" players={players} />
-        <Stage key="canvas" isUnderTexts world={world} players={players} round={round} />
+        <TvStage key="canvas" world={world} players={players} round={round} />
         <div key="sound" className="absolute top-4 right-4 z-20">
           <GameSound view={message} screen="tv" />
         </div>
@@ -111,6 +113,20 @@ function TvScreen({
       {round !== null && <StopGame key="stop" onSend={onSend} />}
     </main>
   );
+}
+
+function TvStage({ world, players, round }: Pick<TvView, 'world' | 'players' | 'round'>) {
+  const canDraw = useMemo(() => canDrawStage(), []);
+
+  if (!canDraw) {
+    return (
+      <p className="absolute inset-y-0 right-0 flex w-3/5 items-center justify-center text-3xl font-semibold">
+        Cet appareil ne peut pas afficher la 3D.
+      </p>
+    );
+  }
+
+  return <Stage isUnderTexts world={world} players={players} round={round} />;
 }
 
 function JoinPanel({ code }: { code: string }) {
