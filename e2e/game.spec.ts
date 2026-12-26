@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import type { Question } from '@/features/game/engine/question';
+import { formatNumber } from '@/features/game/lib/number';
 import { typeset } from '@/features/game/lib/wording';
 import { QUESTIONS } from '@/server/questions';
 
@@ -59,8 +60,6 @@ const giveText = async (phone: Page, text: string) => {
 
 const RIGHT_TEXT = /· \+1[0-5]\d · \d+ points$/u;
 
-const inFrench = (number: number) => String(number).replace('.', ',');
-
 const expectationsOf = (question: Question) => {
   if (question.type === 'choice') {
     const right = question.choices[question.rightAnswer] ?? '';
@@ -92,8 +91,8 @@ const expectationsOf = (question: Question) => {
     };
   }
 
-  const right = inFrench(question.rightAnswer);
-  const wrong = inFrench(question.rightAnswer + question.margin);
+  const right = formatNumber(question.rightAnswer);
+  const wrong = formatNumber(question.rightAnswer + question.margin);
 
   return {
     right,
