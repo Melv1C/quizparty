@@ -1,0 +1,36 @@
+import { poseOf, type Part } from './motion';
+
+type Place = [y: number, z: number];
+
+type Hand = [x: number, y: number, z: number];
+
+const onSides = (x: number, left: Place, right = left) =>
+  [
+    [-x, ...left],
+    [x, ...right],
+  ] satisfies [left: Hand, right: Hand];
+
+/** Where the hands of a character should be, around its feet, `seconds` after its step began. */
+export function handsOf(part: Part, seconds: number) {
+  const { step, outcome, isHolding = false } = part;
+
+  if (step === 'reveal' && outcome === 'falls') {
+    const wave = Math.sin(seconds * 24) * 0.6;
+
+    return onSides(0.75, [1.9 + wave, 0.1], [1.9 - wave, 0.1]);
+  }
+
+  if (isHolding) {
+    return onSides(0.75, [3.35, 0.3]);
+  }
+
+  if (outcome === 'wins' && (step === 'reveal' || step === 'podium')) {
+    const pump = Math.sin(seconds * 12) * 0.28;
+
+    return onSides(0.7, [2.4 + pump, 0.1], [2.4 - pump, 0.1]);
+  }
+
+  const swing = poseOf(part, seconds).stride * 0.75;
+
+  return onSides(0.64, [0.85, swing], [0.85, -swing]);
+}

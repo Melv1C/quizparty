@@ -22,6 +22,8 @@ export interface Part {
   /** Where the run ended, when the reveal moves the target */
   runEnd?: Point;
   outcome: 'wins' | 'stays' | 'falls';
+  /** Whether their hands hold a sign over their head */
+  isHolding?: boolean;
 }
 
 /** How far something has fallen after `seconds`, once it has hung in the air for a moment. */
@@ -52,7 +54,7 @@ export function poseOf(
   { step, home, ground = 0, delay = 0, target, runEnd = target, outcome }: Part,
   seconds: number,
 ) {
-  const standing = { x: target[0], y: 0, z: target[1], lean: 0, roll: 0 };
+  const standing = { x: target[0], y: 0, z: target[1], lean: 0, roll: 0, stride: 0 };
 
   if (step === 'lobby' || step === 'question' || step === 'podium') {
     const above = Math.max(0, DROP_HEIGHT - fallOf(seconds, delay));
@@ -70,6 +72,7 @@ export function poseOf(
       y: Math.abs(stride) * 0.6,
       lean: progress < 1 ? -0.3 : 0,
       roll: stride * 0.15,
+      stride,
     };
   }
 

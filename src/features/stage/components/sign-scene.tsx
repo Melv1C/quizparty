@@ -48,9 +48,14 @@ export function SignScene({
         step={step === 'run' ? 'question' : step}
         partOf={index => {
           const block = blockOf(index, players.length);
-          const isRight = (players[index]?.gain ?? 0) > 0;
+          const player = players[index];
 
-          return { home: block, target: block, outcome: isRight ? 'wins' : 'falls' };
+          return {
+            home: block,
+            target: block,
+            outcome: (player?.gain ?? 0) > 0 ? 'wins' : 'falls',
+            isHolding: (player?.answer ?? null) !== null,
+          };
         }}
         captions={players.map(
           ({ name, answer, gain }) =>
