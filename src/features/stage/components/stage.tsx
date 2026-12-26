@@ -10,6 +10,7 @@ import { focusOf } from '@/features/stage/lib/parts';
 import { loadFont } from '@/features/stage/lib/texture';
 
 import { CameraMove } from './camera-move';
+import { GiveUp } from './give-up';
 import { KeepSmooth } from './keep-smooth';
 import { Scenery } from './scenery';
 import { ShowLights } from './show-lights';
@@ -55,12 +56,15 @@ export function Stage({
   players,
   round,
   mine = null,
+  onTooSlow,
 }: {
   world: World;
   players: TvPlayer[];
   round: RoundView | null;
   /** The name of the player to point at, on their own page */
   mine?: string | null;
+  /** Drawing fewer pixels was not enough */
+  onTooSlow?: (() => void) | undefined;
 }) {
   const { background, light } = AMBIENCES[world];
   const Decor = DECORS[world];
@@ -88,6 +92,7 @@ export function Stage({
           setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
         }}
       />
+      {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
       <Decor step={step} />
       <group key={round?.step === 'podium' ? 'podium' : round?.text}>
         <WorldContext value={world}>

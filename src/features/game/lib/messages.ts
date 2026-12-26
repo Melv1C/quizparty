@@ -31,6 +31,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
     look: pickedLookSchema,
     isRemote: isRemoteSchema,
   }),
+  z.object({ type: z.literal('place'), isRemote: z.boolean() }),
   z.object({ type: z.literal('look'), change: pickedLookSchema }),
   z.object({ type: z.literal('world'), world: z.enum(WORLD_CHOICES) }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),

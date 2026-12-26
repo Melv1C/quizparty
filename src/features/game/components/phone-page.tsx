@@ -106,7 +106,7 @@ function PhoneScreen({
         </header>
       )}
       <PlayerScreen key="screen" player={message} onSend={onSend} />
-      <LeaveGame key="leave" onSend={onSend} />
+      <LeaveGame key="leave" isRemote={false} onSend={onSend} />
     </>
   );
 }

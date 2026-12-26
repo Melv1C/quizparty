@@ -31,7 +31,7 @@ vp run dev              # the URL worktree:setup printed
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
 
-Next: play at a distance, a game without a TV and the captain's stop, decided above and not built yet. Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), then coins and a shop.
+Next: a game without a TV, the captain's stop and the invitation link, decided above and not built yet. Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (reactions, blind test, bluff, mini-games, a presenter voice), then coins and a shop.
 
 ## Deployments
 
