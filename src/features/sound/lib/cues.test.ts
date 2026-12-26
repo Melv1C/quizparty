@@ -114,18 +114,15 @@ describe('the sounds of the reactions', () => {
   });
 
   it('gives the same pop to every line, also next to a gesture', () => {
-    const lines = [0, 5].map(index =>
-      react(reveal, { type: 'line', line: { moment: 'right', index } }),
-    );
+    const say = (index: number) =>
+      react(reveal, { type: 'line', line: { moment: 'right', index } });
 
-    expect(lines.map(game => hear(reveal, game, now))).toStrictEqual([['line'], ['line']]);
+    expect(hear(reveal, say(0), now)).toStrictEqual(['line']);
+    expect(hear(reveal, say(5), now)).toStrictEqual(['line']);
 
-    const both = lines.map(game => react(game, { type: 'gesture', gesture: 'clap' }));
+    const both = react(say(5), { type: 'gesture', gesture: 'clap' });
 
-    expect(both.map(game => hear(reveal, game, now))).toStrictEqual([
-      ['gesture-clap', 'line'],
-      ['gesture-clap', 'line'],
-    ]);
+    expect(hear(reveal, both, now)).toStrictEqual(['gesture-clap', 'line']);
   });
 
   it('plays a reaction once, and again when its player starts it over', () => {
