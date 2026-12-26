@@ -215,7 +215,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Camille Claudel', 'Antoine Bourdelle', 'Aristide Maillol', 'Auguste Rodin'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Au départ, c’était le poète Dante, assis au-dessus de la porte de l’Enfer.',
+    funFact:
+      'Au départ, la statue représentait le poète Dante, assis au-dessus de la porte de l’Enfer.',
   },
   {
     type: 'text',
@@ -270,6 +271,6 @@ export const ART: ThemeQuestion[] = [
     margin: 50,
     unit: 'cm',
     difficulty: 'hard',
-    funFact: 'Elle n’est pas peinte sur une toile, mais sur une planche de peuplier.',
+    funFact: '« La Joconde » n’est pas peinte sur une toile, mais sur une planche de peuplier.',
   },
 ];

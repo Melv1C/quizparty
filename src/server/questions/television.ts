@@ -190,7 +190,7 @@ export const TELEVISION: ThemeQuestion[] = [
     type: 'text',
     text: 'Quelle famille de série, toute vêtue de noir, a une fille nommée Mercredi ?',
     rightAnswer: 'La famille Addams',
-    variants: ['Addams'],
+    variants: ['Addams', 'Addams Family'],
     nearMisses: ['La famille Munster', 'Les Simpson', 'Les Tudor'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
@@ -254,7 +254,7 @@ export const TELEVISION: ThemeQuestion[] = [
   },
   {
     type: 'text',
-    text: 'Quel nom porte la famille qui se déchire un empire des médias dans « Succession » ?',
+    text: 'Quel nom porte la famille qui se dispute un empire des médias dans « Succession » ?',
     rightAnswer: 'Roy',
     variants: ['La famille Roy', 'Logan Roy'],
     nearMisses: ['Murdoch', 'Carrington', 'Ewing'],

@@ -200,7 +200,7 @@ export const ODDITIES: ThemeQuestion[] = [
     type: 'text',
     text: 'Quelle friandise est interdite à la vente à Singapour, pour garder la ville propre ?',
     rightAnswer: 'Le chewing-gum',
-    variants: ['Gomme à mâcher', 'Chique'],
+    variants: ['Chewing', 'Gomme à mâcher', 'Chique'],
     nearMisses: ['Caramel', 'Nougat', 'Sucette'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
