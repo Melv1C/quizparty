@@ -1,6 +1,7 @@
 import type { AnswerValue } from './answer';
 import { formatNumber } from './number';
 import type { RoundView } from './round-view';
+import type { PlayerView } from './screen-view';
 
 /** A place in the ranking: "1er", "2e". */
 export const ordinalOf = (place: number) => (place === 1 ? '1er' : `${place}e`);
@@ -28,4 +29,13 @@ export const wordingOf = (round: RoundView, answer: AnswerValue) => {
   return round.type === 'text' || round.unit === null
     ? formatNumber(answer)
     : `${formatNumber(answer)}\u00A0${round.unit}`;
+};
+
+/** How a player's own screen tells them their result. */
+export const resultTitle = ({ gain, answer }: PlayerView) => {
+  if (gain > 0) {
+    return `Bien joué ! +${gain} points`;
+  }
+
+  return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';
 };

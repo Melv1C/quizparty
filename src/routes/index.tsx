@@ -27,7 +27,7 @@ function HomePage() {
         error={error}
         onSend={code => {
           if (isCode(code)) {
-            void navigate({ to: '/jouer/$code', params: { code } });
+            void navigate({ to: '/jouer/$code', params: { code }, search: { ecran: 'tele' } });
           } else {
             setError(`Le code a ${CODE_LENGTH} chiffres.`);
           }

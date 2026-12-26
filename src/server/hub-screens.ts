@@ -71,6 +71,14 @@ export const startHub = () => {
     return phone;
   };
 
+  const openRemote = (code: string, secret: string | null = null) => {
+    const remote = openScreen();
+
+    remote.send({ type: 'enter', code, secret, isRemote: true });
+
+    return remote;
+  };
+
   const wait = (time: number) => {
     for (let left = time; left > 0; left -= PING_INTERVAL) {
       vi.advanceTimersByTime(Math.min(left, PING_INTERVAL));
@@ -81,7 +89,7 @@ export const startHub = () => {
     }
   };
 
-  return { openScreen, openTv, openPhone, wait };
+  return { openScreen, openTv, openPhone, openRemote, wait };
 };
 
 /** An answer that the question on this phone accepts. */

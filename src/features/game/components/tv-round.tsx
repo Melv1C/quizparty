@@ -1,38 +1,10 @@
-import { formatNumber } from '@/features/game/lib/number';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { LAST_QUESTION, letterOf, progressOf, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
 import { Ranking } from './ranking';
-
-const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer) => {
-  if (isWaiting) {
-    return 'arrive';
-  }
-
-  return hasAnswered ? (
-    <>
-      <span className="sr-only">a répondu</span> ✓
-    </>
-  ) : (
-    '…'
-  );
-};
-
-const resultOf = ({ answer, gain, points }: TvPlayer, { type }: RoundView) => (
-  <>
-    {type !== 'choice' && answer !== null && (
-      <>
-        {type === 'text' && ': '}
-        <span className="inline-block max-w-56 truncate align-bottom">
-          {typeof answer === 'number' ? formatNumber(answer) : answer}
-        </span>
-      </>
-    )}
-    <span className="sr-only">{` · +${gain} · ${points} points`}</span>
-  </>
-);
+import { Scores } from './scores';
 
 /** What the TV writes over the 3D scene during a question. */
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
@@ -93,21 +65,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             <p className="mt-2 text-4xl font-medium">{funFact}</p>
           </div>
         )}
-        {step !== 'run' && (
-          <ul aria-label="Scores" className="flex flex-wrap justify-center gap-3">
-            {players.map(player => (
-              <li
-                key={player.name}
-                className="rounded-2xl border-2 bg-card px-4 py-1.5 text-2xl font-semibold"
-              >
-                {player.name} {step === 'question' ? answeredMark(player) : resultOf(player, round)}
-                {!player.isConnected && (
-                  <span className="text-muted-foreground"> · déconnecté</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
+        {step !== 'run' && <Scores players={players} round={round} />}
       </div>
     </div>
   );

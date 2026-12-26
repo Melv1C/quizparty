@@ -5,14 +5,13 @@ import { useEffect } from 'react';
 import { FullPageMessage } from '@/components/full-page-message';
 import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
-import { COLOURS, FACES } from '@/features/character/lib/drawing';
-import { HATS } from '@/features/character/lib/hats';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { TvSound } from '@/features/sound/components/tv-sound';
 import { Stage } from '@/features/stage/components/stage';
 import { SITE_NAME } from '@/lib/site';
 
+import { Looks } from './looks';
 import { Ranking } from './ranking';
 import { Reconnecting } from './reconnecting';
 import { StopGame } from './stop-game';
@@ -85,15 +84,7 @@ function TvScreen({
       )}
       <section key="stage" aria-label="Joueurs" className="relative min-w-0 flex-1">
         {round === null || round.step === 'podium' ? (
-          <ul className="sr-only">
-            {players.map(({ name, look, isConnected }) => (
-              <li key={name}>
-                {name}
-                {!isConnected && ', déconnecté'} : {COLOURS[look.colour].name},{' '}
-                {HATS[look.hat].name}, {FACES[look.face].name}
-              </li>
-            ))}
-          </ul>
+          <Looks players={players} />
         ) : (
           <TvRound players={players} round={round} />
         )}
@@ -118,7 +109,11 @@ function TvScreen({
 }
 
 function JoinPanel({ code }: { code: string }) {
-  const { href } = useRouter().buildLocation({ to: '/jouer/$code', params: { code } });
+  const { href } = useRouter().buildLocation({
+    to: '/jouer/$code',
+    params: { code },
+    search: { ecran: 'tele' },
+  });
 
   return (
     <section

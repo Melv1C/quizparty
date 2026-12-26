@@ -10,17 +10,26 @@ import { WORLD_CHOICES, WORLDS } from './worlds';
 
 const numberSchema = z.number().min(-MAX_NUMBER).max(MAX_NUMBER);
 
+const isRemoteSchema = z.boolean().default(false);
+
 const textSchema = z.string().trim().min(1).max(MAX_TEXT_LENGTH);
 
 /** What a screen sends to the server. */
 export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('host'), secret: z.string().nullable() }),
-  z.object({ type: z.literal('enter'), code: z.string(), secret: z.string().nullable() }),
+  z.object({
+    type: z.literal('enter'),
+    code: z.string(),
+    secret: z.string().nullable(),
+    /** They are not in front of the TV: their screen shows the stage too */
+    isRemote: isRemoteSchema,
+  }),
   z.object({
     type: z.literal('join'),
     name: z.string().max(MAX_NAME_LENGTH),
     /** What they picked in an earlier game: the server draws the rest */
     look: pickedLookSchema,
+    isRemote: isRemoteSchema,
   }),
   z.object({ type: z.literal('look'), change: pickedLookSchema }),
   z.object({ type: z.literal('world'), world: z.enum(WORLD_CHOICES) }),
@@ -47,14 +56,14 @@ const kickableSchema = z.array(z.string());
 
 const takenColoursSchema = z.array(lookSchema.shape.colour);
 
+const stageSchema = z.object({ world: z.enum(WORLDS), players: z.array(tvPlayerSchema) });
+
 /** What the server sends to a screen: each message is all that the screen has to show. */
 export const serverMessageSchema = z.discriminatedUnion('type', [
-  z.object({
+  stageSchema.extend({
     type: z.literal('tv'),
     code: z.string(),
     secret: z.string(),
-    world: z.enum(WORLDS),
-    players: z.array(tvPlayerSchema),
     round: roundSchema.nullable(),
   }),
   z.object({ type: z.literal('pong') }),
@@ -84,6 +93,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     /** The names of those the captain can remove: empty for the other players */
     kickable: kickableSchema,
     round: roundSchema.nullable(),
+    /** For a remote player only */
+    stage: stageSchema.optional(),
   }),
 ]);
 

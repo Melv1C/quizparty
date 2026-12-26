@@ -1,10 +1,10 @@
-import { expect, join, openPhone, openTv, test } from './fixtures';
+import { expect, join, openPhone, openTv, pathByTv, test } from './fixtures';
 
 test('a player changes their look, and finds it again after a reload and in the next game', async ({
   page: tv,
   browser,
 }) => {
-  const path = `/jouer/${await openTv(tv)}`;
+  const path = pathByTv(await openTv(tv));
 
   const [first, second] = [await openPhone(browser, path), await openPhone(browser, path)];
 
@@ -37,7 +37,7 @@ test('a player changes their look, and finds it again after a reload and in the 
 
   const nextTv = await browser.newPage();
 
-  await first.goto(`/jouer/${await openTv(nextTv)}`);
+  await first.goto(pathByTv(await openTv(nextTv)));
 
   await join(first, 'Léa');
 
