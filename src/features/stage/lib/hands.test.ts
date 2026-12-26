@@ -9,15 +9,23 @@ const NAME_HEIGHT = 2.95;
 const partIn = (step: Part['step'], outcome: Part['outcome']) =>
   ({ step, home: [0, 0], target: [0, 0], outcome, surface: -5 }) satisfies Part;
 
+const RUN = { ...partIn('run', 'stays'), home: [0, 5], target: [0, -6] } satisfies Part;
+
 describe(handsOf, () => {
   it('swing in turn during the run, then rest once everyone has arrived', () => {
-    const [left, right] = handsOf(partIn('run', 'stays'), 0.15);
+    const [left, right] = handsOf(RUN, 0.25);
 
     expect(left[2]).toBeGreaterThan(right[2] + 0.5);
 
-    const [leftAfter, rightAfter] = handsOf(partIn('run', 'stays'), 3);
+    const [leftAfter, rightAfter] = handsOf(RUN, 3);
 
     expect(leftAfter[2]).toBeCloseTo(rightAfter[2]);
+  });
+
+  it('go up during the leap over the void', () => {
+    const hands = handsOf(RUN, 1.2);
+
+    expect(Math.min(...hands.map(([, y]) => y))).toBeGreaterThan(HEAD_HEIGHT);
   });
 
   it.each(['reveal', 'podium'] as const)('go up for a win: %s', step => {

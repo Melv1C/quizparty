@@ -63,7 +63,9 @@ export function Character({
 
     bodyRef.current?.rotation.set(move.lean, move.turn, move.roll);
 
-    bodyRef.current?.scale.set(move.size, move.size * move.squash, move.size);
+    const width = move.size / Math.sqrt(pose.squash);
+
+    bodyRef.current?.scale.set(width, move.size * move.squash * pose.squash, width);
 
     const hands =
       gesture === null ? handsOf(part, seconds) : gestureHandsOf(gesture.gesture, gestureSeconds);

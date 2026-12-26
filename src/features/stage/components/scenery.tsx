@@ -3,7 +3,7 @@ import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf, wordingOf } from '@/features/game/lib/wording';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { PLATFORM, platformX } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { START, type Part } from '@/features/stage/lib/motion';
 import { finishOf, playOnPlatforms, playOnRuler } from '@/features/stage/lib/parts';
 import { PODIUM, WINNER_DELAY } from '@/features/stage/lib/podium';
 import { CHOICE_PAINTS, PAINT } from '@/lib/paint';
@@ -135,6 +135,12 @@ export function Scenery({
 
 function StartPlatform({ step }: { step: Part['step'] }) {
   return (
-    <Platform step={step} isSafe={false} position={[0, 3.9]} size={[14, 6]} colour={PAINT.sun} />
+    <Platform
+      step={step}
+      isSafe={false}
+      position={[0, START.z]}
+      size={START.size}
+      colour={PAINT.sun}
+    />
   );
 }

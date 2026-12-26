@@ -1,6 +1,9 @@
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
 import { GAIN_DELAY } from './gain';
+import { scatter } from './scatter';
+
+type Point = [x: number, z: number];
 
 const GRAVITY = 30;
 const DROP_HEIGHT = 9;
@@ -8,7 +11,16 @@ const HANG_SECONDS = 0.35;
 const SLIDE_SECONDS = 0.8;
 const RUN_SECONDS = RUN_TIME / 1000;
 
-type Point = [x: number, z: number];
+const LATEST_START = 0.35;
+const RUN_UP_SECONDS = 0.65;
+const CROUCH_SECONDS = 0.13;
+const LEAP_SECONDS = 0.88;
+const LANDING_SECONDS = 0.28;
+
+/** The platform they wait on, then leap from. */
+export const START = { size: [14, 6] satisfies Point, z: 3.9 };
+
+const EDGE = { x: START.size[0] / 2 - 0.8, z: START.z - START.size[1] / 2 + 0.4 };
 
 /** Where a character plays this round, and what happens to it. */
 export interface Part {
@@ -41,12 +53,78 @@ export const trembleOf = (seconds: number) => {
   return Math.sin(waited * 55) * Math.min(0.09, waited * 0.05);
 };
 
+const STILL = { y: 0, lean: 0, roll: 0, stride: 0, squash: 1, isLeaping: false };
+
+const mix = (from: Point, to: Point, progress: number) => ({
+  x: from[0] + (to[0] - from[0]) * progress,
+  z: from[1] + (to[1] - from[1]) * progress,
+});
+
 const easeOf = (progress: number) => progress * progress * (3 - 2 * progress);
 
-const between = (from: Point, to: Point, progress: number) => {
-  const eased = easeOf(progress);
+const between = (from: Point, to: Point, progress: number) => mix(from, to, easeOf(progress));
 
-  return { x: from[0] + (to[0] - from[0]) * eased, z: from[1] + (to[1] - from[1]) * eased };
+const distanceOf = (from: Point, to: Point) => Math.hypot(to[0] - from[0], to[1] - from[1]);
+
+const edgeOf = (home: Point, target: Point) =>
+  [Math.max(-EDGE.x, Math.min(EDGE.x, mix(home, target, 0.45).x)), EDGE.z] satisfies Point;
+
+const squashOf = (progress: number) => 1 - 0.38 * Math.sin(progress * Math.PI);
+
+const runUp = (home: Point, edge: Point, progress: number) => {
+  const stride = Math.sin(progress * distanceOf(home, edge) * 2.9);
+
+  return {
+    ...STILL,
+    ...mix(home, edge, progress),
+    y: Math.abs(stride) * 0.35,
+    lean: -0.3,
+    roll: stride * 0.12,
+    stride,
+  };
+};
+
+const leap = (edge: Point, target: Point, progress: number) => {
+  const arc = 4 * progress * (1 - progress);
+
+  return {
+    ...STILL,
+    ...mix(edge, target, progress),
+    y: arc * (1.5 + distanceOf(edge, target) * 0.12),
+    lean: 0.9 * progress - 0.65,
+    squash: 1 + 0.18 * arc,
+    isLeaping: true,
+  };
+};
+
+const runPoseOf = (home: Point, target: Point, seconds: number) => {
+  const running = seconds - LATEST_START * scatter(home[0] * 3.1 + home[1]);
+
+  if (running <= 0 || distanceOf(home, target) === 0) {
+    return { ...STILL, x: home[0], z: home[1] };
+  }
+
+  const edge = edgeOf(home, target);
+
+  if (running < RUN_UP_SECONDS) {
+    return runUp(home, edge, running / RUN_UP_SECONDS);
+  }
+
+  const crouching = running - RUN_UP_SECONDS;
+
+  if (crouching < CROUCH_SECONDS) {
+    return { ...STILL, x: edge[0], z: edge[1], squash: squashOf(crouching / CROUCH_SECONDS) };
+  }
+
+  const leaping = crouching - CROUCH_SECONDS;
+
+  if (leaping < LEAP_SECONDS) {
+    return leap(edge, target, leaping / LEAP_SECONDS);
+  }
+
+  const landing = Math.min(1, (leaping - LEAP_SECONDS) / LANDING_SECONDS);
+
+  return { ...STILL, x: target[0], z: target[1], squash: squashOf(landing) };
 };
 
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
@@ -88,7 +166,7 @@ export function poseOf(
   }: Part,
   seconds: number,
 ) {
-  const standing = { x: target[0], y: 0, z: target[1], lean: 0, roll: 0, stride: 0 };
+  const standing = { ...STILL, x: target[0], z: target[1] };
 
   if (step === 'lobby' || step === 'question' || step === 'podium') {
     const above = Math.max(0, DROP_HEIGHT - fallOf(seconds, delay));
@@ -98,16 +176,7 @@ export function poseOf(
   }
 
   if (step === 'run') {
-    const progress = Math.min(1, seconds / RUN_SECONDS);
-    const stride = progress < 1 ? Math.sin(progress * Math.PI * 9) : 0;
-
-    return {
-      ...between(home, target, progress),
-      y: Math.abs(stride) * 0.6,
-      lean: progress < 1 ? -0.3 : 0,
-      roll: stride * 0.15,
-      stride,
-    };
+    return runPoseOf(home, target, seconds);
   }
 
   if (outcome !== 'falls') {
