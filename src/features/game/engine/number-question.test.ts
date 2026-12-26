@@ -38,7 +38,7 @@ const answerAll = (game: Game, answers: (number | null)[]) => {
 };
 
 const gainsAfter = (game: Game, answers: (number | null)[]) => {
-  const revealed = waitForSteps(answerAll(game, answers), 2);
+  const revealed = waitForSteps(answerAll(game, answers), 3);
 
   return tvView(revealed, 0).players.map(({ gain }) => gain);
 };

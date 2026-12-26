@@ -1,15 +1,13 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
 import { LAST_QUESTION_FACTOR } from '@/features/game/lib/round-view';
 
-import type { Game, Round } from './game';
+import { isRevealed, type Game, type Round } from './game';
 import type { NumberQuestion } from './question';
 import { isSameText, matchesText } from './text-answer';
 
 const RIGHT_ANSWER_POINTS = 100;
 const MAX_CLOSENESS_POINTS = 100;
 const CLOSEST_BONUS = 50;
-
-export const isRevealed = ({ step }: Round) => step !== 'question' && step !== 'run';
 
 export const answersWithout = ({ answers }: Round, secret: string) =>
   new Map([...answers].filter(([other]) => other !== secret));
@@ -61,11 +59,11 @@ export const refusedAnswersOf = (round: Round) => {
   );
 };
 
-/** What a player won in this round: nothing before the reveal, and double for the last question. */
-export const gainOf = (round: Round | null, secret: string) => {
-  const answer = round?.answers.get(secret);
+/** What the answer of a player is worth, double for the last question. It is a secret before the characters fall. */
+export const worthOf = (round: Round, secret: string) => {
+  const answer = round.answers.get(secret);
 
-  if (round === null || !isRevealed(round) || !answer) {
+  if (!answer) {
     return 0;
   }
 
@@ -77,6 +75,10 @@ export const gainOf = (round: Round | null, secret: string) => {
 
   return points * (upcoming.length === 0 ? LAST_QUESTION_FACTOR : 1);
 };
+
+/** What a player won in this round: nothing before the reveal. */
+export const gainOf = (round: Round | null, secret: string) =>
+  round !== null && isRevealed(round) ? worthOf(round, secret) : 0;
 
 /** The game with this round, and the points it gives instead of those it gave before. */
 export const withGains = (game: Game, round: Round) => {

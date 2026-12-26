@@ -1,6 +1,5 @@
-import { RUN_TIME } from '@/features/game/lib/round-view';
-
-import { GAIN_DELAY } from './gain';
+import type { Piece } from './fall/break-ruler';
+import { slideOff } from './fall/slide';
 
 type Point = [x: number, z: number];
 
@@ -8,7 +7,6 @@ const GRAVITY = 30;
 const DROP_HEIGHT = 9;
 const HANG_SECONDS = 0.35;
 const SLIDE_SECONDS = 0.8;
-const RUN_SECONDS = RUN_TIME / 1000;
 
 const LAST_START = 1;
 const RUN_UP_SECONDS = 0.65;
@@ -23,6 +21,7 @@ const EDGE = { x: START.size[0] / 2 - 0.8, z: START.z - START.size[1] / 2 + 0.4 
 
 /** Where a character plays this round, and what happens to it. */
 export interface Part {
+  /** The `reveal` begins with the first tremor, and lasts until the next question */
   step: 'lobby' | 'question' | 'run' | 'reveal' | 'podium';
   home: Point;
   /** The height of the ground at home */
@@ -35,6 +34,12 @@ export interface Part {
   /** Where the run ended, when the reveal moves the target */
   runEnd?: Point;
   outcome: 'wins' | 'stays' | 'falls';
+  /** When the reveal makes them fall or jump for joy, in seconds after the first tremor */
+  actsAt?: number;
+  /** When they come back up after a fall */
+  risesAt?: number;
+  /** What they slide off when they fall from the ruler */
+  piece?: Piece | undefined;
   /** Where they come back up after a fall, when it is not the target */
   afloat?: Point;
   /** The height of their feet when they float at the bottom of the world */
@@ -46,13 +51,6 @@ export interface Part {
 /** How far something has fallen after `seconds`, once it has hung in the air for a moment. */
 export const fallOf = (seconds: number, hang = 0) =>
   (GRAVITY * Math.max(0, seconds - hang) ** 2) / 2;
-
-/** The shaking of a platform after everyone has arrived: it grows until the collapse. */
-export const trembleOf = (seconds: number) => {
-  const waited = Math.max(0, seconds - RUN_SECONDS);
-
-  return Math.sin(waited * 55) * Math.min(0.09, waited * 0.05);
-};
 
 const STILL = { y: 0, lean: 0, roll: 0, stride: 0, squash: 1, isLeaping: false };
 
@@ -128,7 +126,7 @@ const runPoseOf = (home: Point, target: Point, running: number) => {
 
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
 
-/** When those who fell come back up, in seconds after the reveal began. */
+/** How long those who fall stay under, in seconds. */
 export const RISE_DELAY = 1.7;
 
 const RISE_SECONDS = 0.45;
@@ -136,7 +134,7 @@ const RISE_DEPTH = 4;
 const RISE_LEAP = 1.2;
 
 const floatOf = (seconds: number, seed: number) => {
-  const progress = Math.min(1, (seconds - RISE_DELAY) / RISE_SECONDS);
+  const progress = Math.min(1, seconds / RISE_SECONDS);
 
   return {
     height:
@@ -148,7 +146,9 @@ const floatOf = (seconds: number, seed: number) => {
   };
 };
 
-const calmBy = (seconds: number) => 1 - 0.7 * Math.min(1, seconds / GAIN_DELAY);
+const CALM_SECONDS = 1.4;
+
+const joyOf = (seconds: number) => hopOf(seconds) * (1 - 0.7 * Math.min(1, seconds / CALM_SECONDS));
 
 /** The pose of a character, `seconds` after its step began. */
 export function poseOf(
@@ -161,6 +161,9 @@ export function poseOf(
     turn = 0,
     runEnd = target,
     outcome,
+    actsAt = 0,
+    risesAt = actsAt + RISE_DELAY,
+    piece,
     afloat = target,
     surface,
   }: Part,
@@ -179,25 +182,31 @@ export function poseOf(
     return runPoseOf(home, target, seconds - turn * LAST_START);
   }
 
-  if (outcome !== 'falls') {
+  const late = seconds - actsAt;
+
+  if (outcome !== 'falls' || late < 0) {
     return {
       ...standing,
       ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
-      y: outcome === 'wins' ? hopOf(seconds) * calmBy(seconds) : 0,
+      y: outcome === 'wins' ? joyOf(Math.max(0, late)) : 0,
     };
   }
 
-  if (seconds >= RISE_DELAY) {
+  if (seconds >= risesAt) {
     const [x, z] = afloat;
-    const { height, lean, roll } = floatOf(seconds, x);
+    const { height, lean, roll } = floatOf(seconds - risesAt, x);
 
     return { ...standing, x, y: surface + height, z, lean, roll };
   }
 
+  if (piece !== undefined) {
+    return { ...standing, ...slideOff(piece, target[0], late) };
+  }
+
   return {
     ...standing,
-    y: -fallOf(seconds, HANG_SECONDS),
-    lean: Math.max(0, seconds - HANG_SECONDS) * 3,
-    roll: Math.sin(seconds * 25) * 0.25,
+    y: -fallOf(late, HANG_SECONDS),
+    lean: Math.max(0, late - HANG_SECONDS) * 3,
+    roll: Math.sin(late * 25) * 0.25,
   };
 }

@@ -5,9 +5,10 @@ import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
+import { FallsContext, fallsIn } from '@/features/stage/lib/fall/falls';
 import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
 import { MineContext } from '@/features/stage/lib/mine';
-import { focusOf } from '@/features/stage/lib/parts';
+import { focusOf, partStepOf } from '@/features/stage/lib/parts';
 import { speakersOf } from '@/features/stage/lib/reactions/bubbles';
 import { loadFont } from '@/features/stage/lib/texture';
 
@@ -79,7 +80,8 @@ export function Stage({
   const [maxDpr, setMaxDpr] = useState(MAX_DPR);
   const bubblesRef = useRef<HTMLDivElement>(null);
   const speakers = speakersOf(players);
-  const step = round?.step === 'ranking' ? 'reveal' : (round?.step ?? 'lobby');
+  const step = partStepOf(round?.step ?? 'lobby');
+  const falls = fallsIn(players, round);
 
   const scene: Scene = {
     step: round?.step ?? 'lobby',
@@ -103,14 +105,16 @@ export function Stage({
       >
         <color attach="background" args={[background]} />
         <ShowLights key={world} scene={scene} light={light} />
-        <CameraMove scene={scene} />
+        <CameraMove scene={scene} shocks={falls} />
         <KeepSmooth
           onSlow={() => {
             setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
           }}
         />
         {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
-        <Decor step={step} />
+        <FallsContext value={falls}>
+          <Decor step={step} />
+        </FallsContext>
         <group key={round?.step === 'podium' ? 'podium' : round?.text}>
           <WorldContext value={world}>
             <MineContext value={mine}>

@@ -23,7 +23,7 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 - **The server decides, the screens show.** The server holds the games, the clock, the answers and the points. The TV and the phones only send intentions and render the state they receive. The 3D scene animates a result, it never computes one.
 - **One pure game engine.** The rules in `src/features/game/engine/` are functions of the state, an event and the time, without sockets, timers or 3D, so unit tests can play a whole game. Every message of a player in the game goes through `play()`, which checks the captain's role.
 - **Screens never import the engine.** It holds the right answers. What the server and the screens share, such as the messages and the limits, is in `src/features/game/lib/`, which never imports the engine either.
-- **Never send a secret early.** The right answer, and what each player chose, leave the server only at the reveal. A phone receives only its own answer before that.
+- **Never send a secret early.** What each player chose leaves the server only when everyone runs, and the right answer only at the `fall`, for the screens with the stage: they must not tell it before the last fall. A phone in front of the TV gets only its own answer until the reveal.
 - **Everything about a game goes through the WebSocket.** The WebSocket handler and the TanStack routes are bundled apart: a module imported by both has two copies, so a server route or a server function never sees the games in memory.
 - **Phones in front of the TV stay light.** Three.js loads only on the TV page and for a remote player.
 

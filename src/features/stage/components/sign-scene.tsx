@@ -1,4 +1,6 @@
-import type { TvPlayer } from '@/features/game/lib/round-view';
+import { toldAt } from '@/features/game/lib/fall/times';
+import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import { blockOrder } from '@/features/stage/lib/fall/order';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import type { Part } from '@/features/stage/lib/motion';
 import { blockOf, playOnBlocks } from '@/features/stage/lib/parts';
@@ -11,41 +13,54 @@ import { Sign } from './sign';
 const BLOCK_SIZE = [2.6, 2.6] satisfies [number, number];
 const BLOCK_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, PAINT.candy, PAINT.grape];
 
-/** A free-text question: everyone lifts a sign on their own block, and the wrong blocks collapse. */
+/** A free-text question: everyone lifts a sign on their own block, and the wrong blocks collapse one by one. */
 export function SignScene({
   players,
+  round,
   step,
-  hasGains,
 }: {
   players: TvPlayer[];
+  round: RoundView;
   step: Part['step'];
-  hasGains: boolean;
 }) {
+  const falls = blockOrder(players, round.text);
+  const isTold = step === 'reveal' && round.step !== 'fall';
+  const isRight = ({ gain }: TvPlayer) => gain > 0 && isTold;
+
   return (
     <>
-      {players.map(({ name, gain }, index) => (
+      {players.map((player, index) => (
         <Platform
-          key={name}
+          key={player.name}
           step={step}
-          isSafe={gain > 0}
+          fallsAt={falls.get(index) ?? null}
+          steadyAt={toldAt({ type: 'text' })}
           position={blockOf(index, players.length)}
           size={BLOCK_SIZE}
-          colour={gain > 0 ? PAINT.leaf : (BLOCK_PAINTS[index % BLOCK_PAINTS.length] ?? PAINT.sun)}
+          colour={
+            isRight(player) ? PAINT.leaf : (BLOCK_PAINTS[index % BLOCK_PAINTS.length] ?? PAINT.sun)
+          }
         />
       ))}
       <Characters
         players={players}
         step={step === 'run' ? 'question' : step}
-        partOf={playOnBlocks(players)}
+        partOf={playOnBlocks(players, round.text)}
         captions={players.map(
-          ({ name, answer, gain }) =>
-            answer !== null && (
-              <Sign key={name} step={step} text={String(answer)} isRight={gain > 0} />
+          (player, index) =>
+            player.answer !== null && (
+              <Sign
+                key={player.name}
+                step={step}
+                text={String(player.answer)}
+                isRight={isRight(player)}
+                fallsAt={falls.get(index) ?? null}
+              />
             ),
         )}
-        hasGains={hasGains}
+        hasGains={round.step === 'reveal'}
         gainHeightOf={index =>
-          players[index]?.answer === null || (step === 'reveal' && players[index]?.gain === 0)
+          players[index]?.answer === null || (isTold && players[index]?.gain === 0)
             ? GAIN_HEIGHT
             : 5.2
         }

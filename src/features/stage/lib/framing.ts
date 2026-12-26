@@ -2,9 +2,11 @@ import { Euler, MathUtils, Matrix4, Vector3 } from 'three';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
+import { playOnRuler } from './fall/play-on-ruler';
 import { isCrowd, PLATFORM } from './layout';
 import type { Part } from './motion';
-import { focusOf, playOnBlocks, playOnPlatforms, playOnRuler } from './parts';
+import { focusOf, playOnBlocks, playOnPlatforms } from './parts';
+import { ARROW } from './ruler';
 
 type Vector = [x: number, y: number, z: number];
 
@@ -84,7 +86,7 @@ export function closestShot({ points, space }: Frame, aspect: number) {
 
 const partOf = (players: TvPlayer[], round: RoundView) => {
   if (round.type === 'text') {
-    return playOnBlocks(players);
+    return playOnBlocks(players, round.text);
   }
 
   return round.type === 'number'
@@ -125,11 +127,23 @@ const betweenTexts = (round: RoundView, count: number) => ({
   top: 0.6,
 });
 
-/** What the TV must show around its texts, once someone floats or beside the ranking. */
+const answerAt = (type: RoundView['type'], x: number) => {
+  const foot = [x, -2, PLATFORM.z + PLATFORM.size[1] / 2] satisfies Vector;
+
+  return type === 'number'
+    ? [
+        foot,
+        [x - 3, ARROW.top, ARROW.z] satisfies Vector,
+        [x + 3, ARROW.top, ARROW.z] satisfies Vector,
+      ]
+    : [foot];
+};
+
+/** What the TV must show around its texts, once someone floats, below an arrow or beside the ranking. */
 export const frameOf = (players: TvPlayer[], round: RoundView, float: number) => {
   const places = placesOf(players, round, float);
 
-  if (round.step !== 'ranking' && places.every(([, y]) => y === 0)) {
+  if (round.step !== 'ranking' && round.type !== 'number' && places.every(([, y]) => y === 0)) {
     return null;
   }
 
@@ -151,12 +165,7 @@ export const frameOf = (players: TvPlayer[], round: RoundView, float: number) =>
   );
 
   return {
-    points: [
-      ...points,
-      ...(focusX === null
-        ? []
-        : [[focusX, -2, PLATFORM.z + PLATFORM.size[1] / 2] satisfies Vector]),
-    ],
+    points: [...points, ...(focusX === null ? [] : answerAt(round.type, focusX))],
     space: round.step === 'ranking' ? BESIDE_RANKING : betweenTexts(round, players.length),
   };
 };

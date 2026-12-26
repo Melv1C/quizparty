@@ -1,7 +1,7 @@
 import { enteredStep } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
-import type { World } from '@/features/game/lib/worlds';
+import { fallsIn } from '@/features/stage/lib/fall/falls';
 
 import type { Cue, Music } from './sounds';
 
@@ -22,14 +22,14 @@ const isAnyNew = (
   return after.some(player => matches(player) && !known.has(player.name));
 };
 
-const stepCues = (world: World) =>
-  ({
-    question: [],
-    run: ['run'],
-    reveal: [`fall-${world}`],
-    ranking: ['ranking'],
-    podium: ['podium'],
-  }) satisfies Record<RoundView['step'], Cue[]>;
+const STEP_CUES = {
+  question: [],
+  run: ['run'],
+  fall: [],
+  reveal: [],
+  ranking: ['ranking'],
+  podium: ['podium'],
+} satisfies Record<RoundView['step'], Cue[]>;
 
 const isNew = (before: { beganAt: number } | null | undefined, after: { beganAt: number }) =>
   before?.beganAt !== after.beganAt;
@@ -71,7 +71,7 @@ export function cuesBetween(before: HeardView, after: HeardView) {
   }
 
   if (newStep !== null) {
-    cues.push(...stepCues(after.world)[newStep]);
+    cues.push(...STEP_CUES[newStep]);
   }
 
   if (
@@ -85,6 +85,10 @@ export function cuesBetween(before: HeardView, after: HeardView) {
 
   return cues;
 }
+
+/** When something falls, in seconds from now, when a screen goes from `before` to `after`. */
+export const fallsBetween = (before: HeardView, after: HeardView) =>
+  enteredStep(before.round, after.round) === 'fall' ? fallsIn(after.players, after.round) : [];
 
 export const musicOf = ({ round }: HeardView) => {
   if (round === null) {

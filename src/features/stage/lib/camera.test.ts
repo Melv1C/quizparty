@@ -5,12 +5,12 @@ import { shotAt } from './camera';
 const LEFT_PLATFORM = -9.9;
 
 describe(shotAt, () => {
-  it('the reveal shows every platform while the wrong ones fall, then the right one', () => {
-    const reveal = { step: 'reveal', type: 'choice', focusX: LEFT_PLATFORM, frame: null } as const;
+  it('the fall shows every platform while the wrong ones fall, then the reveal shows the right one', () => {
+    const scene = { type: 'choice', focusX: LEFT_PLATFORM, frame: null } as const;
 
-    expect(shotAt(reveal, 0.5).target[0]).toBe(0);
+    expect(shotAt({ ...scene, step: 'fall' }, 2.9).target[0]).toBe(0);
 
-    expect(shotAt(reveal, 3).target[0]).toBeLessThan(-4);
+    expect(shotAt({ ...scene, step: 'reveal' }, 0).target[0]).toBeLessThan(-4);
   });
 
   it('a reveal without a single right place keeps everyone in view', () => {

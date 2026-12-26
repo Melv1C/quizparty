@@ -2,7 +2,7 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { cuesBetween, musicOf, type HeardView } from '@/features/sound/lib/cues';
+import { cuesBetween, fallsBetween, musicOf, type HeardView } from '@/features/sound/lib/cues';
 import { openPlayer } from '@/features/sound/lib/player';
 import {
   keepSoundSettings,
@@ -38,6 +38,10 @@ export function GameSound({ view, screen }: { view: HeardView; screen: SoundScre
 
     for (const cue of cuesBetween(viewRef.current, view)) {
       playerRef.current?.play(cue);
+    }
+
+    for (const seconds of fallsBetween(viewRef.current, view)) {
+      playerRef.current?.play(`fall-${view.world}`, seconds);
     }
 
     viewRef.current = view;

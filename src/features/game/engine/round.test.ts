@@ -36,7 +36,7 @@ const connected = (...names: string[]) => new Set(names);
 const reveal = (game: Game, now: number) => {
   const running = moveOn(game, { now, connected: connected() });
 
-  return moveOn(running, { now: now + 10 * SECOND, connected: connected() });
+  return waitForSteps(running, 2);
 };
 
 const pointsOf = (game: Game, now = START) => tvView(game, now).players.map(({ points }) => points);
@@ -112,7 +112,7 @@ describe('a start', () => {
 
   it('starts again only after the podium, with the same players and no points', () => {
     const asked = answer(start(gameWith('Léa', 'Tom'), { count: 1 }), ['Tom', 2]);
-    const revealed = waitForSteps(asked, 2);
+    const revealed = waitForSteps(asked, 3);
     const podium = waitForSteps(revealed);
 
     expect(start(asked)).toBe(asked);
@@ -251,7 +251,7 @@ describe(moveOn, () => {
     expect(stepOf(withoutTom)).toBe('run');
   });
 
-  it('shows where the players run, then the right answer and the points', () => {
+  it('shows where the players run, who falls, then the right answer and the points', () => {
     const asked = start(gameWith('Léa', 'Tom', 'Zoé'));
     const answered = answer(answer(asked, ['Léa', 2]), ['Tom', 0]);
     const running = moveOn(answered, { now: START, connected: connected('Léa', 'Tom') });
@@ -265,7 +265,18 @@ describe(moveOn, () => {
       round: { step: 'run', rightAnswer: null },
     });
 
-    const revealed = moveOn(running, { now: START + 10 * SECOND, connected: connected() });
+    const falling = waitForSteps(running);
+
+    expect(tvView(falling, START)).toMatchObject({
+      players: [
+        { points: 0, gain: 150 },
+        { points: 0, gain: 0 },
+        { points: 0, gain: 0 },
+      ],
+      round: { step: 'fall', rightAnswer: 2, funFact: null },
+    });
+
+    const revealed = waitForSteps(falling);
 
     expect(tvView(revealed, START)).toMatchObject({
       players: [

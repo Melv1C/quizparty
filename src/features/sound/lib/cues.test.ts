@@ -7,7 +7,7 @@ import { answer, send, start, waitForSteps } from '@/features/game/engine/test-g
 import { join, lobbyWith } from '@/features/game/engine/test-lobby';
 import { tvView } from '@/features/game/engine/views';
 
-import { cuesBetween, musicOf } from './cues';
+import { cuesBetween, fallsBetween, musicOf } from './cues';
 
 const QUESTION: Question = {
   type: 'text',
@@ -46,36 +46,42 @@ describe('the sounds of the TV', () => {
 
   it('follows the round, from the run to the podium', () => {
     const run = waitForSteps(answer(question, ['Léa', 'Namur']));
-    const reveal = waitForSteps(run);
+    const fall = waitForSteps(run);
+    const reveal = waitForSteps(fall);
 
     expect(hear(question, run)).toStrictEqual(['run']);
 
-    expect(hear(run, reveal)).toStrictEqual(['fall-toy-box', 'right']);
+    expect(hear(run, fall)).toStrictEqual([]);
+
+    expect(hear(fall, reveal)).toStrictEqual(['right']);
 
     expect(hear(reveal, reveal)).toStrictEqual([]);
 
     expect(hear(reveal, waitForSteps(reveal))).toStrictEqual(['podium']);
   });
 
-  it('makes the fall sound like the world of the game', () => {
-    const picked = send(lobby, { type: 'world', world: 'volcano' });
-    const run = waitForSteps(start(picked, [QUESTION]));
+  it('times one sound for each wrong answer, once', () => {
+    const run = waitForSteps(answer(question, ['Léa', 'Namur']));
+    const fall = waitForSteps(run);
 
-    expect(hear(run, waitForSteps(run))).toStrictEqual(['fall-volcano']);
+    const fallsFrom = (before: Game) => fallsBetween(tvView(before, 0), tvView(fall, 0));
+
+    expect(fallsFrom(run)).toHaveLength(1);
+    expect(fallsFrom(fall)).toStrictEqual([]);
   });
 
   it('goes from the reveal to the ranking when questions remain', () => {
     const questions = [QUESTION, { ...QUESTION, text: 'Et celle de la Flandre ?' }];
-    const reveal = waitForSteps(start(lobby, questions), 2);
+    const reveal = waitForSteps(start(lobby, questions), 3);
 
     expect(hear(reveal, waitForSteps(reveal))).toStrictEqual(['ranking']);
   });
 
   it('celebrates only when someone is right, also after a correction', () => {
-    const run = waitForSteps(answer(question, ['Léa', 'La ville de la citadelle']));
-    const reveal = waitForSteps(run);
+    const fall = waitForSteps(answer(question, ['Léa', 'La ville de la citadelle']), 2);
+    const reveal = waitForSteps(fall);
 
-    expect(hear(run, reveal)).toStrictEqual(['fall-toy-box']);
+    expect(hear(fall, reveal)).toStrictEqual([]);
 
     const accepted = send(reveal, { type: 'accept', answer: 'La ville de la citadelle' });
 
@@ -95,7 +101,7 @@ describe('the sounds of the TV', () => {
 });
 
 describe('the sounds of the reactions', () => {
-  const reveal = waitForSteps(answer(question, ['Léa', 'Namur']), 2);
+  const reveal = waitForSteps(answer(question, ['Léa', 'Namur']), 3);
   const now = (reveal.round?.beganAt ?? 0) + 2500;
 
   const GESTURES = [

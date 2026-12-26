@@ -28,6 +28,15 @@ export const wordingOf = (round: RoundView, answer: AnswerValue) => {
     : `${formatNumber(answer)}\u00A0${round.unit}`;
 };
 
+/** What happens on the stage while everyone waits for the result. */
+export const suspenseOf = ({ step, type }: RoundView) => {
+  if (step === 'fall') {
+    return 'Qui va tomber ?';
+  }
+
+  return type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.';
+};
+
 /** How a player's own screen tells them their result. The points of the last question come apart, as they double. */
 export const resultTitle = ({ gain, answer }: PlayerView, { isLast }: RoundView) => {
   if (gain > 0) {

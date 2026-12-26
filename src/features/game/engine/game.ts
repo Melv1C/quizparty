@@ -86,3 +86,7 @@ export function newGame(code: string, tvSecret: string, hasTv: boolean) {
 }
 
 export const isCaptain = ({ captain }: Game, secret: string) => captain === secret;
+
+/** Whether everyone knows the right answer, and has their points. */
+export const isRevealed = ({ step }: Round) =>
+  step === 'reveal' || step === 'ranking' || step === 'podium';

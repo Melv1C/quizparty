@@ -12,7 +12,7 @@ export const RUN_TIME = 3000;
 export const LAST_QUESTION_FACTOR = 2;
 
 const anyRoundSchema = z.object({
-  step: z.enum(['question', 'run', 'reveal', 'ranking', 'podium']),
+  step: z.enum(['question', 'run', 'fall', 'reveal', 'ranking', 'podium']),
   text: z.string(),
   timeLeft: z.number(),
   isPaused: z.boolean(),
@@ -28,6 +28,7 @@ const unitSchema = z.string().nullable();
 
 /**
  * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step.
+ * During the `fall`, the wrong answers fall one by one: the stage knows the right one, not the phones.
  * `position` counts from 1, up to `total` for the last question of the game.
  */
 export const roundSchema = z.discriminatedUnion('type', [
@@ -47,6 +48,7 @@ export const tvPlayerSchema = z.object({
   answer: answerSchema,
   /** How many players answered before them: 0 without an answer */
   faster: z.int(),
+  /** What they win with this question: it only counts in `points` from the reveal */
   gain: z.number(),
   /** In the ranking: players with the same points share a place */
   place: z.int(),

@@ -1,10 +1,13 @@
+import { toldAt } from '@/features/game/lib/fall/times';
 import { formatNumber } from '@/features/game/lib/number';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { ordinalOf, wordingOf } from '@/features/game/lib/wording';
+import { platformOrder, START_FALLS_AT } from '@/features/stage/lib/fall/order';
+import { playOnRuler } from '@/features/stage/lib/fall/play-on-ruler';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { PLATFORM, platformX } from '@/features/stage/lib/layout';
 import { START, type Part } from '@/features/stage/lib/motion';
-import { finishOf, playOnPlatforms, playOnRuler } from '@/features/stage/lib/parts';
+import { finishOf, playOnPlatforms } from '@/features/stage/lib/parts';
 import { PODIUM, WINNER_DELAY } from '@/features/stage/lib/podium';
 import { CHOICE_PAINTS, PAINT } from '@/lib/paint';
 
@@ -13,7 +16,8 @@ import { ChoiceBoard } from './choice-board';
 import { Confetti } from './confetti';
 import { Label } from './label';
 import { Platform } from './platform';
-import { Ruler } from './ruler';
+import { AnswerArrow } from './ruler/answer-arrow';
+import { Ruler } from './ruler/ruler';
 import { SignScene } from './sign-scene';
 
 const MEDALS = ['#ffc21a', '#c9ced9', '#e0915a'];
@@ -45,7 +49,7 @@ export function Scenery({
           <Platform
             key={place}
             step={step}
-            isSafe
+            fallsAt={null}
             position={[x, PLATFORM.z]}
             size={PLATFORM.size}
             top={top}
@@ -63,15 +67,16 @@ export function Scenery({
   }
 
   const { rightAnswer } = round;
+  const isTold = rightAnswer !== null && round.step !== 'fall';
   const hasGains = round.step === 'reveal';
 
   if (round.type === 'text') {
-    return <SignScene players={players} step={step} hasGains={hasGains} />;
+    return <SignScene players={players} round={round} step={step} />;
   }
 
   if (round.type === 'number') {
     const right = typeof rightAnswer === 'number' ? rightAnswer : null;
-    const { ruler, partOf } = playOnRuler(players, right);
+    const { ruler, safe, pieces, partOf } = playOnRuler(players, right);
 
     const isLastWith = (index: number) =>
       index === players.findLastIndex(({ answer }) => answer === players[index]?.answer);
@@ -79,11 +84,10 @@ export function Scenery({
     return (
       <>
         <StartPlatform step={step} />
-        <Ruler
-          step={step}
-          ruler={ruler}
-          right={right === null ? null : { number: right, text: wordingOf(round, right) }}
-        />
+        <Ruler step={step} marks={ruler.marks} safe={safe} pieces={pieces} isTold={isTold} />
+        {right !== null && (
+          <AnswerArrow step={step} x={ruler.xOf(right)} text={wordingOf(round, right)} />
+        )}
         <Characters
           players={players}
           step={step}
@@ -102,6 +106,11 @@ export function Scenery({
     );
   }
 
+  const falls = platformOrder(round);
+
+  const colourOf = (choice: number) =>
+    isTold && choice === rightAnswer ? PAINT.leaf : (CHOICE_PAINTS[choice] ?? PAINT.sun);
+
   return (
     <>
       <StartPlatform step={step} />
@@ -109,17 +118,14 @@ export function Scenery({
         <Platform
           key={choice}
           step={step}
-          isSafe={index === rightAnswer}
+          fallsAt={falls.get(index) ?? null}
+          steadyAt={toldAt(round)}
           position={[platformX(index, round.choices.length), PLATFORM.z]}
           size={PLATFORM.size}
-          colour={index === rightAnswer ? PAINT.leaf : (CHOICE_PAINTS[index] ?? PAINT.sun)}
+          colour={colourOf(index)}
         >
           <group position={[0, -1, PLATFORM.size[1] / 2]}>
-            <ChoiceBoard
-              choice={index}
-              text={choice}
-              colour={index === rightAnswer ? PAINT.leaf : (CHOICE_PAINTS[index] ?? PAINT.sun)}
-            />
+            <ChoiceBoard choice={index} text={choice} colour={colourOf(index)} />
           </group>
         </Platform>
       ))}
@@ -137,7 +143,7 @@ function StartPlatform({ step }: { step: Part['step'] }) {
   return (
     <Platform
       step={step}
-      isSafe={false}
+      fallsAt={START_FALLS_AT}
       position={[0, START.z]}
       size={START.size}
       colour={PAINT.sun}

@@ -6,6 +6,9 @@ import { PLATFORM } from './layout';
 /** The blocks of the ruler: the scale in the middle, and one at each end for extreme numbers. */
 export const RULER = { z: PLATFORM.z, depth: 6, scaleWidth: 20, endWidth: 5, endX: 13.5 };
 
+/** The arrow that lands on the right answer, behind the ruler. */
+export const ARROW = { z: PLATFORM.z - 2.7, top: 7.6 };
+
 const HALF_SCALE = RULER.scaleWidth / 2;
 const HALF_SPAN = HALF_SCALE - 1.2;
 const LONELY_RANGE = 4;
@@ -14,7 +17,8 @@ const EXTREME = 20;
 const MARKS = 8;
 const MINOR_MARKS = 5;
 
-const NAME_WIDTH = 2.2;
+/** The room that a name takes on the ruler. */
+export const NAME_WIDTH = 2.2;
 const ROWS = [2.5, 0, -2.5].map(offset => RULER.z + offset);
 
 const lowerMedianOf = (sorted: number[]) => sorted[Math.ceil(sorted.length / 2) - 1] ?? 0;

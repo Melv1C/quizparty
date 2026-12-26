@@ -193,7 +193,7 @@ test.describe('a full game', () => {
 
     await expect(captain.getByRole('heading', { name: 'Regarde la télé !' })).toBeVisible();
 
-    await expect(captain.getByRole('heading', { name: 'Bien joué !' })).toBeVisible();
+    await expect(captain.getByRole('heading', { name: 'Bien joué !' })).toBeVisible(NEXT_STEP);
 
     await expect(second.getByRole('heading', { name: question.wrongTitle })).toBeVisible();
 

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { TvView } from '@/features/game/lib/screen-view';
 
-import { answerOn, secretOn, startHub } from './hub-screens';
+import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const startMixedGame = () => {
   const { openTv, openPhone, openRemote, wait } = startHub();
@@ -43,13 +43,11 @@ describe('a remote player of a Hub', () => {
 
     expectSameStage({ step: 'run' });
 
-    wait(5000);
+    for (const step of ['fall', 'reveal', 'ranking']) {
+      wait(timeLeftOn(tv.shows()));
 
-    expectSameStage({ step: 'reveal' });
-
-    wait(12_000);
-
-    expectSameStage({ step: 'ranking' });
+      expectSameStage({ step });
+    }
   });
 
   it('gets no answer but their own before the characters move', () => {

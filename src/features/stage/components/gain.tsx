@@ -3,7 +3,6 @@ import { useCallback, useRef } from 'react';
 import type { Group } from 'three';
 
 import { popOf } from '@/features/stage/lib/gain';
-import type { Part } from '@/features/stage/lib/motion';
 import { fontOf } from '@/features/stage/lib/texture';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
@@ -32,22 +31,19 @@ const drawGain = (context: CanvasRenderingContext2D, gain: number) => {
   context.fillText(`+${gain}`, SIZE.width / 2, SIZE.height / 2 + 6, SIZE.width - 50);
 };
 
-/** The points a player just won, which pop up once the scene has shown who is right. */
+/** The points a player just won, which pop up above them. */
 export function Gain({
   gain,
-  step,
   width,
   height,
 }: {
   gain: number;
-  step: Part['step'];
   width: number;
   /** Of its lower edge */
   height: number;
 }) {
   const groupRef = useRef<Group>(null);
-  const secondsAt = useStepClock(step);
-  const secondsWithGainAt = useStepClock(String(gain));
+  const secondsAt = useStepClock(String(gain));
 
   const draw = useCallback(
     (context: CanvasRenderingContext2D) => {
@@ -57,7 +53,7 @@ export function Gain({
   );
 
   useFrame(({ clock }) => {
-    const pop = popOf(secondsAt(clock.elapsedTime), secondsWithGainAt(clock.elapsedTime));
+    const pop = popOf(secondsAt(clock.elapsedTime));
 
     groupRef.current?.scale.setScalar(Math.max(0.001, pop));
   });

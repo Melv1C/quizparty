@@ -3,13 +3,15 @@ import type { RoundView } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
 
 import { timeLeft } from './clock';
-import { isCaptain, type Game, type Round } from './game';
+import { isCaptain, isRevealed, type Game, type Round } from './game';
 import { canReact, reactionsOf } from './reactions';
 import { canStart } from './round';
-import { gainOf, isRevealed, rankingOf, refusedAnswersOf } from './score';
+import { gainOf, rankingOf, refusedAnswersOf, worthOf } from './score';
 import { takenColours } from './wardrobe';
 
-const roundView = (round: Round, now: number) => {
+const isKnownOnStage = (round: Round) => round.step === 'fall' || isRevealed(round);
+
+const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) => {
   const { step, question, position, upcoming } = round;
 
   const view = {
@@ -17,7 +19,7 @@ const roundView = (round: Round, now: number) => {
     text: question.text,
     timeLeft: timeLeft(round, now),
     isPaused: round.pausedAt !== null,
-    rightAnswer: isRevealed(round) ? question.rightAnswer : null,
+    rightAnswer: isRightKnown ? question.rightAnswer : null,
     funFact: isRevealed(round) ? question.funFact : null,
     position,
     total: position + upcoming.length,
@@ -47,8 +49,10 @@ const fasterThan = (round: Round | null, secret: string) => {
         .length;
 };
 
-/** What the TV and the remote players see: an answer appears once the characters move. */
-export function stageView(game: Game, now: number) {
+const stageRound = (round: Round | null, now: number) =>
+  round === null ? null : roundView(round, now, isKnownOnStage(round));
+
+function stageView(game: Game, now: number) {
   const { players, world, round } = game;
   const ranking = rankingOf(game);
 
@@ -68,7 +72,7 @@ export function stageView(game: Game, now: number) {
         hasAnswered: answer !== null,
         answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
         faster: fasterThan(round, secret),
-        gain: gainOf(round, secret),
+        gain: round !== null && isKnownOnStage(round) ? worthOf(round, secret) : 0,
         place,
         placeBefore,
         move,
@@ -79,6 +83,7 @@ export function stageView(game: Game, now: number) {
   } satisfies StageView;
 }
 
+/** What the TV sees: an answer appears once the characters move, and who is right once they fall. */
 export function tvView(game: Game, now: number) {
   const { code, tvSecret, round } = game;
 
@@ -87,10 +92,11 @@ export function tvView(game: Game, now: number) {
     code,
     secret: tvSecret,
     ...stageView(game, now),
-    round: round === null ? null : roundView(round, now),
+    round: stageRound(round, now),
   } satisfies ServerMessage;
 }
 
+/** What a player sees on their own screen. In front of the TV, they learn their result once the TV has shown it. */
 export function playerView(game: Game, secret: string, now: number) {
   const { code, hasTv, players, kicked, round } = game;
 
@@ -130,4 +136,17 @@ export function playerView(game: Game, secret: string, now: number) {
     kickable: isInCharge ? players.filter(other => other !== player).map(({ name }) => name) : [],
     round: round === null ? null : roundView(round, now),
   } satisfies ServerMessage;
+}
+
+/** What a remote player sees: their own screen, and the stage beside it. */
+export function remoteView(game: Game, secret: string, now: number) {
+  const view = playerView(game, secret, now);
+
+  return view.type === 'player'
+    ? ({
+        ...view,
+        round: stageRound(game.round, now),
+        stage: stageView(game, now),
+      } satisfies ServerMessage)
+    : view;
 }

@@ -4,7 +4,7 @@ import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
-import { progressOf } from '@/features/game/lib/wording';
+import { progressOf, suspenseOf } from '@/features/game/lib/wording';
 
 import { Countdown } from './countdown';
 import { DoubleBadge } from './last-question';
@@ -21,7 +21,7 @@ export function PhoneRound({
   round: RoundView;
   onSend: (message: ClientMessage) => void;
 }) {
-  if (round.step === 'run') {
+  if (round.step === 'run' || round.step === 'fall') {
     return (
       <FullPageMessage
         title={`Regarde ${sharedScreen(player)} !`}
@@ -34,7 +34,7 @@ export function PhoneRound({
           </>
         }
       >
-        {round.type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.'}
+        {suspenseOf(round)}
       </FullPageMessage>
     );
   }

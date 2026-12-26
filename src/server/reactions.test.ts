@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { answerOn, secretOn, startHub } from './hub-screens';
+import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const DANCING = { gesture: { gesture: 'dance' } };
 
@@ -21,7 +21,11 @@ const startMixedReveal = () => {
     player.send({ type: 'answer', answer: answerOn(player.shows()) });
   }
 
-  wait(4800);
+  for (const step of ['run', 'fall']) {
+    expect(tv.shows()).toMatchObject({ round: { step } });
+
+    wait(timeLeftOn(tv.shows()));
+  }
 
   return { tv, phone, remote, openRemote, wait };
 };
@@ -34,7 +38,7 @@ describe('the reactions on a Hub', () => {
       expect(screen.shows()).toMatchObject({ round: { step: 'reveal' }, canReact: false });
     }
 
-    wait(2500);
+    wait(1000);
 
     for (const screen of [phone, remote]) {
       expect(screen.shows()).toMatchObject({ round: { step: 'reveal' }, canReact: true });
@@ -44,7 +48,7 @@ describe('the reactions on a Hub', () => {
   it('go to the TV and to the remote players, but only their own to a phone in front of the TV', () => {
     const { tv, phone, remote, wait } = startMixedReveal();
 
-    wait(2500);
+    wait(1000);
 
     remote.send({ type: 'gesture', gesture: 'dance' });
 
@@ -64,7 +68,7 @@ describe('the reactions on a Hub', () => {
   it('end by themselves, and a screen that comes back does not play them again', () => {
     const { tv, remote, openRemote, wait } = startMixedReveal();
 
-    wait(2500);
+    wait(1000);
 
     const secret = secretOn(remote.shows());
 

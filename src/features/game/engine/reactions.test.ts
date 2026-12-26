@@ -26,7 +26,7 @@ const revealed = (count = 2) => {
   const questions = Array.from({ length: count }, () => QUESTION);
   const asked = start(lobbyWith(['Léa', 'Tom']), questions);
   const answered = answer(answer(asked, ['Léa', 2]), ['Tom', 0]);
-  const game = waitForSteps(answered, 2);
+  const game = waitForSteps(answered, 3);
 
   return { game, ...timesOf(game) };
 };
@@ -47,9 +47,9 @@ const reactionsOn = (game: Game, now: number) =>
   ]);
 
 describe('a gesture', () => {
-  it('plays for 2.4 seconds from 2.5 seconds after the reveal began, and not before', () => {
+  it('plays for 2.4 seconds from a second after the reveal began, and not before', () => {
     const { game, began } = revealed();
-    const at = began + 2500;
+    const at = began + 1000;
 
     expect(send(game, { ...DANCE, now: at - 1 })).toBe(game);
 
@@ -115,12 +115,12 @@ describe('a gesture', () => {
 
   it('does not open during a pause, which its delay does not count', () => {
     const { game, began } = revealed();
-    const paused = send(game, { type: 'pause', now: began + 1000 });
+    const paused = send(game, { type: 'pause', now: began + 400 });
     const resumed = send(paused, { type: 'resume', now: began + 60_000 });
 
     expect(playerView(paused, 'Léa', began + 5000)).toMatchObject({ canReact: false });
-    expect(playerView(resumed, 'Léa', began + 61_499)).toMatchObject({ canReact: false });
-    expect(playerView(resumed, 'Léa', began + 61_500)).toMatchObject({ canReact: true });
+    expect(playerView(resumed, 'Léa', began + 60_599)).toMatchObject({ canReact: false });
+    expect(playerView(resumed, 'Léa', began + 60_600)).toMatchObject({ canReact: true });
   });
 
   it('is refused to a player who joined too late for the question', () => {

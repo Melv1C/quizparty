@@ -3,19 +3,21 @@ import { use, useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
+import { shiverOf, trembleOf } from '@/features/stage/lib/fall/shake';
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
-import { fallOf, trembleOf, type Part } from '@/features/stage/lib/motion';
+import { fallOf, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
 
 const TOP = 2;
 const INLAY = 0.35;
 
-/** A tower of toy blocks that characters stand on. At the reveal it collapses, unless it is safe. */
+/** A tower of toy blocks that characters stand on. At the reveal it shakes with the others, and collapses unless it is safe. */
 export function Platform({
   step,
-  isSafe,
+  fallsAt,
+  steadyAt = 0,
   position: [x, z],
   size: [width, depth],
   top = 0,
@@ -23,7 +25,10 @@ export function Platform({
   children,
 }: {
   step: Part['step'];
-  isSafe: boolean;
+  /** In seconds after the first tremor: null when it is safe */
+  fallsAt: number | null;
+  /** When a safe one stops shaking */
+  steadyAt?: number;
   position: [x: number, z: number];
   size: [width: number, depth: number];
   /** The height of its top, for a tower that stands taller than the others */
@@ -39,12 +44,17 @@ export function Platform({
 
   useFrame(({ clock }) => {
     const seconds = secondsAt(clock.elapsedTime);
-    const isFalling = step === 'reveal' && !isSafe;
+    const late = step === 'reveal' && fallsAt !== null ? Math.max(0, seconds - fallsAt) : 0;
+    const isShaking = step === 'reveal' && seconds < (fallsAt ?? steadyAt);
     const tremble = step === 'run' ? trembleOf(seconds) : 0;
 
-    groupRef.current?.position.set(x + tremble, isFalling ? top - fallOf(seconds) : top, z);
+    groupRef.current?.position.set(
+      x + (isShaking ? shiverOf(seconds) : tremble),
+      top - fallOf(late),
+      z,
+    );
 
-    groupRef.current?.rotation.set(isFalling ? seconds * 0.5 : 0, 0, isFalling ? seconds * 0.3 : 0);
+    groupRef.current?.rotation.set(late * 0.5, 0, late * 0.3);
   });
 
   return (

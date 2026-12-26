@@ -1,14 +1,9 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import type { ServerMessage } from '@/features/game/lib/messages';
-
 import { Hub } from './hub';
-import { answerOn, secretOn, startHub } from './hub-screens';
+import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const HOUR = 60 * 60 * 1000;
-
-const timeLeftOn = (view: ServerMessage | undefined) =>
-  view?.type === 'tv' ? (view.round?.timeLeft ?? 0) : 0;
 
 describe(Hub, () => {
   it('keeps the players of two games apart', () => {
@@ -60,7 +55,7 @@ describe(Hub, () => {
 
     expect(captain.shows()).toMatchObject({ round: { step: 'run' } });
 
-    wait(5000);
+    wait(8000);
 
     expect(tv.shows()).toMatchObject({ round: { step: 'reveal' } });
 

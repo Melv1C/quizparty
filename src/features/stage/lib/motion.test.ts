@@ -39,7 +39,17 @@ describe('someone who runs', () => {
 });
 
 describe('someone who falls', () => {
-  it('goes under, then comes back up about 1.7 seconds after the reveal began', () => {
+  it('stands like a winner until their turn comes', () => {
+    const late = { ...faller, actsAt: 2 } satisfies Part;
+
+    for (const seconds of [0, 1, 1.99]) {
+      expect(poseOf(late, seconds)).toStrictEqual(poseOf({ ...late, outcome: 'wins' }, seconds));
+    }
+
+    expect(poseOf(late, 3).y).toBeLessThan(SURFACE);
+  });
+
+  it('goes under, then comes back up about 1.7 seconds after they fell', () => {
     expect(poseOf(faller, 1.6).y).toBeLessThan(SURFACE - 5);
 
     expect(poseOf(faller, 2.3).y).toBeGreaterThan(SURFACE - 0.5);

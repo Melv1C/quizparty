@@ -45,10 +45,13 @@ export function Sign({
   step,
   text,
   isRight,
+  fallsAt,
 }: {
   step: Part['step'];
   text: string;
   isRight: boolean;
+  /** In seconds after the first tremor: null when its player is safe */
+  fallsAt: number | null;
 }) {
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock('lift');
@@ -67,7 +70,9 @@ export function Sign({
     groupRef.current?.position.setY(HEIGHT * lift);
 
     const isSunk =
-      step === 'reveal' && !isRight && secondsInStepAt(clock.elapsedTime) >= RISE_DELAY;
+      step === 'reveal' &&
+      fallsAt !== null &&
+      secondsInStepAt(clock.elapsedTime) >= fallsAt + RISE_DELAY;
 
     groupRef.current?.scale.setScalar(isSunk ? 0.001 : Math.max(0.01, lift));
   });

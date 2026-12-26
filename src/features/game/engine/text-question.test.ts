@@ -23,12 +23,12 @@ const ask = (count = 2) =>
     Array.from({ length: count }, () => CITY),
   );
 
-const reveal = (game: Game) => waitForSteps(game, 2);
+const reveal = (game: Game) => waitForSteps(game, 3);
 
 const revealTimeOf = (game: Game) => {
-  const running = waitForSteps(game);
+  const falling = waitForSteps(game, 2);
 
-  return tvView(waitForSteps(running), running.round?.endsAt ?? 0).round?.timeLeft;
+  return tvView(waitForSteps(falling), falling.round?.endsAt ?? 0).round?.timeLeft;
 };
 
 const accept = (game: Game, text: string, secret = 'Léa') =>
@@ -84,10 +84,10 @@ describe('a free-text question', () => {
   });
 
   it('lists the refused answers on the phone of the captain, during the reveal only', () => {
-    const running = waitForSteps(answeredByAll());
-    const revealed = waitForSteps(running);
+    const falling = waitForSteps(answeredByAll(), 2);
+    const revealed = waitForSteps(falling);
 
-    expect(refusedOn(running, 'Léa')).toStrictEqual([]);
+    expect(refusedOn(falling, 'Léa')).toStrictEqual([]);
     expect(refusedOn(revealed, 'Léa')).toStrictEqual(['Manhattan', 'Boston']);
     expect(refusedOn(revealed, 'Tom')).toStrictEqual([]);
     expect(refusedOn(waitForSteps(revealed), 'Léa')).toStrictEqual([]);
@@ -111,20 +111,20 @@ describe('a free-text question', () => {
   });
 
   it('lets only the captain accept, only a refused answer, and only during the reveal', () => {
-    const running = waitForSteps(answeredByAll());
-    const revealed = waitForSteps(running);
+    const falling = waitForSteps(answeredByAll(), 2);
+    const revealed = waitForSteps(falling);
     const ranking = waitForSteps(revealed);
 
     expect(accept(revealed, 'Manhattan', 'Tom')).toBe(revealed);
     expect(accept(revealed, 'Chicago')).toBe(revealed);
-    expect(accept(running, 'Manhattan')).toBe(running);
+    expect(accept(falling, 'Manhattan')).toBe(falling);
     expect(accept(ranking, 'Manhattan')).toBe(ranking);
   });
 
   it('gives the captain more time when an answer was refused', () => {
     const allRight = answer(ask(), ['Tom', 'NYC']);
 
-    expect(revealTimeOf(answeredByAll())).toBe(12_000);
-    expect(revealTimeOf(allRight)).toBe(9000);
+    expect(revealTimeOf(answeredByAll())).toBe(11_500);
+    expect(revealTimeOf(allRight)).toBe(8500);
   });
 });

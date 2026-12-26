@@ -26,7 +26,7 @@ const pick = (game: Game, world: WorldChoice, secret = 'Léa') =>
 
 const worldOf = (game: Game) => tvView(game, 0).world;
 
-const play = (game: Game) => waitForSteps(start(game, QUESTIONS), 3);
+const play = (game: Game) => waitForSteps(start(game, QUESTIONS), 4);
 
 const nextWorldOf = (game: Game) => worldOf(start(game, QUESTIONS));
 
@@ -49,7 +49,7 @@ describe('the world of a game', () => {
   it('cannot change during a game, but can on the podium', () => {
     const asked = start(pick(lobby(), 'volcano'), QUESTIONS);
 
-    const podium = waitForSteps(asked, 3);
+    const podium = waitForSteps(asked, 4);
 
     expect(pick(asked, 'toy-box')).toBe(asked);
     expect(worldOf(pick(podium, 'toy-box'))).toBe('toy-box');
