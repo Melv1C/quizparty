@@ -2,7 +2,7 @@
 
 A 3D quiz game show on the TV, answered on phones, in French. Read the product decisions in `README.md` before you build a feature.
 
-Stack: TanStack Start (React 19, Vite, Nitro), Tailwind 4 + shadcn, no database. The first tickets add React Three Fiber for the 3D, Nitro WebSockets and Zod 4. Toolchain: Vite+ (`vp`) plus knip. Self-hosted on Dokploy.
+Stack: TanStack Start (React 19, Vite, Nitro WebSockets), React Three Fiber, Zod 4, Tailwind 4 + shadcn, no database. Toolchain: Vite+ (`vp`) plus knip. Self-hosted on Dokploy.
 
 ## Commands
 
@@ -26,11 +26,7 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 - **Never send a secret early.** What each player chose leaves the server only when everyone runs, and the right answer only at the `fall`, for the screens with the stage: they must not tell it before the last fall. A phone in front of the TV gets only its own answer until the reveal.
 - **Everything about a game goes through the WebSocket.** The WebSocket handler and the TanStack routes are bundled apart: a module imported by both has two copies, so a server route or a server function never sees the games in memory.
 - **Phones in front of the TV stay light.** Three.js loads only on the TV page and for a remote player.
-
-A spike proved these in dev and in the production build:
-
-- `nitro({ features: { websocket: true }, handlers: [{ route: '/ws', handler: './src/server/ws.ts', ws: true }] })` in `vite.config.ts`, with a `defineWebSocketHandler` from `nitro` as the default export.
-- A `<Canvas>` inside TanStack Router's `<ClientOnly>`. Headless Chromium renders it, in software and slowly: check what the page says in E2E tests, not pixels, and look at the 3D itself in screenshots.
+- **Headless Chromium renders the 3D in software, slowly.** Check what the page says in E2E tests, not pixels, and look at the 3D itself in screenshots.
 
 ## Conventions
 
