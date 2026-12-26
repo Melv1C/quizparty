@@ -34,37 +34,39 @@ export function JoinForm({
   ];
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 py-16">
-      <h1 className="mb-8 text-center text-4xl font-display">Qui es-tu ?</h1>
-      <fieldset className="mb-6">
-        <legend className="mb-3 font-semibold">Où es-tu ?</legend>
-        <div className="grid grid-cols-2 gap-3">
-          {places.map(place => (
-            <Button
-              key={place.name}
-              size="lg"
-              variant={place.isRemote === isRemote ? 'default' : 'outline'}
-              aria-pressed={place.isRemote === isRemote}
-              onClick={() => {
-                setIsRemote(place.isRemote);
-              }}
-            >
-              {place.name}
-            </Button>
-          ))}
-        </div>
-      </fieldset>
-      <TextForm
-        label="Ton prénom"
-        action="Rejoindre la partie"
-        autoComplete="given-name"
-        maxLength={MAX_NAME_LENGTH}
-        error={refusal === null ? undefined : REFUSALS[refusal]}
-        onSend={name => {
-          onJoin({ name, isRemote });
-        }}
-      />
+    <div className="relative">
+      <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 pt-16 pb-28">
+        <h1 className="mb-8 text-center text-4xl font-display">Qui es-tu ?</h1>
+        <fieldset className="mb-6">
+          <legend className="mb-3 font-semibold">Où es-tu ?</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {places.map(place => (
+              <Button
+                key={place.name}
+                size="lg"
+                variant={place.isRemote === isRemote ? 'default' : 'outline'}
+                aria-pressed={place.isRemote === isRemote}
+                onClick={() => {
+                  setIsRemote(place.isRemote);
+                }}
+              >
+                {place.name}
+              </Button>
+            ))}
+          </div>
+        </fieldset>
+        <TextForm
+          label="Ton prénom"
+          action="Rejoindre la partie"
+          autoComplete="given-name"
+          maxLength={MAX_NAME_LENGTH}
+          error={refusal === null ? undefined : REFUSALS[refusal]}
+          onSend={name => {
+            onJoin({ name, isRemote });
+          }}
+        />
+      </main>
       <BallPitEdge />
-    </main>
+    </div>
   );
 }
