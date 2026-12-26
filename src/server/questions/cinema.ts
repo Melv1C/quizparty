@@ -189,7 +189,7 @@ export const CINEMA: ThemeQuestion[] = [
   {
     type: 'choice',
     text: 'Quel film belge de 2006 réunit François Damiens et Marion Cotillard ?',
-    choices: ['Dikkenek', 'Eldorado', 'Cow-boy', 'Bullhead'],
+    choices: ['Dikkenek', 'Eldorado', 'Cowboy', 'Bullhead'],
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
@@ -210,7 +210,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 'Hayao Miyazaki',
     variants: ['Miyazaki'],
     difficulty: 'medium',
-    funFact: 'Totoro est devenu le logo de son studio, Ghibli.',
+    funFact: 'Totoro apparaît sur le logo de son studio, Ghibli.',
   },
   {
     type: 'choice',
@@ -219,7 +219,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Une employée en congé de maternité en avait une copie chez elle.',
+    funFact: 'Une employée qui travaillait chez elle, après une naissance, en avait une copie.',
   },
   {
     type: 'choice',

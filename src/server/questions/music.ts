@@ -167,7 +167,7 @@ export const MUSIC: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Quelle chanteuse a créé « La Vie en rose » ?',
+    text: 'Quelle chanteuse a écrit et chanté « La Vie en rose » ?',
     choices: ['Barbara', 'Édith Piaf', 'Dalida', 'Juliette Gréco'],
     rightAnswer: 1,
     difficulty: 'easy',
@@ -223,16 +223,16 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Diana Ross', 'Aretha Franklin', 'Tina Turner', 'Dolly Parton'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Elvis voulait la chanter contre la moitié des droits : elle a refusé.',
+    funFact:
+      'Elvis voulait la chanter, mais son manager exigeait la moitié des droits : elle a refusé.',
   },
   {
     type: 'choice',
-    text: 'Vrai ou faux : c’est la voix de Plastic Bertrand que l’on entend sur « Ça plane pour moi ».',
+    text: 'Vrai ou faux : Mozart a composé l’air de « Ah ! vous dirai-je, maman ».',
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
-    otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'C’est celle de son producteur, Lou Deprijck.',
+    funFact: 'L’air existait déjà : il en a seulement tiré douze variations pour piano.',
   },
   {
     type: 'number',
@@ -251,6 +251,6 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Arno Hintjens'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Il a aussi cuisiné pour Marvin Gaye, qui a vécu à Ostende en 1981.',
+    funFact: 'Il a aussi été cuisinier, notamment pour Marvin Gaye et ses musiciens, à Ostende.',
   },
 ];

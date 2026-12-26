@@ -170,7 +170,7 @@ export const NEWS: ThemeQuestion[] = [
     variants: ['Charles', 'Charles 3', 'Le roi Charles', 'Le roi Charles III'],
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    funFact: 'Son trône, vieux de 700 ans, est couvert de graffitis laissés par des écoliers.',
+    funFact: 'Son trône, vieux de 700 ans, porte des graffitis d’écoliers et de visiteurs.',
   },
   {
     type: 'choice',
@@ -188,7 +188,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     funFact:
-      'L’interdiction date de décembre 2025. Ce sont les plateformes qui risquent une amende.',
+      'Elle s’applique depuis décembre 2025. Ce sont les plateformes qui risquent une amende.',
   },
   {
     type: 'choice',
@@ -258,7 +258,7 @@ export const NEWS: ThemeQuestion[] = [
   {
     type: 'number',
     text: 'Combien de jours Bruxelles a-t-elle attendu un gouvernement après les élections de juin 2024 ?',
-    rightAnswer: 613,
+    rightAnswer: 615,
     margin: 400,
     unit: 'jours',
     otherThemes: ['Belgique'],
@@ -272,7 +272,7 @@ export const NEWS: ThemeQuestion[] = [
     variants: ['India'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Quatre jours plus tôt, une sonde russe s’y était écrasée.',
+    funFact: 'Quatre jours plus tôt, une sonde russe s’était écrasée sur la Lune.',
   },
   {
     type: 'text',
