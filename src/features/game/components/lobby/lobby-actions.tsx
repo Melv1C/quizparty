@@ -31,7 +31,7 @@ export function LobbyActions({
           onSend({ type: 'look', change });
         }}
       />
-      {player.isCaptain && <StartForm action="Lancer la partie" player={player} onSend={onSend} />}
+      {player.isCaptain && <StartForm player={player} onSend={onSend} />}
     </div>
   );
 }

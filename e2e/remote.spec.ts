@@ -157,7 +157,7 @@ test.describe('a remote player, with a TV and a phone in front of it', () => {
     await answer(remote);
   });
 
-  test('sees the reveal and the ranking', async ({ screens: { tv, phone, remote } }) => {
+  test('sees the reveal', async ({ screens: { tv, phone, remote } }) => {
     await expect(phone.getByRole('heading', { name: 'Regarde la télé !' })).toBeVisible();
 
     await expect(
@@ -172,7 +172,36 @@ test.describe('a remote player, with a TV and a phone in front of it', () => {
     await expect(scoresOn(tv)).toHaveText(await scoresOn(remote).allTextContents());
 
     await expect(remote.getByText(/Regarde la télé|sur la télé/u)).toHaveCount(0);
+  });
 
+  test('reacts with the player in front of the TV', async ({ screens: { tv, phone, remote } }) => {
+    const dance = phone.getByRole('button', { name: 'Danser' });
+    const line = remote.getByRole('region', { name: 'Répliques' }).getByRole('button').first();
+
+    await dance.click({ trial: true });
+
+    await line.click({ trial: true });
+
+    const text = (await line.textContent()) ?? '';
+
+    const expectReactions = [tv, remote].map(async screen =>
+      expect(screen.getByRole('list', { name: 'Réactions' }).getByRole('listitem')).toHaveText([
+        'Léa danse',
+        `Tom : « ${text} »`,
+      ]),
+    );
+
+    await Promise.all([
+      ...expectReactions,
+      expect(dance).toHaveAttribute('aria-pressed', 'true'),
+      dance.click(),
+      line.click(),
+    ]);
+
+    await expect(dance).toBeEnabled();
+  });
+
+  test('sees the ranking', async ({ screens: { phone, remote } }) => {
     await expect(remote.getByRole('list', { name: 'Classement' })).toContainText('Tom', NEXT_STEP);
 
     await expect(phone.locator('canvas')).toHaveCount(0);

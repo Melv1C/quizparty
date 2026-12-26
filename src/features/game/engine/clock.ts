@@ -19,5 +19,13 @@ export const resumeGame = (game: Game, now: number) => {
 
   return round === null || round.pausedAt === null
     ? game
-    : { ...game, round: { ...round, endsAt: now + timeLeft(round, now), pausedAt: null } };
+    : {
+        ...game,
+        round: {
+          ...round,
+          endsAt: now + timeLeft(round, now),
+          reactionsAt: round.reactionsAt === null ? null : round.reactionsAt + now - round.pausedAt,
+          pausedAt: null,
+        },
+      };
 };

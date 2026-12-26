@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 
-import { FACES, PLATE } from '@/features/character/lib/drawing';
-import type { Look } from '@/features/character/lib/look';
+import { FACES, PLATE, type Face as FaceName } from '@/features/character/lib/drawing';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
 import { INK } from '@/lib/paint';
 
@@ -10,7 +9,7 @@ const WIDTH = 1.9;
 const HEIGHT = 1.7;
 const RADIUS = 1.02;
 
-const drawFace = (context: CanvasRenderingContext2D, face: Look['face']) => {
+const drawFace = (context: CanvasRenderingContext2D, face: FaceName) => {
   context.scale(SIZE.width / 100, SIZE.height / 100);
 
   context.fillStyle = PLATE.paint;
@@ -33,7 +32,7 @@ const drawFace = (context: CanvasRenderingContext2D, face: Look['face']) => {
 };
 
 /** A face, on the front of a head with a radius of 1 around the origin. */
-export function Face({ face, opacity }: { face: Look['face']; opacity: number }) {
+export function Face({ face, opacity }: { face: FaceName; opacity: number }) {
   const draw = useCallback(
     (context: CanvasRenderingContext2D) => {
       drawFace(context, face);

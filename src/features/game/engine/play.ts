@@ -6,6 +6,7 @@ import { pauseGame, resumeGame } from './clock';
 import { leaveGame, stopGame } from './ending';
 import { isCaptain, type Game } from './game';
 import type { Question } from './question';
+import { playGesture, sayLine } from './reactions';
 import { answerQuestion, canStart, isBetweenGames, skipStep, startGame } from './round';
 import { changeLook } from './wardrobe';
 import { enterWorld, pickWorld } from './world';
@@ -15,7 +16,10 @@ export type PlayMessage = Exclude<
   { type: 'host' | 'create' | 'enter' | 'join' | 'place' | 'ping' }
 >;
 
-type CaptainMessage = Exclude<PlayMessage, { type: 'answer' | 'look' | 'leave' }>;
+type CaptainMessage = Exclude<
+  PlayMessage,
+  { type: 'answer' | 'gesture' | 'line' | 'look' | 'leave' }
+>;
 
 interface Moment {
   now: number;
@@ -62,6 +66,14 @@ export function play(
 
   if (message.type === 'answer') {
     return answerQuestion(game, { secret, answer: message.answer, now: moment.now });
+  }
+
+  if (message.type === 'gesture') {
+    return playGesture(game, { secret, gesture: message.gesture, now: moment.now });
+  }
+
+  if (message.type === 'line') {
+    return sayLine(game, { secret, line: message.line, now: moment.now });
   }
 
   if (message.type === 'leave') {

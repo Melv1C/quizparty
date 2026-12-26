@@ -4,11 +4,13 @@ type Place = [y: number, z: number];
 
 type Hand = [x: number, y: number, z: number];
 
-const onSides = (x: number, left: Place, right = left) =>
+export type Hands = [left: Hand, right: Hand];
+
+export const onSides = (x: number, left: Place, right = left) =>
   [
     [-x, ...left],
     [x, ...right],
-  ] satisfies [left: Hand, right: Hand];
+  ] satisfies Hands;
 
 /** Where the hands of a character should be, around its feet, `seconds` after its step began. */
 export function handsOf(part: Part, seconds: number) {

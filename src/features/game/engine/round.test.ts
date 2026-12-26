@@ -55,6 +55,8 @@ describe(joinGame, () => {
       place: 1,
       placeBefore: 1,
       move: 0,
+      gesture: null,
+      line: null,
     };
 
     expect(tvView(gameWith('Léa', '  Tom   Tom '), START)).toStrictEqual({
@@ -163,6 +165,8 @@ describe('an answer', () => {
       place: 1,
       placeBefore: 1,
       move: 0,
+      gesture: null,
+      line: null,
     };
 
     expect(tvView(game, START + SECOND)).toStrictEqual({

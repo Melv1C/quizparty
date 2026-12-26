@@ -14,6 +14,7 @@ import { SITE_NAME } from '@/lib/site';
 import { Invite } from './lobby/invite';
 import { Looks } from './looks';
 import { Ranking } from './ranking';
+import { Reacting } from './reacting';
 import { Reconnecting } from './reconnecting';
 import { StopGame } from './stop-game';
 import { TvRound } from './tv-round';
@@ -101,6 +102,7 @@ function TvScreen({
             <span className="mt-4 text-3xl">Le jeu reprend quand le capitaine le décide.</span>
           </output>
         )}
+        <Reacting key="reacting" players={players} />
         <Stage key="canvas" isUnderTexts world={world} players={players} round={round} />
         <div key="sound" className="absolute top-4 right-4 z-20">
           <GameSound view={message} screen="tv" />

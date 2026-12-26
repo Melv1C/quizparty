@@ -27,11 +27,9 @@ const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
 };
 
 export function StartForm({
-  action,
   player: { canStart, pickedWorld },
   onSend,
 }: {
-  action: string;
   player: PlayerView;
   onSend: (message: ClientMessage) => void;
 }) {
@@ -89,7 +87,7 @@ export function StartForm({
           onSend({ type: 'start', length });
         }}
       >
-        {action}
+        Lancer la partie
       </Button>
     </div>
   );

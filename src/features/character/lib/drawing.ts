@@ -21,8 +21,11 @@ const oval = ([x, y]: [x: number, y: number], [width, height]: [width: number, h
 /** The light plate that every face is drawn on, so that it shows on any colour. */
 export const PLATE = { paint: '#fff6e5', path: oval([50, 50], [48, 44]) };
 
+/** Those that players pick, and the one of the tears. */
+export type Face = Look['face'] | 'sad';
+
 /** The faces, as SVG paths in a square of 100: what is filled with ink, and what is a line. */
-export const FACES: Record<Look['face'], { name: string; fill: string; line: string }> = {
+export const FACES: Record<Face, { name: string; fill: string; line: string }> = {
   happy: {
     name: 'Content',
     fill: oval([32, 42], [8, 12]) + oval([68, 42], [8, 12]),
@@ -52,5 +55,10 @@ export const FACES: Record<Look['face'], { name: string; fill: string; line: str
     name: 'Grognon',
     fill: oval([33, 48], [7, 9]) + oval([67, 48], [7, 9]),
     line: 'M18 28l25 10M82 28l-25 10M32 76q18 -16 36 0',
+  },
+  sad: {
+    name: 'Triste',
+    fill: 'M30 84q0 -24 20 -24t20 24Z',
+    line: 'M16 34l24 -10M84 34l-24 -10M20 46q10 10 22 0M58 46q12 10 22 0',
   },
 };

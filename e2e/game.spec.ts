@@ -271,6 +271,8 @@ test.describe('a full game', () => {
   }) => {
     await captain.getByRole('button', { name: 'Rejouer' }).click();
 
+    await captain.getByRole('button', { name: 'Lancer la partie' }).click();
+
     const question = await readQuestion(captain);
 
     await question.give(captain, question.wrong);

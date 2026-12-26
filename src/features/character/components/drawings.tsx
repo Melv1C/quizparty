@@ -1,4 +1,5 @@
 import { COLOURS, FACES, PLATE } from '@/features/character/lib/drawing';
+import type { ShownLook } from '@/features/character/lib/gesture-look';
 import { HATS, keyOf, type HatPart } from '@/features/character/lib/hats';
 import type { Look } from '@/features/character/lib/look';
 import { INK } from '@/lib/paint';
@@ -56,12 +57,18 @@ export function HatDrawing({ hat }: { hat: Look['hat'] }) {
   );
 }
 
-export function CharacterDrawing({ look: { colour, hat, face } }: { look: Look }) {
+export function CharacterDrawing({
+  look: { colour, hat, face },
+  size = 'large',
+}: {
+  look: ShownLook;
+  size?: 'small' | 'large';
+}) {
   const { paint } = COLOURS[colour];
   const { fill, line } = FACES[face];
 
   return (
-    <svg aria-hidden viewBox="-1.6 -2.2 3.2 4.9" className="h-36">
+    <svg aria-hidden viewBox="-1.6 -2.2 3.2 4.9" className={size === 'small' ? 'h-28' : 'h-36'}>
       <circle cx={-1.12} cy={1.35} r={0.34} fill={paint} {...OUTLINE} />
       <circle cx={1.12} cy={1.35} r={0.34} fill={paint} {...OUTLINE} />
       <rect x={-0.82} y={0.4} width={1.64} height={2.2} rx={0.8} fill={paint} {...OUTLINE} />
