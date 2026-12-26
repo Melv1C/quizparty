@@ -11,9 +11,9 @@ import type { PlayerView } from '@/features/game/lib/screen-view';
 import { ordinalOf, progressOf, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
+import { GoOn } from './go-on';
 import { ReactionPad } from './reaction-pad';
 import { RefusedAnswers } from './refused-answers';
-import { Replay } from './replay';
 
 const MOVES: Record<Gesture, string> = {
   dance: 'motion-safe:animate-dance',
@@ -66,7 +66,7 @@ export function PlayerResult({
             }}
           />
         )}
-        {player.canStart && <Replay player={player} onSend={onSend} />}
+        <GoOn player={player} onSend={onSend} />
         {children ?? (!isOver && <Details player={player} round={round} />)}
       </div>
       <ReactionPad player={player} round={round} isCompact={isCompact} onSend={onSend} />

@@ -15,14 +15,36 @@ export function DoubleBadge({ className }: { className: string }) {
   );
 }
 
-/** Under the ranking before the last question, once the lines have moved. */
-export function NextIsLast({ round: { position, total } }: { round: RoundView }) {
-  return (
-    position + 1 === total && (
+/** Under the ranking: the captain starts the next question, and the last one is announced once the lines have moved. */
+export function NextQuestion({
+  round: { position, total },
+  isCaptain = false,
+}: {
+  round: RoundView;
+  /** Whether the captain reads it: they have the button instead */
+  isCaptain?: boolean;
+}) {
+  const wait = 'Le capitaine lance la prochaine question';
+
+  if (position + 1 === total) {
+    return (
       <div className="@container w-full max-w-4xl">
-        <p className="mx-auto flex w-fit animate-in items-center gap-2 rounded-full border-4 bg-card py-2 pr-4 pl-2 font-display text-card-foreground shadow-block delay-1500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 @2xl:gap-5 @2xl:pr-10 @2xl:pl-4 @2xl:text-4xl">
+        <div className="mx-auto flex w-fit animate-in items-center gap-2 rounded-full border-4 bg-card py-2 pr-4 pl-2 text-card-foreground shadow-block delay-1500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 @2xl:gap-5 @2xl:pr-10 @2xl:pl-4">
           <DoubleBadge className="size-10 border-2 text-lg @2xl:size-18 @2xl:border-4 @2xl:text-4xl" />
-          Prochaine question : la dernière !
+          <div>
+            <p className="font-display @2xl:text-4xl">Prochaine question : la dernière !</p>
+            {!isCaptain && <p className="text-sm font-semibold @2xl:text-2xl">{wait}</p>}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    !isCaptain && (
+      <div className="@container w-full max-w-4xl">
+        <p className="mx-auto w-fit rounded-full bg-card px-4 py-1 font-semibold text-card-foreground @2xl:px-8 @2xl:py-2 @2xl:text-3xl">
+          {wait}
         </p>
       </div>
     )

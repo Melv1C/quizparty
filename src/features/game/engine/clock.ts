@@ -1,6 +1,6 @@
 import type { Game, Round } from './game';
 
-/** When the step ends by itself: null without a round, on the podium and during a pause. */
+/** When the step ends by itself: null without a round, at the ranking, on the podium and during a pause. */
 export const stepEndOf = ({ round }: Game) =>
   round === null || round.pausedAt !== null ? null : round.endsAt;
 

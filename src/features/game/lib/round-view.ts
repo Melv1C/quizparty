@@ -27,7 +27,7 @@ const choicesSchema = z.array(z.string());
 const unitSchema = z.string().nullable();
 
 /**
- * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step.
+ * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step: 0 when it waits for the captain.
  * During the `fall`, the wrong answers fall one by one: the stage knows the right one, not the phones.
  * `position` counts from 1, up to `total` for the last question of the game.
  */

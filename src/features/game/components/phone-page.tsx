@@ -23,7 +23,7 @@ import { Lobby } from './lobby/lobby';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
-import { Replay } from './result/replay';
+import { GoOn } from './result/go-on';
 
 const secretKey = (code: string) => `secret-${code}`;
 const remoteKey = (code: string) => `remote-${code}`;
@@ -185,7 +185,7 @@ function PlayerScreen({
         <Message
           title={typeset(`Bienvenue, ${player.name} !`)}
           picture={<CharacterDrawing look={player.look} className="h-52" />}
-          actions={player.canStart && <Replay player={player} onSend={onSend} />}
+          actions={<GoOn player={player} onSend={onSend} />}
         >
           Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)}{' '}
           en attendant.

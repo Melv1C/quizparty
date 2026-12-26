@@ -1,10 +1,10 @@
 import { Message } from '@/components/full-page-message';
 import { Panel } from '@/components/panel';
-import { NextIsLast } from '@/features/game/components/last-question';
+import { NextQuestion } from '@/features/game/components/last-question';
 import { Question } from '@/features/game/components/question';
 import { Ranking } from '@/features/game/components/ranking';
+import { GoOn } from '@/features/game/components/result/go-on';
 import { PlayerResult } from '@/features/game/components/result/player-result';
-import { Replay } from '@/features/game/components/result/replay';
 import { Scores } from '@/features/game/components/scores';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import type { ClientMessage } from '@/features/game/lib/messages';
@@ -56,7 +56,7 @@ export function RemoteRound({
     ranking: (
       <>
         <Ranking title="Classement" players={players} mine={player.name} hasGains />
-        <NextIsLast round={round} />
+        <NextQuestion round={round} isCaptain={player.isCaptain} />
       </>
     ),
     podium: <Ranking title="Podium" players={players} mine={player.name} />,
@@ -74,7 +74,7 @@ export function RemoteRound({
         <>
           <Message
             title={typeset(`Bienvenue, ${player.name} !`)}
-            actions={player.canStart && <Replay player={player} onSend={onSend} />}
+            actions={<GoOn player={player} onSend={onSend} />}
           >
             Tu joues à la prochaine {step === 'podium' || isLast ? 'partie' : 'question'}.
           </Message>

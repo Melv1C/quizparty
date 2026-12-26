@@ -50,7 +50,7 @@ describe('a full game', () => {
     ]);
   });
 
-  it('plays a whole game by itself, up to the podium', () => {
+  it('plays a whole game, up to the podium', () => {
     let game = start(lobbyWith(NAMES), QUESTIONS);
     const seen: unknown[] = [];
 

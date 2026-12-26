@@ -32,7 +32,7 @@ export interface Round {
   /** The next questions of the game: none during the last one, which counts double */
   upcoming: Question[];
   beganAt: number;
-  /** When the step ends by itself: the podium stays until the captain plays again */
+  /** When the step ends by itself: the ranking and the podium stay until the captain goes on */
   endsAt: number | null;
   /** Since when the captain has stopped the game: nothing moves until they resume it */
   pausedAt: number | null;

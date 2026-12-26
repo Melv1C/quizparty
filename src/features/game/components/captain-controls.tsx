@@ -104,7 +104,7 @@ function GameControls({
 
   return (
     <>
-      {round.step !== 'podium' && (
+      {round.step !== 'ranking' && round.step !== 'podium' && (
         <>
           <Button
             size="icon"
