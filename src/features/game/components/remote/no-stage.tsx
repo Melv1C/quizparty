@@ -14,9 +14,7 @@ export function NoStage({
     <header className="border-b-2 bg-secondary text-secondary-foreground">
       <div className="mx-auto flex min-h-16 max-w-md items-center gap-3 px-4 py-2">
         <output className="flex-1 text-sm font-semibold">
-          {canDraw
-            ? 'La 3D est trop lente sur ton appareil.'
-            : 'Ton appareil ne peut pas afficher la 3D.'}
+          {canDraw ? 'La 3D ralentit ton appareil.' : 'Ton appareil ne peut pas afficher la 3D.'}
         </output>
         {canDraw && (
           <Button variant="outline" onClick={onTurnOn}>

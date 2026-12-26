@@ -156,7 +156,7 @@ test('a slow device drops the 3D and plays on, until the player turns it back on
 
   await expect(turnOn).toBeVisible(NEXT_STEP);
 
-  await expect(remote.getByText('La 3D est trop lente sur ton appareil.')).toBeVisible();
+  await expect(remote.getByText('La 3D ralentit ton appareil.')).toBeVisible();
 
   await expect(remote.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
 
