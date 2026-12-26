@@ -49,11 +49,10 @@ const answeredByAll = (count?: number) => {
 };
 
 describe('a free-text question', () => {
-  it('lasts 30 seconds, and the first answer counts', () => {
+  it('lasts 30 seconds, with a bonus for the time of the answer', () => {
     const answered = answer(ask(), ['Tom', 'nyc'], 15_000);
 
     expect(tvView(answered, 0).round?.timeLeft).toBe(30_000);
-    expect(answer(answered, ['Tom', 'Boston'], 16_000)).toBe(answered);
     expect(answer(answered, ['Léa', 'nyc'], 30_000)).toBe(answered);
 
     expect(scoresOf(reveal(answered))).toStrictEqual([

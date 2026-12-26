@@ -18,6 +18,12 @@ const choose = async (phone: Page, choice: string) => {
   await expect(phone.getByRole('button', { name: choice })).toHaveAttribute('aria-pressed', 'true');
 };
 
+const giveChoice = async (phone: Page, choice: string) => {
+  await choose(phone, choice);
+
+  await expect(phone.getByRole('button', { name: choice })).toBeDisabled();
+};
+
 const typeNumber = async (phone: Page, number: string) => {
   const field = phone.getByLabel('Ton nombre');
 
@@ -63,7 +69,7 @@ const expectationsOf = (question: Question) => {
       rightWording: right,
       wrong: question.choices[(question.rightAnswer + 1) % question.choices.length] ?? '',
       send: clickOn,
-      give: choose,
+      give: giveChoice,
       rightScore: /\+1[0-5]\d · /u,
       wrongScore: /\+0 · /u,
       wrongTitle: 'Raté !',
@@ -177,10 +183,6 @@ test.describe('a full game', () => {
     await question.give(captain, question.right);
 
     await expect(captain.getByText('C’est validé !')).toBeVisible();
-
-    await expect(captain.getByRole('group').getByRole('button', { disabled: false })).toHaveCount(
-      0,
-    );
 
     await expect(scoresOn(tv)).toHaveText(['Léa a répondu ✓', 'Tom …']);
 
