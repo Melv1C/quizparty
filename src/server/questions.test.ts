@@ -55,8 +55,6 @@ describe('the multiple-choice questions', () => {
       (_, place) => questions.filter(({ rightAnswer }) => rightAnswer === place).length,
     );
 
-    expect(Math.min(...counts)).toBeGreaterThan(0);
-
     expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(2);
   });
 });

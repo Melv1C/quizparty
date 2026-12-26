@@ -14,5 +14,5 @@ export const PAINT = {
   ink: INK,
 } as const;
 
-/** The paints of the four choices, on every screen. None is green, the colour of a right answer. */
+/** The paints of the choices, on every screen. None is green, the colour of a right answer. */
 export const CHOICE_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, '#b98aff'];
