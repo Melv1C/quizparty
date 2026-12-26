@@ -58,6 +58,8 @@ export const openPhone = async (browser: Browser, path: string) => {
 
   await phone.addInitScript(drawSlowly);
 
+  await phone.addInitScript(blockSound);
+
   await open(phone, path);
 
   return phone;

@@ -57,6 +57,8 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await expectStage(remote);
 
+  await expect(remote.getByRole('button', { name: 'Active le son' })).toBeVisible();
+
   await phone.getByRole('button', { name: 'Lancer la partie' }).click();
 
   await expect(phone.getByRole('timer')).toBeVisible();
@@ -83,7 +85,10 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
 
   await expect(remote.getByText(/^(?:Tout le monde court|Les réponses sortent)\.$/u)).toBeVisible();
 
-  await expect(scoresOn(remote)).toHaveText([/^Léa.* · \+\d+ · /u, /^Tom.* · \+\d+ · /u]);
+  await expect(scoresOn(remote)).toHaveText(
+    [/^Léa.* · \+\d+ · /u, /^Tom.* · \+\d+ · /u],
+    NEXT_STEP,
+  );
 
   await expect(scoresOn(tv)).toHaveText(await scoresOn(remote).allTextContents());
 
@@ -92,4 +97,6 @@ test('a remote player plays a question next to the stage, with a TV and a phone 
   await expect(remote.getByRole('list', { name: 'Classement' })).toContainText('Tom', NEXT_STEP);
 
   await expect(phone.locator('canvas')).toHaveCount(0);
+
+  await expect(phone.getByRole('region', { name: 'Son', exact: true })).toHaveCount(0);
 });

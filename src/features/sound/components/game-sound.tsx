@@ -2,20 +2,21 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import type { TvView } from '@/features/game/lib/screen-view';
-import { cuesBetween, musicOf } from '@/features/sound/lib/cues';
+import { cuesBetween, musicOf, type HeardView } from '@/features/sound/lib/cues';
 import { openPlayer } from '@/features/sound/lib/player';
 import {
   keepSoundSettings,
   readSoundSettings,
+  type SoundScreen,
   type SoundSettings,
 } from '@/features/sound/lib/sound-settings';
 
-export function TvSound({ view }: { view: TvView }) {
+/** The music and the effects of the game, with their controls. */
+export function GameSound({ view, screen }: { view: HeardView; screen: SoundScreen }) {
   const playerRef = useRef<ReturnType<typeof openPlayer>>(null);
   const viewRef = useRef(view);
   const [isBlocked, setIsBlocked] = useState(false);
-  const [settings, setSettings] = useState(readSoundSettings);
+  const [settings, setSettings] = useState(() => readSoundSettings(screen));
   const { volume, isMuted } = settings;
 
   useEffect(() => {
@@ -49,14 +50,14 @@ export function TvSound({ view }: { view: TvView }) {
 
     setSettings(next);
 
-    keepSoundSettings(next);
+    keepSoundSettings(screen, next);
   };
 
   return (
-    <section aria-label="Son" className="absolute top-4 right-4 z-20 flex items-center gap-3">
+    <section aria-label="Son" className="flex items-center gap-3">
       {isBlocked && !isMuted ? (
         <Button
-          size="tv"
+          size={screen === 'tv' ? 'tv' : 'default'}
           variant="outline"
           onClick={() => {
             change({});

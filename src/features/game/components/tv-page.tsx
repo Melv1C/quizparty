@@ -7,7 +7,7 @@ import { PageLoading } from '@/components/layout/page-loading';
 import { Button } from '@/components/ui/button';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
-import { TvSound } from '@/features/sound/components/tv-sound';
+import { GameSound } from '@/features/sound/components/game-sound';
 import { Stage } from '@/features/stage/components/stage';
 import { SITE_NAME } from '@/lib/site';
 
@@ -101,7 +101,9 @@ function TvScreen({
           </output>
         )}
         <Stage key="canvas" world={world} players={players} round={round} />
-        <TvSound key="sound" view={message} />
+        <div key="sound" className="absolute top-4 right-4 z-20">
+          <GameSound view={message} screen="tv" />
+        </div>
       </section>
       {round !== null && <StopGame key="stop" onSend={onSend} />}
     </main>
