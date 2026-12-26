@@ -9,19 +9,22 @@ import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } fro
 const NEXT_STEP = { timeout: 20_000 };
 
 const clickOn = async (phone: Page, name: string) => {
-  await phone.getByRole('button', { name }).click();
+  await phone.getByRole('button', { name, exact: true }).click();
 };
 
 const choose = async (phone: Page, choice: string) => {
   await clickOn(phone, choice);
 
-  await expect(phone.getByRole('button', { name: choice })).toHaveAttribute('aria-pressed', 'true');
+  await expect(phone.getByRole('button', { name: choice, exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 };
 
 const giveChoice = async (phone: Page, choice: string) => {
   await choose(phone, choice);
 
-  await expect(phone.getByRole('button', { name: choice })).toBeDisabled();
+  await expect(phone.getByRole('button', { name: choice, exact: true })).toBeDisabled();
 };
 
 const typeNumber = async (phone: Page, number: string) => {
