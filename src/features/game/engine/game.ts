@@ -19,6 +19,8 @@ interface Player {
 
 interface Answer {
   value: AnswerValue;
+  /** The time that was left on the question, in milliseconds */
+  timeLeft: number;
   speedBonus: number;
 }
 

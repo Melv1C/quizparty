@@ -1,7 +1,6 @@
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
 import { GAIN_DELAY } from './gain';
-import { scatter } from './scatter';
 
 type Point = [x: number, z: number];
 
@@ -11,7 +10,7 @@ const HANG_SECONDS = 0.35;
 const SLIDE_SECONDS = 0.8;
 const RUN_SECONDS = RUN_TIME / 1000;
 
-const LATEST_START = 0.35;
+const LAST_START = 1;
 const RUN_UP_SECONDS = 0.65;
 const CROUCH_SECONDS = 0.13;
 const LEAP_SECONDS = 0.88;
@@ -31,6 +30,8 @@ export interface Part {
   /** The seconds before it drops from the sky */
   delay?: number;
   target: Point;
+  /** When it starts to run, from 0 for the first one to 1 for the last one */
+  turn?: number;
   /** Where the run ended, when the reveal moves the target */
   runEnd?: Point;
   outcome: 'wins' | 'stays' | 'falls';
@@ -97,9 +98,7 @@ const leap = (edge: Point, target: Point, progress: number) => {
   };
 };
 
-const runPoseOf = (home: Point, target: Point, seconds: number) => {
-  const running = seconds - LATEST_START * scatter(home[0] * 3.1 + home[1]);
-
+const runPoseOf = (home: Point, target: Point, running: number) => {
   if (running <= 0 || distanceOf(home, target) === 0) {
     return { ...STILL, x: home[0], z: home[1] };
   }
@@ -159,6 +158,7 @@ export function poseOf(
     ground = 0,
     delay = 0,
     target,
+    turn = 0,
     runEnd = target,
     outcome,
     afloat = target,
@@ -176,7 +176,7 @@ export function poseOf(
   }
 
   if (step === 'run') {
-    return runPoseOf(home, target, seconds);
+    return runPoseOf(home, target, seconds - turn * LAST_START);
   }
 
   if (outcome !== 'falls') {

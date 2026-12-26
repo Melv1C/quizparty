@@ -5,8 +5,8 @@ import { lookSchema } from '@/features/character/lib/look';
 import { answerSchema } from './answer';
 import { reactionsSchema } from './reactions';
 
-/** How long the characters take to reach their place, in milliseconds. */
-export const RUN_TIME = 2400;
+/** How long it takes until the last character has reached its place, in milliseconds. */
+export const RUN_TIME = 3000;
 
 /** What the last question multiplies the points by. */
 export const LAST_QUESTION_FACTOR = 2;
@@ -45,6 +45,8 @@ export const tvPlayerSchema = z.object({
   isWaiting: z.boolean(),
   hasAnswered: z.boolean(),
   answer: answerSchema,
+  /** How many players answered before them: 0 without an answer */
+  faster: z.int(),
   gain: z.number(),
   /** In the ranking: players with the same points share a place */
   place: z.int(),

@@ -13,7 +13,7 @@ const RUN = { ...partIn('run', 'stays'), home: [0, 5], target: [0, -6] } satisfi
 
 describe(handsOf, () => {
   it('swing in turn during the run, then rest once everyone has arrived', () => {
-    const [left, right] = handsOf(RUN, 0.25);
+    const [left, right] = handsOf(RUN, 0.1);
 
     expect(left[2]).toBeGreaterThan(right[2] + 0.5);
 

@@ -72,7 +72,7 @@ export function answerQuestion(
   }
 
   const speedBonus = Math.round((MAX_SPEED_BONUS * left) / COUNTDOWNS[question.type]);
-  const answers = new Map(round.answers).set(secret, { value, speedBonus });
+  const answers = new Map(round.answers).set(secret, { value, timeLeft: left, speedBonus });
 
   return { ...game, round: { ...round, answers } };
 }

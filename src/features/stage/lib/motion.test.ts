@@ -16,6 +16,28 @@ const faller = {
   surface: SURFACE,
 } satisfies Part;
 
+const placeAt = (part: Part, seconds: number) => {
+  const { x, z } = poseOf(part, seconds);
+
+  return [x, z];
+};
+
+describe('someone who runs', () => {
+  const runner = { ...faller, step: 'run' } satisfies Part;
+  const last = { ...runner, turn: 1 };
+
+  it('leaves at once when they were the fastest, and lands before the others', () => {
+    expect(placeAt(runner, 0.5)).not.toStrictEqual([0, 5]);
+    expect(placeAt(runner, 2)).toStrictEqual([3, -6]);
+    expect(placeAt(last, 2)).not.toStrictEqual([3, -6]);
+  });
+
+  it('waits still when they were the last, and has landed when the platforms shake', () => {
+    expect(poseOf(last, 0.9)).toMatchObject({ x: 0, y: 0, z: 5, stride: 0 });
+    expect(poseOf(last, 3)).toMatchObject({ x: 3, z: -6, squash: expect.closeTo(1) });
+  });
+});
+
 describe('someone who falls', () => {
   it('goes under, then comes back up about 1.7 seconds after the reveal began', () => {
     expect(poseOf(faller, 1.6).y).toBeLessThan(SURFACE - 5);

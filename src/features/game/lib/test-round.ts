@@ -29,6 +29,7 @@ export const playerWith = (answer: TvPlayer['answer'], gain = 0) =>
     isWaiting: false,
     hasAnswered: answer !== null,
     answer,
+    faster: 0,
     gain,
     place: 1,
     placeBefore: 1,

@@ -34,6 +34,8 @@ export function Characters({
   const mine = use(MineContext);
   const { float } = AMBIENCES[use(WorldContext)];
 
+  const lastTurn = Math.max(1, players.filter(({ hasAnswered }) => hasAnswered).length - 1);
+
   return players.map((player, index) => {
     const gain = hasGains ? player.gain : 0;
     const gainHeight = gainHeightOf?.(index) ?? GAIN_HEIGHT;
@@ -51,6 +53,7 @@ export function Characters({
           step,
           home: homeOf(index),
           target: homeOf(index),
+          turn: player.faster / lastTurn,
           outcome: 'falls',
           surface: float,
           ...partOf?.(index),
