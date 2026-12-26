@@ -43,6 +43,8 @@ export interface Game {
   code: string;
   /** Known to the TV only: it brings back the same game after a reload */
   tvSecret: string;
+  /** False when a player created it from their own page: nobody knows its `tvSecret` */
+  hasTv: boolean;
   /** In joining order */
   players: Player[];
   /** The secret of the player who runs the game: the first one, until they are gone for too long */
@@ -57,10 +59,11 @@ export interface Game {
   round: Round | null;
 }
 
-export function newGame(code: string, tvSecret: string) {
+export function newGame(code: string, tvSecret: string, hasTv: boolean) {
   const game: Game = {
     code,
     tvSecret,
+    hasTv,
     players: [],
     captain: null,
     kicked: [],

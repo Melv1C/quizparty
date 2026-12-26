@@ -4,6 +4,7 @@ import { BallPitEdge } from '@/components/ball-pit-edge';
 import { Button } from '@/components/ui/button';
 import { MAX_NAME_LENGTH, MAX_PLAYERS } from '@/features/game/lib/limits';
 import type { Refusal } from '@/features/game/lib/messages';
+import { sharedScreen } from '@/features/game/lib/shared-screen';
 
 import { TextForm } from './text-form';
 
@@ -13,22 +14,24 @@ const REFUSALS: Record<Refusal, string> = {
   'game-full': `La partie est complète : ${MAX_PLAYERS} joueurs maximum.`,
 };
 
-const PLACES = [
-  { name: 'Devant la télé', isRemote: false },
-  { name: 'À distance', isRemote: true },
-];
-
 /** Where a new player says who and where they are. */
 export function JoinForm({
+  hasTv,
   isLikelyRemote,
   refusal,
   onJoin,
 }: {
+  hasTv: boolean;
   isLikelyRemote: boolean;
   refusal: Refusal | null;
   onJoin: (player: { name: string; isRemote: boolean }) => void;
 }) {
   const [isRemote, setIsRemote] = useState(isLikelyRemote);
+
+  const places = [
+    { name: `Devant ${sharedScreen({ hasTv })}`, isRemote: false },
+    { name: 'À distance', isRemote: true },
+  ];
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 py-16">
@@ -36,7 +39,7 @@ export function JoinForm({
       <fieldset className="mb-6">
         <legend className="mb-3 font-semibold">Où es-tu ?</legend>
         <div className="grid grid-cols-2 gap-3">
-          {PLACES.map(place => (
+          {places.map(place => (
             <Button
               key={place.name}
               size="lg"

@@ -1,30 +1,20 @@
 import type { Browser, Page } from '@playwright/test';
 
-import { expect, join, openPhone, openTv, pathByTv, scoresOn, test as base } from './fixtures';
+import {
+  answer,
+  expect,
+  join,
+  openPhone,
+  openTv,
+  pathByTv,
+  scoresOn,
+  test as base,
+} from './fixtures';
 
 const NEXT_STEP = { timeout: 20_000 };
 
 const expectStage = async (page: Page) => {
   await expect(page.getByRole('region', { name: 'Scène' }).locator('canvas')).toBeVisible();
-};
-
-const answer = async (page: Page) => {
-  const number = page.getByLabel('Ton nombre');
-  const text = page.getByLabel('Ta réponse');
-
-  await expect(page.getByRole('timer')).toBeVisible();
-
-  if (await number.isVisible()) {
-    await number.fill('12');
-  } else if (await text.isVisible()) {
-    await text.fill('Bonjour');
-  } else {
-    await page.getByRole('group').getByRole('button').first().click();
-
-    return;
-  }
-
-  await page.getByRole('button', { name: 'Valider' }).click();
 };
 
 const test = base.extend<object, { screens: { tv: Page; phone: Page; remote: Page } }>({

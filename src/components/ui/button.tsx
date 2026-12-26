@@ -21,7 +21,6 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
         swatch:
           'border-2 border-transparent bg-secondary aria-pressed:border-border aria-pressed:bg-card aria-pressed:shadow-block disabled:opacity-20',
-        'link-muted': 'text-foreground font-semibold underline underline-offset-4 hover:underline',
       },
       size: {
         default: 'h-10 px-4 py-2 has-[>svg]:px-3 md:h-9',

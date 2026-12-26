@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { readPickedLook } from '@/features/character/lib/picked-look';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import type { PlayerView } from '@/features/game/lib/screen-view';
+import { sharedScreen } from '@/features/game/lib/shared-screen';
 import { useGameSocket } from '@/features/game/lib/use-game-socket';
 import { useVibration } from '@/features/game/lib/use-vibration';
 
@@ -49,9 +50,6 @@ export function PhonePage({ code, isByTv }: { code: string; isByTv: boolean }) {
   );
 }
 
-const wasRemote = (code: string, isByTv: boolean) =>
-  (localStorage.getItem(remoteKey(code)) ?? String(!isByTv)) === 'true';
-
 function PhoneScreen({
   code,
   isByTv,
@@ -66,13 +64,14 @@ function PhoneScreen({
   const navigate = useNavigate();
 
   if (message?.type === 'unknown-game' || message?.type === 'kicked' || message?.type === 'left') {
-    return <OutOfGame code={code} reason={message.type} isRemote={wasRemote(code, isByTv)} />;
+    return <OutOfGame code={code} reason={message.type} />;
   }
 
   if (message?.type === 'name-needed') {
     return (
       <JoinForm
-        isLikelyRemote={!isByTv}
+        hasTv={message.hasTv}
+        isLikelyRemote={!isByTv || !message.hasTv}
         refusal={message.refusal}
         onJoin={player => {
           onSend({ type: 'join', ...player, look: readPickedLook() });
@@ -106,20 +105,12 @@ function PhoneScreen({
         </header>
       )}
       <PlayerScreen key="screen" player={message} onSend={onSend} />
-      <LeaveGame key="leave" isRemote={false} onSend={onSend} />
+      <LeaveGame key="leave" hasTv={message.hasTv} isRemote={false} onSend={onSend} />
     </>
   );
 }
 
-function OutOfGame({
-  code,
-  reason,
-  isRemote,
-}: {
-  code: string;
-  reason: 'unknown-game' | 'kicked' | 'left';
-  isRemote: boolean;
-}) {
+function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'kicked' | 'left' }) {
   if (reason === 'unknown-game' && localStorage.getItem(secretKey(code)) !== null) {
     return (
       <FullPageMessage
@@ -130,9 +121,7 @@ function OutOfGame({
           </Button>
         }
       >
-        {isRemote
-          ? 'Demande le code de la prochaine partie.'
-          : 'Lance une nouvelle partie sur la télé, puis tape son code.'}
+        Lance une nouvelle partie, ou tape le code de la prochaine.
       </FullPageMessage>
     );
   }
@@ -140,7 +129,7 @@ function OutOfGame({
   if (reason === 'unknown-game') {
     return (
       <FullPageMessage title="Partie introuvable" actions={<HomeButton />}>
-        Aucune partie n’a le code {code}. Vérifie le {isRemote ? 'lien' : 'code sur la télé'}.
+        Aucune partie n’a le code {code}. Vérifie-le, puis réessaie.
       </FullPageMessage>
     );
   }
@@ -162,8 +151,7 @@ function OutOfGame({
         </Button>
       }
     >
-      Tu peux revenir avec le {isRemote ? 'même lien' : 'code affiché sur la télé'}, mais tu
-      repartiras à zéro.
+      Tu peux revenir avec le code {code}, mais tu repartiras à zéro.
     </FullPageMessage>
   );
 }
@@ -183,7 +171,8 @@ function PlayerScreen({
         title={`Bienvenue, ${player.name} !`}
         actions={player.canStart && <StartForm action="Rejouer" player={player} onSend={onSend} />}
       >
-        Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde la télé en attendant.
+        Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)} en
+        attendant.
       </FullPageMessage>
     );
   }
@@ -199,7 +188,7 @@ function PlayerScreen({
     >
       {player.isCaptain
         ? 'Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.'
-        : 'Prépare ton personnage : il t’attend sur la télé.'}
+        : `Prépare ton personnage : il t’attend sur ${sharedScreen(player)}.`}
     </FullPageMessage>
   );
 }

@@ -4,6 +4,7 @@ import type { Look } from '@/features/character/lib/look';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
+import { sharedScreen } from '@/features/game/lib/shared-screen';
 import {
   LAST_QUESTION,
   ordinalOf,
@@ -31,7 +32,7 @@ export function PhoneRound({
   if (round.step === 'run') {
     return (
       <FullPageMessage
-        title="Regarde la télé !"
+        title={`Regarde ${sharedScreen(player)} !`}
         picture={
           <>
             <Progress round={round} />

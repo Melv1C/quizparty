@@ -27,7 +27,7 @@ const musicIn = (game: Game) => musicOf(tvView(game, 0));
 
 describe('the sounds of the TV', () => {
   it('greets a player who joins, not one who leaves', () => {
-    const empty = newGame('4821', 'tv');
+    const empty = newGame('4821', 'tv', true);
 
     expect(hear(empty, join(empty, 'Léa'))).toStrictEqual(['join']);
 

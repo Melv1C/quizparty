@@ -129,10 +129,11 @@ describe(Hub, () => {
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Léa' }] });
   });
 
-  it('stops a game for its TV only, and starts another one without joining again', () => {
+  it('stops a game for its TV and its captain only, and starts another one without joining again', () => {
     const { openTv, openPhone } = startHub();
     const [tv, otherTv] = [openTv(), openTv()];
     const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+    const stranger = openPhone(tv.code);
 
     captain.send({ type: 'join', name: 'Léa', look: {} });
 
@@ -142,21 +143,19 @@ describe(Hub, () => {
 
     const lobbies = [tv, captain, second].map(({ shows }) => shows());
 
-    captain.send({ type: 'start', length: 10 });
+    for (const allowed of [tv, captain]) {
+      captain.send({ type: 'start', length: 10 });
 
-    for (const screen of [captain, second, otherTv]) {
-      screen.send({ type: 'stop' });
+      for (const screen of [second, otherTv, stranger]) {
+        screen.send({ type: 'stop' });
+      }
+
+      expect(second.shows()).toMatchObject({ round: { step: 'question' } });
+
+      allowed.send({ type: 'stop' });
+
+      expect([tv, captain, second].map(({ shows }) => shows())).toStrictEqual(lobbies);
     }
-
-    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
-
-    tv.send({ type: 'stop' });
-
-    expect([tv, captain, second].map(({ shows }) => shows())).toStrictEqual(lobbies);
-
-    captain.send({ type: 'start', length: 10 });
-
-    expect(second.shows()).toMatchObject({ round: { step: 'question' } });
   });
 
   it('lets a player leave, then come back as a new one', () => {
@@ -182,7 +181,7 @@ describe(Hub, () => {
 
     const back = openPhone(tv.code, secret);
 
-    expect(back.shows()).toStrictEqual({ type: 'name-needed', refusal: null });
+    expect(back.shows()).toStrictEqual({ type: 'name-needed', refusal: null, hasTv: true });
 
     back.send({ type: 'join', name: 'Léa', look: {} });
 
@@ -202,6 +201,6 @@ describe(Hub, () => {
 
     phone.send({ type: 'join', name: 'x'.repeat(17), look: {} });
 
-    expect(phone.shows()).toStrictEqual({ type: 'name-needed', refusal: null });
+    expect(phone.shows()).toStrictEqual({ type: 'name-needed', refusal: null, hasTv: true });
   });
 });
