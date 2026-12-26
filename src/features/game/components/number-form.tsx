@@ -18,7 +18,7 @@ export function NumberForm({
   return (
     <form
       noValidate
-      className="flex w-full flex-col gap-3"
+      className="flex w-full flex-col gap-2.5"
       onSubmit={event => {
         event.preventDefault();
 
@@ -34,7 +34,7 @@ export function NumberForm({
       <label htmlFor={id} className="font-semibold">
         Ton nombre
       </label>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5">
         <Button
           size="lg"
           variant="outline"
@@ -53,6 +53,7 @@ export function NumberForm({
             setText(event.target.value.replaceAll('.', ','));
           }}
           inputMode="decimal"
+          enterKeyHint="send"
           autoComplete="off"
           maxLength={MAX_NUMBER_LENGTH}
           aria-invalid={isRefused}
@@ -62,7 +63,7 @@ export function NumberForm({
           {unit}
         </span>
       </div>
-      <p id={`${id}-error`} role="alert" className="text-destructive empty:hidden">
+      <p id={`${id}-error`} role="alert" className="font-medium text-destructive empty:hidden">
         {isRefused && 'Écris un nombre, comme 12, -5 ou 3,5.'}
       </p>
       <Button type="submit" size="lg">

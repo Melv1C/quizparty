@@ -10,11 +10,15 @@ test('a player changes their look, and finds it again after a reload and in the 
 
   await join(first, 'Léa');
 
-  for (const option of ['Violet', 'Casque de Viking', 'Clin d’œil']) {
+  const picks = { Couleur: 'Violet', Chapeau: 'Casque de Viking', Visage: 'Clin d’œil' };
+
+  for (const [part, option] of Object.entries(picks)) {
+    await first.getByRole('tab', { name: part }).click();
+
     await first.getByRole('button', { name: option }).click();
   }
 
-  const look = 'Violet, Casque de Viking, Clin d’œil';
+  const look = Object.values(picks).join(', ');
 
   await expect(tv.getByRole('listitem')).toHaveText([`Léa : ${look}`]);
 
@@ -24,11 +28,9 @@ test('a player changes their look, and finds it again after a reload and in the 
 
   await first.reload();
 
-  const picker = first.getByRole('region', { name: 'Ton personnage' });
+  for (const [part, option] of Object.entries(picks)) {
+    await first.getByRole('tab', { name: part }).click();
 
-  await expect(picker.getByRole('button', { pressed: true })).toHaveCount(3);
-
-  for (const option of look.split(', ')) {
     await expect(first.getByRole('button', { name: option })).toHaveAttribute(
       'aria-pressed',
       'true',

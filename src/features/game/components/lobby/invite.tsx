@@ -1,4 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
+import { Share2 } from 'lucide-react';
 import { useState, type ComponentProps } from 'react';
 
 import { Button } from '@/components/ui/button';
@@ -57,6 +58,7 @@ export function Invite({
           void invite();
         }}
       >
+        <Share2 aria-hidden />
         {action}
       </Button>
       <output className="empty:hidden">

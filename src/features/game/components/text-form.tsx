@@ -7,6 +7,7 @@ export function TextForm({
   label,
   action,
   error,
+  children,
   onSend,
   ...input
 }: {
@@ -21,7 +22,7 @@ export function TextForm({
   return (
     <form
       noValidate
-      className="flex w-full flex-col gap-3 text-left"
+      className="flex w-full flex-col gap-2.5 text-left"
       onSubmit={event => {
         event.preventDefault();
 
@@ -38,13 +39,15 @@ export function TextForm({
           setText(event.target.value);
         }}
         autoComplete="off"
+        enterKeyHint="go"
         aria-invalid={error !== undefined}
         aria-describedby={`${id}-error`}
         {...input}
       />
-      <p id={`${id}-error`} role="alert" className="text-destructive empty:hidden">
+      <p id={`${id}-error`} role="alert" className="font-medium text-destructive empty:hidden">
         {error}
       </p>
+      {children}
       <Button type="submit" size="lg">
         {action}
       </Button>

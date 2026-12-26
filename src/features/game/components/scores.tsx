@@ -1,3 +1,4 @@
+import { HeadDrawing } from '@/features/character/components/drawings';
 import { formatNumber } from '@/features/game/lib/number';
 import {
   LAST_QUESTION_FACTOR,
@@ -16,7 +17,7 @@ const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer) => {
       <span className="sr-only">a répondu</span> ✓
     </>
   ) : (
-    '…'
+    <span className="sr-only">…</span>
   );
 };
 
@@ -40,17 +41,25 @@ export function Scores({
         <li
           key={player.name}
           className={cn(
-            'border-2 bg-card font-semibold',
-            isUpClose ? 'min-w-0 rounded-xl px-2.5 py-0.5' : 'rounded-2xl px-4 py-1.5 text-2xl',
+            'flex items-center border-2 font-semibold transition-colors',
+            round.step === 'question' && player.hasAnswered
+              ? 'bg-success text-success-foreground'
+              : 'bg-card text-card-foreground',
+            isUpClose
+              ? 'min-w-0 gap-1.5 rounded-xl py-0.5 pr-2.5 pl-1'
+              : 'gap-2 rounded-2xl py-1 pr-4 pl-2 text-2xl',
           )}
         >
-          {player.name}{' '}
-          {round.step === 'question' ? (
-            answeredMark(player)
-          ) : (
-            <Result player={player} round={round} isUpClose={isUpClose} />
-          )}
-          {!player.isConnected && <span className="text-muted-foreground"> · déconnecté</span>}
+          <HeadDrawing look={player.look} className={isUpClose ? 'size-6' : 'size-10'} />
+          <span className="min-w-0">
+            {player.name}{' '}
+            {round.step === 'question' ? (
+              answeredMark(player)
+            ) : (
+              <Result player={player} round={round} isUpClose={isUpClose} />
+            )}
+            {!player.isConnected && ' · déconnecté'}
+          </span>
         </li>
       ))}
     </ul>
@@ -85,7 +94,9 @@ function Result({
           {` · ${gain / LAST_QUESTION_FACTOR} ×${LAST_QUESTION_FACTOR}`}
         </span>
       )}
-      <span className={isUpClose ? 'text-primary' : 'sr-only'}>{` · +${gain}`}</span>
+      <span
+        className={cn(!isUpClose && 'sr-only', gain > 0 && 'text-primary')}
+      >{` · +${gain}`}</span>
       <span className="sr-only">{` · ${points} points`}</span>
     </>
   );

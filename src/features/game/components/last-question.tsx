@@ -20,7 +20,7 @@ export function NextIsLast({ round: { position, total } }: { round: RoundView })
   return (
     position + 1 === total && (
       <div className="@container w-full max-w-4xl">
-        <p className="mx-auto flex w-fit animate-in items-center gap-2 rounded-full border-4 bg-card py-2 pr-4 pl-2 font-display shadow-block delay-1500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 @2xl:gap-5 @2xl:pr-10 @2xl:pl-4 @2xl:text-4xl">
+        <p className="mx-auto flex w-fit animate-in items-center gap-2 rounded-full border-4 bg-card py-2 pr-4 pl-2 font-display text-card-foreground shadow-block delay-1500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8 @2xl:gap-5 @2xl:pr-10 @2xl:pl-4 @2xl:text-4xl">
           <DoubleBadge className="size-10 border-2 text-lg @2xl:size-18 @2xl:border-4 @2xl:text-4xl" />
           Prochaine question : la dernière !
         </p>
@@ -32,7 +32,7 @@ export function NextIsLast({ round: { position, total } }: { round: RoundView })
 /** How the last question made a player's points: "138 ×2 = 276". */
 export function DoubledGain({ gain }: { gain: number }) {
   return (
-    <p className="mt-1 flex items-center gap-2 text-2xl font-display tabular-nums">
+    <p className="mt-2 flex items-center gap-2 text-3xl font-display tabular-nums">
       {gain / LAST_QUESTION_FACTOR} <DoubleBadge className="size-11 text-xl" /> = {gain}
     </p>
   );

@@ -36,9 +36,6 @@ interface TextQuestion extends AnyQuestion {
 
 export type Question = ChoiceQuestion | NumberQuestion | TextQuestion;
 
-/** The time to answer, in milliseconds. */
-export const COUNTDOWNS = { choice: 20_000, number: 30_000, text: 30_000 };
-
 export const isPossible = (question: Question, value: AnswerValue) => {
   if (question.type === 'choice') {
     return typeof value === 'number' && question.choices[value] !== undefined;

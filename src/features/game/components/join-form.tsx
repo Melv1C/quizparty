@@ -1,7 +1,10 @@
+import { Globe, Tv } from 'lucide-react';
 import { useState } from 'react';
 
 import { BallPitEdge } from '@/components/ball-pit-edge';
+import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
+import { Crowd } from '@/features/character/components/crowd';
 import { MAX_NAME_LENGTH, MAX_PLAYERS } from '@/features/game/lib/limits';
 import type { Refusal } from '@/features/game/lib/messages';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
@@ -29,43 +32,49 @@ export function JoinForm({
   const [isRemote, setIsRemote] = useState(isLikelyRemote);
 
   const places = [
-    { name: `Devant ${sharedScreen({ hasTv })}`, isRemote: false },
-    { name: 'À distance', isRemote: true },
+    { name: `Devant ${sharedScreen({ hasTv })}`, Icon: Tv, isRemote: false },
+    { name: 'À distance', Icon: Globe, isRemote: true },
   ];
 
   return (
-    <div className="relative">
-      <main className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6 pt-16 pb-28">
-        <h1 className="mb-8 text-center text-4xl font-display">Qui es-tu ?</h1>
-        <fieldset className="mb-6">
-          <legend className="mb-3 font-semibold">Où es-tu ?</legend>
-          <div className="grid grid-cols-2 gap-3">
-            {places.map(place => (
-              <Button
-                key={place.name}
-                size="lg"
-                variant={place.isRemote === isRemote ? 'default' : 'outline'}
-                aria-pressed={place.isRemote === isRemote}
-                onClick={() => {
-                  setIsRemote(place.isRemote);
-                }}
-              >
-                {place.name}
-              </Button>
-            ))}
-          </div>
-        </fieldset>
-        <TextForm
-          label="Ton prénom"
-          action="Rejoindre la partie"
-          autoComplete="given-name"
-          maxLength={MAX_NAME_LENGTH}
-          error={refusal === null ? undefined : REFUSALS[refusal]}
-          onSend={name => {
-            onJoin({ name, isRemote });
-          }}
-        />
+    <div className="relative isolate">
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 pt-8 pb-44">
+        <h1 className="text-center text-5xl font-display">Qui es-tu ?</h1>
+        <Panel className="p-5">
+          <TextForm
+            label="Ton prénom"
+            action="Rejoindre la partie"
+            autoComplete="given-name"
+            maxLength={MAX_NAME_LENGTH}
+            error={refusal === null ? undefined : REFUSALS[refusal]}
+            onSend={name => {
+              onJoin({ name, isRemote });
+            }}
+          >
+            <fieldset className="my-2">
+              <legend className="mb-2.5 font-semibold">Où es-tu ?</legend>
+              <div className="grid grid-cols-2 gap-2.5">
+                {places.map(({ name, Icon, isRemote: isAway }) => (
+                  <Button
+                    key={name}
+                    type="button"
+                    size="place"
+                    variant="option"
+                    aria-pressed={isAway === isRemote}
+                    onClick={() => {
+                      setIsRemote(isAway);
+                    }}
+                  >
+                    <Icon aria-hidden className="size-7" />
+                    {name}
+                  </Button>
+                ))}
+              </div>
+            </fieldset>
+          </TextForm>
+        </Panel>
       </main>
+      <Crowd />
       <BallPitEdge />
     </div>
   );

@@ -10,6 +10,7 @@ import {
   type SoundScreen,
   type SoundSettings,
 } from '@/features/sound/lib/sound-settings';
+import { cn } from '@/lib/utils';
 
 /** The music and the effects of the game, with their controls. */
 export function GameSound({ view, screen }: { view: HeardView; screen: SoundScreen }) {
@@ -79,7 +80,7 @@ export function GameSound({ view, screen }: { view: HeardView; screen: SoundScre
             max={1}
             step={0.05}
             value={volume}
-            className="w-32 accent-primary"
+            className={cn('w-32', screen === 'tv' ? 'accent-primary' : 'accent-foreground')}
             onChange={event => {
               change({ volume: event.target.valueAsNumber, isMuted: false });
             }}

@@ -1,13 +1,12 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 
-import { Message } from '@/components/full-page-message';
 import { CaptainControls } from '@/features/game/components/captain-controls';
 import { LeaveGame } from '@/features/game/components/leave-game';
-import { LobbyActions } from '@/features/game/components/lobby/lobby-actions';
+import { Lobby } from '@/features/game/components/lobby/lobby';
 import { Looks } from '@/features/game/components/looks';
 import { Reacting } from '@/features/game/components/reacting';
 import type { ClientMessage } from '@/features/game/lib/messages';
-import type { PlayerView, StageView } from '@/features/game/lib/screen-view';
+import { floorOf, type PlayerView, type StageView } from '@/features/game/lib/screen-view';
 import { GameSound } from '@/features/sound/components/game-sound';
 import {
   canDrawStage,
@@ -50,6 +49,8 @@ export function RemotePage({
 
   return (
     <main
+      data-floor={floorOf(player)}
+      data-screen="remote"
       className={cn(
         'flex min-h-dvh flex-col',
         hasStage && 'landscape:h-dvh landscape:flex-row landscape:items-center',
@@ -59,7 +60,7 @@ export function RemotePage({
       {hasStage ? (
         <section
           aria-label="Scène"
-          className="relative aspect-video max-h-dvh w-full border-b-2 bg-secondary landscape:min-w-0 landscape:flex-1 landscape:border-y-2"
+          className="relative aspect-video max-h-dvh w-full border-b-3 bg-secondary landscape:min-w-0 landscape:flex-1 landscape:border-y-3"
         >
           {(round === null || round.step === 'podium') && <Looks players={players} />}
           {round?.isPaused === true && (
@@ -96,23 +97,18 @@ export function RemotePage({
         className={cn(
           'flex flex-1 flex-col',
           hasStage &&
-            'landscape:h-full landscape:w-96 landscape:flex-none landscape:overflow-y-auto landscape:border-l-2 xl:landscape:w-md',
+            'landscape:h-full landscape:w-96 landscape:flex-none landscape:scroll-pb-60 landscape:overflow-y-auto landscape:border-l-3 xl:landscape:w-md',
         )}
       >
         <div className="flex h-12 shrink-0 items-center justify-end px-3">
           <GameSound view={{ world, players, round }} screen="remote" />
         </div>
         {isCaptain && <CaptainControls player={player} onSend={onSend} />}
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 pt-3 pb-20 landscape:justify-center">
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-3">
           {round === null ? (
-            <Message
-              title={`Bienvenue, ${name} !`}
-              actions={<LobbyActions player={player} onSend={onSend} />}
-            >
-              {isCaptain
-                ? 'Tu es capitaine : c’est toi qui lances la partie, dès que vous êtes au moins deux.'
-                : 'Prépare ton personnage : la partie commence bientôt.'}
-            </Message>
+            <Lobby player={player} onSend={onSend}>
+              Prépare ton personnage : la partie commence bientôt.
+            </Lobby>
           ) : (
             <RemoteRound player={player} players={players} round={round} onSend={onSend} />
           )}
