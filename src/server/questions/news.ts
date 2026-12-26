@@ -113,7 +113,7 @@ export const NEWS: ThemeQuestion[] = [
   },
   {
     type: 'text',
-    text: 'Quel phénomène a plongé une partie de l’Espagne dans le noir le 12 août 2026 ?',
+    text: 'Quel phénomène céleste a plongé une partie de l’Espagne dans le noir le 12 août 2026 ?',
     rightAnswer: 'Une éclipse',
     variants: [
       'Éclipse solaire',
@@ -188,7 +188,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     funFact:
-      'Elle s’applique depuis décembre 2025. Ce sont les plateformes qui risquent une amende.',
+      'L’interdiction s’applique depuis décembre 2025. Ce sont les plateformes qui risquent une amende.',
   },
   {
     type: 'choice',
