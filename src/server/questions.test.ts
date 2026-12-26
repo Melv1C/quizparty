@@ -78,4 +78,13 @@ describe('the free-text questions', () => {
       expect(variants.filter(variant => matchesText(variant, [rightAnswer]))).toStrictEqual([]);
     },
   );
+
+  it.each(textQuestions)(
+    'refuse the plausible wrong answers: $text',
+    ({ rightAnswer, variants, nearMisses }) => {
+      const accepted = nearMisses.filter(text => matchesText(text, [rightAnswer, ...variants]));
+
+      expect(accepted).toStrictEqual([]);
+    },
+  );
 });
