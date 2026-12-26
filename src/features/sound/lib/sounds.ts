@@ -1,4 +1,10 @@
+import { gestureSchema } from '@/features/game/lib/reactions';
 import { WORLDS } from '@/features/game/lib/worlds';
+
+export const REACTION_CUES = [
+  'line',
+  ...gestureSchema.options.map(gesture => `gesture-${gesture}` as const),
+] as const;
 
 export const CUES = [
   'join',
@@ -8,6 +14,7 @@ export const CUES = [
   'ranking',
   'podium',
   ...WORLDS.map(world => `fall-${world}` as const),
+  ...REACTION_CUES,
 ] as const;
 
 export const MUSICS = ['lobby', 'countdown'] as const;

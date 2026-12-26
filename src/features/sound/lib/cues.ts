@@ -31,6 +31,27 @@ const stepCues = (world: World) =>
     podium: ['podium'],
   }) satisfies Record<RoundView['step'], Cue[]>;
 
+const isNew = (before: { beganAt: number } | null | undefined, after: { beganAt: number }) =>
+  before?.beganAt !== after.beganAt;
+
+const reactionCues = (before: TvPlayer[], after: TvPlayer[]) => {
+  const known = new Map(before.map(player => [player.name, player]));
+
+  return after.flatMap(({ name, gesture, line }) => {
+    const cues: Cue[] = [];
+
+    if (gesture !== null && isNew(known.get(name)?.gesture, gesture)) {
+      cues.push(`gesture-${gesture.gesture}`);
+    }
+
+    if (line !== null && isNew(known.get(name)?.line, line)) {
+      cues.push('line');
+    }
+
+    return cues;
+  });
+};
+
 /** The sounds to play when a screen goes from `before` to `after`. */
 export function cuesBetween(before: HeardView, after: HeardView) {
   const cues: Cue[] = [];
@@ -59,6 +80,8 @@ export function cuesBetween(before: HeardView, after: HeardView) {
   ) {
     cues.push('right');
   }
+
+  cues.push(...reactionCues(before.players, after.players));
 
   return cues;
 }
