@@ -3,8 +3,9 @@ import { useLayoutEffect, useRef } from 'react';
 import { Color, Matrix4, type InstancedMesh } from 'three';
 
 import { PIT } from '@/features/stage/lib/layout';
-import { splashOf, type Part } from '@/features/stage/lib/motion';
+import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
+import { splashOf } from '@/features/stage/lib/surface';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
 

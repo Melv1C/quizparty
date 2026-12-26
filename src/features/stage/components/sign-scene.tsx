@@ -1,7 +1,7 @@
 import type { TvPlayer } from '@/features/game/lib/round-view';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
-import { spread } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
+import { blockOf, playOnBlocks } from '@/features/stage/lib/parts';
 import { PAINT } from '@/lib/paint';
 
 import { Characters } from './characters';
@@ -10,16 +10,6 @@ import { Sign } from './sign';
 
 const BLOCK_SIZE = [2.6, 2.6] satisfies [number, number];
 const BLOCK_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, PAINT.candy, PAINT.grape];
-
-const blockOf = (index: number, count: number) => {
-  const perRow = Math.min(6, count);
-  const front = count > 6 ? 2.4 : -0.6;
-
-  return [spread(index, perRow, 3.9), front - Math.floor(index / 6) * 6.6] satisfies [
-    number,
-    number,
-  ];
-};
 
 /** A free-text question: everyone lifts a sign on their own block, and the wrong blocks collapse. */
 export function SignScene({
@@ -46,23 +36,19 @@ export function SignScene({
       <Characters
         players={players}
         step={step === 'run' ? 'question' : step}
-        partOf={index => {
-          const block = blockOf(index, players.length);
-          const player = players[index];
-
-          return {
-            home: block,
-            target: block,
-            outcome: (player?.gain ?? 0) > 0 ? 'wins' : 'falls',
-            isHolding: (player?.answer ?? null) !== null,
-          };
-        }}
+        partOf={playOnBlocks(players)}
         captions={players.map(
           ({ name, answer, gain }) =>
-            answer !== null && <Sign key={name} text={String(answer)} isRight={gain > 0} />,
+            answer !== null && (
+              <Sign key={name} step={step} text={String(answer)} isRight={gain > 0} />
+            ),
         )}
         hasGains={hasGains}
-        gainHeightOf={index => (players[index]?.answer === null ? GAIN_HEIGHT : 5.2)}
+        gainHeightOf={index =>
+          players[index]?.answer === null || (step === 'reveal' && players[index]?.gain === 0)
+            ? GAIN_HEIGHT
+            : 5.2
+        }
       />
     </>
   );

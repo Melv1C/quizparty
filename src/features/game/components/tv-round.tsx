@@ -11,9 +11,11 @@ import { Scores } from './scores';
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
   const { step, text, timeLeft, isPaused, rightAnswer, funFact, isLast } = round;
 
+  const isShownByScene = step === 'reveal' && round.type === 'choice' && !isLast;
+
   if (step === 'ranking') {
     return (
-      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 p-8">
+      <div className="absolute inset-y-0 left-0 z-10 flex w-2/5 flex-col justify-center gap-6 p-4">
         <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />
         <NextIsLast round={round} />
       </div>
@@ -68,7 +70,11 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             <p className="mt-2 text-4xl font-medium">{funFact}</p>
           </div>
         )}
-        {step !== 'run' && <Scores players={players} round={round} />}
+        {step !== 'run' && (
+          <div className={cn(isShownByScene && 'sr-only')}>
+            <Scores players={players} round={round} />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -101,7 +101,7 @@ function TvScreen({
             <span className="mt-4 text-3xl">Le jeu reprend quand le capitaine le décide.</span>
           </output>
         )}
-        <Stage key="canvas" world={world} players={players} round={round} />
+        <Stage key="canvas" isUnderTexts world={world} players={players} round={round} />
         <div key="sound" className="absolute top-4 right-4 z-20">
           <GameSound view={message} screen="tv" />
         </div>

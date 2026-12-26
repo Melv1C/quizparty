@@ -4,6 +4,14 @@ import { homeOf, isCrowd, PLATFORM, platformX, spread } from './layout';
 import { PODIUM } from './podium';
 import { layRuler, standOn } from './ruler';
 
+const ROW = [3, 1.95] satisfies [perRow: number, gap: number];
+const CROWDED_ROW = [4, 1.55] satisfies [perRow: number, gap: number];
+
+const BEFORE_RULER = { gap: 2.2, z: 0 };
+
+const absentBefore = (players: TvPlayer[], end = players.length) =>
+  players.slice(0, end).filter(({ answer }) => answer === null).length;
+
 const spotOn = (x: number, rank: number, [perRow, gap]: [perRow: number, gap: number]) =>
   [x + spread(rank, perRow, gap), PLATFORM.z + 2.5 - Math.floor(rank / perRow) * 2.45] satisfies [
     number,
@@ -35,7 +43,7 @@ export const finishOf = (players: TvPlayer[], index: number) => {
   };
 };
 
-/** The ruler that fits the answers, and the part of each player on it. */
+/** The ruler that fits the answers, and the part of each player on it, or in front of it without an answer. */
 export const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => {
   const answers = players.map(({ answer }) => (typeof answer === 'number' ? answer : null));
   const given = answers.filter(answer => answer !== null);
@@ -52,33 +60,76 @@ export const playOnRuler = (players: TvPlayer[], rightAnswer: number | null) => 
           runEnd,
           outcome: (players[index]?.gain ?? 0) > 0 ? ('wins' as const) : ('stays' as const),
         }
-      : {};
+      : {
+          afloat: [
+            spread(absentBefore(players, index), absentBefore(players), BEFORE_RULER.gap),
+            BEFORE_RULER.z,
+          ] satisfies [number, number],
+        };
   };
 
   return { ruler, partOf };
 };
 
-/** The part of each player on the platforms of the choices. */
-export const playOnPlatforms =
-  (players: TvPlayer[], { choices, rightAnswer }: Extract<RoundView, { type: 'choice' }>) =>
-  (index: number) => {
+/** The part of each player on the platforms of the choices. Those who did not answer come back up where the wrong ones stood. */
+export const playOnPlatforms = (
+  players: TvPlayer[],
+  { choices, rightAnswer }: Extract<RoundView, { type: 'choice' }>,
+) => {
+  const row = isCrowd(players.length) ? CROWDED_ROW : ROW;
+
+  const countOn = (choice: number, end = players.length) =>
+    players.slice(0, end).filter(({ answer }) => answer === choice).length;
+
+  const free = choices
+    .map((_, choice) => ({ x: platformX(choice, choices.length), choice }))
+    .filter(({ choice }) => choice !== rightAnswer)
+    .flatMap(({ x, choice }) => players.map((_, rank) => ({ x, rank: rank + countOn(choice) })))
+    .toSorted((a, b) => a.rank - b.rank);
+
+  return (index: number) => {
     const answer = players[index]?.answer ?? null;
 
     if (typeof answer !== 'number') {
-      return {};
+      const spot = free[absentBefore(players, index)];
+
+      return spot === undefined ? {} : { afloat: spotOn(spot.x, spot.rank, row) };
     }
 
-    const rank = players.slice(0, index).filter(other => other.answer === answer).length;
-
     return {
-      target: spotOn(
-        platformX(answer, choices.length),
-        rank,
-        isCrowd(players.length) ? [4, 1.55] : [3, 1.95],
-      ),
+      target: spotOn(platformX(answer, choices.length), countOn(answer, index), row),
       outcome: answer === rightAnswer ? ('wins' as const) : ('falls' as const),
     };
   };
+};
+
+const BEFORE_BLOCKS = 5.4;
+
+/** The block of a player on a free-text question. */
+export const blockOf = (index: number, count: number) => {
+  const perRow = Math.min(6, count);
+  const front = count > 6 ? 2.4 : -0.6;
+
+  return [spread(index, perRow, 3.9), front - Math.floor(index / 6) * 6.6] satisfies [
+    number,
+    number,
+  ];
+};
+
+/** The part of each player on the blocks of a free-text question. Those at the back come back up before the front row, whose blocks and signs would hide them. */
+export const playOnBlocks = (players: TvPlayer[]) => (index: number) => {
+  const block = blockOf(index, players.length);
+  const player = players[index];
+  const [x, z] = block;
+
+  return {
+    home: block,
+    target: block,
+    afloat: [x, index < 6 ? z : BEFORE_BLOCKS] satisfies [number, number],
+    outcome: (player?.gain ?? 0) > 0 ? ('wins' as const) : ('falls' as const),
+    isHolding: (player?.answer ?? null) !== null,
+  };
+};
 
 /** Where the right answer of this round is, when it has one place. */
 export const focusOf = (players: TvPlayer[], round: RoundView) => {

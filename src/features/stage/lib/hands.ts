@@ -1,4 +1,4 @@
-import { poseOf, type Part } from './motion';
+import { poseOf, RISE_DELAY, type Part } from './motion';
 
 type Place = [y: number, z: number];
 
@@ -15,6 +15,12 @@ export function handsOf(part: Part, seconds: number) {
   const { step, outcome, isHolding = false } = part;
 
   if (step === 'reveal' && outcome === 'falls') {
+    if (seconds >= RISE_DELAY) {
+      const paddle = Math.sin(seconds * 4) * 0.15;
+
+      return onSides(0.8, [1.2 + paddle, 0.2], [1.2 - paddle, 0.2]);
+    }
+
     const wave = Math.sin(seconds * 24) * 0.6;
 
     return onSides(0.75, [1.9 + wave, 0.1], [1.9 - wave, 0.1]);

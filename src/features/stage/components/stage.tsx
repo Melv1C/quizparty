@@ -5,6 +5,7 @@ import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
+import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
 import { MineContext } from '@/features/stage/lib/mine';
 import { focusOf } from '@/features/stage/lib/parts';
 import { loadFont } from '@/features/stage/lib/texture';
@@ -56,6 +57,7 @@ export function Stage({
   players,
   round,
   mine = null,
+  isUnderTexts = false,
   onTooSlow,
 }: {
   world: World;
@@ -63,10 +65,12 @@ export function Stage({
   round: RoundView | null;
   /** The name of the player to point at, on their own page */
   mine?: string | null;
+  /** On the TV, which writes over the scene */
+  isUnderTexts?: boolean;
   /** Drawing fewer pixels was not enough */
   onTooSlow?: (() => void) | undefined;
 }) {
-  const { background, light } = AMBIENCES[world];
+  const { background, light, float } = AMBIENCES[world];
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
   const [maxDpr, setMaxDpr] = useState(MAX_DPR);
@@ -76,6 +80,7 @@ export function Stage({
     step: round?.step ?? 'lobby',
     type: round?.type ?? 'choice',
     focusX: round === null ? null : focusOf(players, round),
+    frame: round !== null && isUnderTexts ? frameOf(players, round, float) : null,
   };
 
   if (!isFontReady) {
@@ -83,7 +88,13 @@ export function Stage({
   }
 
   return (
-    <Canvas aria-hidden shadows flat dpr={[Math.min(1, maxDpr), maxDpr]} camera={{ fov: 42 }}>
+    <Canvas
+      aria-hidden
+      shadows
+      flat
+      dpr={[Math.min(1, maxDpr), maxDpr]}
+      camera={{ fov: FIELD_OF_VIEW }}
+    >
       <color attach="background" args={[background]} />
       <ShowLights key={world} scene={scene} light={light} />
       <CameraMove scene={scene} />

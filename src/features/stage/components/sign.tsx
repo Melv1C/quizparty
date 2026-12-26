@@ -2,6 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useCallback, useRef } from 'react';
 import { MathUtils, type Group } from 'three';
 
+import { RISE_DELAY, type Part } from '@/features/stage/lib/motion';
 import { signLines } from '@/features/stage/lib/sign';
 import { fontOf, writeLines } from '@/features/stage/lib/texture';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
@@ -39,10 +40,19 @@ const drawSign = (context: CanvasRenderingContext2D, text: string, isRight: bool
   });
 };
 
-/** The answer of a player, lifted above their head. It lights up when it is right. */
-export function Sign({ text, isRight }: { text: string; isRight: boolean }) {
+/** The answer of a player, lifted above their head. It lights up when it is right. Otherwise it sinks with them, and stays down. */
+export function Sign({
+  step,
+  text,
+  isRight,
+}: {
+  step: Part['step'];
+  text: string;
+  isRight: boolean;
+}) {
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock('lift');
+  const secondsInStepAt = useStepClock(step);
 
   const draw = useCallback(
     (context: CanvasRenderingContext2D) => {
@@ -56,7 +66,10 @@ export function Sign({ text, isRight }: { text: string; isRight: boolean }) {
 
     groupRef.current?.position.setY(HEIGHT * lift);
 
-    groupRef.current?.scale.setScalar(Math.max(0.01, lift));
+    const isSunk =
+      step === 'reveal' && !isRight && secondsInStepAt(clock.elapsedTime) >= RISE_DELAY;
+
+    groupRef.current?.scale.setScalar(isSunk ? 0.001 : Math.max(0.01, lift));
   });
 
   return (
