@@ -234,17 +234,25 @@ test.describe('a full game', () => {
   test('the last question counts double and leads to the podium', async ({
     screens: { tv, captain, second, asked },
   }) => {
+    await expect(tv.getByText('Prochaine question : la dernière !')).toBeVisible();
+
     const question = await readQuestion(captain);
 
     expect(asked).not.toContain(question.text);
 
     for (const screen of [tv, captain, second]) {
       await expect(screen.getByText('Dernière question')).toBeVisible();
+
+      await expect(screen.getByText('×2')).toBeVisible();
     }
 
     await question.give(captain, question.wrong);
 
     await question.send(second, question.right);
+
+    await expect(second.getByText(/^1[0-5]\d ×2 = [23]\d\d$/u)).toBeVisible(NEXT_STEP);
+
+    await expect(scoresOn(tv).filter({ hasText: 'Tom' })).toContainText(/1[0-5]\d ×2/u);
 
     await expect(second.getByRole('heading', { name: 'Tu as gagné !' })).toBeVisible(NEXT_STEP);
 
@@ -269,6 +277,6 @@ test.describe('a full game', () => {
 
     await question.send(second, question.wrong);
 
-    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
+    await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore], NEXT_STEP);
   });
 });

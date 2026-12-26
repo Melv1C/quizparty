@@ -5,16 +5,11 @@ import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
-import {
-  LAST_QUESTION,
-  ordinalOf,
-  progressOf,
-  resultTitle,
-  wordingOf,
-} from '@/features/game/lib/wording';
+import { ordinalOf, progressOf, resultTitle, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
+import { DoubleBadge, DoubledGain } from './last-question';
 import { QuestionForm } from './question-form';
 import { RefusedAnswers } from './refused-answers';
 import { StartForm } from './start-form';
@@ -60,7 +55,7 @@ export function PhoneRound({
   if (round.rightAnswer !== null) {
     return (
       <FullPageMessage
-        title={resultTitle(player)}
+        title={resultTitle(player, round)}
         picture={
           <>
             <Progress round={round} />
@@ -83,6 +78,11 @@ export function PhoneRound({
           player.answer !== null &&
           `Ta réponse : ${wordingOf(round, player.answer)}. `}
         Tu as {player.points} points.
+        {round.isLast && player.gain > 0 && (
+          <span className="mt-6 block">
+            <DoubledGain gain={player.gain} />
+          </span>
+        )}
       </FullPageMessage>
     );
   }
@@ -92,7 +92,15 @@ export function PhoneRound({
       key={round.text}
       className="mx-auto flex min-h-dvh max-w-sm flex-col justify-center gap-6 px-6 py-16"
     >
-      {round.isLast && <p className="text-center font-display text-balance">{LAST_QUESTION}</p>}
+      {round.isLast ? <LastQuestion round={round} /> : <Question round={round} />}
+      <QuestionForm player={player} round={round} onSend={onSend} />
+    </main>
+  );
+}
+
+function Question({ round }: { round: RoundView }) {
+  return (
+    <>
       <div className="flex items-center gap-3">
         <div className="flex-1">
           <Progress round={round} />
@@ -103,8 +111,20 @@ export function PhoneRound({
         <div className="flex-1" />
       </div>
       <h1 className="text-center text-2xl font-display">{round.text}</h1>
-      <QuestionForm player={player} round={round} onSend={onSend} />
-    </main>
+    </>
+  );
+}
+
+function LastQuestion({ round }: { round: RoundView }) {
+  return (
+    <div className="relative rounded-3xl border-4 bg-card px-5 pt-14 pb-5 text-center shadow-block">
+      <DoubleBadge className="absolute -top-8 -left-3 size-20 text-4xl" />
+      <p className="absolute top-3 right-5 text-4xl">
+        <Countdown timeLeft={round.timeLeft} isPaused={round.isPaused} />
+      </p>
+      <Progress round={round} />
+      <h1 className="mt-1 text-2xl font-display">{round.text}</h1>
+    </div>
   );
 }
 

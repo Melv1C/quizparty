@@ -1,8 +1,9 @@
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import { LAST_QUESTION, letterOf, progressOf, wordingOf } from '@/features/game/lib/wording';
+import { letterOf, progressOf, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
+import { DoubleBadge, NextIsLast } from './last-question';
 import { Ranking } from './ranking';
 import { Scores } from './scores';
 
@@ -12,22 +13,24 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
 
   if (step === 'ranking') {
     return (
-      <div className="absolute inset-0 z-10 flex items-center justify-center p-8">
+      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-6 p-8">
         <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />
+        <NextIsLast round={round} />
       </div>
     );
   }
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 text-center">
-      <div className="flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 py-6 shadow-block">
+      <div
+        className={cn(
+          'relative flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 py-6 shadow-block',
+          isLast && 'mt-4 pl-32',
+        )}
+      >
+        {isLast && <DoubleBadge className="absolute -top-8 -left-16 size-44 border-6 text-8xl" />}
         <div>
-          <p className="mb-2 flex items-baseline justify-center gap-6 text-3xl font-semibold text-muted-foreground">
-            {progressOf(round)}
-            {isLast && step === 'question' && (
-              <strong className="text-4xl font-display text-destructive">{LAST_QUESTION}</strong>
-            )}
-          </p>
+          <p className="mb-2 text-3xl font-semibold text-muted-foreground">{progressOf(round)}</p>
           <h2
             className={cn('font-display', step === 'reveal' ? 'text-4xl/tight' : 'text-6xl/tight')}
           >

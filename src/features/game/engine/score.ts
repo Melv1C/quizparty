@@ -1,4 +1,5 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { LAST_QUESTION_FACTOR } from '@/features/game/lib/round-view';
 
 import type { Game, Round } from './game';
 import type { NumberQuestion } from './question';
@@ -74,7 +75,7 @@ export const gainOf = (round: Round | null, secret: string) => {
   const points =
     question.type === 'number' ? closenessPoints(round, answer.value, question) : rightPoints;
 
-  return points * (upcoming.length === 0 ? 2 : 1);
+  return points * (upcoming.length === 0 ? LAST_QUESTION_FACTOR : 1);
 };
 
 /** The game with this round, and the points it gives instead of those it gave before. */
