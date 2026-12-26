@@ -25,9 +25,10 @@ const phasesOf = (count = 2) => {
   const asked = start(lobby(), QUESTIONS.slice(0, count));
   const question = answer(answer(answer(asked, ['Léa', 13]), ['Tom', 11]), ['Zoé', 12]);
   const run = waitForSteps(question);
-  const reveal = waitForSteps(run);
+  const fall = waitForSteps(run);
+  const reveal = waitForSteps(fall);
 
-  return { question, run, reveal, next: waitForSteps(reveal) };
+  return { question, run, fall, reveal, next: waitForSteps(reveal) };
 };
 
 const pause = (game: Game) => send(game, { type: 'pause' });
@@ -101,7 +102,7 @@ describe('a player who leaves', () => {
   it('gives their place to the others before the reveal, and changes no points after it', () => {
     const { run, next: podium } = phasesOf(1);
 
-    const reveal = waitForSteps(leave(run, 'Tom'));
+    const reveal = waitForSteps(leave(run, 'Tom'), 2);
 
     expect(tvView(reveal, 0).players).toMatchObject([
       { name: 'Léa', points: 140 },

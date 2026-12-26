@@ -26,7 +26,7 @@ const DIM = { room: 0.75, sun: 0.9 };
 
 const colour = new Color();
 
-/** The light of the world: it dims for the suspense while a spotlight searches, then finds the right answer. */
+/** The light of the world: it dims for the suspense while a spotlight searches, until the last wrong answer has fallen. */
 export function ShowLights({
   scene: { step, focusX },
   light,
@@ -38,7 +38,8 @@ export function ShowLights({
   const sunRef = useRef<DirectionalLight>(null);
   const spotRef = useRef<SpotLight>(null);
   const beamRef = useRef<Group>(null);
-  const secondsAt = useStepClock(step);
+  const isSuspense = step === 'run' || step === 'fall';
+  const secondsAt = useStepClock(isSuspense ? 'run' : step);
 
   useFrame(({ clock }, delta) => {
     const seconds = secondsAt(clock.elapsedTime);
@@ -47,7 +48,7 @@ export function ShowLights({
       return;
     }
 
-    const isSearching = step === 'run' || (step === 'podium' && seconds < WINNER_DELAY);
+    const isSearching = isSuspense || (step === 'podium' && seconds < WINNER_DELAY);
     const isFound = (step === 'reveal' || step === 'podium') && !isSearching && focusX !== null;
     const { room, sun } = isSearching ? DIM : BRIGHT;
     const x = isSearching ? Math.sin(seconds * 2.4) * 10 : (focusX ?? 0);

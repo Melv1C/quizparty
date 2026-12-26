@@ -31,7 +31,7 @@ const feel = (before: Game, after: Game, name = 'Léa') =>
 
 describe('the vibration of a phone', () => {
   it('announces each question once', () => {
-    const ranking = waitForSteps(question, 3);
+    const ranking = waitForSteps(question, 4);
 
     expect(feel(lobby, question)).toBe(START);
 
@@ -46,21 +46,24 @@ describe('the vibration of a phone', () => {
     expect(feel(question, second)).toBe(START);
   });
 
-  it('tells each player their result at the reveal', () => {
+  it('tells each player their result at the reveal, not while the others fall', () => {
     const run = waitForSteps(answered);
+    const fall = waitForSteps(run);
 
     expect(feel(answered, run)).toBeNull();
 
-    expect(feel(run, waitForSteps(run))).toBe(WIN);
+    expect(feel(run, fall)).toBeNull();
 
-    expect(feel(run, waitForSteps(run), 'Tom')).toBe(MISS);
+    expect(feel(fall, waitForSteps(fall))).toBe(WIN);
+
+    expect(feel(fall, waitForSteps(fall), 'Tom')).toBe(MISS);
   });
 
   it('leaves a latecomer alone until their first question', () => {
     const late = join(question, 'Zoé');
-    const run = waitForSteps(late);
+    const fall = waitForSteps(late, 2);
 
-    expect(feel(run, waitForSteps(run), 'Zoé')).toBeNull();
+    expect(feel(fall, waitForSteps(fall), 'Zoé')).toBeNull();
   });
 
   it('pulses in each of the last three seconds that remain', () => {

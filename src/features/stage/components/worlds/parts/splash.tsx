@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { use, useRef } from 'react';
 import { Matrix4, type InstancedMesh } from 'three';
 
+import { FallsContext } from '@/features/stage/lib/fall/falls';
 import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
 import { splashOf, somewhere } from '@/features/stage/lib/surface';
@@ -27,10 +28,11 @@ export function Splash({
   glow: string;
 }) {
   const dropsRef = useRef<InstancedMesh>(null);
+  const falls = use(FallsContext);
   const secondsAt = useStepClock(step);
 
   useFrame(({ clock }) => {
-    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime)) : 0;
+    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime), falls) : 0;
 
     if (dropsRef.current === null) {
       return;

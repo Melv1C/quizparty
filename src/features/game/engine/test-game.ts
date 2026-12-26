@@ -33,7 +33,7 @@ export const start = (game: Game, questions: Question[], { secret = 'Léa', now 
 export const answer = (game: Game, [secret, value]: [string, AnswerValue], now = 0) =>
   send(game, { type: 'answer', answer: value, secret, now });
 
-/** The game once the time of this many steps is up. */
+/** The game once the time of this many steps is up. A question goes on with the run, the fall, the reveal, then the ranking. */
 export const waitForSteps = (game: Game, count = 1) => {
   let next = game;
 

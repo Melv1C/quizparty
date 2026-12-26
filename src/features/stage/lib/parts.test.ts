@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import { choiceRound, playerWith } from '@/features/game/lib/test-round';
 
+import { playOnRuler } from './fall/play-on-ruler';
 import { PLATFORM, platformX } from './layout';
-import { focusOf, playOnBlocks, playOnPlatforms, playOnRuler } from './parts';
+import type { Part } from './motion';
+import { focusOf, playOnBlocks, playOnPlatforms } from './parts';
 
 const FIRST_IN_ROW = -1.95;
 
@@ -47,7 +49,7 @@ describe('those who did not answer', () => {
     const partOf = playOnPlatforms(players, choiceRound(choices, rightAnswer));
 
     const spots = players.flatMap((_, index) => {
-      const { target, afloat = target } = partOf(index);
+      const { target, afloat = target }: Partial<Part> = partOf(index);
 
       return [afloat].filter(spot => spot !== undefined);
     });
@@ -79,8 +81,9 @@ describe('those who did not answer', () => {
 describe('the blocks of a free-text question', () => {
   it('hide nobody who fell: all come back up at the front, each in their own place', () => {
     const players = Array.from({ length: 12 }, () => playerWith('non'));
-    const spots = players.map((_, index) => playOnBlocks(players)(index).afloat);
-    const front = playOnBlocks(players)(0).target;
+    const partOf = playOnBlocks(players, 'Question');
+    const spots = players.map((_, index) => partOf(index).afloat);
+    const front = partOf(0).target;
 
     expect(new Set(spots.map(String)).size).toBe(players.length);
     expect(Math.min(...spots.map(([, z]) => z))).toBe(front[1]);

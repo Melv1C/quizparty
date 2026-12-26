@@ -34,7 +34,10 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         <div>
           <p className="mb-2 text-3xl font-semibold text-muted-foreground">{progressOf(round)}</p>
           <h2
-            className={cn('font-display', step === 'reveal' ? 'text-4xl/tight' : 'text-6xl/tight')}
+            className={cn(
+              'font-display',
+              step === 'fall' || step === 'reveal' ? 'text-4xl/tight' : 'text-6xl/tight',
+            )}
           >
             {text}
           </h2>
@@ -56,10 +59,10 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
         className={cn(
           'flex flex-col items-center gap-4',
           step === 'reveal' &&
-            'animate-in delay-1000 duration-500 fill-mode-both fade-in slide-in-from-bottom-8',
+            'animate-in delay-500 duration-500 fill-mode-both fade-in slide-in-from-bottom-8',
         )}
       >
-        {rightAnswer !== null && (
+        {step === 'reveal' && rightAnswer !== null && (
           <div className="max-w-5xl rounded-3xl border-4 bg-success px-10 py-4 text-success-foreground shadow-block">
             <p className="text-5xl font-display">
               {typeof rightAnswer === 'number' &&
@@ -70,7 +73,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             <p className="mt-2 text-4xl font-medium">{funFact}</p>
           </div>
         )}
-        {step !== 'run' && (
+        {step !== 'run' && step !== 'fall' && (
           <div className={cn(isShownByScene && 'sr-only')}>
             <Scores players={players} round={round} />
           </div>

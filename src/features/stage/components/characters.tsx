@@ -60,7 +60,7 @@ export function Characters({
         }}
       >
         {captions?.[index]}
-        <Gain gain={gain} step={step} width={gainWidth} height={gainHeight} />
+        <Gain gain={gain} width={gainWidth} height={gainHeight} />
         {player.name === mine && player.line === null && (
           <Mark height={gainHeight + (gain > 0 ? 0.9 : 0)} />
         )}

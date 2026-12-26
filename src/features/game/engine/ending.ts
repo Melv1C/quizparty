@@ -1,6 +1,6 @@
-import type { Game } from './game';
+import { isRevealed, type Game } from './game';
 import { nextCaptain } from './presence';
-import { answersWithout, isRevealed } from './score';
+import { answersWithout } from './score';
 
 /** Back to the lobby, with the same players and no points. */
 export const stopGame = (game: Game) =>

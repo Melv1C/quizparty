@@ -9,7 +9,7 @@ import { Scores } from '@/features/game/components/scores';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { letterOf, progressOf, wordingOf } from '@/features/game/lib/wording';
+import { letterOf, progressOf, suspenseOf, wordingOf } from '@/features/game/lib/wording';
 
 /** What a remote player reads and does next to the stage, from the question to the podium. */
 export function RemoteRound({
@@ -47,7 +47,7 @@ export function RemoteRound({
     return (
       <div
         key={text}
-        className="flex flex-1 animate-in flex-col gap-4 delay-1000 duration-500 fill-mode-both fade-in"
+        className="flex flex-1 animate-in flex-col gap-4 delay-500 duration-500 fill-mode-both fade-in"
       >
         {player.isWaiting ? (
           <Waiting round={round} />
@@ -85,10 +85,8 @@ export function RemoteRound({
       {step === 'question' && !player.isWaiting && (
         <QuestionForm isCompact player={player} round={round} onSend={onSend} />
       )}
-      {step === 'run' ? (
-        <p className="text-2xl font-display">
-          {round.type === 'text' ? 'Les réponses sortent.' : 'Tout le monde court.'}
-        </p>
+      {step === 'run' || step === 'fall' ? (
+        <p className="text-2xl font-display">{suspenseOf(round)}</p>
       ) : (
         <Scores isUpClose players={players} round={round} />
       )}

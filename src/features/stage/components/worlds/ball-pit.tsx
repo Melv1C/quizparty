@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber';
-import { useLayoutEffect, useRef } from 'react';
+import { use, useLayoutEffect, useRef } from 'react';
 import { Color, Matrix4, type InstancedMesh } from 'three';
 
+import { FallsContext } from '@/features/stage/lib/fall/falls';
 import { PIT } from '@/features/stage/lib/layout';
 import type { Part } from '@/features/stage/lib/motion';
 import { scatter } from '@/features/stage/lib/scatter';
@@ -39,6 +40,7 @@ const matrix = new Matrix4();
 export function BallPit({ step }: { step: Part['step'] }) {
   const ballsRef = useRef<InstancedMesh>(null);
   const isStillRef = useRef(false);
+  const falls = use(FallsContext);
   const secondsAt = useStepClock(step);
 
   useLayoutEffect(() => {
@@ -48,7 +50,7 @@ export function BallPit({ step }: { step: Part['step'] }) {
   }, []);
 
   useFrame(({ clock }) => {
-    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime)) : 0;
+    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime), falls) : 0;
 
     if (ballsRef.current === null || (splash === 0 && isStillRef.current)) {
       return;

@@ -14,10 +14,11 @@ export const onSides = (x: number, left: Place, right = left) =>
 
 /** Where the hands of a character should be, around its feet, `seconds` after its step began. */
 export function handsOf(part: Part, seconds: number) {
-  const { step, outcome, isHolding = false } = part;
+  const { step, outcome, actsAt = 0, risesAt = actsAt + RISE_DELAY, isHolding = false } = part;
+  const isActing = step === 'podium' || (step === 'reveal' && seconds >= actsAt);
 
-  if (step === 'reveal' && outcome === 'falls') {
-    if (seconds >= RISE_DELAY) {
+  if (isActing && outcome === 'falls') {
+    if (seconds >= risesAt) {
       const paddle = Math.sin(seconds * 4) * 0.15;
 
       return onSides(0.8, [1.2 + paddle, 0.2], [1.2 - paddle, 0.2]);
@@ -32,7 +33,7 @@ export function handsOf(part: Part, seconds: number) {
     return onSides(0.75, [3.35, 0.3]);
   }
 
-  if (outcome === 'wins' && (step === 'reveal' || step === 'podium')) {
+  if (isActing && outcome === 'wins') {
     const pump = Math.sin(seconds * 12) * 0.28;
 
     return onSides(0.7, [2.4 + pump, 0.1], [2.4 - pump, 0.1]);

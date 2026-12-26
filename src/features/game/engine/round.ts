@@ -1,4 +1,5 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
@@ -8,11 +9,11 @@ import { COUNTDOWNS, isPossible, type Question } from './question';
 import { refusedAnswersOf, withGains } from './score';
 
 const SUSPENSE = 1800;
-const REVEAL_TIME = 9000;
-const CORRECTION_TIME = 12_000;
+const REVEAL_TIME = 8500;
+const CORRECTION_TIME = 11_500;
 const RANKING_TIME = 6000;
 
-const REVEAL_REACTIONS_DELAY = 2500;
+const REVEAL_REACTIONS_DELAY = 1000;
 const PODIUM_REACTIONS_DELAY = 5500;
 
 const MAX_SPEED_BONUS = 50;
@@ -101,6 +102,17 @@ const nextStep = (game: Game, round: Round, now: number) => {
   }
 
   if (round.step === 'run') {
+    const falling: Round = {
+      ...round,
+      step: 'fall',
+      beganAt: now,
+      endsAt: now + toldAt(round.question) * 1000,
+    };
+
+    return { ...game, round: falling };
+  }
+
+  if (round.step === 'fall') {
     const revealTime = refusedAnswersOf(round).length > 0 ? CORRECTION_TIME : REVEAL_TIME;
 
     return withGains(game, {
@@ -149,7 +161,7 @@ export function moveOn(game: Game, { now, connected }: { now: number; connected:
   return now >= end || isAnswered ? nextStep(game, round, now) : game;
 }
 
-/** Leave a question without points, or cut its reveal or its ranking short. */
+/** Leave a question without points, or cut its fall, its reveal or its ranking short. */
 export function skipStep(game: Game, now: number) {
   const { round } = game;
 
@@ -157,7 +169,7 @@ export function skipStep(game: Game, now: number) {
     return game;
   }
 
-  if (round.step === 'reveal' || round.step === 'ranking') {
+  if (round.step === 'fall' || round.step === 'reveal' || round.step === 'ranking') {
     return nextStep(game, round, now);
   }
 

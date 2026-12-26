@@ -1,7 +1,8 @@
 import { useFrame } from '@react-three/fiber';
-import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import { use, useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Matrix4, Vector3, type Color, type Euler, type InstancedMesh, type Texture } from 'three';
 
+import { FallsContext } from '@/features/stage/lib/fall/falls';
 import type { Part } from '@/features/stage/lib/motion';
 import { splashOf } from '@/features/stage/lib/surface';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
@@ -33,6 +34,7 @@ export function Floaters({
   children: ReactNode;
 }) {
   const piecesRef = useRef<InstancedMesh>(null);
+  const falls = use(FallsContext);
   const secondsAt = useStepClock(step);
 
   useLayoutEffect(() => {
@@ -42,7 +44,7 @@ export function Floaters({
   }, [pieces]);
 
   useFrame(({ clock }) => {
-    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime)) : 0;
+    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime), falls) : 0;
 
     if (piecesRef.current === null) {
       return;

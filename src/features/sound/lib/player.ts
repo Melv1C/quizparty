@@ -15,7 +15,11 @@ const load = async (context: AudioContext, sound: Sound) => {
   return context.decodeAudioData(await response.arrayBuffer());
 };
 
-const start = (buffer: AudioBuffer | undefined, output: AudioNode, loop: boolean) => {
+const start = (
+  buffer: AudioBuffer | undefined,
+  output: AudioNode,
+  { loop = false, delay = 0 } = {},
+) => {
   if (buffer === undefined) {
     return null;
   }
@@ -24,7 +28,7 @@ const start = (buffer: AudioBuffer | undefined, output: AudioNode, loop: boolean
 
   source.connect(output);
 
-  source.start();
+  source.start(output.context.currentTime + delay);
 
   return source;
 };
@@ -35,9 +39,9 @@ const openEffects = (output: AudioNode) => {
 
   low.connect(output);
 
-  return (cue: Cue, buffer: AudioBuffer | undefined) => {
+  return (cue: Cue, buffer: AudioBuffer | undefined, delay: number) => {
     if (!REACTIONS.has(cue)) {
-      start(buffer, output, false);
+      start(buffer, output, { delay });
 
       return;
     }
@@ -46,7 +50,7 @@ const openEffects = (output: AudioNode) => {
       return;
     }
 
-    const source = start(buffer, low, false);
+    const source = start(buffer, low);
 
     if (source !== null) {
       playing.add(cue);
@@ -81,7 +85,7 @@ export function openPlayer(onChange: (isBlocked: boolean) => void) {
     buffers.set(sound, buffer);
 
     if (sound === music) {
-      playing = start(buffer, musicVolume, true);
+      playing = start(buffer, musicVolume, { loop: true });
     }
   };
 
@@ -111,12 +115,12 @@ export function openPlayer(onChange: (isBlocked: boolean) => void) {
 
       music = next;
 
-      playing = next === null ? null : start(buffers.get(next), musicVolume, true);
+      playing = next === null ? null : start(buffers.get(next), musicVolume, { loop: true });
     },
-    play: (cue: Cue) => {
+    play: (cue: Cue, delay = 0) => {
       // WARNING: a blocked browser keeps what starts now, and would play it all at once later
       if (!isBlocked()) {
-        playEffect(cue, buffers.get(cue));
+        playEffect(cue, buffers.get(cue), delay);
       }
     },
     close: () => {

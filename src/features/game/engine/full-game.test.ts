@@ -36,10 +36,10 @@ const progressOf = (game: Game) => {
 describe('a full game', () => {
   it('tells how far it is, skipped questions included, and starts again at 1', () => {
     const first = start(lobbyWith(NAMES), QUESTIONS);
-    const ranking = waitForSteps(first, 3);
+    const ranking = waitForSteps(first, 4);
     const second = waitForSteps(ranking);
     const third = send(second, { type: 'skip', now: 1e9 });
-    const again = start(waitForSteps(third, 3), QUESTIONS.slice(1));
+    const again = start(waitForSteps(third, 4), QUESTIONS.slice(1));
 
     expect([first, ranking, second, third, again].map(game => progressOf(game))).toStrictEqual([
       [1, 3],
@@ -60,7 +60,7 @@ describe('a full game', () => {
       [0, 0, 2],
     ]) {
       const { round: question } = tvView(game, 0);
-      const revealed = waitForSteps(answerAtOnce(game, choices), 2);
+      const revealed = waitForSteps(answerAtOnce(game, choices), 3);
       const ranked = waitForSteps(revealed);
       const { round, players } = tvView(ranked, 0);
 

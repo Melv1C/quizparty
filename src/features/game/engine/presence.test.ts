@@ -100,7 +100,7 @@ describe('a latecomer', () => {
 
     expect(answer(late, ['Max', 2])).toBe(late);
 
-    const next = waitForSteps(late, 4);
+    const next = waitForSteps(late, 5);
     const answered = answer(next, ['Max', 2], 40 * SECOND);
 
     expect(playerView(next, 'Max', 0)).toMatchObject({
@@ -113,7 +113,7 @@ describe('a latecomer', () => {
   });
 
   it('can become the captain and start the next game from the podium', () => {
-    const podium = waitForSteps(start(lobby(), QUESTIONS.slice(0, 1)), 3);
+    const podium = waitForSteps(start(lobby(), QUESTIONS.slice(0, 1)), 4);
     const late = join(podium, 'Max');
     const captain = see(see(late, 0, 'Max'), 30 * SECOND, 'Max');
 

@@ -112,3 +112,7 @@ export const answerOn = (view: ServerMessage | undefined) =>
 
 export const secretOn = (view: ServerMessage | undefined) =>
   view?.type === 'player' ? view.secret : null;
+
+/** How long the step on this TV still lasts, in milliseconds. */
+export const timeLeftOn = (view: ServerMessage | undefined) =>
+  view?.type === 'tv' ? (view.round?.timeLeft ?? 0) : 0;

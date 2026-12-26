@@ -24,15 +24,16 @@ const phasesOf = (count = 2) => {
   const asked = start(lobby(), QUESTIONS.slice(0, count));
   const question = answer(answer(answer(asked, ['Léa', 13]), ['Tom', 11]), ['Zoé', 12]);
   const run = waitForSteps(question);
-  const reveal = waitForSteps(run);
+  const fall = waitForSteps(run);
+  const reveal = waitForSteps(fall);
 
-  return { question, run, reveal, next: waitForSteps(reveal) };
+  return { question, run, fall, reveal, next: waitForSteps(reveal) };
 };
 
 const timedPhases = () => {
-  const { question, run, reveal, next: ranking } = phasesOf();
+  const { question, run, fall, reveal, next: ranking } = phasesOf();
 
-  return Object.entries({ question, run, reveal, ranking });
+  return Object.entries({ question, run, fall, reveal, ranking });
 };
 
 const allPhases = () => [
@@ -125,6 +126,13 @@ describe('a skip', () => {
       players: NAMES.map(() => ({ points: 0, gain: 0, place: 1 })),
       round: { step: 'podium' },
     });
+  });
+
+  it('cuts the fall short, and gives the points', () => {
+    const reveal = skip(phasesOf().fall);
+
+    expect(tvView(reveal, 0).round).toMatchObject({ step: 'reveal' });
+    expect(pointsOf(reveal)).toStrictEqual([70, 140, 80]);
   });
 
   it('shortens the reveal and the ranking, and keeps the points', () => {
