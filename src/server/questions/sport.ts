@@ -191,7 +191,7 @@ export const SPORT: ThemeQuestion[] = [
     type: 'text',
     text: 'Sur quel agrès la Belge Nina Derwael a-t-elle gagné l’or olympique à Tokyo ?',
     rightAnswer: 'Les barres asymétriques',
-    variants: ['Barres'],
+    variants: ['Barres', 'Asymétriques'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     funFact: 'C’était la première médaille d’or olympique de la gymnastique belge.',
