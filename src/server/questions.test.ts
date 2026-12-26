@@ -29,6 +29,11 @@ describe('the questions', () => {
     }
   });
 
+  it.each(QUESTIONS)('have at most two other themes: $text', ({ theme, otherThemes = [] }) => {
+    expect(otherThemes.length).toBeLessThanOrEqual(2);
+    expect(new Set([theme, ...otherThemes]).size).toBe(otherThemes.length + 1);
+  });
+
   it.each(QUESTIONS)('has a fun fact on one line: $text', ({ funFact }) => {
     expect(funFact).toMatch(/^\S.{10,110}[.!]$/u);
   });
