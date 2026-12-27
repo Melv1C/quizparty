@@ -50,6 +50,10 @@ test('the laptop stops a game, the captain starts another one, then leaves it', 
 
   await captain.getByRole('link', { name: 'Rejoindre une partie' }).click();
 
+  await expect(captain.getByLabel('Le code de la partie')).toBeVisible();
+
+  await captain.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+
   await captain.getByLabel('Le code de la partie').fill(code);
 
   await captain.getByRole('button', { name: 'Rejoindre' }).click();
