@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as z from 'zod';
 
 import type { Question } from '@/features/game/engine/question';
+import type { Settings } from '@/features/game/lib/options/settings';
 
 import { QUESTIONS } from './questions';
 
@@ -28,10 +29,10 @@ const mixThemes = (questions: Question[]) => {
 };
 
 /**
- * Draws the questions of each game, or all of them when there are fewer than asked. None comes back
- * before every one was played, then the last half played still waits. The texts of the played ones,
- * oldest first, stay in `file` for the next start of the server: without it, or when it fails, only
- * in memory.
+ * Draws the questions of each game among those that its settings leave, or all of these when there
+ * are fewer than asked. Those never played come first, then those played the longest ago. The texts
+ * of the played ones, oldest first, stay in `file` for the next start of the server: without it, or
+ * when it fails, only in memory.
  */
 export function openDeck({
   file,
@@ -66,24 +67,34 @@ export function openDeck({
 
   let played = read();
 
-  return (count: number) => {
-    const isPlayed = ({ text }: Question) => played.includes(text);
-    const unplayed = questions.filter(question => !isPlayed(question));
+  const matching = ({ off }: Settings) => {
+    const isOff = new Set<string>(off);
 
-    if (unplayed.length < count) {
-      played = played.slice(-Math.floor(questions.length / 2));
-    }
+    return questions.filter(({ theme, type }) => !isOff.has(theme) && !isOff.has(type));
+  };
 
-    const returned = questions.filter(
-      question => !isPlayed(question) && !unplayed.includes(question),
-    );
+  const draw = (count: number, settings: Settings) => {
+    const lastPlayed = ({ text }: Question) => played.indexOf(text);
+    const matches = matching(settings);
+    const unplayed = matches.filter(question => lastPlayed(question) === -1);
+    const fresh = mixThemes(unplayed).slice(0, count);
 
-    const drawn = [...mixThemes(unplayed), ...mixThemes(returned)].slice(0, count);
+    const oldest = matches
+      .filter(question => !unplayed.includes(question))
+      .toSorted((a, b) => lastPlayed(a) - lastPlayed(b))
+      .slice(0, count - fresh.length);
 
-    played = [...played, ...drawn.map(({ text }) => text)];
+    const drawn = [...fresh, ...mixThemes(oldest)];
+    const texts = drawn.map(({ text }) => text);
+
+    played = [...played.filter(text => !texts.includes(text)), ...texts];
 
     save(played);
 
     return drawn;
   };
+
+  return { draw, count: (settings: Settings) => matching(settings).length };
 }
+
+export type Deck = ReturnType<typeof openDeck>;

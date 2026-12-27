@@ -1,3 +1,5 @@
+import type { Theme } from '@/features/game/lib/options/themes-and-types';
+
 import { ANIMALS } from './questions/animals';
 import { ART } from './questions/art';
 import { BELGIUM } from './questions/belgium';
@@ -14,7 +16,7 @@ import { POP_CULTURE } from './questions/pop-culture';
 import { SCIENCE } from './questions/science';
 import { SPORT } from './questions/sport';
 import { TELEVISION } from './questions/television';
-import type { Theme, ThemeQuestion } from './questions/theme-question';
+import type { ThemeQuestion } from './questions/theme-question';
 import { WORDS } from './questions/words';
 
 const BY_THEME: Record<Theme, ThemeQuestion[]> = {

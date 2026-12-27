@@ -1,5 +1,6 @@
 import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { LENGTHS, type Length } from '@/features/game/lib/limits';
 import { DEFAULT_SETTINGS, type Settings } from '@/features/game/lib/options/settings';
 import type { Gesture, Line } from '@/features/game/lib/reactions';
 import type { RoundView } from '@/features/game/lib/round-view';
@@ -72,6 +73,8 @@ export interface Game {
   playedWorld: World | null;
   /** For the next game, and locked during one */
   settings: Settings;
+  /** The ones that enough questions of the settings can fill: all of them with the default ones */
+  lengths: readonly Length[];
   round: Round | null;
 }
 
@@ -87,6 +90,7 @@ export function newGame(code: string, tvSecret: string, hasTv: boolean) {
     world: 'toy-box',
     playedWorld: null,
     settings: DEFAULT_SETTINGS,
+    lengths: LENGTHS,
     round: null,
   };
 
