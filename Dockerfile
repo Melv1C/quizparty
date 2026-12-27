@@ -11,9 +11,11 @@ RUN vp build
 
 FROM node:26.13.1-slim
 WORKDIR /app
-ENV NODE_ENV=production PORT=3000
+ENV NODE_ENV=production PORT=3000 PLAYED_QUESTIONS_FILE=/data/played-questions.json
 # The server bundle is self-contained
 COPY --from=build /app/.output ./.output
+# A new volume on /data takes this owner
+RUN mkdir /data && chown node:node /data
 USER node
 EXPOSE 3000
 CMD ["node", ".output/server/index.mjs"]

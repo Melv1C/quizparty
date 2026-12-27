@@ -29,10 +29,10 @@ vp run dev              # the URL worktree:setup printed
 - **Reactions**: from the reveal to the podium, each player makes their character play a gesture (dance, laugh, clap, rage, cry, wave) or say one of six ready-made lines that fit the moment, or both at once. They open once everyone has seen the result, never during a question or a pause, and each has a short rest. At most two lines show at a time. A reaction never changes the points.
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
 - **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. A question waits 5 seconds for a phone that drops, and never beyond its timer.
-- **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
+- **Questions**: a file in this repository, mixed across themes. None comes back on the server before all of them were drawn, even after a deployment. Then the older half comes back, mixed again, and the last half drawn still waits. A question counts as played as soon as a game draws it, and a reworded one is new.
 - **Reports**: from the reveal to the next question, whoever was there for a question can report it from their own screen, once and with one tap on a reason. It changes nothing in the game. Each question gets one GitHub issue, then a comment for each new report, and a closed issue opens again unless it was closed as not planned.
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound, and each gesture its own short sound, below the effects. Phones vibrate where they can.
-- **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
+- **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them. Only the list of the played questions is kept, in a file.
 
 Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (blind test, bluff, mini-games, a presenter voice), then coins and a shop.
 
@@ -51,5 +51,7 @@ The server sends the reported questions to GitHub with two variables, set in Dok
 | --------------------- | --------------------------------------------------------------------------------- |
 | `GITHUB_REPORT_TOKEN` | A fine-grained token of this repository, with read and write access to its issues |
 | `GITHUB_REPORT_LABEL` | `question-report` in production, `question-report-staging` in staging             |
+
+The list of the played questions is in `/data/played-questions.json`. Each environment needs its own volume on `/data`, set in Dokploy: without it, a deployment empties the list. To start the list again, delete the file and restart the server.
 
 To release, run the **Release** workflow on `main` (`gh workflow run release.yml -f bump=minor`). To go back to an earlier release, run **Rollback** with its tag (`gh workflow run rollback.yml -f tag=v0.1.0`).
