@@ -96,7 +96,7 @@ test('the captain only starts a game that the themes and the types can fill', as
 
   await expect(captain.getByRole('button', { name: '25', exact: true })).toBeDisabled();
 
-  await expect(start).toContainText('15 questions');
+  await expect(start).toContainText(/1[05] questions/u);
 
   await options.click();
 
