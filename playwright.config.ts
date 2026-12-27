@@ -29,7 +29,8 @@ export default defineConfig({
   webServer: {
     command: 'vp build && node .output/server/index.mjs',
     url: baseURL,
-    env: { BASE_URL: baseURL, PORT: String(port) },
+    // WARNING: a token from a local .env would open real GitHub issues
+    env: { BASE_URL: baseURL, PORT: String(port), GITHUB_REPORT_TOKEN: '' },
     // WARNING: a reused server could run another build than the one under test
     reuseExistingServer: false,
     timeout: 180_000,
