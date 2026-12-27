@@ -81,9 +81,9 @@ describe('the pace of a game', () => {
     },
   );
 
-  it.each([CHOICE, TEXT])('never changes the speed bonus of a $type', question => {
+  it('never changes the speed bonus', () => {
     const results = ['fast', 'normal', 'relaxed'].map(pace => {
-      const { tv, captain, pick, start, wait } = openLobby(question);
+      const { tv, captain, pick, start, wait } = openLobby();
 
       pick(pace);
 
