@@ -5,6 +5,7 @@ import { vi } from 'vite-plus/test';
 import { PING_INTERVAL } from '@/features/game/lib/heartbeat';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
+import { openDeck } from './deck';
 import { Hub } from './hub';
 import type { QuestionReport } from './reports/issue';
 
@@ -48,9 +49,12 @@ const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
 export const startHub = () => {
   const reports: QuestionReport[] = [];
 
-  const hub = new Hub(report => {
-    reports.push(report);
-  });
+  const hub = new Hub(
+    report => {
+      reports.push(report);
+    },
+    openDeck({ file: undefined }),
+  );
 
   const pinging = new Map<string, () => void>();
   const openScreen = () => openScreenOn(hub, pinging);

@@ -9,8 +9,6 @@ import { allCodes } from '@/features/game/lib/code';
 import { MAX_SCREEN_SILENCE } from '@/features/game/lib/heartbeat';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
 
-import { drawQuestions } from './deck';
-import { QUESTIONS } from './questions';
 import { randomLook } from './random-look';
 import { reportOn, type QuestionReport } from './reports/issue';
 import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
@@ -37,10 +35,14 @@ export class Hub {
   readonly #roomOf = new Map<string, Room>();
   readonly #silences = new Map<string, NodeJS.Timeout>();
   readonly #onReport: (report: QuestionReport) => void;
-  #deck: Question[] = [];
+  readonly #draw: (count: number) => Question[];
 
-  public constructor(onReport: (report: QuestionReport) => void) {
+  public constructor(
+    onReport: (report: QuestionReport) => void,
+    draw: (count: number) => Question[],
+  ) {
     this.#onReport = onReport;
+    this.#draw = draw;
   }
 
   public receive(connection: Connection, text: string) {
@@ -259,7 +261,7 @@ export class Hub {
       secret: phone.secret,
       message,
       now: Date.now(),
-      draw: count => this.#draw(count),
+      draw: this.#draw,
       drawWorld: worlds => worlds[randomInt(worlds.length)] ?? game.world,
     });
 
@@ -272,14 +274,6 @@ export class Hub {
     }
 
     moveOnAndShow(room);
-  }
-
-  #draw(count: number) {
-    const { drawn, deck } = drawQuestions(this.#deck, QUESTIONS, count);
-
-    this.#deck = deck;
-
-    return drawn;
   }
 
   #connect(room: Room, screen: Screen) {
