@@ -6,6 +6,7 @@ import { answerSchema } from './answer';
 import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import { MAX_NUMBER } from './number';
 import { gestureSchema, lineSchema, reactionsSchema } from './reactions';
+import { reportReasonSchema, reportSchema } from './report/reasons';
 import { roundSchema, tvPlayerSchema } from './round-view';
 import { WORLD_CHOICES, WORLDS } from './worlds';
 
@@ -43,6 +44,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   }),
   z.object({ type: z.literal('gesture'), gesture: gestureSchema }),
   z.object({ type: z.literal('line'), line: lineSchema }),
+  z.object({ type: z.literal('report'), reason: reportReasonSchema }),
   z.object({ type: z.literal('accept'), answer: textSchema }),
   z.object({ type: z.literal('leave') }),
   z.object({ type: z.literal('stop') }),
@@ -103,6 +105,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     /** Once everyone has seen the result: not for those who joined too late for this question */
     canReact: z.boolean(),
     ...reactionsSchema.shape,
+    report: reportSchema,
     /** What the captain can still accept: empty for the other players */
     refusedAnswers: refusedAnswersSchema,
     /** The names of those the captain can remove: empty for the other players */

@@ -30,6 +30,7 @@ vp run dev              # the URL worktree:setup printed
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
 - **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. A question waits 5 seconds for a phone that drops, and never beyond its timer.
 - **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
+- **Reports**: from the reveal to the next question, whoever was there for a question can report it from their own screen, once and with one tap on a reason. It changes nothing in the game. Each question gets one GitHub issue, then a comment for each new report, and a closed issue opens again unless it was closed as not planned.
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound, and each gesture its own short sound, below the effects. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.
 
@@ -43,5 +44,12 @@ Dokploy builds the `Dockerfile`. A deployment ends the games in progress.
 | ----------- | ------------------------------- | ----------------------------------------------------------- |
 | Staging     | https://stg.quizparty.melvyn.be | a push to `main`                                            |
 | Production  | https://quizparty.melvyn.be     | a push to `production` (only the release workflows move it) |
+
+The server sends the reported questions to GitHub with two variables, set in Dokploy. Without them, or past 30 reports in an hour, a report only goes to the logs.
+
+| Variable              | Value                                                                             |
+| --------------------- | --------------------------------------------------------------------------------- |
+| `GITHUB_REPORT_TOKEN` | A fine-grained token of this repository, with read and write access to its issues |
+| `GITHUB_REPORT_LABEL` | `question-report` in production, `question-report-staging` in staging             |
 
 To release, run the **Release** workflow on `main` (`gh workflow run release.yml -f bump=minor`). To go back to an earlier release, run **Rollback** with its tag (`gh workflow run rollback.yml -f tag=v0.1.0`).

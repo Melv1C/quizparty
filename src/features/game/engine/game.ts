@@ -40,6 +40,8 @@ export interface Round {
   answers: Map<string, Answer | null>;
   /** The free-text answers that the captain accepted */
   accepted: string[];
+  /** The secrets of the players who reported the question */
+  reported: string[];
   /** When the players can react to this step: null when they cannot */
   reactionsAt: number | null;
   /** The last gesture of each player, by secret */

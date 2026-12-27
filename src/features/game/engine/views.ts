@@ -5,6 +5,7 @@ import type { StageView } from '@/features/game/lib/screen-view';
 import { timeLeft } from './clock';
 import { isCaptain, isRevealed, type Game, type Round } from './game';
 import { canReact, reactionsOf } from './reactions';
+import { reportOf } from './report';
 import { canStart } from './round';
 import { gainOf, rankingOf, refusedAnswersOf, worthOf } from './score';
 import { takenColours } from './wardrobe';
@@ -132,6 +133,7 @@ export function playerView(game: Game, secret: string, now: number) {
     canReact: canReact(round, secret, now),
     gesture,
     line,
+    report: reportOf(round, secret),
     refusedAnswers: isInCharge && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
     kickable: isInCharge ? players.filter(other => other !== player).map(({ name }) => name) : [],
     round: round === null ? null : roundView(round, now),

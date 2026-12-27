@@ -1,8 +1,15 @@
 import { defineWebSocketHandler } from 'nitro';
 
 import { Hub } from './hub';
+import { createReporter } from './reports/reporter';
 
-const hub = new Hub();
+const { GITHUB_REPORT_TOKEN: token, GITHUB_REPORT_LABEL: label } = process.env;
+
+const sendReport = createReporter({ token, label });
+
+const hub = new Hub(report => {
+  void sendReport(report);
+});
 
 export default defineWebSocketHandler({
   message(peer, message) {

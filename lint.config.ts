@@ -65,7 +65,7 @@ export const lint = {
     { files: ['src/routes/**'], rules: { 'react/only-export-components': 'off' } },
     { files: ['src/features/stage/**'], rules: { 'react/no-unknown-property': 'off' } },
     {
-      files: ['scripts/**', '*.config.ts'],
+      files: ['scripts/**', '*.config.ts', 'src/server/ws.ts'],
       rules: { 'node/no-process-env': 'off' },
     },
     { files: ['*.config.ts', 'src/server/**'], rules: { 'import/no-default-export': 'off' } },
