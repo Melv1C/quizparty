@@ -43,7 +43,7 @@ export const waitForSteps = (game: Game, count = 1) => {
     next =
       round?.step === 'ranking'
         ? send(next, { type: 'skip', secret: captain ?? '', now: round.beganAt + 1000 })
-        : moveOn(next, { now: round?.endsAt ?? 0, connected: new Set() });
+        : moveOn(next, round?.endsAt ?? 0);
   }
 
   return next;

@@ -43,7 +43,7 @@ const connectedPlayers = (room: Room) =>
 export const moveOnAndShow = (room: Room) => {
   const presence = { now: Date.now(), connected: connectedPlayers(room) };
 
-  room.game = moveOn(updatePresence(room.game, presence), presence);
+  room.game = moveOn(updatePresence(room.game, presence), presence.now);
 
   for (const screen of room.screens.values()) {
     show(room, screen);

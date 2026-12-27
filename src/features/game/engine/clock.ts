@@ -1,8 +1,33 @@
 import type { Game, Round } from './game';
 
+const DROPPED_PHONE_WAIT = 5000;
+
+const answersEndOf = ({ players }: Game, { answers, beganAt }: Round) => {
+  const asked = players.filter(({ secret }) => answers.has(secret));
+
+  if (asked.every(({ leftAt }) => leftAt !== null)) {
+    return Infinity;
+  }
+
+  const waits = asked
+    .filter(({ secret }) => answers.get(secret) === null)
+    .map(({ leftAt }) => (leftAt === null ? Infinity : leftAt + DROPPED_PHONE_WAIT));
+
+  return Math.max(beganAt, ...waits);
+};
+
 /** When the step ends by itself: null without a round, at the ranking, on the podium and during a pause. */
-export const stepEndOf = ({ round }: Game) =>
-  round === null || round.pausedAt !== null ? null : round.endsAt;
+export const stepEndOf = (game: Game) => {
+  const { round } = game;
+
+  if (round === null || round.pausedAt !== null || round.endsAt === null) {
+    return null;
+  }
+
+  return round.step === 'question'
+    ? Math.min(round.endsAt, answersEndOf(game, round))
+    : round.endsAt;
+};
 
 /** The time until the step ends, in milliseconds. It stands still during a pause. */
 export const timeLeft = ({ endsAt, pausedAt }: Round, now: number) =>

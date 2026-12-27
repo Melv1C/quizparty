@@ -78,7 +78,7 @@ describe('a closest-number question', () => {
     const answered = answer(asked, ['Tom', 226], 29_999);
 
     expect(tvView(asked, 0).round?.timeLeft).toBe(30_000);
-    expect(moveOn(answered, { now: 29_999, connected: new Set(NAMES) })).toBe(answered);
+    expect(moveOn(answered, 29_999)).toBe(answered);
     expect(answer(answered, ['Zoé', 226], 30_000)).toBe(answered);
     expect(gainsAfter(answered, [])).toStrictEqual([150, 150, 0, 0, 0]);
   });

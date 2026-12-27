@@ -93,10 +93,9 @@ describe('a player who leaves', () => {
   it('no longer holds up the question', () => {
     const started = start(lobby(), QUESTIONS);
     const asked = answer(answer(started, ['Léa', 13]), ['Zoé', 12]);
-    const presence = { now: 1000, connected: new Set(NAMES) };
 
-    expect(moveOn(asked, presence)).toBe(asked);
-    expect(moveOn(leave(asked, 'Tom'), presence).round).toMatchObject({ step: 'run' });
+    expect(moveOn(asked, 1000)).toBe(asked);
+    expect(moveOn(leave(asked, 'Tom'), 1000).round).toMatchObject({ step: 'run' });
   });
 
   it('gives their place to the others before the reveal, and changes no points after it', () => {
