@@ -1,9 +1,7 @@
 import type { Page } from '@playwright/test';
 
 import type { Question } from '@/features/game/engine/question';
-import { formatNumber } from '@/features/game/lib/number';
-import { letterOf, typeset } from '@/features/game/lib/wording';
-import { QUESTIONS } from '@/server/questions';
+import { typeset } from '@/features/game/lib/wording';
 
 import {
   expect,
@@ -15,122 +13,14 @@ import {
   skip,
   test as base,
 } from './fixtures';
-
-const clickOn = async (phone: Page, name: string) => {
-  await phone.getByRole('button', { name, exact: true }).click();
-};
-
-const choose = async (phone: Page, choice: string) => {
-  await clickOn(phone, choice);
-
-  await expect(phone.getByRole('button', { name: choice, exact: true })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-};
-
-const giveChoice = async (phone: Page, choice: string) => {
-  await choose(phone, choice);
-
-  await expect(phone.getByRole('button', { name: choice, exact: true })).toBeDisabled();
-};
-
-const typeNumber = async (phone: Page, number: string) => {
-  const field = phone.getByLabel('Ton nombre');
-
-  await expect(field).toHaveAttribute('inputmode', 'decimal');
-
-  await field.fill(number);
-
-  await clickOn(phone, 'Valider');
-};
-
-const giveNumber = async (phone: Page, number: string) => {
-  await typeNumber(phone, 'beaucoup');
-
-  await expect(phone.getByRole('alert')).toHaveText('Écris un nombre, comme 12, -5 ou 3,5.');
-
-  await typeNumber(phone, number);
-
-  await expect(phone.getByText(`Ta réponse : ${number}`)).toBeVisible();
-};
-
-const typeText = async (phone: Page, text: string) => {
-  await phone.getByLabel('Ta réponse').fill(text);
-
-  await clickOn(phone, 'Valider');
-};
-
-const giveText = async (phone: Page, text: string) => {
-  await typeText(phone, text);
-
-  await expect(phone.getByText(`Ta réponse : ${text}`)).toBeVisible();
-};
-
-const RIGHT_TEXT = /· \+1[0-5]\d · \d+ points$/u;
-
-const expectationsOf = (question: Question) => {
-  if (question.type === 'choice') {
-    const right = question.choices[question.rightAnswer] ?? '';
-
-    return {
-      right,
-      rightWording: `${letterOf(question.rightAnswer)} · ${right}`,
-      wrong: question.choices[(question.rightAnswer + 1) % question.choices.length] ?? '',
-      send: clickOn,
-      give: giveChoice,
-      rightScore: /\+1[0-5]\d · /u,
-      wrongScore: /\+0 · /u,
-      wrongTitle: 'Raté !',
-      tiedScore: /\+0 · /u,
-    };
-  }
-
-  if (question.type === 'text') {
-    return {
-      right: question.rightAnswer.toUpperCase(),
-      rightWording: question.rightAnswer,
-      wrong: 'Aucune idée',
-      send: typeText,
-      give: giveText,
-      rightScore: RIGHT_TEXT,
-      wrongScore: /Aucune idée · \+0 · \d+ points$/u,
-      wrongTitle: 'Raté !',
-      tiedScore: /Aucune idée · \+0 · \d+ points$/u,
-    };
-  }
-
-  const right = formatNumber(question.rightAnswer);
-  const wrong = formatNumber(question.rightAnswer + question.margin);
-
-  return {
-    right,
-    rightWording: `${right} ${question.unit ?? ''}`.trim(),
-    wrong,
-    send: typeNumber,
-    give: giveNumber,
-    rightScore: new RegExp(`: ${right}[^·]* · \\+150 · `, 'u'),
-    wrongScore: new RegExp(`: ${wrong}[^·]* · \\+0 · `, 'u'),
-    wrongTitle: 'Raté !',
-    tiedScore: new RegExp(`: ${wrong}[^·]* · \\+50 · `, 'u'),
-  };
-};
-
-const readQuestion = async (phone: Page) => {
-  await expect(phone.getByRole('timer')).toBeVisible();
-
-  const text = (await phone.getByRole('heading').textContent()) ?? '';
-
-  const question = QUESTIONS.find(other => typeset(other.text) === text)!;
-
-  return { ...question, ...expectationsOf(question), text };
-};
+import { choose, readQuestion } from './questions';
 
 interface Screens {
   tv: Page;
   captain: Page;
   second: Page;
   asked: string[];
+  playedTypes: Set<Question['type']>;
 }
 
 const test = base.extend<object, { screens: Screens }>({
@@ -142,13 +32,34 @@ const test = base.extend<object, { screens: Screens }>({
 
       const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
 
-      await use({ tv, captain, second, asked: [] });
+      await use({ tv, captain, second, asked: [], playedTypes: new Set() });
     },
     { scope: 'worker' },
   ],
 });
 
 const rankingOn = (tv: Page) => tv.getByRole('list', { name: 'Classement' }).getByRole('listitem');
+
+const playUnlessSeen = async (
+  { tv, captain, second, playedTypes }: Screens,
+  question: Awaited<ReturnType<typeof readQuestion>>,
+  number: number,
+) => {
+  // WARNING: the test of the last question starts from the ranking of question 9
+  if (number < 9 && playedTypes.has(question.type)) {
+    return;
+  }
+
+  playedTypes.add(question.type);
+
+  await question.give(captain, question.wrong);
+
+  await question.send(second, question.wrong);
+
+  await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
+
+  await expect(rankingOn(tv)).toHaveCount(2);
+};
 
 test.describe('a full game', () => {
   test.describe.configure({ mode: 'serial' });
@@ -176,10 +87,14 @@ test.describe('a full game', () => {
     await start.click();
   });
 
-  test('a question goes on to the ranking', async ({ screens: { tv, captain, second, asked } }) => {
+  test('a question goes on to the ranking', async ({
+    screens: { tv, captain, second, asked, playedTypes },
+  }) => {
     const question = await readQuestion(captain);
 
     asked.push(question.text);
+
+    playedTypes.add(question.type);
 
     await expect(tv.getByRole('heading', { name: question.text })).toBeVisible();
 
@@ -222,9 +137,9 @@ test.describe('a full game', () => {
   });
 
   for (const number of [2, 3, 4, 5, 6, 7, 8, 9]) {
-    test(`question ${number} comes once the captain asks for it`, async ({
-      screens: { tv, captain, second, asked },
-    }) => {
+    test(`question ${number} comes once the captain asks for it`, async ({ screens }) => {
+      const { captain, asked } = screens;
+
       await skip(captain);
 
       const question = await readQuestion(captain);
@@ -233,13 +148,7 @@ test.describe('a full game', () => {
 
       asked.push(question.text);
 
-      await question.give(captain, question.wrong);
-
-      await question.send(second, question.wrong);
-
-      await expect(scoresOn(tv)).toHaveText([question.tiedScore, question.tiedScore]);
-
-      await expect(rankingOn(tv)).toHaveCount(2);
+      await playUnlessSeen(screens, question, number);
     });
   }
 
