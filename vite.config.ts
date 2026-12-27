@@ -22,6 +22,7 @@ export default defineConfig(({ mode }) => {
       viteReact(),
       nitro({
         preset: 'node-server',
+        compressPublicAssets: true,
         features: { websocket: true },
         handlers: [{ route: '/ws', handler: './src/server/ws.ts', ws: true }],
       }),
