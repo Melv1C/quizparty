@@ -15,6 +15,7 @@ const anyRoundSchema = z.object({
   step: z.enum(['question', 'run', 'fall', 'reveal', 'ranking', 'podium']),
   text: z.string(),
   timeLeft: z.number(),
+  fullTime: z.number(),
   isPaused: z.boolean(),
   rightAnswer: answerSchema,
   funFact: z.string().nullable(),
@@ -28,6 +29,7 @@ const unitSchema = z.string().nullable();
 
 /**
  * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step: 0 when it waits for the captain.
+ * `fullTime` is what the question gave to answer, in milliseconds too.
  * During the `fall`, the wrong answers fall one by one: the stage knows the right one, not the phones.
  * `position` counts from 1, up to `total` for the last question of the game.
  */

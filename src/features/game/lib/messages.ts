@@ -5,6 +5,7 @@ import { lookSchema, pickedLookSchema } from '@/features/character/lib/look';
 import { answerSchema } from './answer';
 import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import { MAX_NUMBER } from './number';
+import { settingsSchema } from './options/settings';
 import { gestureSchema, lineSchema, reactionsSchema } from './reactions';
 import { reportReasonSchema, reportSchema } from './report/reasons';
 import { roundSchema, tvPlayerSchema } from './round-view';
@@ -37,6 +38,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('place'), isRemote: z.boolean() }),
   z.object({ type: z.literal('look'), change: pickedLookSchema }),
   z.object({ type: z.literal('world'), world: z.enum(WORLD_CHOICES) }),
+  z.object({ type: z.literal('settings'), change: settingsSchema.partial() }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
   z.object({
     type: z.literal('answer'),
@@ -96,6 +98,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     canStart: z.boolean(),
     /** For the next game */
     pickedWorld: z.enum(WORLD_CHOICES),
+    /** For the next game too: null for the other players */
+    settings: settingsSchema.nullable(),
     /** They joined too late for this question */
     isWaiting: z.boolean(),
     points: z.number(),

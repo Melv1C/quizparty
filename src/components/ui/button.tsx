@@ -36,6 +36,7 @@ const buttonVariants = cva(
         line: 'h-11 grow rounded-full rounded-bl-none px-3.5 roomy:text-base',
         swatch: 'h-12 w-full rounded-xl px-0',
         world: 'h-auto min-h-18 w-full flex-col gap-1 whitespace-normal px-0 py-1.5 text-xs/tight',
+        fold: "h-11 w-full justify-between px-3 text-base [&_svg:not([class*='size-'])]:size-5",
         start: 'h-auto min-h-14 w-full flex-col gap-0.5 px-6 py-2 text-lg/tight font-bold',
         place: 'h-auto min-h-20 flex-col gap-1.5 whitespace-normal px-2 py-3 text-base/tight',
         tab: 'h-11 flex-1 rounded-xl px-2',

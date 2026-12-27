@@ -1,0 +1,13 @@
+import * as z from 'zod';
+
+/** How long the players have to answer, from the shortest time to the longest. */
+export const PACES = ['fast', 'normal', 'relaxed'] as const;
+
+/** What the captain sets for the next game, besides its length and its world. */
+export const settingsSchema = z.object({ pace: z.enum(PACES) });
+
+export type Pace = (typeof PACES)[number];
+
+export type Settings = z.infer<typeof settingsSchema>;
+
+export const DEFAULT_SETTINGS: Settings = { pace: 'normal' };

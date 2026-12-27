@@ -1,4 +1,4 @@
-import { COUNTDOWNS, type AnswerValue } from '@/features/game/lib/answer';
+import type { AnswerValue } from '@/features/game/lib/answer';
 import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import { RUN_TIME } from '@/features/game/lib/round-view';
@@ -7,6 +7,7 @@ import { stepEndOf, timeLeft } from './clock';
 import type { Game, Round } from './game';
 import { isPossible, type Question } from './question';
 import { refusedAnswersOf, withGains } from './score';
+import { timeToAnswer } from './settings';
 
 const SUSPENSE = 1800;
 const REVEAL_TIME = 8500;
@@ -28,13 +29,16 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     return game;
   }
 
+  const fullTime = timeToAnswer(game, question);
+
   const round: Round = {
     step: 'question',
     question,
+    fullTime,
     position: (game.round?.position ?? 0) + 1,
     upcoming,
     beganAt: now,
-    endsAt: now + COUNTDOWNS[question.type],
+    endsAt: now + fullTime,
     pausedAt: null,
     answers: new Map(game.players.map(player => [player.secret, null])),
     accepted: [],
@@ -65,14 +69,14 @@ export function answerQuestion(
     return game;
   }
 
-  const { question } = round;
+  const { question, fullTime } = round;
   const left = timeLeft(round, now);
 
   if (round.pausedAt !== null || left === 0 || !isPossible(question, value)) {
     return game;
   }
 
-  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / COUNTDOWNS[question.type]);
+  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / fullTime);
   const answers = new Map(round.answers).set(secret, { value, timeLeft: left, speedBonus });
 
   return { ...game, round: { ...round, answers } };

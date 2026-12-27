@@ -1,5 +1,6 @@
 import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { DEFAULT_SETTINGS, type Settings } from '@/features/game/lib/options/settings';
 import type { Gesture, Line } from '@/features/game/lib/reactions';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { World, WorldChoice } from '@/features/game/lib/worlds';
@@ -29,6 +30,8 @@ export interface Round {
   question: Question;
   /** From 1 for the first question of the game, skipped ones included */
   position: number;
+  /** The time to answer the question, in milliseconds */
+  fullTime: number;
   /** The next questions of the game: none during the last one, which counts double */
   upcoming: Question[];
   beganAt: number;
@@ -67,6 +70,8 @@ export interface Game {
   world: World;
   /** The one of the last game that started */
   playedWorld: World | null;
+  /** For the next game, and locked during one */
+  settings: Settings;
   round: Round | null;
 }
 
@@ -81,6 +86,7 @@ export function newGame(code: string, tvSecret: string, hasTv: boolean) {
     pickedWorld: 'surprise',
     world: 'toy-box',
     playedWorld: null,
+    settings: DEFAULT_SETTINGS,
     round: null,
   };
 

@@ -19,6 +19,8 @@ import type { PlayerView } from '@/features/game/lib/screen-view';
 import { WORLD_CHOICES, type WorldChoice } from '@/features/game/lib/worlds';
 import { cn } from '@/lib/utils';
 
+import { AdvancedOptions } from './options/advanced-options';
+
 const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
   surprise: { name: 'Surprise', Icon: Dices },
   'toy-box': { name: 'Coffre à jouets', Icon: ToyBrick },
@@ -31,7 +33,7 @@ const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
 
 /** The settings of the next game, and the button to start it. */
 export function StartForm({
-  player: { canStart, pickedWorld, round },
+  player: { canStart, pickedWorld, settings, round },
   isSticky = false,
   onSend,
 }: {
@@ -89,6 +91,7 @@ export function StartForm({
             })}
           </div>
         </fieldset>
+        {settings !== null && <AdvancedOptions settings={settings} onSend={onSend} />}
       </Panel>
       <div
         className={cn(

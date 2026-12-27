@@ -4,6 +4,7 @@ const ROUND = {
   step: 'reveal',
   text: 'Question',
   timeLeft: 0,
+  fullTime: 20_000,
   isPaused: false,
   funFact: null,
   position: 1,
