@@ -6,6 +6,7 @@ import { PING_INTERVAL } from '@/features/game/lib/heartbeat';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
 import { Hub } from './hub';
+import type { QuestionReport } from './reports/issue';
 
 const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   const id = randomUUID();
@@ -43,9 +44,14 @@ const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   };
 };
 
-/** A hub, with screens to open on it. `wait` lets the time pass while the open screens ping. */
+/** A hub, with screens to open on it, and the `reports` it passed on. `wait` lets the time pass while the open screens ping. */
 export const startHub = () => {
-  const hub = new Hub();
+  const reports: QuestionReport[] = [];
+
+  const hub = new Hub(report => {
+    reports.push(report);
+  });
+
   const pinging = new Map<string, () => void>();
   const openScreen = () => openScreenOn(hub, pinging);
 
@@ -103,7 +109,7 @@ export const startHub = () => {
     }
   };
 
-  return { openScreen, openTv, createGame, openPhone, openRemote, wait };
+  return { openScreen, openTv, createGame, openPhone, openRemote, wait, reports };
 };
 
 /** An answer that the question on this phone accepts. */

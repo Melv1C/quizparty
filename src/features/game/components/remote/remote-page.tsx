@@ -7,6 +7,7 @@ import { LeaveGame } from '@/features/game/components/leave-game';
 import { Lobby } from '@/features/game/components/lobby/lobby';
 import { Looks } from '@/features/game/components/looks';
 import { Reacting } from '@/features/game/components/reacting';
+import { ReportQuestion } from '@/features/game/components/result/report-question';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import { floorOf, type PlayerView, type StageView } from '@/features/game/lib/screen-view';
 import { GameSound } from '@/features/sound/components/game-sound';
@@ -139,6 +140,7 @@ export function RemotePage({
             />
           )}
         </div>
+        <ReportQuestion player={player} onSend={onSend} />
         <LeaveGame player={player} isRemote onSend={onSend} />
       </div>
     </main>

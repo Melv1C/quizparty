@@ -38,6 +38,7 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     pausedAt: null,
     answers: new Map(game.players.map(player => [player.secret, null])),
     accepted: [],
+    reported: [],
     reactionsAt: null,
     gestures: new Map(),
     lines: new Map(),

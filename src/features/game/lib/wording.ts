@@ -19,8 +19,13 @@ export const letterOf = (choice: number) => 'ABCD'.charAt(choice);
 export const progressOf = ({ position, total, isLast }: RoundView) =>
   isLast ? 'Dernière question, points doublés' : `Question ${position}\u00A0/\u00A0${total}`;
 
+type Answerable =
+  | { type: 'choice'; choices: string[] }
+  | { type: 'number'; unit?: string | null }
+  | { type: 'text' };
+
 /** An answer to this question, in words: the choice with its letter, the number with its unit, or the text. */
-export const wordingOf = (round: RoundView, answer: AnswerValue) => {
+export const wordingOf = (round: Answerable, answer: AnswerValue) => {
   if (typeof answer === 'string') {
     return answer;
   }
@@ -29,7 +34,7 @@ export const wordingOf = (round: RoundView, answer: AnswerValue) => {
     return `${letterOf(answer)} · ${round.choices[answer] ?? ''}`;
   }
 
-  return round.type === 'text' || round.unit === null
+  return round.type === 'text' || !round.unit
     ? formatNumber(answer)
     : `${formatNumber(answer)}\u00A0${round.unit}`;
 };

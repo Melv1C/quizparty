@@ -12,6 +12,7 @@ import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/mes
 import { drawQuestions } from './deck';
 import { QUESTIONS } from './questions';
 import { randomLook } from './random-look';
+import { reportOn, type QuestionReport } from './reports/issue';
 import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
@@ -35,7 +36,12 @@ export class Hub {
   readonly #rooms = new Map<string, Room>();
   readonly #roomOf = new Map<string, Room>();
   readonly #silences = new Map<string, NodeJS.Timeout>();
+  readonly #onReport: (report: QuestionReport) => void;
   #deck: Question[] = [];
+
+  public constructor(onReport: (report: QuestionReport) => void) {
+    this.#onReport = onReport;
+  }
 
   public receive(connection: Connection, text: string) {
     this.#closeWhenSilent(connection);
@@ -257,9 +263,15 @@ export class Hub {
       drawWorld: worlds => worlds[randomInt(worlds.length)] ?? game.world,
     });
 
-    if (room.game !== game) {
-      moveOnAndShow(room);
+    if (room.game === game) {
+      return;
     }
+
+    if (message.type === 'report' && game.round !== null) {
+      this.#onReport(reportOn(game.round, phone.secret, message.reason));
+    }
+
+    moveOnAndShow(room);
   }
 
   #draw(count: number) {

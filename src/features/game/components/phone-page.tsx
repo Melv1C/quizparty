@@ -26,6 +26,7 @@ import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
 import { Announcement } from './result/announcement';
 import { GoOn } from './result/go-on';
+import { ReportQuestion } from './result/report-question';
 
 const secretKey = (code: string) => `secret-${code}`;
 const remoteKey = (code: string) => `remote-${code}`;
@@ -134,6 +135,7 @@ function NearPage({
         </output>
         <PlayerScreen player={player} onSend={onSend} />
       </main>
+      <ReportQuestion player={player} onSend={onSend} />
       <LeaveGame player={player} isRemote={false} onSend={onSend} />
     </div>
   );
