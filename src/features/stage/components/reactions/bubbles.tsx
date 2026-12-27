@@ -17,7 +17,7 @@ export function Bubbles({
         {speakers.map(({ name, line: { moment, index }, beganAt }) => (
           <div key={`${name} ${beganAt}`} className="invisible absolute top-0 left-0">
             <div className="relative duration-200 zoom-in-50 fade-in motion-safe:animate-in">
-              <p className="rounded-2xl border-2 bg-card px-3 py-1 text-sm font-display whitespace-nowrap @md:text-xl @5xl:rounded-3xl @5xl:border-4 @5xl:px-6 @5xl:py-2 @5xl:text-4xl">
+              <p className="rounded-2xl border-2 bg-card px-3 py-1 text-sm font-display whitespace-nowrap text-card-foreground @md:text-xl @5xl:rounded-3xl @5xl:border-4 @5xl:px-6 @5xl:py-2 @5xl:text-4xl">
                 <span hidden>{name} : </span>
                 {LINES[moment][index]}
               </p>
