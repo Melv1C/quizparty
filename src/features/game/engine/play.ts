@@ -9,6 +9,7 @@ import type { Question } from './question';
 import { playGesture, sayLine } from './reactions';
 import { reportQuestion } from './report';
 import { answerQuestion, canStart, isBetweenGames, skipStep, startGame } from './round';
+import { changeSettings } from './settings';
 import { changeLook } from './wardrobe';
 import { enterWorld, pickWorld } from './world';
 
@@ -39,6 +40,10 @@ const command = (game: Game, message: CaptainMessage, { now, draw, drawWorld }: 
 
   if (message.type === 'world') {
     return isBetweenGames(game) ? pickWorld(game, message.world) : game;
+  }
+
+  if (message.type === 'settings') {
+    return isBetweenGames(game) ? changeSettings(game, message.change) : game;
   }
 
   if (message.type === 'kick') {

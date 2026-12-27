@@ -1,7 +1,6 @@
 import { Pause } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { COUNTDOWNS } from '@/features/game/lib/answer';
 import type { RoundView } from '@/features/game/lib/round-view';
 import { cn } from '@/lib/utils';
 
@@ -18,7 +17,7 @@ const secondsIn = (time: number) => Math.max(0, Math.ceil(time / 1000));
 
 /** A dial that empties, with the seconds left: counted down from the last time the server gave, and replaced by the sign of a pause. `className` gives its size and its place. */
 export function Countdown({
-  round: { type, timeLeft, isPaused },
+  round: { timeLeft, fullTime, isPaused },
   className,
 }: {
   round: RoundView;
@@ -73,7 +72,7 @@ export function Countdown({
           )}
           style={{
             '--time-left': `${timeLeft}ms`,
-            '--spent': 1 - Math.min(1, timeLeft / COUNTDOWNS[type]),
+            '--spent': 1 - Math.min(1, timeLeft / fullTime),
           }}
         />
       </svg>

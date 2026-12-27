@@ -13,12 +13,13 @@ import { takenColours } from './wardrobe';
 const isKnownOnStage = (round: Round) => round.step === 'fall' || isRevealed(round);
 
 const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) => {
-  const { step, question, position, upcoming } = round;
+  const { step, question, fullTime, position, upcoming } = round;
 
   const view = {
     step,
     text: question.text,
     timeLeft: timeLeft(round, now),
+    fullTime,
     isPaused: round.pausedAt !== null,
     rightAnswer: isRightKnown ? question.rightAnswer : null,
     funFact: isRevealed(round) ? question.funFact : null,
@@ -125,6 +126,7 @@ export function playerView(game: Game, secret: string, now: number) {
     secret,
     canStart: isInCharge && canStart(game),
     pickedWorld: game.pickedWorld,
+    settings: isInCharge ? game.settings : null,
     isWaiting: isWaiting(round, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,

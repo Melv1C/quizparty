@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 
 import { vi } from 'vite-plus/test';
 
+import type { Question } from '@/features/game/engine/question';
 import { PING_INTERVAL } from '@/features/game/lib/heartbeat';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
@@ -45,15 +46,15 @@ const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   };
 };
 
-/** A hub, with screens to open on it, and the `reports` it passed on. `wait` lets the time pass while the open screens ping. */
-export const startHub = () => {
+/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, or from the real ones. `wait` lets the time pass while the open screens ping. */
+export const startHub = (questions?: Question[]) => {
   const reports: QuestionReport[] = [];
 
   const hub = new Hub(
     report => {
       reports.push(report);
     },
-    openDeck({ file: undefined }),
+    openDeck({ file: undefined, questions }),
   );
 
   const pinging = new Map<string, () => void>();
