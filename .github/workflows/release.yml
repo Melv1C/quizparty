@@ -82,7 +82,7 @@ jobs:
       - name: Create the GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$TAG" --verify-tag --generate-notes --title "Dernier Mot $TAG"
+        run: gh release create "$TAG" --verify-tag --generate-notes --title "Quiz Party $TAG"
 
       # The Dokploy production app deploys the `production` branch on every push to it
       - name: Move production to the release
@@ -99,7 +99,7 @@ jobs:
         env:
           TAG: ${{ needs.release.outputs.tag }}
         run: |
-          until [[ "v$(curl -fsS --max-time 10 https://derniermot.melvyn.be/api/version | jq -r .version)" == "$TAG" ]]; do
+          until [[ "v$(curl -fsS --max-time 10 https://quizparty.melvyn.be/api/version | jq -r .version)" == "$TAG" ]]; do
             sleep 10
           done
           echo "production serves $TAG"

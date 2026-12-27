@@ -1,4 +1,4 @@
-# Dernier Mot
+# Quiz Party
 
 A 3D quiz game show to play with friends: the game runs on the TV, and each player answers on their phone. In French, for 2 to 12 players in the same room.
 
@@ -39,9 +39,9 @@ Later, in this order: a quiz editor with AI drafts (accounts and a database), mo
 
 Dokploy builds the `Dockerfile`. A deployment ends the games in progress.
 
-| Environment | Address                          | Deploys on                                                  |
-| ----------- | -------------------------------- | ----------------------------------------------------------- |
-| Staging     | https://stg.derniermot.melvyn.be | a push to `main`                                            |
-| Production  | https://derniermot.melvyn.be     | a push to `production` (only the release workflows move it) |
+| Environment | Address                         | Deploys on                                                  |
+| ----------- | ------------------------------- | ----------------------------------------------------------- |
+| Staging     | https://stg.quizparty.melvyn.be | a push to `main`                                            |
+| Production  | https://quizparty.melvyn.be     | a push to `production` (only the release workflows move it) |
 
 To release, run the **Release** workflow on `main` (`gh workflow run release.yml -f bump=minor`). To go back to an earlier release, run **Rollback** with its tag (`gh workflow run rollback.yml -f tag=v0.1.0`).

@@ -1,4 +1,4 @@
-# Dernier Mot: agent guide
+# Quiz Party: agent guide
 
 A 3D quiz game show on the TV, answered on phones, in French. Read the product decisions in `README.md` before you build a feature.
 
@@ -44,4 +44,4 @@ Branch from `main` and open a PR, merged with a merge commit once Check and E2E 
 
 ### Issue tracker
 
-Issues and specs live as GitHub issues in `Melv1C/derniermot` (`gh` CLI). See `docs/agents/issue-tracker.md`.
+Issues and specs live as GitHub issues in `Melv1C/quizparty` (`gh` CLI). See `docs/agents/issue-tracker.md`.
