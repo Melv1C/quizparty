@@ -183,3 +183,24 @@ describe('the pace of a game', () => {
     expect(second.shows()).toMatchObject(kept);
   });
 });
+
+describe('the difficulty of a game', () => {
+  it('is mixed until the captain picks a level, which disables no length', () => {
+    vi.useFakeTimers();
+
+    const hub = startHub(Array.from({ length: 10 }, (_, i) => ({ ...CHOICE, text: `Choix ${i}` })));
+    const captain = hub.openPhone(hub.openTv().code);
+
+    captain.send({ type: 'join', name: 'Léa', look: {} });
+
+    captain.send({ type: 'settings', change: { difficulty: 'endless' } });
+
+    expect(captain.shows()).toMatchObject({ settings: { difficulty: 'mixed' } });
+
+    captain.send({ type: 'settings', change: { difficulty: 'hard' } });
+
+    captain.send({ type: 'switch', options: ['text'], isOn: false });
+
+    expect(captain.shows()).toMatchObject({ settings: { difficulty: 'hard' }, lengths: [10] });
+  });
+});
