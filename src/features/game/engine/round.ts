@@ -137,8 +137,8 @@ const nextStep = (game: Game, round: Round, now: number) => {
   return { ...game, round: ranked };
 };
 
-/** Go to the next step of the round, if it is time. `connected` holds the secrets of the players. */
-export function moveOn(game: Game, { now, connected }: { now: number; connected: Set<string> }) {
+/** Go to the next step of the round, if it is time. */
+export function moveOn(game: Game, now: number) {
   const { round } = game;
   const end = stepEndOf(game);
 
@@ -146,14 +146,7 @@ export function moveOn(game: Game, { now, connected }: { now: number; connected:
     return game;
   }
 
-  const awaited = [...round.answers].filter(([secret]) => connected.has(secret));
-
-  const isAnswered =
-    round.step === 'question' &&
-    awaited.length > 0 &&
-    awaited.every(([, answer]) => answer !== null);
-
-  return now >= end || isAnswered ? nextStep(game, round, now) : game;
+  return now >= end ? nextStep(game, round, now) : game;
 }
 
 /** Leave a question without points, cut its fall or its reveal short, or go on from the ranking. */

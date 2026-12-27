@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import type { Game } from './game';
 import { joinGame } from './join';
+import { updatePresence } from './presence';
 import type { Question } from './question';
 import { moveOn } from './round';
 import { answer as answerAt, start as startWith, waitForSteps } from './test-game';
@@ -31,10 +32,8 @@ const start = (game: Game, { name = 'Léa', count = 2 } = {}) =>
 
 const answer = (game: Game, given: [string, number], now = START) => answerAt(game, given, now);
 
-const connected = (...names: string[]) => new Set(names);
-
 const reveal = (game: Game, now: number) => {
-  const running = moveOn(game, { now, connected: connected() });
+  const running = moveOn(game, now);
 
   return waitForSteps(running, 2);
 };
@@ -130,11 +129,10 @@ describe('a start', () => {
 
   it('leaves a player who joins during a question out of it', () => {
     const game = join(start(gameWith('Léa', 'Tom')), 'Zoé');
-    const everyone = connected('Léa', 'Tom', 'Zoé');
     const answered = answer(answer(answer(game, ['Zoé', 2]), ['Léa', 2]), ['Tom', 2]);
 
     expect(playerView(answered, 'Zoé', START)).toMatchObject({ isWaiting: true });
-    expect(stepOf(moveOn(answered, { now: START, connected: everyone }))).toBe('run');
+    expect(stepOf(moveOn(answered, START))).toBe('run');
     expect(pointsOf(reveal(answered, START + 20 * SECOND))).toStrictEqual([150, 150, 0]);
   });
 });
@@ -235,26 +233,23 @@ describe('an answer', () => {
 describe(moveOn, () => {
   it('ends the question after 20 seconds', () => {
     const game = answer(start(gameWith('Léa', 'Tom')), ['Léa', 2]);
-    const everyone = connected('Léa', 'Tom');
 
-    expect(moveOn(game, { now: START + 20 * SECOND - 1, connected: everyone })).toBe(game);
-    expect(stepOf(moveOn(game, { now: START + 20 * SECOND, connected: everyone }))).toBe('run');
+    expect(moveOn(game, START + 20 * SECOND - 1)).toBe(game);
+    expect(stepOf(moveOn(game, START + 20 * SECOND))).toBe('run');
   });
 
-  it('ends the question early once every connected player has answered', () => {
-    const game = answer(start(gameWith('Léa', 'Tom')), ['Léa', 2]);
+  it('runs a question that nobody is connected to until its timer', () => {
+    const answered = answer(start(gameWith('Léa', 'Tom')), ['Léa', 2]);
+    const game = updatePresence(answered, { now: START, connected: new Set() });
 
-    const withoutTom = moveOn(game, { now: START, connected: connected('Léa') });
-
-    expect(moveOn(game, { now: START, connected: connected('Léa', 'Tom') })).toBe(game);
-    expect(moveOn(game, { now: START, connected: connected() })).toBe(game);
-    expect(stepOf(withoutTom)).toBe('run');
+    expect(moveOn(game, START + 20 * SECOND - 1)).toBe(game);
+    expect(stepOf(moveOn(game, START + 20 * SECOND))).toBe('run');
   });
 
   it('shows where the players run, who falls, then the right answer and the points', () => {
     const asked = start(gameWith('Léa', 'Tom', 'Zoé'));
     const answered = answer(answer(asked, ['Léa', 2]), ['Tom', 0]);
-    const running = moveOn(answered, { now: START, connected: connected('Léa', 'Tom') });
+    const running = waitForSteps(answered);
 
     expect(tvView(running, START)).toMatchObject({
       players: [

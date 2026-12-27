@@ -28,7 +28,7 @@ vp run dev              # the URL worktree:setup printed
 - **Points**: 100 for a right answer, up to 50 more for speed. Closest number: up to 100 for being close, down to 0 at the margin each question sets, and 50 more for the closest. The last question counts double, and every screen says so.
 - **Reactions**: from the reveal to the podium, each player makes their character play a gesture (dance, laugh, clap, rage, cry, wave) or say one of six ready-made lines that fit the moment, or both at once. They open once everyone has seen the result, never during a question or a pause, and each has a short rest. At most two lines show at a time. A reaction never changes the points.
 - **Free text**: matched without accents, capitals or small typos, against the variants each question lists.
-- **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. The game never waits for a missing phone beyond the timer.
+- **Connections**: a phone that comes back is the same player with the same score. Latecomers join at the next question with 0 points. A question waits 5 seconds for a phone that drops, and never beyond its timer.
 - **Questions**: a file in this repository, mixed across themes, without repeats until the server restarts.
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own landing sound, and each gesture its own short sound, below the effects. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them.

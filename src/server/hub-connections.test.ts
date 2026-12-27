@@ -1,8 +1,26 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { answerOn, secretOn, startHub } from './hub-screens';
+import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const HOUR = 60 * 60 * 1000;
+
+const startAnsweredByCaptain = () => {
+  vi.useFakeTimers();
+
+  const hub = startHub();
+  const tv = hub.openTv();
+  const [captain, second] = [hub.openPhone(tv.code), hub.openPhone(tv.code)];
+
+  captain.send({ type: 'join', name: 'Léa', look: {} });
+
+  second.send({ type: 'join', name: 'Tom', look: {} });
+
+  captain.send({ type: 'start', length: 15 });
+
+  captain.send({ type: 'answer', answer: answerOn(captain.shows()) });
+
+  return { ...hub, tv, captain, second };
+};
 
 describe('the connections of a Hub', () => {
   it('removes a game that nobody was connected to for an hour', () => {
@@ -31,20 +49,71 @@ describe('the connections of a Hub', () => {
     expect(openPhone(tv.code).shows()).toStrictEqual({ type: 'unknown-game' });
   });
 
-  it('ends the question when the only player who has not answered leaves', () => {
-    const { openTv, openPhone } = startHub();
-    const tv = openTv();
-    const [captain, second] = [openPhone(tv.code), openPhone(tv.code)];
+  it('waits 5 seconds for the only player who has not answered, and no more at the next question', () => {
+    const { tv, captain, second, wait } = startAnsweredByCaptain();
 
-    captain.send({ type: 'join', name: 'Léa', look: {} });
+    second.close();
 
-    second.send({ type: 'join', name: 'Tom', look: {} });
+    wait(4999);
 
-    captain.send({ type: 'start', length: 15 });
+    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
+
+    wait(1);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
+
+    wait(60_000);
+
+    captain.send({ type: 'skip' });
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question', position: 2 } });
 
     captain.send({ type: 'answer', answer: answerOn(captain.shows()) });
 
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
+  });
+
+  it('waits for a player who came back in time like for anyone else', () => {
+    const { tv, second, openPhone, wait } = startAnsweredByCaptain();
+    const secret = secretOn(second.shows());
+
     second.close();
+
+    wait(4999);
+
+    const back = openPhone(tv.code, secret);
+
+    wait(5000);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
+
+    back.send({ type: 'answer', answer: answerOn(back.shows()) });
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
+  });
+
+  it('never waits for a player beyond the timer', () => {
+    const { tv, second, wait } = startAnsweredByCaptain();
+
+    wait(timeLeftOn(tv.shows()) - 2000);
+
+    second.close();
+
+    wait(1999);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
+
+    wait(1);
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
+  });
+
+  it('does not wait for a disconnected player whom the captain removes', () => {
+    const { tv, captain, second } = startAnsweredByCaptain();
+
+    second.close();
+
+    captain.send({ type: 'kick', name: 'Tom' });
 
     expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
   });

@@ -47,8 +47,6 @@ const endOf = (game: Game) => game.round?.endsAt ?? 0;
 
 const pointsOf = (game: Game) => tvView(game, 0).players.map(({ points }) => points);
 
-const everyone = new Set(NAMES);
-
 const pause = (game: Game, now: number, secret = 'Léa') =>
   send(game, { type: 'pause', secret, now });
 
@@ -67,7 +65,7 @@ describe('a pause', () => {
     const paused = pause(game, end - 3000);
     const later = end + 60_000;
 
-    expect(moveOn(paused, { now: later, connected: everyone })).toBe(paused);
+    expect(moveOn(paused, later)).toBe(paused);
     expect(tvView(paused, later).round).toMatchObject({ step, isPaused: true, timeLeft: 3000 });
 
     expect(playerView(paused, 'Tom', later)).toMatchObject({
@@ -167,7 +165,7 @@ describe('the ranking', () => {
     const { next: ranking } = phasesOf();
     const later = 3_600_000;
 
-    expect(moveOn(ranking, { now: later, connected: everyone })).toBe(ranking);
+    expect(moveOn(ranking, later)).toBe(ranking);
     expect(skip(ranking, later, 'Tom')).toBe(ranking);
 
     expect(tvView(skip(ranking, later), later)).toMatchObject({
