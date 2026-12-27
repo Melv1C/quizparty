@@ -1,25 +1,7 @@
 import type { Question } from '@/features/game/engine/question';
+import type { Theme } from '@/features/game/lib/options/themes-and-types';
 
 type Difficulty = 'easy' | 'medium' | 'hard';
-
-export type Theme =
-  | 'Animaux'
-  | 'Géographie'
-  | 'Sciences'
-  | 'Histoire'
-  | 'Musique'
-  | 'Sport'
-  | 'Cuisine'
-  | 'Cinéma'
-  | 'Livres et BD'
-  | 'Belgique'
-  | 'Séries et télé'
-  | 'Mythes et légendes'
-  | 'Art et monuments'
-  | 'Insolite'
-  | 'Culture pop'
-  | 'Mots et expressions'
-  | 'Actualité';
 
 interface NearMisses {
   /** Wrong answers that a player could believe in, which the typo rule must refuse */

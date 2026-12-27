@@ -127,6 +127,7 @@ export function playerView(game: Game, secret: string, now: number) {
     canStart: isInCharge && canStart(game),
     pickedWorld: game.pickedWorld,
     settings: isInCharge ? game.settings : null,
+    lengths: isInCharge ? [...game.lengths] : [],
     isWaiting: isWaiting(round, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,

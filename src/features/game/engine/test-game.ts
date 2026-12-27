@@ -24,6 +24,7 @@ export const send = (
     message,
     now,
     draw: () => questions,
+    count: () => questions.length,
     drawWorld: ([first = 'toy-box']) => first,
   });
 

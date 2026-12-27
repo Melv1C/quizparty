@@ -6,6 +6,7 @@ import { answerSchema } from './answer';
 import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import { MAX_NUMBER } from './number';
 import { settingsSchema } from './options/settings';
+import { optionSchema } from './options/themes-and-types';
 import { gestureSchema, lineSchema, reactionsSchema } from './reactions';
 import { reportReasonSchema, reportSchema } from './report/reasons';
 import { roundSchema, tvPlayerSchema } from './round-view';
@@ -38,7 +39,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('place'), isRemote: z.boolean() }),
   z.object({ type: z.literal('look'), change: pickedLookSchema }),
   z.object({ type: z.literal('world'), world: z.enum(WORLD_CHOICES) }),
-  z.object({ type: z.literal('settings'), change: settingsSchema.partial() }),
+  z.object({ type: z.literal('settings'), change: settingsSchema.omit({ off: true }).partial() }),
+  z.object({ type: z.literal('switch'), options: z.array(optionSchema), isOn: z.boolean() }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
   z.object({
     type: z.literal('answer'),
@@ -60,6 +62,8 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
 const refusalSchema = z.enum(['name-empty', 'name-taken', 'game-full']);
 
 const refusedAnswersSchema = z.array(z.string());
+
+const lengthsSchema = z.array(z.literal(LENGTHS));
 
 const kickableSchema = z.array(z.string());
 
@@ -100,6 +104,8 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     pickedWorld: z.enum(WORLD_CHOICES),
     /** For the next game too: null for the other players */
     settings: settingsSchema.nullable(),
+    /** The ones that the settings can fill: empty for the other players */
+    lengths: lengthsSchema,
     /** They joined too late for this question */
     isWaiting: z.boolean(),
     points: z.number(),

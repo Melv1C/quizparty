@@ -1,4 +1,5 @@
 import type { ClientMessage } from '@/features/game/lib/messages';
+import type { Settings } from '@/features/game/lib/options/settings';
 import type { World } from '@/features/game/lib/worlds';
 
 import { acceptAnswer, kickPlayer } from './captain';
@@ -9,7 +10,7 @@ import type { Question } from './question';
 import { playGesture, sayLine } from './reactions';
 import { reportQuestion } from './report';
 import { answerQuestion, canStart, isBetweenGames, skipStep, startGame } from './round';
-import { changeSettings } from './settings';
+import { changeSettings, switchOptions } from './settings';
 import { changeLook } from './wardrobe';
 import { enterWorld, pickWorld } from './world';
 
@@ -26,15 +27,17 @@ type CaptainMessage = Exclude<
 interface Moment {
   now: number;
   /** Take questions for a new game */
-  draw: (count: number) => Question[];
+  draw: (length: number, settings: Settings) => Question[];
+  /** How many questions these settings leave */
+  count: (settings: Settings) => number;
   /** Pick one of these at random */
   drawWorld: (worlds: World[]) => World;
 }
 
-const command = (game: Game, message: CaptainMessage, { now, draw, drawWorld }: Moment) => {
+const command = (game: Game, message: CaptainMessage, { now, draw, count, drawWorld }: Moment) => {
   if (message.type === 'start') {
-    return canStart(game)
-      ? startGame(enterWorld(game, drawWorld), draw(message.length), now)
+    return canStart(game) && game.lengths.includes(message.length)
+      ? startGame(enterWorld(game, drawWorld), draw(message.length, game.settings), now)
       : game;
   }
 
@@ -44,6 +47,10 @@ const command = (game: Game, message: CaptainMessage, { now, draw, drawWorld }: 
 
   if (message.type === 'settings') {
     return isBetweenGames(game) ? changeSettings(game, message.change) : game;
+  }
+
+  if (message.type === 'switch') {
+    return isBetweenGames(game) ? switchOptions(game, message, count) : game;
   }
 
   if (message.type === 'kick') {

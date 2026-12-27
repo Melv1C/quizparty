@@ -33,7 +33,7 @@ const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
 
 /** The settings of the next game, and the button to start it. */
 export function StartForm({
-  player: { canStart, pickedWorld, settings, round },
+  player: { canStart, pickedWorld, settings, lengths, round },
   isSticky = false,
   onSend,
 }: {
@@ -42,9 +42,14 @@ export function StartForm({
   isSticky?: boolean;
   onSend: (message: ClientMessage) => void;
 }) {
-  const [length, setLength] = useState<Length>(
+  const [picked, setPicked] = useState<Length>(
     () => LENGTHS.find(option => option === round?.total) ?? 15,
   );
+
+  const length = lengths.includes(picked) ? picked : lengths.at(-1);
+
+  const missing =
+    length === undefined ? 'Ajoute un thème ou un type' : 'Il faut être au moins deux';
 
   return (
     <>
@@ -57,9 +62,10 @@ export function StartForm({
                 key={option}
                 size="lg"
                 variant="option"
+                disabled={!lengths.includes(option)}
                 aria-pressed={option === length}
                 onClick={() => {
-                  setLength(option);
+                  setPicked(option);
                 }}
               >
                 {option}
@@ -101,9 +107,11 @@ export function StartForm({
       >
         <Button
           size="start"
-          disabled={!canStart}
+          disabled={!canStart || length === undefined}
           onClick={() => {
-            onSend({ type: 'start', length });
+            if (length !== undefined) {
+              onSend({ type: 'start', length });
+            }
           }}
         >
           <span className="flex items-center gap-2">
@@ -111,9 +119,9 @@ export function StartForm({
             Lancer la partie
           </span>{' '}
           <span className="text-sm font-semibold">
-            {canStart
+            {canStart && length !== undefined
               ? `${length} questions · ${WORLD_OPTIONS[pickedWorld].name}`
-              : 'Il faut être au moins deux'}
+              : missing}
           </span>
         </Button>
       </div>

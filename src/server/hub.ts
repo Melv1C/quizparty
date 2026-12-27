@@ -4,11 +4,11 @@ import { stopGame } from '@/features/game/engine/ending';
 import { newGame } from '@/features/game/engine/game';
 import { joinGame } from '@/features/game/engine/join';
 import { play, type PlayMessage } from '@/features/game/engine/play';
-import type { Question } from '@/features/game/engine/question';
 import { allCodes } from '@/features/game/lib/code';
 import { MAX_SCREEN_SILENCE } from '@/features/game/lib/heartbeat';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
 
+import type { Deck } from './deck';
 import { randomLook } from './random-look';
 import { reportOn, type QuestionReport } from './reports/issue';
 import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
@@ -35,14 +35,11 @@ export class Hub {
   readonly #roomOf = new Map<string, Room>();
   readonly #silences = new Map<string, NodeJS.Timeout>();
   readonly #onReport: (report: QuestionReport) => void;
-  readonly #draw: (count: number) => Question[];
+  readonly #deck: Deck;
 
-  public constructor(
-    onReport: (report: QuestionReport) => void,
-    draw: (count: number) => Question[],
-  ) {
+  public constructor(onReport: (report: QuestionReport) => void, deck: Deck) {
     this.#onReport = onReport;
-    this.#draw = draw;
+    this.#deck = deck;
   }
 
   public receive(connection: Connection, text: string) {
@@ -261,7 +258,7 @@ export class Hub {
       secret: phone.secret,
       message,
       now: Date.now(),
-      draw: this.#draw,
+      ...this.#deck,
       drawWorld: worlds => worlds[randomInt(worlds.length)] ?? game.world,
     });
 
