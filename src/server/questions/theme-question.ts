@@ -1,7 +1,6 @@
 import type { Question } from '@/features/game/engine/question';
+import type { Level } from '@/features/game/lib/options/difficulty';
 import type { Theme } from '@/features/game/lib/options/themes-and-types';
-
-type Difficulty = 'easy' | 'medium' | 'hard';
 
 interface NearMisses {
   /** Wrong answers that a player could believe in, which the typo rule must refuse */
@@ -16,5 +15,5 @@ type WithoutTheme<Q> = Q extends { type: 'text' }
 export type ThemeQuestion = WithoutTheme<Question> & {
   /** What it is also about, besides the theme of its file */
   otherThemes?: Theme[];
-  difficulty: Difficulty;
+  difficulty: Level;
 };

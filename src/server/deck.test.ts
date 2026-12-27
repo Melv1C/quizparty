@@ -4,20 +4,21 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vite-plus/test';
 
-import type { Question } from '@/features/game/engine/question';
+import { LEVELS, type Level } from '@/features/game/lib/options/difficulty';
 import { DEFAULT_SETTINGS } from '@/features/game/lib/options/settings';
 import type { Option } from '@/features/game/lib/options/themes-and-types';
 
-import { openDeck } from './deck';
+import { openDeck, type DeckQuestion } from './deck';
 
 const THEMES = ['Animaux', 'Géographie', 'Musique', 'Sciences'];
 
-const ALL: Question[] = Array.from({ length: 12 }, (_, i) => ({
+const ALL: DeckQuestion[] = Array.from({ length: 12 }, (_, i) => ({
   type: 'choice',
   text: `Question ${i + 1}`,
   choices: ['A', 'B', 'C', 'D'],
   rightAnswer: 0,
   theme: THEMES[Math.floor(i / 3)] ?? '',
+  difficulty: 'medium',
   funFact: '',
 }));
 
@@ -31,23 +32,50 @@ const textsOn = (theme: string) =>
         rightAnswer: 'Oui',
         variants: [],
         theme,
+        difficulty: 'medium',
         funFact: '',
-      }) satisfies Question,
+      }) satisfies DeckQuestion,
   );
 
-const MIXED: Question[] = [
+const MIXED: DeckQuestion[] = [
   {
     type: 'choice',
     text: 'Choix 1',
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     theme: 'Sport',
+    difficulty: 'medium',
     funFact: '',
   },
-  { type: 'number', text: 'Nombre 1', rightAnswer: 1, margin: 1, theme: 'Sport', funFact: '' },
+  {
+    type: 'number',
+    text: 'Nombre 1',
+    rightAnswer: 1,
+    margin: 1,
+    theme: 'Sport',
+    difficulty: 'medium',
+    funFact: '',
+  },
   ...textsOn('Sport'),
   ...textsOn('Musique'),
 ];
+
+const leveled = (counts: Record<Level, number>) =>
+  LEVELS.flatMap(difficulty =>
+    Array.from(
+      { length: counts[difficulty] },
+      (_, i) =>
+        ({
+          type: 'choice',
+          text: `${difficulty} ${i + 1}`,
+          choices: ['Vrai', 'Faux'],
+          rightAnswer: 0,
+          theme: THEMES[i % THEMES.length] ?? '',
+          difficulty,
+          funFact: '',
+        }) satisfies DeckQuestion,
+    ),
+  );
 
 const newFile = () => {
   const directory = mkdtempSync(path.join(tmpdir(), 'deck-'));
@@ -170,4 +198,54 @@ describe(openDeck, () => {
     expect(logs).toHaveLength(1);
     expect(start(file).logs).toStrictEqual([]);
   });
+
+  it.each([
+    { length: 10, share: 7, others: [1, 2] },
+    { length: 15, share: 10, others: [2, 3] },
+    { length: 25, share: 17, others: [4, 4] },
+  ])('gives $share questions of $length to the level', ({ length, share, others }) => {
+    for (const difficulty of LEVELS) {
+      const { draw } = openDeck({
+        file: undefined,
+        questions: leveled({ easy: 20, medium: 20, hard: 20 }),
+      });
+
+      const drawn = draw(length, { ...DEFAULT_SETTINGS, difficulty }).map(
+        question => question.difficulty,
+      );
+
+      const countOf = (level: Level) => drawn.filter(other => other === level).length;
+
+      expect(countOf(difficulty)).toBe(share);
+
+      expect(
+        LEVELS.filter(level => level !== difficulty)
+          .map(level => countOf(level))
+          .toSorted((a, b) => a - b),
+      ).toStrictEqual(others);
+
+      expect(
+        drawn.slice(1).filter((level, i) => ![level, drawn[i]].includes(difficulty)),
+      ).toStrictEqual([]);
+    }
+  });
+
+  it.each([
+    { difficulty: 'easy', first: 4 },
+    { difficulty: 'hard', first: 7 },
+  ] as const)(
+    'completes the new $difficulty questions with new ones of the other levels before any repeat',
+    ({ difficulty, first }) => {
+      const { draw } = openDeck({
+        file: undefined,
+        questions: leveled({ easy: 4, medium: 4, hard: 22 }),
+      });
+
+      const games = [1, 2, 3].map(() => draw(10, { ...DEFAULT_SETTINGS, difficulty }));
+
+      expect(new Set(games.flat().map(({ text }) => text)).size).toBe(30);
+
+      expect(games[0]?.filter(question => question.difficulty === difficulty)).toHaveLength(first);
+    },
+  );
 });

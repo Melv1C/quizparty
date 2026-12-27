@@ -6,9 +6,12 @@ import type { Question } from '@/features/game/engine/question';
 import { PING_INTERVAL } from '@/features/game/lib/heartbeat';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
-import { openDeck } from './deck';
+import { openDeck, type DeckQuestion } from './deck';
 import { Hub } from './hub';
 import type { QuestionReport } from './reports/issue';
+
+const withLevel = (question: Question) =>
+  ({ ...question, difficulty: 'medium' }) satisfies DeckQuestion;
 
 const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   const id = randomUUID();
@@ -54,7 +57,7 @@ export const startHub = (questions?: Question[]) => {
     report => {
       reports.push(report);
     },
-    openDeck({ file: undefined, questions }),
+    openDeck({ file: undefined, questions: questions?.map(question => withLevel(question)) }),
   );
 
   const pinging = new Map<string, () => void>();

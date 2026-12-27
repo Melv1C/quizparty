@@ -4,35 +4,70 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as z from 'zod';
 
 import type { Question } from '@/features/game/engine/question';
+import type { Difficulty, Level } from '@/features/game/lib/options/difficulty';
 import type { Settings } from '@/features/game/lib/options/settings';
 
 import { QUESTIONS } from './questions';
 
+/** A question with its level, which the engine and the screens never need. */
+export type DeckQuestion = Question & { difficulty: Level };
+
 const playedSchema = z.array(z.string());
 
-const shuffle = (questions: Question[]) =>
+const LEVEL_SHARE = 0.7;
+
+const shuffle = (questions: DeckQuestion[]) =>
   questions
     .map(question => ({ question, order: randomInt(2 ** 32) }))
     .toSorted((a, b) => a.order - b.order)
     .map(({ question }) => question);
 
-const mixThemes = (questions: Question[]) => {
-  const shuffled = shuffle(questions);
+const takeTurns = (
+  questions: DeckQuestion[],
+  key: 'theme' | 'difficulty',
+  before: DeckQuestion[] = [],
+) => {
+  const all = [...before, ...questions];
 
-  const turnOf = ({ theme }: Question, index: number) =>
-    shuffled.slice(0, index).filter(other => other.theme === theme).length;
+  const turnOf = (question: DeckQuestion, index: number) =>
+    all.slice(0, before.length + index).filter(other => other[key] === question[key]).length;
 
-  return shuffled
+  return questions
     .map((question, index) => ({ question, turn: turnOf(question, index) }))
     .toSorted((a, b) => a.turn - b.turn)
     .map(({ question }) => question);
 };
 
+const mixThemes = (questions: DeckQuestion[], before?: DeckQuestion[]) =>
+  takeTurns(shuffle(questions), 'theme', before);
+
+const spread = (...groups: DeckQuestion[][]) =>
+  groups
+    .flatMap(group =>
+      group.map((question, index) => ({ question, place: (index + 0.5) / group.length })),
+    )
+    .toSorted((a, b) => a.place - b.place)
+    .map(({ question }) => question);
+
+const drawFresh = (unplayed: DeckQuestion[], count: number, difficulty: Difficulty) => {
+  if (difficulty === 'mixed') {
+    return mixThemes(unplayed).slice(0, count);
+  }
+
+  const ofLevel = unplayed.filter(question => question.difficulty === difficulty);
+  const ofOthers = unplayed.filter(question => question.difficulty !== difficulty);
+  const share = Math.max(Math.floor(count * LEVEL_SHARE), count - ofOthers.length);
+  const level = mixThemes(ofLevel).slice(0, share);
+  const others = takeTurns(mixThemes(ofOthers, level), 'difficulty').slice(0, count - level.length);
+
+  return spread(level, others);
+};
+
 /**
  * Draws the questions of each game among those that its settings leave, or all of these when there
- * are fewer than asked. Those never played come first, then those played the longest ago. The texts
- * of the played ones, oldest first, stay in `file` for the next start of the server: without it, or
- * when it fails, only in memory.
+ * are fewer than asked. Those never played come first, mostly of the picked level, then those played
+ * the longest ago, whatever their level. The texts of the played ones, oldest first, stay in `file`
+ * for the next start of the server: without it, or when it fails, only in memory.
  */
 export function openDeck({
   file,
@@ -40,7 +75,7 @@ export function openDeck({
   log = console.warn,
 }: {
   file: string | undefined;
-  questions?: Question[];
+  questions?: DeckQuestion[];
   log?: (line: string) => void;
 }) {
   const read = () => {
@@ -74,10 +109,10 @@ export function openDeck({
   };
 
   const draw = (count: number, settings: Settings) => {
-    const lastPlayed = ({ text }: Question) => played.indexOf(text);
+    const lastPlayed = ({ text }: DeckQuestion) => played.indexOf(text);
     const matches = matching(settings);
     const unplayed = matches.filter(question => lastPlayed(question) === -1);
-    const fresh = mixThemes(unplayed).slice(0, count);
+    const fresh = drawFresh(unplayed, count, settings.difficulty);
 
     const oldest = matches
       .filter(question => !unplayed.includes(question))

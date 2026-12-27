@@ -3,6 +3,7 @@ import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import type { ClientMessage } from '@/features/game/lib/messages';
+import { DIFFICULTIES, type Difficulty } from '@/features/game/lib/options/difficulty';
 import {
   DEFAULT_SETTINGS,
   PACES,
@@ -18,6 +19,13 @@ const PACE_NAMES: Record<Pace, string> = {
   relaxed: 'Détendu',
 };
 
+const DIFFICULTY_NAMES: Record<Difficulty, string> = {
+  mixed: 'Mélange',
+  easy: 'Facile',
+  medium: 'Moyen',
+  hard: 'Difficile',
+};
+
 const TYPE_NAMES: Record<(typeof TYPES)[number], string> = {
   choice: 'Choix',
   number: 'Nombre',
@@ -28,13 +36,14 @@ const show = (options: HTMLElement | null) => {
   options?.scrollIntoView({ block: 'nearest' });
 };
 
-const changesOf = ({ pace, off }: Settings) => {
+const changesOf = ({ pace, difficulty, off }: Settings) => {
   const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
   const typesOff = TYPES.filter(type => off.includes(type)).map(type => TYPE_NAMES[type]);
 
   return [
     themesLeft < THEMES.length && `${themesLeft} ${themesLeft > 1 ? 'thèmes' : 'thème'}`,
     typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
+    difficulty !== DEFAULT_SETTINGS.difficulty && DIFFICULTY_NAMES[difficulty],
     pace !== DEFAULT_SETTINGS.pace && PACE_NAMES[pace],
   ]
     .filter(change => change !== false)
@@ -68,6 +77,24 @@ export function AdvancedOptions({
       {isOpen && (
         <div ref={show} className="mt-3 flex scroll-mt-14 flex-col gap-5 px-3 pb-1">
           <Switches off={settings.off} onSend={onSend} />
+          <fieldset>
+            <legend className="mb-2 font-semibold">Difficulté</legend>
+            <div className="flex gap-2">
+              {DIFFICULTIES.map(option => (
+                <Button
+                  key={option}
+                  variant="option"
+                  className="grow px-0"
+                  aria-pressed={option === settings.difficulty}
+                  onClick={() => {
+                    onSend({ type: 'settings', change: { difficulty: option } });
+                  }}
+                >
+                  {DIFFICULTY_NAMES[option]}
+                </Button>
+              ))}
+            </div>
+          </fieldset>
           <fieldset>
             <legend className="mb-2 font-semibold">Temps de réponse</legend>
             <div className="grid grid-cols-3 gap-2">
