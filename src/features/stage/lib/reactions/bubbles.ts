@@ -31,9 +31,7 @@ export const mouthOf = (name: string) => `mouth of ${name}`;
 /** Who has a bubble: the last ones to speak, the newest at the end. */
 export const speakersOf = (players: TvPlayer[]) =>
   players
-    .flatMap(({ name, look, line }) =>
-      line === null ? [] : [{ name, colour: look.colour, ...line }],
-    )
+    .flatMap(({ name, line }) => (line === null ? [] : [{ name, ...line }]))
     .toSorted((a, b) => a.beganAt - b.beganAt)
     .slice(-MAX_BUBBLES);
 
