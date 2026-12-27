@@ -118,6 +118,20 @@ test('a phone with an unknown code is told so', async ({ page }) => {
   await expect(page.getByText('Aucune partie n’a le code abcd.')).toBeVisible();
 });
 
+test('leaving a game that is over loads the site again', async ({ page }) => {
+  await open(page, '/jouer/abcd');
+
+  await page.evaluate(() => {
+    document.documentElement.dataset.old = '';
+  });
+
+  await page.getByRole('link', { name: 'Taper un autre code' }).click();
+
+  await expect(page.getByLabel('Le code de la partie')).toBeVisible();
+
+  await expect(page.locator('html[data-old]')).toHaveCount(0);
+});
+
 test('a phone in front of the TV never loads Three.js', async ({ page: tv, browser }) => {
   const code = await openTv(tv);
 

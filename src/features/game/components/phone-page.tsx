@@ -147,7 +147,9 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
         picture={<Mascot face="happy" />}
         actions={
           <Button asChild size="lg">
-            <Link to="/">Rejoindre une autre partie</Link>
+            <Link to="/" reloadDocument>
+              Rejoindre une autre partie
+            </Link>
           </Button>
         }
       >
@@ -163,7 +165,9 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
         picture={<Mascot face="sad" />}
         actions={
           <Button asChild size="lg">
-            <Link to="/">Taper un autre code</Link>
+            <Link to="/" reloadDocument>
+              Taper un autre code
+            </Link>
           </Button>
         }
       >
@@ -190,7 +194,9 @@ function OutOfGame({ code, reason }: { code: string; reason: 'unknown-game' | 'k
       picture={<Mascot face="happy" />}
       actions={
         <Button asChild size="lg">
-          <Link to="/">Rejoindre une partie</Link>
+          <Link to="/" reloadDocument>
+            Rejoindre une partie
+          </Link>
         </Button>
       }
     >
