@@ -390,7 +390,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'C’est un cartographe allemand qui a choisi ce nom, sur une carte de 1507.',
+    funFact:
+      'Ce nom apparaît pour la première fois en 1507, sur la carte d’un cartographe allemand.',
   },
   {
     type: 'choice',

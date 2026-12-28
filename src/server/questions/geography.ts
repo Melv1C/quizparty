@@ -357,7 +357,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Indiana Jones y cherche le Graal dans « La Dernière Croisade ».',
+    funFact:
+      'Sa façade sert d’entrée au temple du Graal dans « Indiana Jones et la Dernière Croisade ».',
   },
   {
     type: 'choice',
@@ -431,7 +432,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 12,
     unit: 'Länder',
     difficulty: 'medium',
-    funFact: 'Trois d’entre eux sont des villes : Berlin, Hambourg et Brême.',
+    funFact: 'Trois d’entre eux sont des villes-États : Berlin, Hambourg et Brême.',
   },
   {
     type: 'choice',

@@ -513,7 +513,7 @@ export const ANIMALS: ThemeQuestion[] = [
   },
   {
     type: 'text',
-    text: 'Quel grand singe, cousin du chimpanzé, règle souvent ses disputes par des câlins ?',
+    text: 'Quel grand singe, cousin du chimpanzé, console souvent par des câlins le perdant d’une dispute ?',
     rightAnswer: 'Le bonobo',
     variants: [],
     nearMisses: ['Le gorille', 'Le babouin', 'L’orang-outan'],
