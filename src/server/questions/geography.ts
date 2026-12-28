@@ -385,7 +385,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'medium',
     funFact:
-      'C’est le pays le plus plat du monde : en moyenne, il dépasse la mer d’un mètre et demi.',
+      'C’est le pays le plus plat du monde : son altitude moyenne est d’environ un mètre et demi.',
   },
   {
     type: 'text',
