@@ -139,13 +139,12 @@ describe('the themes and the types of a game', () => {
   });
 
   it('start no game with fewer than 10 questions', () => {
-    const { captain, turn, start } = openLobby();
+    const { captain, turn, start } = openLobby([
+      ...questionsOn('Sport', 9),
+      ...questionsOn('Musique', 1),
+    ]);
 
-    turn(false, THEMES);
-
-    turn(true, ['Cinéma']);
-
-    turn(false, ['choice', 'text']);
+    turn(false, ['Musique']);
 
     start(10);
 
