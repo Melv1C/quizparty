@@ -237,7 +237,7 @@ export const SCIENCE: ThemeQuestion[] = [
   {
     type: 'choice',
     text: 'Quelle lettre n’apparaît dans aucun symbole du tableau périodique ?',
-    choices: ['Le K', 'Le J', 'Le W', 'Le X'],
+    choices: ['Le K', 'Le J', 'Le Z', 'Le X'],
     rightAnswer: 1,
     difficulty: 'hard',
     funFact: 'Le Q manque aussi : aucun élément n’en a besoin.',
@@ -264,7 +264,7 @@ export const SCIENCE: ThemeQuestion[] = [
   {
     type: 'choice',
     text: 'Quel est le plus grand organe du corps humain ?',
-    choices: ['Le foie', 'L’intestin', 'Le cerveau', 'La peau'],
+    choices: ['Le foie', 'Le cœur', 'Le cerveau', 'La peau'],
     rightAnswer: 3,
     difficulty: 'easy',
     funFact: 'Celle d’un adulte couvre presque deux mètres carrés.',
