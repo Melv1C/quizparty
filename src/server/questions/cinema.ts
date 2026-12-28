@@ -318,7 +318,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 25,
     unit: 'mois',
     difficulty: 'easy',
-    funFact: 'Dans certains plans, c’est le petit frère de l’acteur qui court à sa place.',
+    funFact: 'Sa course s’arrête à Monument Valley, où les fans refont la photo sur la route.',
   },
   {
     type: 'text',

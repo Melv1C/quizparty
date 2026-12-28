@@ -414,13 +414,13 @@ export const BELGIUM: ThemeQuestion[] = [
   },
   {
     type: 'number',
-    text: 'Environ combien de centimètres mesure Manneken-Pis, sans son socle ?',
-    rightAnswer: 55,
-    margin: 35,
-    unit: 'cm',
+    text: 'Combien de cloches a le carillon du beffroi de Bruges ?',
+    rightAnswer: 47,
+    margin: 30,
+    unit: 'cloches',
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'La statue de la rue est une copie : l’originale est à l’abri, dans un musée.',
+    funFact: 'Le carillonneur joue avec les poings et les pieds, sur de grosses touches en bois.',
   },
   {
     type: 'number',
