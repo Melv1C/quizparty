@@ -277,7 +277,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     type: 'text',
     text: 'Quelle ville surnomme-t-on « la Grosse Pomme » ?',
     rightAnswer: 'New York',
-    variants: ['New York City', 'NYC'],
+    variants: ['New York City', 'NYC', 'NY'],
     nearMisses: ['Los Angeles', 'Chicago', 'Boston'],
     difficulty: 'easy',
     funFact: 'Le surnom vient du monde des courses de chevaux, dans les années 1920.',
@@ -335,9 +335,9 @@ export const GEOGRAPHY: ThemeQuestion[] = [
   },
   {
     type: 'text',
-    text: 'Quel grand volcan actif se dresse en Sicile ?',
+    text: 'Quel volcan, le plus haut d’Europe en activité, domine la ville de Catane ?',
     rightAnswer: 'L’Etna',
-    variants: [],
+    variants: ['Mont Etna', 'Ethna'],
     nearMisses: ['Le Vésuve', 'Le Stromboli', 'Le Teide'],
     difficulty: 'easy',
     funFact: 'Ce volcan souffle parfois de grands anneaux de fumée, comme un fumeur de pipe.',
@@ -384,7 +384,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['L’Atlantique', 'Le Pacifique', 'L’océan Indien', 'L’Arctique'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Le plus haut point naturel de cet archipel ne dépasse pas trois mètres.',
+    funFact:
+      'C’est le pays le plus plat du monde : en moyenne, il dépasse la mer d’un mètre et demi.',
   },
   {
     type: 'text',
@@ -498,7 +499,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     type: 'text',
     text: 'Quelle île Haïti et la République dominicaine se partagent-ils ?',
     rightAnswer: 'Hispaniola',
-    variants: ['Saint-Domingue'],
+    variants: ['Saint-Domingue', 'St Domingue'],
     nearMisses: ['Cuba', 'Porto Rico', 'La Jamaïque'],
     difficulty: 'hard',
     funFact:

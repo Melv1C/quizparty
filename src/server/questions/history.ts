@@ -423,7 +423,7 @@ export const HISTORY: ThemeQuestion[] = [
     type: 'text',
     text: 'Quelle maladie a tué au moins un tiers des Européens au XIVe siècle ?',
     rightAnswer: 'La peste',
-    variants: ['Peste noire', 'Peste bubonique', 'Mort noire'],
+    variants: ['Peste noire', 'Grande peste', 'Peste bubonique', 'Mort noire'],
     nearMisses: ['Le choléra', 'La variole', 'La grippe espagnole'],
     otherThemes: ['Sciences'],
     difficulty: 'medium',
@@ -515,9 +515,9 @@ export const HISTORY: ThemeQuestion[] = [
   },
   {
     type: 'text',
-    text: 'Quel chancelier de fer a unifié l’Allemagne en 1871 ?',
+    text: 'Quel homme d’État, surnommé « le chancelier de fer », a unifié l’Allemagne en 1871 ?',
     rightAnswer: 'Otto von Bismarck',
-    variants: ['Bismarck', 'Von Bismarck'],
+    variants: ['Bismarck', 'Von Bismarck', 'Otto Bismarck'],
     nearMisses: ['Hindenburg', 'Metternich', 'Guillaume Ier'],
     difficulty: 'hard',
     funFact:

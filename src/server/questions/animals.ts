@@ -457,7 +457,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le hérisson', 'L’échidné', 'Le fourmilier'],
     difficulty: 'hard',
-    funFact: 'Des braconniers le chassent pour ses écailles, comme aucun autre mammifère sauvage.',
+    funFact: 'C’est l’un des mammifères les plus braconnés au monde, à cause de ses écailles.',
   },
   {
     type: 'number',
@@ -481,7 +481,7 @@ export const ANIMALS: ThemeQuestion[] = [
     type: 'text',
     text: 'Quel carnivore australien rayé, à poche, a disparu en 1936 ?',
     rightAnswer: 'Le tigre de Tasmanie',
-    variants: ['Thylacine', 'Loup de Tasmanie'],
+    variants: ['Thylacine', 'Loup de Tasmanie', 'Loup marsupial'],
     nearMisses: ['Le diable de Tasmanie', 'Le dingo', 'Le quoll'],
     difficulty: 'hard',
     funFact: 'Le dernier est mort dans un zoo, deux mois après la loi qui protégeait l’espèce.',
