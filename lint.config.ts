@@ -62,6 +62,7 @@ export const lint = {
         ],
       },
     },
+    { files: ['src/server/questions/**'], rules: { 'eslint/max-lines': 'off' } },
     { files: ['src/routes/**'], rules: { 'react/only-export-components': 'off' } },
     { files: ['src/features/stage/**'], rules: { 'react/no-unknown-property': 'off' } },
     {
