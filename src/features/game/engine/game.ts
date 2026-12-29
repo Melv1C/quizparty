@@ -35,6 +35,8 @@ export interface Round {
   fullTime: number;
   /** The next questions of the game: none during the last one, which counts double */
   upcoming: Question[];
+  /** When the question came: the vote of a bluff begins later */
+  askedAt: number;
   beganAt: number;
   /** When the step ends by itself: the ranking and the podium stay until the captain goes on */
   endsAt: number | null;
@@ -44,6 +46,8 @@ export interface Round {
   answers: Map<string, Answer | null>;
   /** What each player of a bluff wrote last, by secret, when someone had already taken it */
   takenLies: Map<string, string>;
+  /** What the players of a bluff who are gone wrote: it stays for the vote */
+  leftLies: Proposal[];
   /** Of a bluff, once everyone has written: an answer is then an index in them */
   proposals: Proposal[];
   /** The free-text answers that the captain accepted */

@@ -130,6 +130,24 @@ describe(createReporter, () => {
     expect(logs).toStrictEqual([]);
   });
 
+  it('says in each report whether the question was played as a bluff', async () => {
+    const { issues, report } = startReporter();
+
+    const bluff: QuestionReport = {
+      ...REPORT,
+      question: { ...QUESTION, type: 'bluff', otherWordings: [] },
+      answer: 'GAND',
+    };
+
+    await report(REPORT);
+
+    await report(bluff);
+
+    expect(issues).toHaveLength(1);
+    expect(issues[0].body).not.toContain('bluff');
+    expect(issues[0].comments).toStrictEqual([expect.stringMatching(/bluff[^]*GAND/u)]);
+  });
+
   it('keeps one issue for each question, even for two reports at once', async () => {
     const { issues, add, report } = startReporter();
     const other = { ...QUESTION, text: 'Quelle est la capitale de la France ?' };

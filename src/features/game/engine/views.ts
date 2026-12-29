@@ -3,7 +3,8 @@ import type { ServerMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
 
-import { ownLieOf, trappedBy } from './bluff/lies';
+import { ownLieOf } from './bluff/lies';
+import { trappedBy } from './bluff/votes';
 import { timeLeft } from './clock';
 import { isCaptain, isRevealed, type Game, type Round } from './game';
 import { rankingOf } from './ranking';

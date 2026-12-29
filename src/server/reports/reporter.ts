@@ -117,7 +117,8 @@ export function createReporter({
   let last = Promise.resolve();
 
   const logReport = ({ question, reason, answer }: QuestionReport, why: string) => {
-    const report = JSON.stringify({ question: question.text, reason, answer, version });
+    const { text, type } = question;
+    const report = JSON.stringify({ question: text, type, reason, answer, version });
 
     log(`Question report not sent to GitHub (${why}): ${report}`);
   };

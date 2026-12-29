@@ -4,16 +4,20 @@ import type { Game, Round } from './game';
 
 const DROPPED_PHONE_WAIT = 5000;
 
-const answersEndOf = ({ players }: Game, { answers, beganAt }: Round) => {
+const answersEndOf = ({ players }: Game, { step, answers, askedAt, beganAt }: Round) => {
   const asked = players.filter(({ secret }) => answers.has(secret));
 
   if (asked.every(({ leftAt }) => leftAt !== null)) {
     return Infinity;
   }
 
+  const waitFor = (leftAt: number) =>
+    DROPPED_PHONE_WAIT +
+    (step === 'vote' && leftAt >= askedAt ? Math.max(leftAt, beganAt) : leftAt);
+
   const waits = asked
     .filter(({ secret }) => answers.get(secret) === null)
-    .map(({ leftAt }) => (leftAt === null ? Infinity : leftAt + DROPPED_PHONE_WAIT));
+    .map(({ leftAt }) => (leftAt === null ? Infinity : waitFor(leftAt)));
 
   return Math.max(beganAt, ...waits);
 };
