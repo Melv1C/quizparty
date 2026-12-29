@@ -40,7 +40,9 @@ export interface Scene {
   step: RoundView['step'] | 'lobby';
   type: RoundView['type'];
   focusX: number | null;
-  /** On the TV, whose texts cover a part of the scene */
+  /** How far it is, when it is not where the platforms are */
+  focusZ?: number | undefined;
+  /** On the TV, whose texts cover a part of the scene, and on every screen for a bluff */
   frame: Frame | null;
 }
 
@@ -57,7 +59,10 @@ export function shotAt({ step, type, focusX, frame }: Scene, seconds: number, as
   const isArrowComing =
     step === 'fall' && type === 'number' && seconds > toldAt({ type }) - ARROW_SECONDS;
 
-  if (frame !== null && (step === 'ranking' || step === 'reveal' || isArrowComing)) {
+  if (
+    frame !== null &&
+    (type === 'bluff' || step === 'ranking' || step === 'reveal' || isArrowComing)
+  ) {
     return closestShot(frame, aspect);
   }
 
@@ -73,7 +78,7 @@ export function shotAt({ step, type, focusX, frame }: Scene, seconds: number, as
     return SIGNS;
   }
 
-  if (step === 'question' || type === 'bluff') {
+  if (step === 'question') {
     return QUESTION;
   }
 

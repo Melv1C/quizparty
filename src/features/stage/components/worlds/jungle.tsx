@@ -7,6 +7,7 @@ import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 import { PAINT } from '@/lib/paint';
 
 import { Eyes, Foliage } from './foliage';
+import { Aside } from './parts/aside';
 import { Flow } from './parts/flow';
 import { Puffs } from './parts/puffs';
 import { Splash } from './parts/splash';
@@ -51,6 +52,13 @@ export function Jungle({ step }: { step: Part['step'] }) {
       <Still>
         <Plants />
       </Still>
+      {([-1, 1] as const).map(side => (
+        <Aside key={side} side={side}>
+          <Still>
+            <PalmTree position={[side * 20, -PIT.depth, -11]} lean={side * -2} />
+          </Still>
+        </Aside>
+      ))}
       <Eyes position={[-10.5, 2.6, PIT.back + 2.6]} />
       <Eyes position={[4.5, 4.2, PIT.back + 2.6]} />
       <Eyes position={[12, 1.8, PIT.back + 2.6]} />
@@ -69,8 +77,6 @@ export function Jungle({ step }: { step: Part['step'] }) {
 function Plants() {
   return (
     <>
-      <PalmTree position={[-20, -PIT.depth, -11]} lean={2} />
-      <PalmTree position={[20, -PIT.depth, -11]} lean={-2} />
       {[-1, 1].map(side => (
         <group key={side}>
           <group position={[side * 22, SURFACE, -5]}>

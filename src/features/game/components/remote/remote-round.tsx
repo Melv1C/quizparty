@@ -49,7 +49,10 @@ export function RemoteRound({
       <div className="my-auto text-center">
         <p className="font-semibold text-muted-foreground">{progressOf(round)}</p>
         <h1 className="mt-1 text-xl/tight font-display text-balance">{typeset(text)}</h1>
-        <p className="mt-6 text-3xl font-display">{suspenseOf(round)}</p>
+        <p className={cn('text-3xl font-display', round.type === 'bluff' ? 'my-3' : 'mt-6')}>
+          {suspenseOf(round)}
+        </p>
+        {round.type === 'bluff' && <Proposals key={step} players={players} round={round} />}
       </div>
     );
   }
@@ -61,7 +64,7 @@ export function RemoteRound({
           <RightAnswer round={round} answer={player.answer} />
           <RefusedAnswers player={player} onSend={onSend} />
         </div>
-        {round.type === 'bluff' && <Proposals isUpClose round={round} />}
+        {round.type === 'bluff' && <Proposals players={players} round={round} />}
         <div className={cn(hasStage && 'flat:landscape:sr-only')}>
           <Scores isUpClose players={players} round={round} />
         </div>

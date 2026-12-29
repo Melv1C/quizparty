@@ -2,12 +2,13 @@ import { Euler, MathUtils, Matrix4, Vector3 } from 'three';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
+import { pointsOfBluff } from './bluff/framing';
 import type { Hole } from './fall/hole';
-import { orbitAt } from './fall/orbit';
+import { orbitPlaces } from './fall/orbit';
 import { playOnRuler } from './fall/play-on-ruler';
 import { isCrowd, PLATFORM } from './layout';
 import type { Part } from './motion';
-import { focusOf, playOnBlocks, playOnPlatforms, waitForBluff } from './parts';
+import { focusOf, playOnBlocks, playOnPlatforms } from './parts';
 import { ARROW } from './ruler';
 
 type Vector = [x: number, y: number, z: number];
@@ -86,13 +87,13 @@ export function closestShot({ points, space }: Frame, aspect: number) {
   } satisfies Shot;
 }
 
-const partOf = (players: TvPlayer[], round: RoundView) => {
+type NoBluff = Exclude<RoundView, { type: 'bluff' }>;
+
+type Bluff = Extract<RoundView, { type: 'bluff' }>;
+
+const partOf = (players: TvPlayer[], round: NoBluff) => {
   if (round.type === 'text') {
     return playOnBlocks(players, round.text);
-  }
-
-  if (round.type === 'bluff') {
-    return waitForBluff;
   }
 
   return round.type === 'number'
@@ -101,7 +102,7 @@ const partOf = (players: TvPlayer[], round: RoundView) => {
 };
 
 /** Where the feet of each player are once those who fell float at the height `float`. */
-export const placesOf = (players: TvPlayer[], round: RoundView, float: number) => {
+export const placesOf = (players: TvPlayer[], round: NoBluff, float: number) => {
   const partAt = partOf(players, round);
 
   return players.map((_, index) => {
@@ -120,7 +121,7 @@ const WHOLE_SCREEN = { left: -0.95, right: 0.95, bottom: -0.92, top: 0.92 };
 const BESIDE_RANKING = { left: -0.19, right: 0.98, bottom: -0.92, top: 0.88 };
 
 const rowsOfScores = ({ type, isLast }: RoundView, count: number) => {
-  if (type === 'choice' && !isLast) {
+  if ((type === 'choice' || type === 'bluff') && !isLast) {
     return 0;
   }
 
@@ -149,9 +150,17 @@ const answerAt = (type: RoundView['type'], x: number) => {
     : [foot];
 };
 
-const ORBIT_STEPS = 16;
+const UNDER_CARD = { left: -0.97, right: 0.97, bottom: -0.93, top: 0.74 };
 
-/** What the TV must show around its texts, once someone floats, below an arrow or beside the ranking. Someone who goes round a hole may be anywhere on their orbit, which a screen without these texts must show too. */
+const bluffSpaceOf = (round: Bluff, count: number) => {
+  if (round.step === 'vote') {
+    return { ...UNDER_CARD, bottom: isCrowd(count) ? -0.7 : -0.8, top: 0.6 };
+  }
+
+  return round.step === 'run' || round.step === 'fall' ? UNDER_CARD : spaceOf(round, count);
+};
+
+/** What the screen must show of a bluff, and what the TV must show around its texts, once someone floats, below an arrow or beside the ranking. Someone who goes round a hole may be anywhere on their orbit, which a screen without these texts must show too. */
 export const frameOf = (
   players: TvPlayer[],
   round: RoundView,
@@ -161,6 +170,17 @@ export const frameOf = (
     isUnderTexts = true,
   }: { float: number; hole: Hole | null; isUnderTexts?: boolean },
 ) => {
+  if (round.type === 'bluff') {
+    const seen = pointsOfBluff(players, round, { float, hole });
+
+    return (
+      seen && {
+        points: seen,
+        space: isUnderTexts ? bluffSpaceOf(round, players.length) : WHOLE_SCREEN,
+      }
+    );
+  }
+
   if (!isUnderTexts && hole === null) {
     return null;
   }
@@ -178,17 +198,10 @@ export const frameOf = (
       return places[index]?.[1] === 0 ? 4 : 3.2;
     }
 
-    return { choice: 4, number: 4.9, text: 6.2, bluff: 4 }[round.type];
+    return { choice: 4, number: 4.9, text: 6.2 }[round.type];
   };
 
-  const orbit =
-    hole === null
-      ? null
-      : Array.from({ length: ORBIT_STEPS }, (_, step) => {
-          const { x, z } = orbitAt(hole, step / ORBIT_STEPS);
-
-          return [x, float, z] satisfies Vector;
-        });
+  const orbit = hole === null ? null : orbitPlaces(hole, float);
 
   const points = places.flatMap((place, index) => {
     const whereabouts = orbit === null || place[1] === 0 ? [place] : orbit;

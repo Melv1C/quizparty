@@ -4,7 +4,7 @@ import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
-import { canAnswerBluff, isTaken, proposalsOf } from './bluff/lies';
+import { canAnswerBluff, isTaken, lieFallTime, proposalsOf } from './bluff/lies';
 import { stepEndOf, timeLeft } from './clock';
 import type { Game, Round } from './game';
 import { isPossible, type Question } from './question';
@@ -131,8 +131,13 @@ const openVote = (
   return { ...game, round: voting };
 };
 
+const fallTimeOf = (round: Round) =>
+  Math.round(
+    1000 * (round.question.type === 'bluff' ? lieFallTime(round) : toldAt(round.question)),
+  );
+
 const nextStep = (game: Game, round: Round, now: number) => {
-  if (round.step === 'question') {
+  if (isAnswering(round)) {
     const running: Round = {
       ...round,
       step: 'run',
@@ -143,18 +148,18 @@ const nextStep = (game: Game, round: Round, now: number) => {
     return { ...game, round: running };
   }
 
-  if (round.step === 'run' && round.question.type !== 'bluff') {
+  if (round.step === 'run') {
     const falling: Round = {
       ...round,
       step: 'fall',
       beganAt: now,
-      endsAt: now + toldAt(round.question) * 1000,
+      endsAt: now + fallTimeOf(round),
     };
 
     return { ...game, round: falling };
   }
 
-  if (round.step === 'fall' || round.step === 'vote') {
+  if (round.step === 'fall') {
     const revealTime = refusedAnswersOf(round).length > 0 ? CORRECTION_TIME : REVEAL_TIME;
 
     return withGains(game, {

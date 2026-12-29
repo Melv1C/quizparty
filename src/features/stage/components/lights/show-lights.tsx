@@ -30,7 +30,7 @@ const colour = new Color();
 
 /** The light of the world: it dims for the suspense while a spotlight searches, until the last wrong answer has fallen. */
 export function ShowLights({
-  scene: { step, focusX },
+  scene: { step, focusX, focusZ = PLATFORM.z },
   ambience: { background, light },
   hasShadows,
 }: {
@@ -57,6 +57,7 @@ export function ShowLights({
     const isFound = (step === 'reveal' || step === 'podium') && !isSearching && focusX !== null;
     const { room, sun, sky } = isSearching ? DIM : BRIGHT;
     const x = isSearching ? Math.sin(seconds * 2.4) * 10 : (focusX ?? 0);
+    const z = isSearching ? PLATFORM.z : focusZ;
     const shine = isSearching || isFound ? 1 : 0;
 
     const follow = (from: number, to: number) => MathUtils.damp(from, to, SPEED, delta);
@@ -83,11 +84,15 @@ export function ShowLights({
 
     beamRef.current.position.x = follow(beamRef.current.position.x, x);
 
+    beamRef.current.position.z = follow(beamRef.current.position.z, z);
+
     beamRef.current.scale.setScalar(Math.max(0.001, follow(beamRef.current.scale.x, shine)));
 
-    spotRef.current.position.x = beamRef.current.position.x;
+    const { x: spotX, z: spotZ } = beamRef.current.position;
 
-    spotRef.current.target.position.set(beamRef.current.position.x, 0, PLATFORM.z);
+    spotRef.current.position.set(spotX, HEIGHT, spotZ + 1);
+
+    spotRef.current.target.position.set(spotX, 0, spotZ);
 
     spotRef.current.target.updateMatrixWorld();
   });
@@ -111,7 +116,6 @@ export function ShowLights({
       </directionalLight>
       <spotLight
         ref={spotRef}
-        position={[0, HEIGHT, PLATFORM.z + 1]}
         angle={Math.atan(RADIUS / HEIGHT)}
         penumbra={0.4}
         decay={0}

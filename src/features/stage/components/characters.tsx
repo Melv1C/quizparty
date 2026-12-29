@@ -22,6 +22,7 @@ export function Characters({
   captions,
   hasGains = false,
   gainHeightOf,
+  labelsOf,
 }: {
   players: TvPlayer[];
   step: Part['step'];
@@ -32,6 +33,8 @@ export function Characters({
   hasGains?: boolean;
   /** How high the points they win pop up */
   gainHeightOf?: (index: number) => number;
+  /** How much higher their name is, and how wide their points can be, when they stand close together */
+  labelsOf?: (index: number) => { lift: number; room?: number };
 }) {
   const mine = use(MineContext);
   const { float } = AMBIENCES[use(WorldContext)];
@@ -56,8 +59,9 @@ export function Characters({
 
   return cast.map(({ player, ...part }, index) => {
     const gain = hasGains ? player.gain : 0;
-    const gainHeight = gainHeightOf?.(index) ?? GAIN_HEIGHT;
-    const gainWidth = isCrowd(players.length) ? 1.45 : 1.9;
+    const { lift = 0, room = Infinity } = labelsOf?.(index) ?? {};
+    const gainHeight = (gainHeightOf?.(index) ?? GAIN_HEIGHT) + lift;
+    const gainWidth = Math.min(room, isCrowd(players.length) ? 1.45 : 1.9);
     const top = gainHeight + (gain > 0 ? gainWidth * 0.42 : 0);
 
     return (
@@ -68,6 +72,7 @@ export function Characters({
         gesture={player.gesture}
         isGhost={!player.isConnected}
         part={part}
+        lift={lift}
       >
         {captions?.[index]}
         <Gain gain={gain} width={gainWidth} height={gainHeight} />

@@ -29,6 +29,7 @@ export function Character({
   gesture,
   isGhost,
   part,
+  lift,
   children,
 }: {
   name: string;
@@ -37,6 +38,8 @@ export function Character({
   /** Their phone is disconnected */
   isGhost: boolean;
   part: Part;
+  /** How much higher than usual their name is */
+  lift: number;
   /** What moves with them */
   children: ReactNode;
 }) {
@@ -124,7 +127,7 @@ export function Character({
           </group>
           {gesture?.gesture === 'cry' && <Tears secondsAt={gestureSecondsAt} />}
         </group>
-        <Label text={name} width={2.2} height={2.95} />
+        <Label text={name} width={2.2} height={2.95 + lift} />
         {children}
       </group>
     </>

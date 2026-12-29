@@ -73,5 +73,8 @@ export const AMBIENCES: Record<World, Ambience> = {
 
 export const WorldContext = createContext<World>('toy-box');
 
+/** Whether the blocks need the room at the sides of the world. */
+export const AsideContext = createContext(false);
+
 /** How low the light is while everyone waits, from 0 to 1. The lights write it at each frame, and what glows on its own reads it. */
 export const SuspenseContext = createContext<RefObject<number>>({ current: 0 });

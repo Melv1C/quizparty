@@ -58,7 +58,7 @@ test('two players trap each other with a bluff, from the options to the points',
 
   await expect(captain.getByText('Tu as piégé 1 joueur !', { exact: true })).toBeVisible();
 
-  await expect(tv.getByText('ZEBULON de Léa')).toBeVisible();
+  await expect(tv.getByText('ZEBULON par Léa')).toBeVisible();
 
   await expect(scoresOn(tv)).toHaveText([
     /FARFADET · \+25 · 25 points$/u,

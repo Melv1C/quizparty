@@ -42,8 +42,8 @@ const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) 
       ...view,
       type: question.type,
       choices: proposals.map(({ text }) => text),
-      authors: isRevealed(round) ? proposals.map(({ author }) => author?.name ?? null) : [],
-      rightAnswer: isRevealed(round) && right !== -1 ? right : null,
+      authors: isRightKnown ? proposals.map(({ author }) => author?.name ?? null) : [],
+      rightAnswer: isRightKnown && right !== -1 ? right : null,
     } satisfies RoundView;
   }
 

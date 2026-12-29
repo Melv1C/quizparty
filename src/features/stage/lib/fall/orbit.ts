@@ -46,6 +46,16 @@ export const orbitAt = ({ z }: Hole, share: number) => {
   return { x: ORBIT.x * Math.cos(angle), z: z + ORBIT.z * Math.sin(angle) };
 };
 
+const PLACES = 16;
+
+/** Where someone who goes round the hole may be, their feet at the height `float`. */
+export const orbitPlaces = (hole: Hole, float: number) =>
+  Array.from({ length: PLACES }, (_, place) => {
+    const { x, z } = orbitAt(hole, place / PLACES);
+
+    return [x, float, z] satisfies [number, number, number];
+  });
+
 /** Gives each of those who fall a place on the orbit, as far from the others as it can be. */
 export const joinOrbit = <Player extends Pick<Part, 'outcome'>>(
   parts: Player[],
@@ -70,9 +80,10 @@ export const SWIRL_SECONDS = 2.6;
 export const swirlOf = (
   {
     target: [x, z],
+    rise = 0,
     surface,
     orbit,
-  }: Pick<Part, 'target' | 'surface'> & Required<Pick<Part, 'orbit'>>,
+  }: Pick<Part, 'target' | 'rise' | 'surface'> & Required<Pick<Part, 'orbit'>>,
   { seconds, late }: { seconds: number; late: number },
 ) => {
   const { hole, share } = orbit;
@@ -93,7 +104,7 @@ export const swirlOf = (
   return {
     x: MathUtils.lerp(far, ORBIT.x, turning) * dip * Math.cos(turned),
     z: hole.z + MathUtils.lerp(far, ORBIT.z, turning) * dip * Math.sin(turned),
-    y: surface * sinking + Math.sin(settled * 1.6) * 0.18,
+    y: MathUtils.lerp(rise, surface, sinking) + Math.sin(settled * 1.6) * 0.18,
     lean: -0.12 * turning,
     roll: turning * FULL_TURN + tumble * Math.sin(settled * 0.9 + share * FULL_TURN) * 0.3,
     squash: 1 + 0.35 * Math.sin(progress * Math.PI),
