@@ -1,17 +1,23 @@
-import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronDown, RotateCcw } from 'lucide-react';
+import { useRef, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { LENGTHS, type Length } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import { DIFFICULTIES, type Difficulty } from '@/features/game/lib/options/difficulty';
 import {
   DEFAULT_SETTINGS,
   PACES,
+  TIMES,
   type Pace,
   type Settings,
 } from '@/features/game/lib/options/settings';
-import { THEMES, TYPES, type Option } from '@/features/game/lib/options/themes-and-types';
+import { OPTIONS, THEMES, TYPES, type Option } from '@/features/game/lib/options/themes-and-types';
 import { cn } from '@/lib/utils';
+
+import { OptionGroup } from './option-group';
+import { Segments } from './segments';
+import { Switches } from './switches';
 
 const PACE_NAMES: Record<Pace, string> = {
   fast: 'Rapide',
@@ -26,6 +32,13 @@ const DIFFICULTY_NAMES: Record<Difficulty, string> = {
   hard: 'Difficile',
 };
 
+const DIFFICULTY_HINTS: Record<Difficulty, string> = {
+  mixed: 'Tous les niveaux, au hasard.',
+  easy: 'Surtout des questions faciles.',
+  medium: 'Surtout des questions moyennes.',
+  hard: 'Surtout des questions difficiles.',
+};
+
 const TYPE_NAMES: Record<(typeof TYPES)[number], string> = {
   choice: 'Choix',
   number: 'Nombre',
@@ -36,33 +49,62 @@ const show = (options: HTMLElement | null) => {
   options?.scrollIntoView({ block: 'nearest' });
 };
 
+const paceHintOf = (pace: Pace) => {
+  const { choice, text } = TIMES[pace];
+
+  return `${choice / 1000} s pour choisir, ${text / 1000} s pour écrire.`;
+};
+
+const themesHintOf = (lengths: readonly Length[]) => {
+  const longest = lengths.at(-1);
+
+  if (longest === undefined) {
+    return (
+      <strong className="font-semibold text-destructive">Pas assez de questions pour jouer.</strong>
+    );
+  }
+
+  return longest === LENGTHS.at(-1) ? (
+    'Touche pour enlever ou remettre.'
+  ) : (
+    <strong className="font-semibold text-card-foreground">{longest} questions au maximum.</strong>
+  );
+};
+
 const changesOf = ({ pace, difficulty, off }: Settings) => {
   const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
   const typesOff = TYPES.filter(type => off.includes(type)).map(type => TYPE_NAMES[type]);
 
   return [
-    themesLeft < THEMES.length && `${themesLeft} ${themesLeft > 1 ? 'thèmes' : 'thème'}`,
-    typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
     difficulty !== DEFAULT_SETTINGS.difficulty && DIFFICULTY_NAMES[difficulty],
     pace !== DEFAULT_SETTINGS.pace && PACE_NAMES[pace],
+    typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
+    themesLeft < THEMES.length &&
+      `${themesLeft || 'aucun'}\u{A0}${themesLeft > 1 ? 'thèmes' : 'thème'}`,
   ]
     .filter(change => change !== false)
-    .join(' · ');
+    .join('\u{A0}· ');
 };
 
-/** The settings that most games leave alone, in a block to open. While it is folded, it tells what the captain changed. */
-export function AdvancedOptions({
-  settings,
-  onSend,
-}: {
+interface OptionsProps {
   settings: Settings;
+  /** The lengths that the themes and the types can fill */
+  lengths: readonly Length[];
   onSend: (message: ClientMessage) => void;
-}) {
+}
+
+/** The settings that most games leave alone, in a block to open. While it is folded, it tells what the captain changed. */
+export function AdvancedOptions({ settings, lengths, onSend }: OptionsProps) {
   const [isOpen, setIsOpen] = useState(false);
+
+  const foldRef = useRef<HTMLButtonElement>(null);
+
+  const changes = changesOf(settings);
 
   return (
     <div className="-mx-3 -mb-1">
       <Button
+        ref={foldRef}
         size="fold"
         variant="ghost"
         aria-expanded={isOpen}
@@ -70,57 +112,46 @@ export function AdvancedOptions({
           setIsOpen(!isOpen);
         }}
       >
-        <span className="shrink-0">Options avancées</span>{' '}
-        <span className="ml-auto text-right text-sm">{!isOpen && changesOf(settings)}</span>
+        <span>
+          Options avancées{' '}
+          {!isOpen && changes !== '' && (
+            <span className="block text-sm text-muted-foreground first-letter:uppercase">
+              {changes}
+            </span>
+          )}
+        </span>
         <ChevronDown aria-hidden className={cn(isOpen && 'rotate-180')} />
       </Button>
       {isOpen && (
         <div ref={show} className="mt-3 flex scroll-mt-14 flex-col gap-5 px-3 pb-1">
-          <Switches off={settings.off} onSend={onSend} />
-          <fieldset>
-            <legend className="mb-2 font-semibold">Difficulté</legend>
-            <div className="flex gap-2">
-              {DIFFICULTIES.map(option => (
-                <Button
-                  key={option}
-                  variant="option"
-                  className="grow px-0"
-                  aria-pressed={option === settings.difficulty}
-                  onClick={() => {
-                    onSend({ type: 'settings', change: { difficulty: option } });
-                  }}
-                >
-                  {DIFFICULTY_NAMES[option]}
-                </Button>
-              ))}
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend className="mb-2 font-semibold">Temps de réponse</legend>
-            <div className="grid grid-cols-3 gap-2">
-              {PACES.map(option => (
-                <Button
-                  key={option}
-                  variant="option"
-                  aria-pressed={option === settings.pace}
-                  onClick={() => {
-                    onSend({ type: 'settings', change: { pace: option } });
-                  }}
-                >
-                  {PACE_NAMES[option]}
-                </Button>
-              ))}
-            </div>
-          </fieldset>
+          <Options settings={settings} lengths={lengths} onSend={onSend} />
+          {changes !== '' && (
+            <Button
+              variant="ghost"
+              className="-my-2 self-center"
+              onClick={() => {
+                const { pace, difficulty } = DEFAULT_SETTINGS;
+
+                onSend({ type: 'settings', change: { pace, difficulty } });
+
+                onSend({ type: 'switch', options: [...OPTIONS], isOn: true });
+
+                foldRef.current?.focus({ preventScroll: true });
+              }}
+            >
+              <RotateCcw aria-hidden />
+              Réinitialiser les options
+            </Button>
+          )}
         </div>
       )}
     </div>
   );
 }
 
-function Switches({ off, onSend }: { off: Option[]; onSend: (message: ClientMessage) => void }) {
-  const hasTheme = THEMES.some(theme => !off.includes(theme));
-  const typesOn = TYPES.filter(type => !off.includes(type));
+function Options({ settings: { pace, difficulty, off }, lengths, onSend }: OptionsProps) {
+  const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
+  const isLastType = TYPES.filter(type => !off.includes(type)).length === 1;
 
   const switchOne = (option: Option) => {
     onSend({ type: 'switch', options: [option], isOn: off.includes(option) });
@@ -128,53 +159,57 @@ function Switches({ off, onSend }: { off: Option[]; onSend: (message: ClientMess
 
   return (
     <>
-      <fieldset aria-label="Thèmes">
-        <div className="mb-2 flex items-center justify-between">
-          <p className="font-semibold">Thèmes</p>
+      <OptionGroup name="Difficulté" hint={DIFFICULTY_HINTS[difficulty]}>
+        <Segments
+          names={DIFFICULTY_NAMES}
+          options={DIFFICULTIES}
+          picked={difficulty}
+          onPick={picked => {
+            onSend({ type: 'settings', change: { difficulty: picked } });
+          }}
+        />
+      </OptionGroup>
+      <OptionGroup name="Temps de réponse" hint={paceHintOf(pace)}>
+        <Segments
+          names={PACE_NAMES}
+          options={PACES}
+          picked={pace}
+          onPick={picked => {
+            onSend({ type: 'settings', change: { pace: picked } });
+          }}
+        />
+      </OptionGroup>
+      <OptionGroup
+        name="Types de question"
+        hint={isLastType ? 'Garde au moins un type.' : 'Nombre et Texte s’écrivent au clavier.'}
+      >
+        <Switches
+          options={TYPES}
+          names={TYPE_NAMES}
+          off={off}
+          isLocked={isLastType}
+          className="flex-nowrap *:grow *:px-1"
+          onSwitch={switchOne}
+        />
+      </OptionGroup>
+      <OptionGroup
+        name="Thèmes"
+        count={`${themesLeft} sur ${THEMES.length}`}
+        hint={themesHintOf(lengths)}
+        action={
           <Button
             variant="ghost"
-            className="-my-2 -mr-3 px-3"
+            className="relative -my-2 -mr-3 px-3"
             onClick={() => {
-              onSend({ type: 'switch', options: [...THEMES], isOn: !hasTheme });
+              onSend({ type: 'switch', options: [...THEMES], isOn: themesLeft === 0 });
             }}
           >
-            {hasTheme ? 'Tout enlever' : 'Tout remettre'}
+            {themesLeft > 0 ? 'Tout enlever' : 'Tout remettre'}
           </Button>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {THEMES.map(theme => (
-            <Button
-              key={theme}
-              size="theme"
-              variant="option"
-              aria-pressed={!off.includes(theme)}
-              onClick={() => {
-                switchOne(theme);
-              }}
-            >
-              {theme}
-            </Button>
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-2 font-semibold">Types de question</legend>
-        <div className="grid grid-cols-3 gap-2">
-          {TYPES.map(type => (
-            <Button
-              key={type}
-              variant="option"
-              disabled={typesOn.length === 1 && typesOn.includes(type)}
-              aria-pressed={typesOn.includes(type)}
-              onClick={() => {
-                switchOne(type);
-              }}
-            >
-              {TYPE_NAMES[type]}
-            </Button>
-          ))}
-        </div>
-      </fieldset>
+        }
+      >
+        <Switches options={THEMES} off={off} onSwitch={switchOne} />
+      </OptionGroup>
     </>
   );
 }

@@ -107,7 +107,7 @@ test('the captain only starts a game that the themes and the types can fill', as
 
   await options.click();
 
-  await expect(options).toHaveText('Options avancées 1 thème · sans Choix ni Texte');
+  await expect(options).toHaveText('Options avancées sans Choix ni Texte · 1 thème');
 
   await start.click();
 
