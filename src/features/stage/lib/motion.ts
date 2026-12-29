@@ -31,6 +31,8 @@ export interface Part {
   /** The seconds before it drops from the sky */
   delay?: number;
   target: Point;
+  /** PROTOTYPE: the height of the target */
+  rise?: number;
   /** When it starts to run, from 0 for the first one to 1 for the last one */
   turn?: number;
   /** Where the run ended, when the reveal moves the target */
@@ -187,6 +189,7 @@ export function poseOf(part: Part, seconds: number) {
     afloat = target,
     surface,
     orbit,
+    rise = 0,
   } = part;
 
   const standing = { ...STILL, x: target[0], z: target[1] };
@@ -196,7 +199,11 @@ export function poseOf(part: Part, seconds: number) {
   }
 
   if (step === 'run') {
-    return runPoseOf(home, target, seconds - turn * LAST_START);
+    const running = seconds - turn * LAST_START;
+    const pose = runPoseOf(home, target, running);
+    const climbed = (running - RUN_UP_SECONDS - CROUCH_SECONDS) / LEAP_SECONDS;
+
+    return { ...pose, y: pose.y + rise * Math.min(1, Math.max(0, climbed)) };
   }
 
   const late = seconds - actsAt;
@@ -205,12 +212,14 @@ export function poseOf(part: Part, seconds: number) {
     return {
       ...standing,
       ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
-      y: outcome === 'wins' ? joyOf(Math.max(0, late)) : 0,
+      y: rise + (outcome === 'wins' ? joyOf(Math.max(0, late)) : 0),
     };
   }
 
   if (orbit !== undefined) {
-    return { ...standing, ...swirlOf({ target, surface, orbit }, { seconds, late }) };
+    const swirl = swirlOf({ target, surface, orbit }, { seconds, late });
+
+    return { ...standing, ...swirl, y: swirl.y + rise * Math.max(0, 1 - late) };
   }
 
   if (seconds >= risesAt) {
@@ -226,7 +235,7 @@ export function poseOf(part: Part, seconds: number) {
 
   return {
     ...standing,
-    y: -fallOf(late, HANG_SECONDS),
+    y: rise - fallOf(late, HANG_SECONDS),
     lean: Math.max(0, late - HANG_SECONDS) * 3,
     roll: Math.sin(late * 25) * 0.25,
   };

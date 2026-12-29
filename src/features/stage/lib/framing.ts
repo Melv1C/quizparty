@@ -45,7 +45,7 @@ const reachBetween = (points: { along: number; ahead: number }[], low: number, h
  * The closest shot that shows every point in its part of the screen. When this part is on a side,
  * the camera turns a little to it: from too far aside, the right block would hide those beside it.
  */
-export function closestShot({ points, space }: Frame, aspect: number) {
+export function closestShot({ points, space }: Frame, aspect: number, nearest = NEAREST) {
   const [left, right] = [space.left * HALF_SLOPE * aspect, space.right * HALF_SLOPE * aspect];
   const turn = TURN_TO_SCENE * Math.atan((left + right) / 2);
   const [across, up, back] = [new Vector3(), new Vector3(), new Vector3()];
@@ -72,7 +72,7 @@ export function closestShot({ points, space }: Frame, aspect: number) {
   const ahead = Math.min(
     horizontal.furthest,
     vertical.furthest,
-    Math.min(...places.map(place => aheadOf(place))) - NEAREST,
+    Math.min(...places.map(place => aheadOf(place))) - nearest,
   );
 
   const camera = new Vector3()
@@ -82,7 +82,7 @@ export function closestShot({ points, space }: Frame, aspect: number) {
 
   return {
     camera: camera.toArray(),
-    target: camera.clone().addScaledVector(back, -NEAREST).toArray(),
+    target: camera.clone().addScaledVector(back, -nearest).toArray(),
   } satisfies Shot;
 }
 

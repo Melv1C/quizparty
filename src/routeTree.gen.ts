@@ -14,6 +14,7 @@ import { Route as CreerRouteImport } from './routes/creer'
 import { Route as TvRouteImport } from './routes/tv'
 import { Route as ApiVersionRouteImport } from './routes/api/version'
 import { Route as JouerCodeRouteImport } from './routes/jouer/$code'
+import { Route as PrototypeBluffRouteImport } from './routes/prototype/bluff'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const JouerCodeRoute = JouerCodeRouteImport.update({
   path: '/jouer/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrototypeBluffRoute = PrototypeBluffRouteImport.update({
+  id: '/prototype/bluff',
+  path: '/prototype/bluff',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/tv': typeof TvRoute
   '/api/version': typeof ApiVersionRoute
   '/jouer/$code': typeof JouerCodeRoute
+  '/prototype/bluff': typeof PrototypeBluffRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/tv': typeof TvRoute
   '/api/version': typeof ApiVersionRoute
   '/jouer/$code': typeof JouerCodeRoute
+  '/prototype/bluff': typeof PrototypeBluffRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,33 @@ export interface FileRoutesById {
   '/tv': typeof TvRoute
   '/api/version': typeof ApiVersionRoute
   '/jouer/$code': typeof JouerCodeRoute
+  '/prototype/bluff': typeof PrototypeBluffRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/creer' | '/tv' | '/api/version' | '/jouer/$code'
+  fullPaths:
+    | '/'
+    | '/creer'
+    | '/tv'
+    | '/api/version'
+    | '/jouer/$code'
+    | '/prototype/bluff'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/creer' | '/tv' | '/api/version' | '/jouer/$code'
-  id: '__root__' | '/' | '/creer' | '/tv' | '/api/version' | '/jouer/$code'
+  to:
+    | '/'
+    | '/creer'
+    | '/tv'
+    | '/api/version'
+    | '/jouer/$code'
+    | '/prototype/bluff'
+  id:
+    | '__root__'
+    | '/'
+    | '/creer'
+    | '/tv'
+    | '/api/version'
+    | '/jouer/$code'
+    | '/prototype/bluff'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +105,7 @@ export interface RootRouteChildren {
   TvRoute: typeof TvRoute
   ApiVersionRoute: typeof ApiVersionRoute
   JouerCodeRoute: typeof JouerCodeRoute
+  PrototypeBluffRoute: typeof PrototypeBluffRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +145,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JouerCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prototype/bluff': {
+      id: '/prototype/bluff'
+      path: '/prototype/bluff'
+      fullPath: '/prototype/bluff'
+      preLoaderRoute: typeof PrototypeBluffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   TvRoute: TvRoute,
   ApiVersionRoute: ApiVersionRoute,
   JouerCodeRoute: JouerCodeRoute,
+  PrototypeBluffRoute: PrototypeBluffRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
