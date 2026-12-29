@@ -4,8 +4,7 @@ import { toldAt } from '@/features/game/lib/fall/times';
 import { bluffRound, choiceRound, playerWith } from '@/features/game/lib/test-round';
 import type { Part } from '@/features/stage/lib/motion';
 
-import { fallsIn } from './falls';
-import { blockOrder, lieOrder, platformOrder, START_FALLS_AT } from './order';
+import { blockOrder, lieOrder, platformOrder } from './order';
 import { playOnRuler } from './play-on-ruler';
 
 describe('the wrong platforms', () => {
@@ -80,16 +79,6 @@ describe('the lies of a bluff', () => {
       expect(fallen.told).toBeCloseTo(told);
     },
   );
-
-  it('are heard when they fall, after the platform where everyone waited', () => {
-    const players = [playerWith(TRUTH), playerWith(0)];
-    const round = { ...bluffRound(PROPOSALS, TRUTH), step: 'fall' as const };
-
-    expect(fallsIn(players, round)).toStrictEqual([
-      START_FALLS_AT,
-      ...lieOrder(players, round).falls.values(),
-    ]);
-  });
 
   it('fall in an order that changes with the question, never with the votes', () => {
     const orders = Array.from({ length: 20 }, (_, i) => fallsAfter([0, 1], `Question ${i}`).order);

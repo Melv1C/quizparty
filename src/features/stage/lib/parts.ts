@@ -141,6 +141,6 @@ export const focusOf = (players: TvPlayer[], round: RoundView) => {
 
 /** How far the right answer is: one of a bluff can be in the back row. */
 export const focusDepthOf = (round: RoundView | null) =>
-  round?.type === 'bluff' && typeof round.rightAnswer === 'number'
+  round?.type === 'bluff' && round.step !== 'podium' && typeof round.rightAnswer === 'number'
     ? blocksOf(round.choices.length)[round.rightAnswer]?.z
     : undefined;

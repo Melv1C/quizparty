@@ -136,7 +136,7 @@ export function Stage({
           />
           <HoleContext value={hole}>
             <FallsContext value={falls}>
-              <AsideContext value={round?.type === 'bluff'}>
+              <AsideContext value={round?.type === 'bluff' && round.step !== 'podium'}>
                 <Decor step={step} />
               </AsideContext>
             </FallsContext>
