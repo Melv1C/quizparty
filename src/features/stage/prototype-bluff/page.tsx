@@ -41,7 +41,7 @@ function RemoteList({
       {proposals.map((proposal, index) => {
         const isFallen = fallen.includes(index);
         const isTold = step === 'reveal' && proposal.isTrue;
-        const isSigned = isTold || index === named || (isFallen && proposal.voters.length > 0);
+        const isSigned = isTold || index === named || isFallen;
 
         return (
           <li
@@ -103,6 +103,60 @@ function Banner({
         <span className="text-primary">{signatureOf(proposal)}</span> {trapOf(proposal, players)}
       </span>
     </div>
+  );
+}
+
+/** Every liar, in the order their blocks fell. They stay until the truth is told. */
+function Portraits({
+  proposals,
+  players,
+  fallen,
+  isTv,
+}: {
+  proposals: Proposal[];
+  players: TvPlayer[];
+  fallen: number[];
+  isTv: boolean;
+}) {
+  return (
+    <ol
+      className={cn(
+        'pointer-events-none absolute left-1/2 z-20 flex w-max max-w-full -translate-x-1/2 justify-center',
+        isTv ? 'bottom-4 gap-2' : 'bottom-1 gap-0.5',
+      )}
+    >
+      {fallen.map(index => {
+        const proposal = proposals[index];
+        const author = players.find(({ name }) => name === proposal?.author);
+
+        return (
+          proposal !== undefined && (
+            <li
+              key={proposal.text}
+              className={cn(
+                'flex flex-col items-center rounded-2xl bg-card text-card-foreground duration-200 zoom-in-50 motion-safe:animate-in',
+                isTv ? 'w-36 border-4 p-1 text-xl' : 'w-7 border text-xs',
+                proposal.voters.length === 0 && 'opacity-60',
+              )}
+            >
+              {author === undefined ? (
+                <span className={isTv ? 'h-20 text-6xl' : 'h-6'}>?</span>
+              ) : (
+                <CharacterDrawing look={author.look} className={isTv ? 'h-20' : 'h-6'} />
+              )}
+              {isTv && (
+                <span className="w-full truncate text-center font-bold">
+                  {signatureOf(proposal)}
+                </span>
+              )}
+              <span className="font-display text-primary">
+                {proposal.voters.length > 0 ? `×${proposal.voters.length}` : '–'}
+              </span>
+            </li>
+          )
+        );
+      })}
+    </ol>
   );
 }
 
@@ -265,6 +319,9 @@ export function BluffPrototype({ params }: { params: Params }) {
 
   const stage = (
     <>
+      {params.nom === 'portraits' && step === 'fall' && (
+        <Portraits proposals={proposals} players={players} fallen={events.fallen} isTv={isTv} />
+      )}
       {params.nom === 'bandeau' && told !== undefined && (
         <Banner key={told.text} proposal={told} players={players} isTv={isTv} />
       )}

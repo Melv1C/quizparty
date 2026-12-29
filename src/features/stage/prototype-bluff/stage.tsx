@@ -2,6 +2,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 import { MathUtils, Vector3 } from 'three';
 
+import { COLOURS } from '@/features/character/lib/drawing';
 import type { TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
 import { Characters } from '@/features/stage/components/characters';
@@ -30,7 +31,7 @@ import { loadFont } from '@/features/stage/lib/texture';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
 
-import { Board, Lit, Signature } from './board';
+import { Board, FlipBoard, Lit, Signature } from './board';
 import {
   blocksOf,
   fallsOf,
@@ -126,7 +127,7 @@ function Camera({
       fall: everything,
       reveal: [
         ...blocks.flatMap((block, index) =>
-          falls.some(fall => fall.index === index)
+          params.nom !== 'pancarte' && falls.some(fall => fall.index === index)
             ? []
             : cornersOf(block, isInAir).map(
                 ([x, y, z]) =>
@@ -240,6 +241,12 @@ export function BluffStage({
       ? {}
       : ({
           target: spotOn(block, fastest.indexOf(index), voters.length),
+          ...(params.nom === 'pancarte' && {
+            afloat: [
+              spotOn(block, fastest.indexOf(index), voters.length)[0],
+              spotOn(block, fastest.indexOf(index), voters.length)[1] + 4.4,
+            ] satisfies [number, number],
+          }),
           rise: block.top,
           ground: 0,
           outcome: answer === truth ? 'wins' : 'falls',
@@ -250,7 +257,8 @@ export function BluffStage({
   const floaters: Vector[] =
     hole === null
       ? players.flatMap((_, index) => {
-          const { target: [x, z] = [0, 0], outcome } = partOf(index);
+          const part: Partial<Part> = partOf(index);
+          const { outcome, target = [0, 0], afloat: [x, z] = target } = part;
 
           return outcome === 'falls'
             ? [
@@ -352,12 +360,14 @@ export function BluffStage({
                         step={partStep}
                         isLitAt={seconds => seconds < toldAt && lookAt(seconds)?.index === index}
                       >
-                        <Board
-                          letter={letterOf(index)}
-                          text={proposal.text}
-                          colour={colour}
-                          width={boardWidth}
-                        />
+                        {params.nom !== 'pancarte' && (
+                          <Board
+                            letter={letterOf(index)}
+                            text={proposal.text}
+                            colour={colour}
+                            width={boardWidth}
+                          />
+                        )}
                       </Lit>
                       {signedAt !== null && (!isLate || proposal.isTrue) && (
                         <group renderOrder={1} position={[0, -0.52 * boardWidth, 0.3]}>
@@ -374,8 +384,38 @@ export function BluffStage({
                   </Platform>
                 );
               })}
+              {params.nom === 'pancarte' &&
+                proposals.map((proposal, index) => {
+                  const block = blocks[index];
+                  const author = players.find(({ name }) => name === proposal.author);
+
+                  return (
+                    block !== undefined && (
+                      <group
+                        key={proposal.text}
+                        position={[block.x, block.top - 1, block.z + block.size[1] / 2]}
+                      >
+                        <FlipBoard
+                          step={partStep}
+                          at={falls.find(fall => fall.index === index)?.fallsAt ?? null}
+                          letter={letterOf(index)}
+                          text={proposal.text}
+                          colour={
+                            isTold && proposal.isTrue ? PAINT.leaf : (PAINTS[index % 5] ?? '')
+                          }
+                          author={signatureOf(proposal)}
+                          paint={
+                            author === undefined ? '#ffffff' : COLOURS[author.look.colour].paint
+                          }
+                          trapped={proposal.voters.length}
+                          width={boardWidth}
+                        />
+                      </group>
+                    )
+                  );
+                })}
               {isLate &&
-                params.nom !== 'bandeau' &&
+                ['devant', 'dessus', 'auteur'].includes(params.nom) &&
                 proposals.map((proposal, index) => {
                   const block = blocks[index];
                   const namedAt = falls.find(fall => fall.index === index)?.namedAt ?? null;

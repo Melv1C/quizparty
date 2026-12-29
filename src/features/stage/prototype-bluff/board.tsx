@@ -177,3 +177,86 @@ export function Lit({
 
   return <group ref={groupRef}>{children}</group>;
 }
+
+const FLIP_SECONDS = 0.32;
+
+/** The board of a lie, which stays in the air when its block falls, and turns around to show who wrote it. */
+export function FlipBoard({
+  step,
+  at,
+  letter,
+  text,
+  colour,
+  author,
+  paint,
+  trapped,
+  width,
+}: {
+  step: Part['step'];
+  /** Null for the truth */
+  at: number | null;
+  letter: string;
+  text: string;
+  colour: string;
+  author: string;
+  /** The colour of the character of the author */
+  paint: string;
+  trapped: number;
+  width: number;
+}) {
+  const frontRef = useRef<Group>(null);
+  const backRef = useRef<Group>(null);
+  const secondsAt = useStepClock(step);
+
+  const draw = useCallback(
+    (context: CanvasRenderingContext2D) => {
+      context.beginPath();
+
+      context.roundRect(8, 8, SIZE.width - 16, SIZE.height - 16, 46);
+
+      context.fillStyle = trapped > 0 ? PAINT.ink : '#5a5772';
+
+      context.fill();
+
+      context.lineWidth = 16;
+      context.strokeStyle = trapped > 0 ? paint : '#a9a6bd';
+
+      context.stroke();
+
+      context.fillStyle = '#ffffff';
+      context.font = fontOf(900, 116);
+
+      context.fillText(author, SIZE.width / 2, trapped > 0 ? 112 : 156, 560);
+
+      if (trapped > 0) {
+        context.fillStyle = PAINT.sun;
+        context.font = fontOf(800, 74);
+
+        context.fillText(trapped === 1 ? '1 piégé' : `${trapped} piégés`, SIZE.width / 2, 222, 560);
+      }
+    },
+    [author, paint, trapped],
+  );
+
+  useFrame(({ clock }) => {
+    const late = step === 'reveal' && at !== null ? secondsAt(clock.elapsedTime) - at : -1;
+    const turn = Math.min(1, Math.max(0, late / FLIP_SECONDS));
+    const side = Math.cos(turn * Math.PI);
+    const pop = 1 + Math.sin(turn * Math.PI) * 0.25;
+
+    frontRef.current?.scale.set(Math.max(0.001, side), pop, 1);
+
+    backRef.current?.scale.set(Math.max(0.001, -side), pop, 1);
+  });
+
+  return (
+    <>
+      <group ref={frontRef}>
+        <Board letter={letter} text={text} colour={colour} width={width} />
+      </group>
+      <group ref={backRef} scale={0.001}>
+        <Billboard size={SIZE} width={width} draw={draw} />
+      </group>
+    </>
+  );
+}

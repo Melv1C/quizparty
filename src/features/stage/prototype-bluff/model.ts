@@ -12,7 +12,7 @@ export const searchSchema = z.object({
   disposition: z.enum(['rangs', 'gradins', 'pancartes']).catch('rangs'),
   camera: z.enum(['fixe', 'penche', 'zoom']).catch('fixe'),
   rythme: z.enum(['melange', 'hesite', 'rapide', 'pose', 'accelere', 'rafale']).catch('melange'),
-  nom: z.enum(['bandeau', 'dessus', 'auteur', 'devant']).catch('bandeau'),
+  nom: z.enum(['pancarte', 'portraits', 'bandeau', 'dessus', 'auteur', 'devant']).catch('pancarte'),
   blocs: z.literal([4, 8, 13]).catch(13),
   joueurs: z.literal([2, 6, 12]).catch(12),
   cas: z.enum(['repartis', 'verite', 'mensonge', 'pieges', 'personne']).catch('repartis'),
@@ -40,6 +40,8 @@ export const LABELS = {
     rafale: 'Rafale',
   },
   nom: {
+    pancarte: 'La pancarte se retourne',
+    portraits: 'Portraits en bas',
     bandeau: 'Bandeau en bas',
     dessus: 'Au-dessus du trou',
     auteur: 'Au-dessus de l’auteur',
