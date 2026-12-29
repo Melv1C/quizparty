@@ -40,6 +40,7 @@ const asCode = (text: string) => {
 export const commentOf = ({ question, reason, answer }: QuestionReport) =>
   [
     `**Raison** : ${REPORT_REASONS[reason]}`,
+    ...(question.type === 'bluff' ? ['**Jouée en bluff**'] : []),
     `**Version** : ${version}`,
     answer === null
       ? '**Réponse du joueur** : aucune'

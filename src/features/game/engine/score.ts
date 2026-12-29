@@ -1,7 +1,7 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
 import { LAST_QUESTION_FACTOR } from '@/features/game/lib/round-view';
 
-import { trappedBy } from './bluff/lies';
+import { trappedBy } from './bluff/votes';
 import { isRevealed, type Game, type Round } from './game';
 import type { NumberQuestion } from './question';
 import { isSameText, matchesText } from './text-answer';
@@ -10,9 +10,6 @@ const RIGHT_ANSWER_POINTS = 100;
 const MAX_CLOSENESS_POINTS = 100;
 const CLOSEST_BONUS = 50;
 const TRAP_POINTS = 25;
-
-export const answersWithout = ({ answers }: Round, secret: string) =>
-  new Map([...answers].filter(([other]) => other !== secret));
 
 // WARNING: without rounding, 0.1 and 0.3 are not at the same distance of 0.2
 const distanceBetween = (a: number, b: number) => Math.round(Math.abs(a - b) * 1e6) / 1e6;

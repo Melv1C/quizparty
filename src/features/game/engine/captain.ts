@@ -1,5 +1,6 @@
+import { withoutPlayer } from './bluff/lies';
 import type { Game } from './game';
-import { answersWithout, refusedAnswersOf, withGains } from './score';
+import { refusedAnswersOf, withGains } from './score';
 import { isSameText } from './text-answer';
 
 /** Remove a player other than the captain for good, and give the points of the question again. */
@@ -14,11 +15,7 @@ export function kickPlayer(game: Game, name: string) {
   const left: Game = { ...game, players, kicked: [...game.kicked, kicked.secret] };
   const { round } = game;
 
-  if (round === null) {
-    return left;
-  }
-
-  return withGains(left, { ...round, answers: answersWithout(round, kicked.secret) });
+  return round === null ? left : withGains(left, withoutPlayer(round, kicked));
 }
 
 /** Accept a refused free-text answer for everyone who gave it, during the reveal only. */

@@ -1,6 +1,6 @@
+import { withoutPlayer } from './bluff/lies';
 import { isRevealed, type Game } from './game';
 import { nextCaptain } from './presence';
-import { answersWithout } from './score';
 
 /** Back to the lobby, with the same players and no points. */
 export const stopGame = (game: Game) =>
@@ -12,7 +12,8 @@ export const stopGame = (game: Game) =>
 
 /** Remove a player who wants to go. The others keep the points that the reveal gave them. */
 export function leaveGame(game: Game, secret: string) {
-  const players = game.players.filter(player => player.secret !== secret);
+  const gone = game.players.find(player => player.secret === secret);
+  const players = game.players.filter(player => player !== gone);
 
   if (players.length === 0) {
     return { ...game, players, captain: null, round: null } satisfies Game;
@@ -28,8 +29,8 @@ export function leaveGame(game: Game, secret: string) {
     players,
     captain: captain ?? null,
     round:
-      round === null || isRevealed(round)
+      round === null || gone === undefined || isRevealed(round)
         ? round
-        : { ...round, answers: answersWithout(round, secret) },
+        : withoutPlayer(round, gone),
   } satisfies Game;
 }

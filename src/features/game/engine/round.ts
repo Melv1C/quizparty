@@ -4,7 +4,8 @@ import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
-import { canAnswerBluff, isTaken, lieFallTime, proposalsOf } from './bluff/lies';
+import { canAnswerBluff, isTaken, proposalsOf } from './bluff/lies';
+import { lieFallTime } from './bluff/votes';
 import { stepEndOf, timeLeft } from './clock';
 import type { Game, Round } from './game';
 import { isPossible, type Question } from './question';
@@ -41,11 +42,13 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     fullTime,
     position: (game.round?.position ?? 0) + 1,
     upcoming,
+    askedAt: now,
     beganAt: now,
     endsAt: now + fullTime,
     pausedAt: null,
     answers: new Map(game.players.map(player => [player.secret, null])),
     takenLies: new Map(),
+    leftLies: [],
     proposals: [],
     accepted: [],
     reported: [],

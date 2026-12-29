@@ -2,8 +2,7 @@ import type { Game, Round } from '@/features/game/engine/game';
 import type { Proposal } from '@/features/game/engine/question';
 import { matchesText, onBoard } from '@/features/game/engine/text-answer';
 import type { AnswerValue } from '@/features/game/lib/answer';
-import { MAX_LIE_LENGTH, votesOn } from '@/features/game/lib/bluff/lies';
-import { lieFalls } from '@/features/game/lib/fall/times';
+import { MAX_LIE_LENGTH } from '@/features/game/lib/bluff/lies';
 
 const MIN_PROPOSALS = 4;
 
@@ -22,8 +21,28 @@ export const canAnswerBluff = (round: Round, secret: string, value: AnswerValue)
       round.proposals[value] !== undefined &&
       value !== ownLieOf(round, secret);
 
-const liesOf = ({ answers }: Round) =>
-  [...answers.values()].flatMap(answer => (answer === null ? [] : [String(answer.value)]));
+const liesOf = ({ answers, leftLies }: Round) => [
+  ...[...answers.values()].flatMap(answer => (answer === null ? [] : [String(answer.value)])),
+  ...leftLies.map(({ text }) => text),
+];
+
+type Author = NonNullable<Proposal['author']>;
+
+const lieOf = ({ step, question, answers }: Round, { secret, name }: Author) => {
+  const lie = answers.get(secret) ?? null;
+
+  return step === 'question' && question.type === 'bluff' && lie !== null
+    ? [{ text: String(lie.value), author: { secret, name }, isTrue: false }]
+    : [];
+};
+
+/** The round without this player and their answer. The lie that they wrote stays for the vote. */
+export const withoutPlayer = (round: Round, player: Author) =>
+  ({
+    ...round,
+    answers: new Map([...round.answers].filter(([secret]) => secret !== player.secret)),
+    leftLies: [...round.leftLies, ...lieOf(round, player)],
+  }) satisfies Round;
 
 /** Whether this lie is the truth or the lie of someone else: the players must not learn which. */
 export const isTaken = (round: Round, value: AnswerValue) => {
@@ -44,19 +63,13 @@ export const isTaken = (round: Round, value: AnswerValue) => {
 
 /** What the players vote for: their lies, the truth, and ready-made lies when these are too few. */
 export const proposalsOf = ({ players }: Game, round: Round) => {
-  const { question, answers } = round;
+  const { question, leftLies } = round;
 
   if (question.type !== 'bluff') {
     return [];
   }
 
-  const written = players.flatMap(({ secret, name }) => {
-    const lie = answers.get(secret) ?? null;
-
-    return lie === null
-      ? []
-      : [{ text: String(lie.value), author: { secret, name }, isTrue: false }];
-  });
+  const written = [...leftLies, ...players.flatMap(player => lieOf(round, player))];
 
   const readyMade = question.choices
     .filter((_, index) => index !== question.rightAnswer)
@@ -73,23 +86,4 @@ export const proposalsOf = ({ players }: Game, round: Round) => {
     author,
     isTrue,
   })) satisfies Proposal[];
-};
-
-/** How long the lies take to fall, in seconds. */
-export const lieFallTime = ({ proposals, answers }: Round) => {
-  const votes = votesOn(
-    proposals.length,
-    [...answers.values()].map(vote => vote?.value ?? null),
-  );
-
-  return lieFalls(votes.filter((_, index) => !proposals[index]?.isTrue)).toldAt;
-};
-
-/** How many players voted for the lie of this one. */
-export const trappedBy = (round: Round, secret: string) => {
-  const ownLie = ownLieOf(round, secret);
-
-  return ownLie === null
-    ? 0
-    : [...round.answers.values()].filter(vote => vote?.value === ownLie).length;
 };
