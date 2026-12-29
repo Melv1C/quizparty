@@ -1,16 +1,16 @@
 import { toldAt } from '@/features/game/lib/fall/times';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import { BLOCK, blockOf } from '@/features/stage/lib/fall/blocks';
 import { blockOrder } from '@/features/stage/lib/fall/order';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import type { Part } from '@/features/stage/lib/motion';
-import { blockOf, playOnBlocks } from '@/features/stage/lib/parts';
+import { playOnBlocks } from '@/features/stage/lib/parts';
 import { PAINT } from '@/lib/paint';
 
 import { Characters } from './characters';
 import { Platform } from './platform';
 import { Sign } from './sign';
 
-const BLOCK_SIZE = [2.6, 2.6] satisfies [number, number];
 const BLOCK_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, PAINT.candy, PAINT.grape];
 
 /** A free-text question: everyone lifts a sign on their own block, and the wrong blocks collapse one by one. */
@@ -36,7 +36,7 @@ export function SignScene({
           fallsAt={falls.get(index) ?? null}
           steadyAt={toldAt({ type: 'text' })}
           position={blockOf(index, players.length)}
-          size={BLOCK_SIZE}
+          size={BLOCK.size}
           hasBulbs={false}
           colour={
             isRight(player) ? PAINT.leaf : (BLOCK_PAINTS[index % BLOCK_PAINTS.length] ?? PAINT.sun)

@@ -10,8 +10,8 @@ const BALLS = -4.3;
 export interface Ambience {
   background: string;
   light: { sky: string; ground: string; suspense: string };
-  /** What the platforms stand on */
-  tower: string;
+  /** What the platforms stand on: null when they float over a black hole */
+  tower: string | null;
   /** What the towers raise around their foot: null when they stand on something dry */
   foam: string | null;
   /** The height of the feet of those who float at the bottom */
@@ -65,9 +65,9 @@ export const AMBIENCES: Record<World, Ambience> = {
   space: {
     background: '#1a1142',
     light: { sky: '#fbf7ff', ground: '#9a86e0', suspense: '#a9b4ff' },
-    tower: '#6a63b0',
-    foam: '#e9e2ff',
-    float: SURFACE - 0.6,
+    tower: null,
+    foam: null,
+    float: -4.8,
   },
 };
 

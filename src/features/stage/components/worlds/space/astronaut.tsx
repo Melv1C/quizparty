@@ -9,9 +9,9 @@ import { INK } from '@/lib/paint';
 const SUIT = '#f6f4ff';
 const PACK = '#c4c0de';
 const SHINE = '#8fd0ff';
-const HOP = { seconds: 2.6, height: 1.1 };
+const DRIFT = { seconds: 9, height: 0.8 };
 
-/** A toy astronaut who waves, and hops as slowly as on the moon. */
+/** A toy astronaut who waves, and drifts in space. */
 export function Astronaut({
   position: [x, y, z],
   size,
@@ -27,11 +27,11 @@ export function Astronaut({
   const bodyRef = useRef<Group>(null);
 
   useFrame(({ clock }) => {
-    const hop = (clock.elapsedTime / HOP.seconds + Math.abs(x) / 5) % 1;
+    const drift = (clock.elapsedTime / DRIFT.seconds) * 2 * Math.PI + x;
 
-    bodyRef.current?.position.set(x, y + 4 * hop * (1 - hop) * HOP.height, z);
+    bodyRef.current?.position.set(x, y + Math.sin(drift) * DRIFT.height, z);
 
-    bodyRef.current?.rotation.set(0, turn, Math.sin(clock.elapsedTime * 1.2 + x) * 0.12);
+    bodyRef.current?.rotation.set(Math.sin(drift * 0.7) * 0.25, turn, Math.cos(drift) * 0.35);
   });
 
   return (

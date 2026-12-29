@@ -1,6 +1,7 @@
 import { toldAt } from '@/features/game/lib/fall/times';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
+import { blockOf } from './fall/blocks';
 import { blockOrder, platformOrder, START_FALLS_AT } from './fall/order';
 import { absentBefore, playOnRuler } from './fall/play-on-ruler';
 import { homeOf, isCrowd, PLATFORM, platformX, spread } from './layout';
@@ -86,17 +87,6 @@ export const playOnPlatforms = (
 };
 
 const BEFORE_BLOCKS = 5.4;
-
-/** The block of a player on a free-text question. */
-export const blockOf = (index: number, count: number) => {
-  const perRow = Math.min(6, count);
-  const front = count > 6 ? 2.4 : -0.6;
-
-  return [spread(index, perRow, 3.9), front - Math.floor(index / 6) * 6.6] satisfies [
-    number,
-    number,
-  ];
-};
 
 /** The part of each player on the blocks of a free-text question. Those at the back come back up before the front row, whose blocks and signs would hide them. */
 export const playOnBlocks = (players: TvPlayer[], text: string) => {

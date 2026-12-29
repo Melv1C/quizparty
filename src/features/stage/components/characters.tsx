@@ -2,6 +2,8 @@ import { use, type ReactNode } from 'react';
 
 import type { TvPlayer } from '@/features/game/lib/round-view';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
+import { HoleContext } from '@/features/stage/lib/fall/hole';
+import { joinOrbit } from '@/features/stage/lib/fall/orbit';
 import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
 import { homeOf, isCrowd } from '@/features/stage/lib/layout';
 import { MineContext } from '@/features/stage/lib/mine';
@@ -34,9 +36,25 @@ export function Characters({
   const mine = use(MineContext);
   const { float } = AMBIENCES[use(WorldContext)];
 
+  const hole = use(HoleContext);
+
   const lastTurn = Math.max(1, players.filter(({ hasAnswered }) => hasAnswered).length - 1);
 
-  return players.map((player, index) => {
+  const cast = joinOrbit(
+    players.map((player, index) => ({
+      player,
+      step,
+      home: homeOf(index),
+      target: homeOf(index),
+      turn: player.faster / lastTurn,
+      outcome: 'falls' as const,
+      surface: float,
+      ...partOf?.(index),
+    })),
+    hole,
+  );
+
+  return cast.map(({ player, ...part }, index) => {
     const gain = hasGains ? player.gain : 0;
     const gainHeight = gainHeightOf?.(index) ?? GAIN_HEIGHT;
     const gainWidth = isCrowd(players.length) ? 1.45 : 1.9;
@@ -49,15 +67,7 @@ export function Characters({
         look={player.look}
         gesture={player.gesture}
         isGhost={!player.isConnected}
-        part={{
-          step,
-          home: homeOf(index),
-          target: homeOf(index),
-          turn: player.faster / lastTurn,
-          outcome: 'falls',
-          surface: float,
-          ...partOf?.(index),
-        }}
+        part={part}
       >
         {captions?.[index]}
         <Gain gain={gain} width={gainWidth} height={gainHeight} />

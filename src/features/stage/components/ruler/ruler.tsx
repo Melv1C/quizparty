@@ -7,11 +7,12 @@ import { Foam } from '@/features/stage/components/ground/foam';
 import { Label } from '@/features/stage/components/label';
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
 import { BLOCKS, type Cut, type Piece } from '@/features/stage/lib/fall/break-ruler';
+import { HoleContext, pullAway, type Hole } from '@/features/stage/lib/fall/hole';
 import { shiverOf, trembleOf } from '@/features/stage/lib/fall/shake';
 import { hingeOf, THICKNESS, tiltOf } from '@/features/stage/lib/fall/slide';
 import { barOf } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
-import { fallOf, type Part } from '@/features/stage/lib/motion';
+import { fallOf, RISE_DELAY, type Part } from '@/features/stage/lib/motion';
 import { RULER, type layRuler } from '@/features/stage/lib/ruler';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
@@ -63,6 +64,24 @@ export function Ruler({
 function FallingPiece({ step, piece, marks }: { step: Part['step']; piece: Piece; marks: Marks }) {
   const { side, fallsAt } = piece;
   const hinge = hingeOf(piece);
+  const hole = use(HoleContext);
+
+  if (hole !== null) {
+    const middle = (piece.from + piece.to) / 2;
+
+    return (
+      <Moving
+        step={step}
+        pivot={[middle, 0]}
+        moveAt={seconds => ({ x: shiverOf(seconds) })}
+        pull={{ hole, at: fallsAt }}
+      >
+        <group position-x={-middle}>
+          <Top cut={piece} marks={marks} />
+        </group>
+      </Moving>
+    );
+  }
 
   return (
     <>
@@ -98,11 +117,13 @@ function Moving({
   step,
   pivot: [x, y],
   moveAt,
+  pull,
   children,
 }: {
   step: Part['step'];
   pivot: [x: number, y: number];
   moveAt: (seconds: number) => { x: number; y?: number; turn?: number; isGone?: boolean };
+  pull?: { hole: Hole; at: number };
   children: ReactNode;
 }) {
   const groupRef = useRef<Group>(null);
@@ -117,6 +138,16 @@ function Moving({
 
     if (step !== 'reveal') {
       groupRef.current.position.x = x + (step === 'run' ? trembleOf(seconds) : 0);
+
+      return;
+    }
+
+    if (pull !== undefined && seconds >= pull.at) {
+      pullAway(groupRef.current, {
+        from: [x, y, RULER.z],
+        hole: pull.hole,
+        progress: (seconds - pull.at) / RISE_DELAY,
+      });
 
       return;
     }
@@ -237,6 +268,10 @@ function RulerFoam({
 function Foot({ cut }: { cut: Cut }) {
   const { tower } = AMBIENCES[use(WorldContext)];
   const { x, width } = footOf(cut);
+
+  if (tower === null) {
+    return null;
+  }
 
   return (
     <mesh

@@ -93,34 +93,3 @@ export const wavesOf = (colours: FlowColours) => (context: CanvasRenderingContex
     };
   });
 };
-
-const CRATERS = [
-  { x: 58, y: 62, radius: 26 },
-  { x: 176, y: 40, radius: 15 },
-  { x: 214, y: 128, radius: 30 },
-  { x: 118, y: 134, radius: 12 },
-  { x: 40, y: 176, radius: 17 },
-  { x: 142, y: 208, radius: 24 },
-  { x: 232, y: 218, radius: 10 },
-  { x: 92, y: 236, radius: 8 },
-];
-
-const RIM = 5;
-
-/** Craters with a bright rim, for the ground of a moon. */
-export const cratersOf = (colours: FlowColours) => (context: CanvasRenderingContext2D) => {
-  drawPixels(context, colours, (x, y) => {
-    const toRim = Math.min(
-      ...CRATERS.map(
-        crater =>
-          Math.hypot(wrapped(x - crater.x, TILE.width), wrapped(y - crater.y, TILE.height)) -
-          crater.radius,
-      ),
-    );
-
-    return {
-      middle: MathUtils.smoothstep(toRim, RIM - 1, RIM + 1),
-      deep: 1 - MathUtils.smoothstep(toRim, -1, 1),
-    };
-  });
-};

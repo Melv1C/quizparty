@@ -6,6 +6,7 @@ import type { World } from '@/features/game/lib/worlds';
 import { AMBIENCES, SuspenseContext, WorldContext } from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
 import { FallsContext, fallsIn } from '@/features/stage/lib/fall/falls';
+import { HoleContext, holeOf } from '@/features/stage/lib/fall/hole';
 import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
 import { MineContext } from '@/features/stage/lib/mine';
 import { focusOf, partStepOf } from '@/features/stage/lib/parts';
@@ -23,7 +24,7 @@ import { Ice } from './worlds/ice';
 import { Jungle } from './worlds/jungle';
 import { Pirates } from './worlds/pirates';
 import { Snack } from './worlds/snack';
-import { Space } from './worlds/space';
+import { Space } from './worlds/space/space';
 import { ToyBox } from './worlds/toy-box';
 import { Volcano } from './worlds/volcano';
 
@@ -76,7 +77,7 @@ export function Stage({
   /** Drawing fewer pixels was not enough */
   onTooSlow?: (() => void) | undefined;
 }) {
-  const { float } = AMBIENCES[world];
+  const { float, tower } = AMBIENCES[world];
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
   const [hasShadows, setHasShadows] = useState(true);
@@ -86,12 +87,13 @@ export function Stage({
   const speakers = speakersOf(players);
   const step = partStepOf(round?.step ?? 'lobby');
   const falls = fallsIn(players, round);
+  const hole = tower === null ? holeOf(round, players.length) : null;
 
   const scene: Scene = {
     step: round?.step ?? 'lobby',
     type: round?.type ?? 'choice',
     focusX: round === null ? null : focusOf(players, round),
-    frame: round !== null && isUnderTexts ? frameOf(players, round, float) : null,
+    frame: round === null ? null : frameOf(players, round, { float, hole, isUnderTexts }),
   };
 
   if (!isFontReady) {
@@ -107,7 +109,7 @@ export function Stage({
         dpr={[Math.min(1, maxDpr), maxDpr]}
         camera={{ fov: FIELD_OF_VIEW }}
       >
-        <CameraMove scene={scene} shocks={falls} />
+        <CameraMove scene={scene} shocks={hole === null ? falls : []} />
         <KeepSmooth
           onSlow={() => {
             if (hasShadows) {
@@ -125,16 +127,18 @@ export function Stage({
             ambience={AMBIENCES[world]}
             hasShadows={hasShadows}
           />
-          <FallsContext value={falls}>
-            <Decor step={step} />
-          </FallsContext>
-          <group key={round?.step === 'podium' ? 'podium' : round?.text}>
-            <WorldContext value={world}>
-              <MineContext value={mine}>
-                <Scenery players={players} round={round} step={step} />
-              </MineContext>
-            </WorldContext>
-          </group>
+          <HoleContext value={hole}>
+            <FallsContext value={falls}>
+              <Decor step={step} />
+            </FallsContext>
+            <group key={round?.step === 'podium' ? 'podium' : round?.text}>
+              <WorldContext value={world}>
+                <MineContext value={mine}>
+                  <Scenery players={players} round={round} step={step} />
+                </MineContext>
+              </WorldContext>
+            </group>
+          </HoleContext>
         </SuspenseContext>
         <BubbleMove speakers={speakers} bubblesRef={bubblesRef} frame={scene.frame} />
       </Canvas>

@@ -2,6 +2,8 @@ import { Euler, MathUtils, Matrix4, Vector3 } from 'three';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
+import type { Hole } from './fall/hole';
+import { orbitAt } from './fall/orbit';
 import { playOnRuler } from './fall/play-on-ruler';
 import { isCrowd, PLATFORM } from './layout';
 import type { Part } from './motion';
@@ -110,6 +112,7 @@ export const placesOf = (players: TvPlayer[], round: RoundView, float: number) =
 const HALF_WIDTH = 0.9;
 const WAIST = 0.8;
 
+const WHOLE_SCREEN = { left: -0.95, right: 0.95, bottom: -0.92, top: 0.92 };
 const BESIDE_RANKING = { left: -0.19, right: 0.98, bottom: -0.92, top: 0.88 };
 
 const rowsOfScores = ({ type, isLast }: RoundView, count: number) => {
@@ -127,6 +130,9 @@ const betweenTexts = (round: RoundView, count: number) => ({
   top: 0.6,
 });
 
+const spaceOf = (round: RoundView, count: number) =>
+  round.step === 'ranking' ? BESIDE_RANKING : betweenTexts(round, count);
+
 const answerAt = (type: RoundView['type'], x: number) => {
   const foot = [x, -2, PLATFORM.z + PLATFORM.size[1] / 2] satisfies Vector;
 
@@ -139,8 +145,22 @@ const answerAt = (type: RoundView['type'], x: number) => {
     : [foot];
 };
 
-/** What the TV must show around its texts, once someone floats, below an arrow or beside the ranking. */
-export const frameOf = (players: TvPlayer[], round: RoundView, float: number) => {
+const ORBIT_STEPS = 16;
+
+/** What the TV must show around its texts, once someone floats, below an arrow or beside the ranking. Someone who goes round a hole may be anywhere on their orbit, which a screen without these texts must show too. */
+export const frameOf = (
+  players: TvPlayer[],
+  round: RoundView,
+  {
+    float,
+    hole,
+    isUnderTexts = true,
+  }: { float: number; hole: Hole | null; isUnderTexts?: boolean },
+) => {
+  if (!isUnderTexts && hole === null) {
+    return null;
+  }
+
   const places = placesOf(players, round, float);
 
   if (round.step !== 'ranking' && round.type !== 'number' && places.every(([, y]) => y === 0)) {
@@ -157,15 +177,28 @@ export const frameOf = (players: TvPlayer[], round: RoundView, float: number) =>
     return { choice: 4, number: 4.9, text: 6.2 }[round.type];
   };
 
-  const points = places.flatMap(([x, y, z], index) =>
-    [-HALF_WIDTH, HALF_WIDTH].flatMap(side => [
-      [x + side, y === 0 ? 0 : y + WAIST, z] satisfies Vector,
-      [x + side, y + heightOf(index), z] satisfies Vector,
-    ]),
-  );
+  const orbit =
+    hole === null
+      ? null
+      : Array.from({ length: ORBIT_STEPS }, (_, step) => {
+          const { x, z } = orbitAt(hole, step / ORBIT_STEPS);
+
+          return [x, float, z] satisfies Vector;
+        });
+
+  const points = places.flatMap((place, index) => {
+    const whereabouts = orbit === null || place[1] === 0 ? [place] : orbit;
+
+    return whereabouts.flatMap(([x, y, z]) =>
+      [-HALF_WIDTH, HALF_WIDTH].flatMap(side => [
+        [x + side, y === 0 ? 0 : y + WAIST, z] satisfies Vector,
+        [x + side, y + heightOf(index), z] satisfies Vector,
+      ]),
+    );
+  });
 
   return {
     points: [...points, ...(focusX === null ? [] : answerAt(round.type, focusX))],
-    space: round.step === 'ranking' ? BESIDE_RANKING : betweenTexts(round, players.length),
+    space: isUnderTexts ? spaceOf(round, players.length) : WHOLE_SCREEN,
   };
 };
