@@ -4,7 +4,7 @@ import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { WINNER_TOLD_AT } from '@/features/stage/lib/podium';
 
-import { resultTitle, titleOnPodium, titleOnRanking } from './titles';
+import { resultTitle, titleOnPodium, titleOnRanking, trapTitle } from './titles';
 import { useIsPast } from './use-is-past';
 
 const TOLD_AT: Partial<Record<RoundView['step'], number>> = {
@@ -23,9 +23,10 @@ export function Announcement({ player }: { player: PlayerView }) {
 
   return {
     question: null,
+    vote: null,
     run: null,
     fall: null,
-    reveal: `${resultTitle(player)} ${gain > 0 ? `+${pointsOf(gain)}.` : ''}`,
+    reveal: `${resultTitle(player)} ${trapTitle(player) ?? ''} ${gain > 0 ? `+${pointsOf(gain)}.` : ''}`,
     ranking: `${titleOnRanking(player)} Tu as ${pointsOf(points)}.`,
     podium: `${titleOnPodium(player)} Tu as ${pointsOf(points)}.`,
   }[round.step];

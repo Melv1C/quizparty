@@ -456,6 +456,7 @@ export const TELEVISION: ThemeQuestion[] = [
     text: 'De quelle planète vient Alf ?',
     choices: ['Vulcain', 'Krypton', 'Tatooine', 'Melmac'],
     rightAnswer: 3,
+    otherWordings: ['Planète Melmac'],
     difficulty: 'hard',
     funFact:
       '« Melmac » était aussi le nom d’une vaisselle en plastique très connue aux États-Unis.',

@@ -13,12 +13,12 @@ export const MISS = [500];
 export function vibrationBetween(before: PlayerView, after: PlayerView) {
   const step = after.isWaiting ? null : enteredStep(before.round, after.round);
 
-  if (step === 'question') {
+  if (step === 'question' || step === 'vote') {
     return START;
   }
 
   if (step === 'reveal') {
-    return after.gain > 0 ? WIN : MISS;
+    return after.isRight ? WIN : MISS;
   }
 
   return null;

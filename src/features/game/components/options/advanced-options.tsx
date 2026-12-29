@@ -43,6 +43,7 @@ const TYPE_NAMES: Record<(typeof TYPES)[number], string> = {
   choice: 'Choix',
   number: 'Nombre',
   text: 'Texte',
+  bluff: 'Bluff',
 };
 
 const show = (options: HTMLElement | null) => {
@@ -53,6 +54,20 @@ const paceHintOf = (pace: Pace) => {
   const { choice, text } = TIMES[pace];
 
   return `${choice / 1000} s pour choisir, ${text / 1000} s pour écrire.`;
+};
+
+const typesLeft = (off: Option[]) => TYPES.filter(type => !off.includes(type));
+
+const typesHintOf = (pace: Pace, off: Option[]) => {
+  if (typesLeft(off).length === 1) {
+    return 'Garde au moins un type.';
+  }
+
+  const { bluff, vote } = TIMES[pace];
+
+  return off.includes('bluff')
+    ? 'Nombre et Texte s’écrivent au clavier.'
+    : `Bluff : ${bluff / 1000} s pour mentir, ${vote / 1000} s pour voter.`;
 };
 
 const themesHintOf = (lengths: readonly Length[]) => {
@@ -73,11 +88,15 @@ const themesHintOf = (lengths: readonly Length[]) => {
 
 const changesOf = ({ pace, difficulty, off }: Settings) => {
   const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
-  const typesOff = TYPES.filter(type => off.includes(type)).map(type => TYPE_NAMES[type]);
+
+  const typesOff = TYPES.filter(type => type !== 'bluff' && off.includes(type)).map(
+    type => TYPE_NAMES[type],
+  );
 
   return [
     difficulty !== DEFAULT_SETTINGS.difficulty && DIFFICULTY_NAMES[difficulty],
     pace !== DEFAULT_SETTINGS.pace && PACE_NAMES[pace],
+    !off.includes('bluff') && `avec ${TYPE_NAMES.bluff}`,
     typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
     themesLeft < THEMES.length &&
       `${themesLeft || 'aucun'}\u{A0}${themesLeft > 1 ? 'thèmes' : 'thème'}`,
@@ -134,7 +153,13 @@ export function AdvancedOptions({ settings, lengths, onSend }: OptionsProps) {
 
                 onSend({ type: 'settings', change: { pace, difficulty } });
 
-                onSend({ type: 'switch', options: [...OPTIONS], isOn: true });
+                onSend({
+                  type: 'switch',
+                  options: OPTIONS.filter(option => !DEFAULT_SETTINGS.off.includes(option)),
+                  isOn: true,
+                });
+
+                onSend({ type: 'switch', options: DEFAULT_SETTINGS.off, isOn: false });
 
                 foldRef.current?.focus({ preventScroll: true });
               }}
@@ -151,7 +176,7 @@ export function AdvancedOptions({ settings, lengths, onSend }: OptionsProps) {
 
 function Options({ settings: { pace, difficulty, off }, lengths, onSend }: OptionsProps) {
   const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
-  const isLastType = TYPES.filter(type => !off.includes(type)).length === 1;
+  const isLastType = typesLeft(off).length === 1;
 
   const switchOne = (option: Option) => {
     onSend({ type: 'switch', options: [option], isOn: off.includes(option) });
@@ -179,10 +204,7 @@ function Options({ settings: { pace, difficulty, off }, lengths, onSend }: Optio
           }}
         />
       </OptionGroup>
-      <OptionGroup
-        name="Types de question"
-        hint={isLastType ? 'Garde au moins un type.' : 'Nombre et Texte s’écrivent au clavier.'}
-      >
+      <OptionGroup name="Types de question" hint={typesHintOf(pace, off)}>
         <Switches
           options={TYPES}
           names={TYPE_NAMES}

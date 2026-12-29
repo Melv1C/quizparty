@@ -1,12 +1,15 @@
 const LEADING_ARTICLE = /^(?:l|le|la|les|un|une|des|du) /u;
 
-const normalise = (text: string) =>
+const withoutAccents = (text: string) =>
   text
     .toLowerCase()
     .replaceAll('œ', 'oe')
     .replaceAll('æ', 'ae')
     .normalize('NFD')
-    .replaceAll(/\p{M}/gu, '')
+    .replaceAll(/\p{M}/gu, '');
+
+const normalise = (text: string) =>
+  withoutAccents(text)
     .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
     .trim()
     .replace(LEADING_ARTICLE, '')
@@ -47,6 +50,14 @@ const typosBetween = (a: string, b: string) => {
 
   return previous[b.length] ?? 0;
 };
+
+/** A text as every proposal of a bluff is written, so that nothing in its spelling gives the truth away: in capitals, without accents or a leading article. */
+export const onBoard = (text: string) =>
+  withoutAccents(text)
+    .replaceAll(/\s+/gu, ' ')
+    .replaceAll("'", '’')
+    .replace(/^(?:l[’ ] ?|(?:le|la|les|un|une|des|du) )(?=.)/u, '')
+    .toUpperCase();
 
 /** Whether two texts differ only by accents, capitals, punctuation, spaces or a leading article. */
 export const isSameText = (a: string, b: string) => normalise(a) === normalise(b);

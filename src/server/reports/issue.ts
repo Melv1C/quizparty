@@ -12,12 +12,19 @@ export interface QuestionReport {
   answer: AnswerValue | null;
 }
 
-export const reportOn = ({ question, answers }: Round, secret: string, reason: ReportReason) =>
-  ({
+export const reportOn = (
+  { question, proposals, answers }: Round,
+  secret: string,
+  reason: ReportReason,
+) => {
+  const answer = answers.get(secret)?.value ?? null;
+
+  return {
     question,
     reason,
-    answer: answers.get(secret)?.value ?? null,
-  }) satisfies QuestionReport;
+    answer: typeof answer === 'number' ? (proposals[answer]?.text ?? answer) : answer,
+  } satisfies QuestionReport;
+};
 
 /** The title of the only issue about this question. */
 export const titleOf = ({ text }: Question) => `Question signalée : ${text}`;
@@ -45,7 +52,7 @@ export const bodyOf = (report: QuestionReport) => {
   const { text, theme, rightAnswer, funFact } = question;
 
   const choices =
-    question.type === 'choice'
+    question.type === 'choice' || question.type === 'bluff'
       ? [`**Choix** : ${question.choices.map((_, index) => wordingOf(question, index)).join(', ')}`]
       : [];
 

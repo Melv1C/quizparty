@@ -12,7 +12,7 @@ export const RUN_TIME = 3000;
 export const LAST_QUESTION_FACTOR = 2;
 
 const anyRoundSchema = z.object({
-  step: z.enum(['question', 'run', 'fall', 'reveal', 'ranking', 'podium']),
+  step: z.enum(['question', 'vote', 'run', 'fall', 'reveal', 'ranking', 'podium']),
   text: z.string(),
   timeLeft: z.number(),
   fullTime: z.number(),
@@ -26,10 +26,12 @@ const anyRoundSchema = z.object({
 
 const choicesSchema = z.array(z.string());
 const unitSchema = z.string().nullable();
+const authorsSchema = z.array(z.string().nullable());
 
 /**
  * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step: 0 when it waits for the captain.
- * `fullTime` is what the question gave to answer, in milliseconds too.
+ * `fullTime` is what the step gave to answer, in milliseconds too.
+ * During the `question`, the players of a bluff write their lies. Then its `choices` are what they `vote` among.
  * During the `fall`, the wrong answers fall one by one: the stage knows the right one, not the phones.
  * `position` counts from 1, up to `total` for the last question of the game.
  */
@@ -37,6 +39,12 @@ export const roundSchema = z.discriminatedUnion('type', [
   anyRoundSchema.extend({ type: z.literal('choice'), choices: choicesSchema }),
   anyRoundSchema.extend({ type: z.literal('number'), unit: unitSchema }),
   anyRoundSchema.extend({ type: z.literal('text') }),
+  anyRoundSchema.extend({
+    type: z.literal('bluff'),
+    choices: choicesSchema,
+    /** Who wrote each choice, once everyone knows: null for the truth and for a ready-made lie */
+    authors: authorsSchema,
+  }),
 ]);
 
 export const tvPlayerSchema = z.object({
@@ -52,6 +60,8 @@ export const tvPlayerSchema = z.object({
   faster: z.int(),
   /** What they win with this question: it only counts in `points` from the reveal */
   gain: z.number(),
+  /** From the reveal: a trap gives points to a player who is wrong */
+  isRight: z.boolean(),
   /** In the ranking: players with the same points share a place */
   place: z.int(),
   /** Their place before this question */

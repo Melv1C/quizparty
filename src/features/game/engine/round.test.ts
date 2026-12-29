@@ -4,8 +4,7 @@ import type { Game } from './game';
 import { joinGame } from './join';
 import { updatePresence } from './presence';
 import type { Question } from './question';
-import { moveOn } from './round';
-import { answer as answerAt, start as startWith, waitForSteps } from './test-game';
+import { answer as answerAt, moveOn, start as startWith, waitForSteps } from './test-game';
 import { join, lobbyWith, LOOK } from './test-lobby';
 import { playerView, tvView } from './views';
 
@@ -52,6 +51,7 @@ describe(joinGame, () => {
       answer: null,
       faster: 0,
       gain: 0,
+      isRight: false,
       place: 1,
       placeBefore: 1,
       move: 0,
@@ -163,6 +163,7 @@ describe('an answer', () => {
       answer: null,
       faster: 0,
       gain: 0,
+      isRight: false,
       place: 1,
       placeBefore: 1,
       move: 0,
@@ -284,6 +285,11 @@ describe(moveOn, () => {
     });
 
     expect(playerView(revealed, 'Léa', START)).toMatchObject({ gain: 150, points: 150 });
-    expect(playerView(revealed, 'Zoé', START)).toMatchObject({ gain: 0, answer: null });
+
+    expect(playerView(revealed, 'Zoé', START)).toMatchObject({
+      gain: 0,
+      isRight: false,
+      answer: null,
+    });
   });
 });

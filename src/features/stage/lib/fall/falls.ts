@@ -10,7 +10,12 @@ export const FallsContext = createContext<number[]>([]);
 
 /** When each platform, piece or block falls in this round, in seconds after the first tremor. */
 export const fallsIn = (players: TvPlayer[], round: RoundView | null) => {
-  if (round === null || round.rightAnswer === null || round.step === 'podium') {
+  if (
+    round === null ||
+    round.rightAnswer === null ||
+    round.step === 'podium' ||
+    round.type === 'bluff'
+  ) {
     return [];
   }
 

@@ -7,7 +7,7 @@ import { orbitAt } from './fall/orbit';
 import { playOnRuler } from './fall/play-on-ruler';
 import { isCrowd, PLATFORM } from './layout';
 import type { Part } from './motion';
-import { focusOf, playOnBlocks, playOnPlatforms } from './parts';
+import { focusOf, playOnBlocks, playOnPlatforms, waitForBluff } from './parts';
 import { ARROW } from './ruler';
 
 type Vector = [x: number, y: number, z: number];
@@ -89,6 +89,10 @@ export function closestShot({ points, space }: Frame, aspect: number) {
 const partOf = (players: TvPlayer[], round: RoundView) => {
   if (round.type === 'text') {
     return playOnBlocks(players, round.text);
+  }
+
+  if (round.type === 'bluff') {
+    return waitForBluff;
   }
 
   return round.type === 'number'
@@ -174,7 +178,7 @@ export const frameOf = (
       return places[index]?.[1] === 0 ? 4 : 3.2;
     }
 
-    return { choice: 4, number: 4.9, text: 6.2 }[round.type];
+    return { choice: 4, number: 4.9, text: 6.2, bluff: 4 }[round.type];
   };
 
   const orbit =

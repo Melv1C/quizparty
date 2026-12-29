@@ -7,7 +7,7 @@ import { progressOf, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { ReactingCharacter } from './reacting-character';
-import { resultTitle } from './titles';
+import { resultTitle, trapTitle } from './titles';
 
 /** What a player won with this question, and in front of the TV, the answers. */
 export function Summary({
@@ -19,14 +19,15 @@ export function Summary({
   round: RoundView;
   isCompact: boolean;
 }) {
-  const { gain } = player;
+  const { gain, isRight } = player;
+  const trapped = trapTitle(player);
 
   return (
     <>
       <div className="flex items-center gap-5">
         <ReactingCharacter
           player={player}
-          mood={gain > 0 ? 'happy' : 'sad'}
+          mood={isRight ? 'happy' : 'sad'}
           className={isCompact ? 'h-24 short:landscape:h-18' : 'h-32 short:h-24'}
         />
         <div className="min-w-0 flex-1 duration-300 zoom-in-90 motion-safe:animate-in">
@@ -54,6 +55,7 @@ export function Summary({
             ))}
         </div>
       </div>
+      {trapped !== null && <p className="text-center text-lg font-semibold">{trapped}</p>}
       {!isCompact && <Details player={player} round={round} />}
     </>
   );

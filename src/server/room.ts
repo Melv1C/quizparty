@@ -6,6 +6,8 @@ import { moveOn } from '@/features/game/engine/round';
 import { playerView, remoteView, tvView } from '@/features/game/engine/views';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
+import { shuffle } from './shuffle';
+
 export interface Connection {
   id: string;
   send: (message: ServerMessage) => void;
@@ -43,7 +45,7 @@ const connectedPlayers = (room: Room) =>
 export const moveOnAndShow = (room: Room) => {
   const presence = { now: Date.now(), connected: connectedPlayers(room) };
 
-  room.game = moveOn(updatePresence(room.game, presence), presence.now);
+  room.game = moveOn(updatePresence(room.game, presence), presence.now, shuffle);
 
   for (const screen of room.screens.values()) {
     show(room, screen);

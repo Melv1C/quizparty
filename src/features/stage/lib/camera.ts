@@ -73,7 +73,7 @@ export function shotAt({ step, type, focusX, frame }: Scene, seconds: number, as
     return SIGNS;
   }
 
-  if (step === 'question') {
+  if (step === 'question' || type === 'bluff') {
     return QUESTION;
   }
 

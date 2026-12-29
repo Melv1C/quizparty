@@ -1,6 +1,7 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
 import { LAST_QUESTION_FACTOR } from '@/features/game/lib/round-view';
 
+import { trappedBy } from './bluff/lies';
 import { isRevealed, type Game, type Round } from './game';
 import type { NumberQuestion } from './question';
 import { isSameText, matchesText } from './text-answer';
@@ -8,6 +9,7 @@ import { isSameText, matchesText } from './text-answer';
 const RIGHT_ANSWER_POINTS = 100;
 const MAX_CLOSENESS_POINTS = 100;
 const CLOSEST_BONUS = 50;
+const TRAP_POINTS = 25;
 
 export const answersWithout = ({ answers }: Round, secret: string) =>
   new Map([...answers].filter(([other]) => other !== secret));
@@ -31,7 +33,11 @@ const closenessPoints = (
   return Math.round(MAX_CLOSENESS_POINTS * closeness) + (isClosest ? CLOSEST_BONUS : 0);
 };
 
-const isRight = ({ question, accepted }: Round, value: AnswerValue) => {
+const isRight = ({ question, proposals, accepted }: Round, value: AnswerValue) => {
+  if (question.type === 'bluff') {
+    return proposals[Number(value)]?.isTrue;
+  }
+
   if (question.type !== 'text') {
     return value === question.rightAnswer;
   }
@@ -59,26 +65,43 @@ export const refusedAnswersOf = (round: Round) => {
   );
 };
 
-/** What the answer of a player is worth, double for the last question. It is a secret before the characters fall. */
-export const worthOf = (round: Round, secret: string) => {
-  const answer = round.answers.get(secret);
+const answerPoints = (
+  round: Round,
+  { value, speedBonus }: { value: AnswerValue; speedBonus: number },
+) => {
+  const { question } = round;
 
-  if (!answer) {
+  if (question.type === 'number') {
+    return closenessPoints(round, value, question);
+  }
+
+  if (!isRight(round, value)) {
     return 0;
   }
 
-  const { question, upcoming } = round;
-  const rightPoints = isRight(round, answer.value) ? RIGHT_ANSWER_POINTS + answer.speedBonus : 0;
+  return RIGHT_ANSWER_POINTS + (question.type === 'bluff' ? 0 : speedBonus);
+};
 
-  const points =
-    question.type === 'number' ? closenessPoints(round, answer.value, question) : rightPoints;
+const trapPoints = (round: Round, secret: string) => TRAP_POINTS * trappedBy(round, secret);
 
-  return points * (upcoming.length === 0 ? LAST_QUESTION_FACTOR : 1);
+/** What the answer of a player is worth, with what their lie brings, double for the last question. It is a secret before the characters fall. */
+export const worthOf = (round: Round, secret: string) => {
+  const answer = round.answers.get(secret) ?? null;
+  const points = (answer === null ? 0 : answerPoints(round, answer)) + trapPoints(round, secret);
+
+  return points * (round.upcoming.length === 0 ? LAST_QUESTION_FACTOR : 1);
 };
 
 /** What a player won in this round: nothing before the reveal. */
 export const gainOf = (round: Round | null, secret: string) =>
   round !== null && isRevealed(round) ? worthOf(round, secret) : 0;
+
+/** Whether a player found the answer, which a trap does not need: false before the reveal. */
+export const wasRight = (round: Round | null, secret: string) => {
+  const answer = round?.answers.get(secret) ?? null;
+
+  return round !== null && isRevealed(round) && answer !== null && answerPoints(round, answer) > 0;
+};
 
 /** The game with this round, and the points it gives instead of those it gave before. */
 export const withGains = (game: Game, round: Round) => {
@@ -90,23 +113,3 @@ export const withGains = (game: Game, round: Round) => {
 
   return { ...game, players, round };
 };
-
-const placeOf = (points: number, all: number[]) => all.filter(other => other > points).length + 1;
-
-/** Read a player's place, and how many places this round won them. */
-export function rankingOf({ players, round }: Game) {
-  const points = new Map(players.map(player => [player.secret, player.points]));
-
-  const before = new Map(
-    players.map(player => [player.secret, player.points - gainOf(round, player.secret)]),
-  );
-
-  const isFirstRanking = [...before.values()].every(other => other === 0);
-
-  return (secret: string) => {
-    const place = placeOf(points.get(secret) ?? 0, [...points.values()]);
-    const placeBefore = placeOf(before.get(secret) ?? 0, [...before.values()]);
-
-    return { place, placeBefore, move: isFirstRanking ? 0 : placeBefore - place };
-  };
-}

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { CharacterDrawing } from '@/features/character/components/drawings';
 import { Mascot } from '@/features/character/components/mascot';
 import { readPickedLook } from '@/features/character/lib/picked-look';
+import { isAnswering } from '@/features/game/lib/entered-step';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import { floorOf, type PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
@@ -115,7 +116,7 @@ function NearPage({
   onSend: (message: ClientMessage) => void;
 }) {
   const { round, isWaiting } = player;
-  const hasDial = round?.step === 'question' && !isWaiting;
+  const hasDial = round !== null && isAnswering(round) && !isWaiting;
 
   return (
     <div

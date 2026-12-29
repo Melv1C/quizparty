@@ -73,20 +73,20 @@ describe('the themes and the types of a game', () => {
     expect(new Set(asked.map(({ theme }) => theme))).toStrictEqual(new Set(['Sport', 'Musique']));
   });
 
-  it('are all on until the captain turns some off, which only they see', () => {
+  it('are all on but the bluff until the captain turns some off, which only they see', () => {
     const { tv, captain, second, turn } = openLobby();
 
     turn(false, ['Sport'], second);
 
     turn(false, ['Culture générale' as Option]);
 
-    expect(captain.shows()).toMatchObject({ settings: { off: [] }, lengths: [10, 15, 25] });
+    expect(captain.shows()).toMatchObject({ settings: { off: ['bluff'] }, lengths: [10, 15, 25] });
 
     turn(false, ['Sport']);
 
     turn(false, ['text']);
 
-    expect(captain.shows()).toMatchObject({ settings: { off: ['Sport', 'text'] } });
+    expect(captain.shows()).toMatchObject({ settings: { off: ['Sport', 'text', 'bluff'] } });
     expect(second.shows()).toMatchObject({ settings: null, lengths: [] });
     expect(tv.shows()).not.toHaveProperty('lengths');
   });
@@ -98,7 +98,10 @@ describe('the themes and the types of a game', () => {
 
     turn(false, ['Sport']);
 
-    expect(captain.shows()).toMatchObject({ round: { step: 'question' }, settings: { off: [] } });
+    expect(captain.shows()).toMatchObject({
+      round: { step: 'question' },
+      settings: { off: ['bluff'] },
+    });
   });
 
   it('keep one type on', () => {
@@ -110,7 +113,7 @@ describe('the themes and the types of a game', () => {
 
     turn(false, ['text']);
 
-    expect(captain.shows()).toMatchObject({ settings: { off: ['choice', 'number'] } });
+    expect(captain.shows()).toMatchObject({ settings: { off: ['choice', 'number', 'bluff'] } });
   });
 
   it('only leave the lengths that they can fill', () => {

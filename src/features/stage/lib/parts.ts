@@ -86,6 +86,10 @@ export const playOnPlatforms = (
   };
 };
 
+/** The part of each player of a bluff: they stay where they wait. */
+export const waitForBluff = (index: number) =>
+  ({ target: homeOf(index), outcome: 'stays' }) satisfies Partial<Part>;
+
 const BEFORE_BLOCKS = 5.4;
 
 /** The part of each player on the blocks of a free-text question. Those at the back come back up before the front row, whose blocks and signs would hide them. */
@@ -109,8 +113,19 @@ export const playOnBlocks = (players: TvPlayer[], text: string) => {
 };
 
 /** What happens on the stage at this step of the round. */
-export const partStepOf = (step: RoundView['step'] | 'lobby') =>
-  step === 'fall' || step === 'ranking' ? 'reveal' : step;
+export const partStepOf = ({
+  step,
+  type,
+}: {
+  step: RoundView['step'] | 'lobby';
+  type: RoundView['type'];
+}) => {
+  if (step === 'vote' || (type === 'bluff' && step !== 'podium')) {
+    return 'question';
+  }
+
+  return step === 'fall' || step === 'ranking' ? 'reveal' : step;
+};
 
 /** Where the right answer of this round is, when it has one place. */
 export const focusOf = (players: TvPlayer[], round: RoundView) => {
@@ -120,7 +135,7 @@ export const focusOf = (players: TvPlayer[], round: RoundView) => {
     return 0;
   }
 
-  if (typeof rightAnswer !== 'number') {
+  if (typeof rightAnswer !== 'number' || round.type === 'bluff') {
     return null;
   }
 

@@ -531,6 +531,7 @@ export const BELGIUM: ThemeQuestion[] = [
     text: 'Qu’a inventé Jean-Joseph Merlin, né à Huy en 1735 ?',
     choices: ['Le parapluie', 'La bicyclette', 'Les patins à roulettes', 'Le trampoline'],
     rightAnswer: 2,
+    otherWordings: ['Rollers', 'Patins'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
     funFact:

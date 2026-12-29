@@ -32,6 +32,7 @@ export const playerWith = (answer: TvPlayer['answer'], gain = 0, faster = 0) =>
     answer,
     faster,
     gain,
+    isRight: gain > 0,
     place: 1,
     placeBefore: 1,
     move: 0,

@@ -22,7 +22,7 @@ export function CameraMove({
   const positionRef = useRef<Vector3>(null);
   const targetRef = useRef(new Vector3());
   const secondsAt = useStepClock(scene.step);
-  const partStep = partStepOf(scene.step);
+  const partStep = partStepOf(scene);
   const partSecondsAt = useStepClock(partStep);
 
   useFrame(({ camera, clock, size }, delta) => {

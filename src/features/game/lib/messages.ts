@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { lookSchema, pickedLookSchema } from '@/features/character/lib/look';
 
 import { answerSchema } from './answer';
+import { bluffSchema } from './bluff/lies';
 import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
 import { MAX_NUMBER } from './number';
 import { settingsSchema } from './options/settings';
@@ -112,6 +113,10 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     place: z.int(),
     answer: answerSchema,
     gain: z.number(),
+    /** From the reveal: a trap gives points to a player who is wrong */
+    isRight: z.boolean(),
+    /** During a bluff only */
+    bluff: bluffSchema.nullable(),
     /** Once everyone has seen the result: not for those who joined too late for this question */
     canReact: z.boolean(),
     ...reactionsSchema.shape,

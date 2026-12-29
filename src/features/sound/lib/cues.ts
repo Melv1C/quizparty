@@ -1,4 +1,4 @@
-import { enteredStep } from '@/features/game/lib/entered-step';
+import { enteredStep, isAnswering } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
 import { fallsIn } from '@/features/stage/lib/fall/falls';
@@ -8,9 +8,9 @@ import type { Cue, Music } from './sounds';
 /** What the sounds follow: the TV and a remote page hear the same. */
 export type HeardView = StageView & { round: RoundView | null };
 
-const isAnswering = ({ hasAnswered }: TvPlayer) => hasAnswered;
+const hasAnswered = (player: TvPlayer) => player.hasAnswered;
 
-const isWinning = ({ gain }: TvPlayer) => gain > 0;
+const isRight = (player: TvPlayer) => player.isRight;
 
 const isAnyNew = (
   before: TvPlayer[],
@@ -24,6 +24,7 @@ const isAnyNew = (
 
 const STEP_CUES = {
   question: [],
+  vote: [],
   run: ['run'],
   fall: [],
   reveal: [],
@@ -63,9 +64,10 @@ export function cuesBetween(before: HeardView, after: HeardView) {
   }
 
   if (
-    step === 'question' &&
+    after.round !== null &&
+    isAnswering(after.round) &&
     newStep === null &&
-    isAnyNew(before.players, after.players, isAnswering)
+    isAnyNew(before.players, after.players, hasAnswered)
   ) {
     cues.push('answer');
   }
@@ -76,7 +78,7 @@ export function cuesBetween(before: HeardView, after: HeardView) {
 
   if (
     step === 'reveal' &&
-    isAnyNew(newStep === null ? before.players : [], after.players, isWinning)
+    isAnyNew(newStep === null ? before.players : [], after.players, isRight)
   ) {
     cues.push('right');
   }
@@ -95,5 +97,5 @@ export const musicOf = ({ round }: HeardView) => {
     return 'lobby' satisfies Music;
   }
 
-  return round.step === 'question' ? ('countdown' satisfies Music) : null;
+  return isAnswering(round) ? ('countdown' satisfies Music) : null;
 };

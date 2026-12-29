@@ -6,7 +6,7 @@ import type { Gesture, Line } from '@/features/game/lib/reactions';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { World, WorldChoice } from '@/features/game/lib/worlds';
 
-import type { Question } from './question';
+import type { Proposal, Question } from './question';
 
 interface Player {
   /** Known to this player's phone only: it proves who they are when they come back */
@@ -31,7 +31,7 @@ export interface Round {
   question: Question;
   /** From 1 for the first question of the game, skipped ones included */
   position: number;
-  /** The time to answer the question, in milliseconds */
+  /** The time to answer this step, in milliseconds */
   fullTime: number;
   /** The next questions of the game: none during the last one, which counts double */
   upcoming: Question[];
@@ -42,6 +42,10 @@ export interface Round {
   pausedAt: number | null;
   /** By secret: null for a player who has not answered, nothing for one who joined since */
   answers: Map<string, Answer | null>;
+  /** What each player of a bluff wrote last, by secret, when someone had already taken it */
+  takenLies: Map<string, string>;
+  /** Of a bluff, once everyone has written: an answer is then an index in them */
+  proposals: Proposal[];
   /** The free-text answers that the captain accepted */
   accepted: string[];
   /** The secrets of the players who reported the question */

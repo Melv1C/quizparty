@@ -13,14 +13,14 @@ export const typeset = (text: string) =>
 export const ordinalOf = (place: number) => (place === 1 ? '1er' : `${place}e`);
 
 /** What names a choice on every screen. */
-export const letterOf = (choice: number) => 'ABCD'.charAt(choice);
+export const letterOf = (choice: number) => 'ABCDEFGHIJKLM'.charAt(choice);
 
 /** How far the game is, on every screen: "Question 8 / 10", up to the last question. */
 export const progressOf = ({ position, total, isLast }: RoundView) =>
   isLast ? 'Dernière question, points doublés' : `Question ${position}\u00A0/\u00A0${total}`;
 
 type Answerable =
-  | { type: 'choice'; choices: string[] }
+  | { type: 'choice' | 'bluff'; choices: string[] }
   | { type: 'number'; unit?: string | null }
   | { type: 'text' };
 
@@ -30,7 +30,7 @@ export const wordingOf = (round: Answerable, answer: AnswerValue) => {
     return answer;
   }
 
-  if (round.type === 'choice') {
+  if ('choices' in round) {
     return `${letterOf(answer)} · ${round.choices[answer] ?? ''}`;
   }
 

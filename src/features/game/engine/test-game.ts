@@ -3,7 +3,7 @@ import type { AnswerValue } from '@/features/game/lib/answer';
 import type { Game } from './game';
 import { play, type PlayMessage } from './play';
 import type { Question } from './question';
-import { moveOn } from './round';
+import { moveOn as moveOnWith } from './round';
 
 /** The game after a message from the phone of `secret`. */
 export const send = (
@@ -33,6 +33,8 @@ export const start = (game: Game, questions: Question[], { secret = 'Léa', now 
 
 export const answer = (game: Game, [secret, value]: [string, AnswerValue], now = 0) =>
   send(game, { type: 'answer', answer: value, secret, now });
+
+export const moveOn = (game: Game, now: number) => moveOnWith(game, now, items => items);
 
 /** The game this many steps later. A question goes on with the run, the fall, the reveal, then the ranking, which the captain ends. */
 export const waitForSteps = (game: Game, count = 1) => {

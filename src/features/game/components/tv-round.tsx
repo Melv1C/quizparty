@@ -1,7 +1,10 @@
+import { bluffHintOf } from '@/features/game/lib/bluff/lies';
+import { isAnswering } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { progressOf, typeset, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
+import { Proposals } from './bluff/proposals';
 import { Countdown } from './countdown';
 import { DoubleBadge, NextQuestion } from './last-question';
 import { Ranking } from './ranking';
@@ -11,7 +14,7 @@ import { Scores } from './scores';
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
   const { step, rightAnswer, funFact, isLast } = round;
 
-  const isOver = step !== 'question';
+  const isOver = !isAnswering(round);
   const isShownByScene = step === 'reveal' && round.type === 'choice' && !isLast;
 
   if (step === 'ranking') {
@@ -38,6 +41,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
           ))}
         </ol>
       )}
+      {round.type === 'bluff' && <Proposals round={round} />}
       <div
         className={cn(
           'flex flex-col items-center gap-4',
@@ -64,7 +68,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
 }
 
 function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) {
-  const { step, text, isLast } = round;
+  const { text, isLast } = round;
 
   return (
     <div
@@ -96,10 +100,11 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
         <h2 className={cn('font-display', isOver ? 'text-3xl/tight' : 'text-6xl/tight')}>
           {typeset(text)}
         </h2>
+        {round.type === 'bluff' && !isOver && (
+          <p className="mt-2 text-4xl font-medium">{bluffHintOf(round)}</p>
+        )}
       </div>
-      {step === 'question' && (
-        <Countdown round={round} className="relative -my-1 -mr-3 size-44 text-7xl" />
-      )}
+      {!isOver && <Countdown round={round} className="relative -my-1 -mr-3 size-44 text-7xl" />}
     </div>
   );
 }
