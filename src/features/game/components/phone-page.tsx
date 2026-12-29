@@ -235,9 +235,5 @@ function PlayerScreen({
     return <PhoneRound player={player} round={player.round} onSend={onSend} />;
   }
 
-  return (
-    <Lobby player={player} onSend={onSend}>
-      {`Prépare ton personnage : il t’attend sur ${sharedScreen(player)}.`}
-    </Lobby>
-  );
+  return <Lobby player={player} onSend={onSend} />;
 }

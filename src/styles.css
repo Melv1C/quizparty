@@ -102,6 +102,10 @@
 
   --font-sans: 'Rubik Variable', system-ui, sans-serif;
 
+  /* As big as the phone allows: a question is read against the clock */
+  --text-question: clamp(1.25rem, min(7.6vw, 3.6dvh), 1.875rem);
+  --text-choice: clamp(1.25rem, min(6.2vw, 2.9dvh), 1.5rem);
+
   --spacing-platform: clamp(3.25rem, 9dvh, 5.5rem);
   --spacing-gesture: clamp(3.125rem, 8.5dvh, 4.5rem);
   --spacing-code: 0.3em;

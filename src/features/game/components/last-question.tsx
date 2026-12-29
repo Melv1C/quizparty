@@ -45,7 +45,7 @@ export function NextQuestion({
   return (
     !isCaptain && (
       <div className="@container w-full max-w-4xl">
-        <p className="mx-auto w-fit rounded-full bg-card px-4 py-1 font-semibold text-card-foreground @2xl:px-8 @2xl:py-2 @2xl:text-3xl">
+        <p className="mx-auto w-fit rounded-3xl bg-card px-4 py-1 text-center font-semibold text-balance text-card-foreground @2xl:px-8 @2xl:py-2 @2xl:text-3xl">
           {wait}
         </p>
       </div>

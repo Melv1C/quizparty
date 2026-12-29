@@ -2,27 +2,20 @@ import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 import { Panel } from '@/components/panel';
-import { Button } from '@/components/ui/button';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { letterOf, typeset, wordingOf } from '@/features/game/lib/wording';
-import { CHOICE_PAINTS } from '@/lib/paint';
+import { typeset, wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
 import { DoubleBadge } from './last-question';
 import { NumberForm } from './number-form';
+import { Choice } from './question/choice';
 import { useIsPast } from './result/use-is-past';
 import { TextForm } from './text-form';
-
-declare module 'react' {
-  interface CSSProperties {
-    '--paint'?: string | undefined;
-  }
-}
 
 const hintOf = ({ answer, isWaiting }: PlayerView, { type, isLast, isPaused }: RoundView) => {
   if (isWaiting) {
@@ -42,6 +35,16 @@ const hintOf = ({ answer, isWaiting }: PlayerView, { type, isLast, isPaused }: R
   return type === 'number'
     ? 'À peu près, ça paie ! Bonus au plus proche.'
     : 'Réponds vite ! Les petites fautes ne comptent pas.';
+};
+
+const titleSizeOf = (isCompact: boolean, isTyped: boolean) => {
+  if (isCompact) {
+    return 'text-xl/tight short:text-lg/tight roomy:py-2 roomy:text-3xl/tight';
+  }
+
+  return isTyped
+    ? 'pt-2 text-2xl/tight short:pt-0 short:text-xl/tight'
+    : 'pt-2 text-question/tight short:pt-0';
 };
 
 const LATE_REACTION_TAP = 500;
@@ -98,9 +101,7 @@ export function Question({
           <h1
             className={cn(
               'my-auto text-center font-display text-balance lying:col-start-1',
-              isCompact
-                ? 'text-xl/tight roomy:py-2 roomy:text-3xl/tight'
-                : 'pt-2 text-2xl/tight short:pt-0 short:text-xl/tight',
+              titleSizeOf(isCompact, isTyped),
             )}
           >
             {typeset(round.text)}
@@ -123,7 +124,9 @@ export function Question({
             <div
               className={cn(
                 'grid',
-                isCompact ? 'gap-2.5 @xs:grid-cols-2' : 'flex-1 auto-rows-fr gap-3 short:gap-2',
+                isCompact
+                  ? 'gap-1.5 @xs:grid-cols-2 @xs:gap-2'
+                  : 'flex-1 auto-rows-fr gap-3 short:gap-2',
                 !canTap && 'pointer-events-none',
               )}
             >
@@ -247,48 +250,5 @@ function Typed({
         />
       )}
     </fieldset>
-  );
-}
-
-function Choice({
-  index,
-  isCompact,
-  isChosen,
-  onChoose,
-  children,
-}: {
-  index: number;
-  isCompact: boolean;
-  isChosen: boolean;
-  onChoose: () => void;
-  children: string;
-}) {
-  return (
-    <Button
-      size={isCompact ? 'choice-compact' : 'choice'}
-      variant="platform"
-      aria-pressed={isChosen}
-      style={{ '--paint': CHOICE_PAINTS[index] }}
-      onClick={onChoose}
-    >
-      <span
-        aria-hidden
-        className={cn(
-          'relative flex shrink-0 items-center justify-center rounded-lg bg-secondary font-display text-secondary-foreground',
-          isCompact ? 'size-8 text-xl' : 'size-11 text-2xl',
-        )}
-      >
-        {letterOf(index)}
-        {isChosen && (
-          <Check
-            className={cn(
-              'absolute rounded-full border-2 bg-success stroke-4 p-0.5',
-              isCompact ? '-top-2.5 -right-2.5 size-5' : '-top-2 -right-2 size-6',
-            )}
-          />
-        )}
-      </span>
-      <span className="min-w-0 flex-1 wrap-break-word">{children}</span>
-    </Button>
   );
 }

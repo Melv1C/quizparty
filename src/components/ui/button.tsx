@@ -41,11 +41,11 @@ const buttonVariants = cva(
         start: 'h-auto min-h-14 w-full flex-col gap-0.5 px-6 py-2 text-lg/tight font-bold',
         place: 'h-auto min-h-20 flex-col gap-1.5 whitespace-normal px-2 py-3 text-base/tight',
         tab: 'h-11 flex-1 rounded-xl px-2',
-        path: "h-auto w-full justify-start gap-4 whitespace-normal rounded-3xl px-5 py-4 text-left shrink [&_svg:not([class*='size-'])]:size-8",
+        path: "h-auto w-full justify-start gap-3 whitespace-normal rounded-3xl px-5 py-4 text-left shrink [&_svg:not([class*='size-'])]:size-8",
         choice:
-          'h-auto min-h-platform w-full justify-start gap-4 whitespace-normal rounded-2xl px-4 py-1.5 text-left text-xl/tight font-bold shrink',
+          'h-auto min-h-platform w-full justify-start gap-4 whitespace-normal rounded-2xl px-4 py-1.5 text-left font-bold shrink',
         'choice-compact':
-          'h-auto min-h-14 w-full justify-start gap-3 whitespace-normal rounded-2xl px-2.5 py-1.5 text-left text-base/tight font-bold shrink roomy:min-h-20 roomy:text-xl/tight',
+          'h-auto min-h-14 w-full justify-start gap-2 whitespace-normal rounded-2xl px-1.5 py-1.5 @max-xs:min-h-11 text-left text-base/tight font-bold shrink roomy:min-h-20 roomy:text-xl/tight',
       },
     },
     defaultVariants: {

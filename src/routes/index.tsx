@@ -20,14 +20,16 @@ function HomePage() {
 
   return (
     <div className="relative isolate">
-      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-7 px-5 pt-8 pb-44 lg:max-w-4xl lg:gap-10 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:gap-5 lying:pt-5">
+      <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-7 px-5 pt-8 pb-44 lg:max-w-4xl lg:gap-10 short:gap-5 short:pt-5 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:gap-5 lying:pt-5">
         <header className="mx-auto w-full max-w-sm text-center lg:max-w-md">
-          <GameTitle />
-          <p className="mt-3 text-lg/snug font-medium text-balance">
+          <div className="mx-auto short:max-w-64">
+            <GameTitle />
+          </div>
+          <p className="mt-3 text-lg/snug font-medium text-balance short:mt-2 short:text-base/snug">
             Le quiz en 3D à jouer entre amis, sur la télé ou à distance.
           </p>
         </header>
-        <div className="grid items-center gap-7 lg:grid-cols-2 lying:contents">
+        <div className="grid items-center gap-7 lg:grid-cols-2 short:gap-5 lying:contents">
           <Panel className="p-5">
             <TextForm
               label="Le code de la partie"
@@ -52,7 +54,7 @@ function HomePage() {
           </Panel>
           <nav
             aria-label="Nouvelle partie"
-            className="flex flex-col gap-4 lying:col-span-2 lying:grid lying:grid-cols-2"
+            className="flex flex-col gap-4 short:gap-3 lying:col-span-2 lying:grid lying:grid-cols-2"
           >
             <Button asChild size="path" variant="outline">
               <Link to="/tv">
@@ -80,7 +82,9 @@ function HomePage() {
 function Path({ Icon, name, children }: { Icon: LucideIcon; name: string; children: string }) {
   return (
     <>
-      <Icon aria-hidden />
+      <span className="rounded-2xl border-2 bg-sun p-2">
+        <Icon aria-hidden />
+      </span>
       <span className="flex-1">
         <strong className="block text-lg font-bold">{name}</strong>{' '}
         <span className="block font-medium text-balance text-card-foreground/75">{children}</span>

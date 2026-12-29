@@ -29,6 +29,12 @@ const Stage = lazy(async () => {
   return { default: component };
 });
 
+const frameOf = ({ round }: PlayerView) =>
+  cn(
+    'relative aspect-video max-h-dvh min-h-0 w-full border-b-3 bg-secondary landscape:min-w-0 landscape:flex-1 landscape:border-y-3 roomy:mx-6 roomy:overflow-hidden roomy:rounded-3xl roomy:border-4 roomy:shadow-platform',
+    round !== null && 'short:portrait:aspect-5/2',
+  );
+
 /** The page of a player who is not in front of the TV: the stage, and their answers beside or below it. A slow device only gets the answers. */
 export function RemotePage({
   player,
@@ -62,10 +68,7 @@ export function RemotePage({
       <Reacting players={players} />
       <section
         aria-label={hasStage ? 'Scène' : undefined}
-        className={cn(
-          hasStage &&
-            'relative aspect-video max-h-dvh min-h-0 w-full border-b-3 bg-secondary landscape:min-w-0 landscape:flex-1 landscape:border-y-3 roomy:mx-6 roomy:overflow-hidden roomy:rounded-3xl roomy:border-4 roomy:shadow-platform',
-        )}
+        className={hasStage ? frameOf(player) : undefined}
       >
         {hasStage ? (
           <>
@@ -125,11 +128,9 @@ export function RemotePage({
       >
         <TopOfStep key={`${round?.step} ${round?.text}`} />
         {isCaptain && <CaptainControls player={player} onSend={onSend} />}
-        <div className="isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 overflow-clip px-4 pt-4 pb-2 flat:landscape:pt-2 roomy:justify-center">
+        <div className="isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 overflow-clip px-4 pt-4 pb-2 short:gap-3 short:pt-1 flat:landscape:pt-2 roomy:justify-center">
           {round === null ? (
-            <Lobby player={player} onSend={onSend}>
-              Prépare ton personnage : la partie commence bientôt.
-            </Lobby>
+            <Lobby player={player} onSend={onSend} />
           ) : (
             <RemoteRound
               hasStage={hasStage}
