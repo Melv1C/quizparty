@@ -2,6 +2,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { useEffect, useMemo, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { CharacterDrawing } from '@/features/character/components/drawings';
+import type { TvPlayer } from '@/features/game/lib/round-view';
 import { RUN_TIME } from '@/features/game/lib/round-view';
 import { typeset } from '@/features/game/lib/wording';
 import { WORLDS } from '@/features/game/lib/worlds';
@@ -14,6 +16,7 @@ import {
   QUESTION,
   roundOf,
   signatureOf,
+  trapOf,
   type Params,
   type Proposal,
 } from './model';
@@ -71,6 +74,38 @@ function RemoteList({
   );
 }
 
+/** Who lied, always at the same place. It stays until the next one. */
+function Banner({
+  proposal,
+  players,
+  isTv,
+}: {
+  proposal: Proposal;
+  players: TvPlayer[];
+  isTv: boolean;
+}) {
+  const author = players.find(({ name }) => name === proposal.author);
+
+  return (
+    <div
+      key={proposal.text}
+      className={cn(
+        'pointer-events-none absolute left-1/2 z-20 flex w-max max-w-full -translate-x-1/2 items-center rounded-3xl bg-card font-display text-card-foreground duration-200 zoom-in-50 motion-safe:animate-in',
+        isTv
+          ? 'bottom-6 gap-5 border-4 px-8 py-2 text-5xl shadow-block'
+          : 'bottom-1 gap-1.5 border-2 px-2 py-0.5 text-sm',
+      )}
+    >
+      {author !== undefined && (
+        <CharacterDrawing look={author.look} className={isTv ? 'h-24' : 'h-8'} />
+      )}
+      <span>
+        <span className="text-primary">{signatureOf(proposal)}</span> {trapOf(proposal, players)}
+      </span>
+    </div>
+  );
+}
+
 const optionsOf = (labels: Record<string, string>) => Object.entries(labels);
 
 function Select({
@@ -114,6 +149,7 @@ export function BluffPrototype({ params }: { params: Params }) {
     named: null,
   });
 
+  const [last, setLast] = useState<number | null>(null);
   const [run, setRun] = useState(0);
   const { proposals, players } = useMemo(() => roundOf(params), [params]);
 
@@ -144,6 +180,8 @@ export function BluffPrototype({ params }: { params: Params }) {
               later(
                 () => {
                   setEvents(now => ({ ...now, named: index }));
+
+                  setLast(index);
                 },
                 start + namedAt * 1000,
               ),
@@ -175,6 +213,8 @@ export function BluffPrototype({ params }: { params: Params }) {
 
     setEvents({ fallen: [], named: null });
 
+    setLast(null);
+
     setRun(run + 1);
   };
 
@@ -182,6 +222,8 @@ export function BluffPrototype({ params }: { params: Params }) {
     setStep('question');
 
     setEvents({ fallen: [], named: null });
+
+    setLast(null);
 
     setRun(0);
 
@@ -219,14 +261,21 @@ export function BluffPrototype({ params }: { params: Params }) {
 
   const isTv = params.ecran === 'tv';
 
+  const told = step === 'fall' && last !== null ? proposals[last] : undefined;
+
   const stage = (
-    <BluffStage
-      key={`${JSON.stringify(params)} ${Math.max(1, run)}`}
-      params={params}
-      step={step}
-      proposals={proposals}
-      players={players}
-    />
+    <>
+      {params.nom === 'bandeau' && told !== undefined && (
+        <Banner key={told.text} proposal={told} players={players} isTv={isTv} />
+      )}
+      <BluffStage
+        key={`${JSON.stringify(params)} ${Math.max(1, run)}`}
+        params={params}
+        step={step}
+        proposals={proposals}
+        players={players}
+      />
+    </>
   );
 
   return (
@@ -298,6 +347,14 @@ export function BluffPrototype({ params }: { params: Params }) {
             options={optionsOf(LABELS.rythme)}
             onChange={rythme => {
               change({ rythme });
+            }}
+          />
+          <Select
+            name="Nom"
+            value={params.nom}
+            options={optionsOf(LABELS.nom)}
+            onChange={nom => {
+              change({ nom });
             }}
           />
           <Select

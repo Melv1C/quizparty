@@ -375,17 +375,23 @@ export function BluffStage({
                 );
               })}
               {isLate &&
+                params.nom !== 'bandeau' &&
                 proposals.map((proposal, index) => {
                   const block = blocks[index];
                   const namedAt = falls.find(fall => fall.index === index)?.namedAt ?? null;
 
                   return (
                     block !== undefined &&
+                    !(params.nom === 'auteur' && proposal.author !== null) &&
                     namedAt !== null && (
                       <group
                         key={proposal.text}
                         renderOrder={2}
-                        position={[block.x, block.top - 0.6, block.z + block.size[1] / 2]}
+                        position={[
+                          block.x,
+                          params.nom === 'devant' ? block.top - 0.6 : block.top + 2.4,
+                          block.z + block.size[1] / 2,
+                        ]}
                       >
                         <Signature
                           step={partStep}
@@ -399,7 +405,33 @@ export function BluffStage({
                     )
                   );
                 })}
-              <Characters players={players} step={partStep} partOf={partOf} hasGains={isTold} />
+              <Characters
+                players={players}
+                step={partStep}
+                partOf={partOf}
+                hasGains={isTold}
+                captions={players.map(({ name }) => {
+                  const lie = proposals.findIndex(({ author }) => author === name);
+                  const namedAt = falls.find(({ index }) => index === lie)?.namedAt ?? null;
+
+                  return (
+                    isLate &&
+                    params.nom === 'auteur' &&
+                    namedAt !== null && (
+                      <group key={name} renderOrder={2} position-y={4}>
+                        <Signature
+                          step={partStep}
+                          at={namedAt + 0.12}
+                          lasts={1.7}
+                          text="C’était moi !"
+                          isTrue={false}
+                          width={5}
+                        />
+                      </group>
+                    )
+                  );
+                })}
+              />
             </MineContext>
           </WorldContext>
         </HoleContext>

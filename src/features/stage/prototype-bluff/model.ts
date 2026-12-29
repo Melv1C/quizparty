@@ -11,7 +11,8 @@ import { scatter } from '@/features/stage/lib/scatter';
 export const searchSchema = z.object({
   disposition: z.enum(['rangs', 'gradins', 'pancartes']).catch('rangs'),
   camera: z.enum(['fixe', 'penche', 'zoom']).catch('fixe'),
-  rythme: z.enum(['hesite', 'rapide', 'pose', 'accelere', 'rafale']).catch('hesite'),
+  rythme: z.enum(['melange', 'hesite', 'rapide', 'pose', 'accelere', 'rafale']).catch('melange'),
+  nom: z.enum(['bandeau', 'dessus', 'auteur', 'devant']).catch('bandeau'),
   blocs: z.literal([4, 8, 13]).catch(13),
   joueurs: z.literal([2, 6, 12]).catch(12),
   cas: z.enum(['repartis', 'verite', 'mensonge', 'pieges', 'personne']).catch('repartis'),
@@ -31,11 +32,18 @@ export const LABELS = {
   },
   camera: { fixe: 'Fixe', penche: 'Se penche', zoom: 'Zoome' },
   rythme: {
+    melange: 'Rapide, tous mélangés',
     hesite: 'Le projecteur hésite',
     rapide: 'Rapide, nom à la chute',
     pose: 'Posé',
     accelere: 'Accéléré',
     rafale: 'Rafale',
+  },
+  nom: {
+    bandeau: 'Bandeau en bas',
+    dessus: 'Au-dessus du trou',
+    auteur: 'Au-dessus de l’auteur',
+    devant: 'Devant le bloc',
   },
   cas: {
     repartis: 'Votes répartis',
@@ -196,6 +204,9 @@ const AFTER_USELESS = 1.1;
 
 /** `gap` before each lie is named, and `lead` from its name to its fall. */
 const RHYTHMS = {
+  melange: (_: number) => ({ gap: 0, lead: 0 }),
+  hesite: (_: number) => ({ gap: 0, lead: 0 }),
+  rapide: (_: number) => ({ gap: 0, lead: 0 }),
   pose: (_: number) => ({ gap: 1.2, lead: 1.4 }),
   accelere: (rank: number) => ({
     gap: Math.max(0.35, 1.1 * 0.78 ** rank),
@@ -220,7 +231,8 @@ export interface Look {
 }
 
 /** The author shows only once the block falls: a name or a close-up before would say that it is a lie. */
-export const isSurprise = (rythme: Params['rythme']) => rythme === 'hesite' || rythme === 'rapide';
+export const isSurprise = (rythme: Params['rythme']) =>
+  ['melange', 'hesite', 'rapide'].includes(rythme);
 
 /**
  * The lies without a vote fall together, then the others one by one. The order must look random:
@@ -232,6 +244,24 @@ export const fallsOf = (proposals: Proposal[], rythme: Params['rythme']) => {
   const truth = proposals.findIndex(({ isTrue }) => isTrue);
   const isFound = (proposals[truth]?.voters.length ?? 0) > 0;
   const useless = lies.filter(index => proposals[index]?.voters.length === 0);
+
+  if (rythme === 'melange') {
+    const mixed = lies.toSorted((a, b) => scatter(a * 7.3 + 1) - scatter(b * 7.3 + 1));
+    const reading = lies.length - useless.length > 6 ? 0.75 : 0.95;
+    const falls: Fall[] = [];
+    let at = 0.8;
+
+    // What follows a fall depends on who was on it, so it says nothing about the next one
+    for (const [rank, index] of mixed.entries()) {
+      const isVoted = !useless.includes(index);
+
+      falls.push({ index, namedAt: isVoted ? at : null, fallsAt: at });
+
+      at += (isVoted ? reading : 0.4) + (rank === mixed.length - 2 ? 0.5 : 0);
+    }
+
+    return { falls, looks: [], toldAt: at + 0.2 };
+  }
 
   const useful = lies
     .filter(index => !useless.includes(index))
@@ -344,4 +374,18 @@ export const spotOn = ({ x, z, size: [width, depth] }: Spot, rank: number, count
     x + ((rank % perRow) - (inRow - 1) / 2) * gap,
     z + (rows === 1 ? 0.3 : depth / 2 - 0.6 - row * rowGap),
   ] satisfies [number, number];
+};
+
+/** What the TV says when a lie falls: "Inès a piégé Léa et Hugo". */
+export const trapOf = (proposal: Proposal, players: TvPlayer[]) => {
+  const names = proposal.voters.map(voter => players[voter]?.name ?? '');
+  const [last = '', ...others] = names.toReversed();
+
+  if (names.length > 3) {
+    return `a piégé ${names.length} joueurs !`;
+  }
+
+  return others.length === 0
+    ? `a piégé ${last}`
+    : `a piégé ${others.toReversed().join(', ')} et ${last}`;
 };
