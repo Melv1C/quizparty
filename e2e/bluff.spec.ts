@@ -28,7 +28,7 @@ test('two players trap each other with a bluff, from the options to the points',
 
   await expect(options).toHaveText('Options avancées avec Bluff · sans Choix ni Nombre ni Texte');
 
-  await captain.getByRole('button', { name: 'Lancer la partie 10 questions' }).click();
+  await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 
   const write = async (phone: typeof captain, lie: string) => {
     await phone.getByLabel('Ton mensonge').fill(lie);
