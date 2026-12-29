@@ -37,7 +37,7 @@ export function JoinForm({
   ];
 
   return (
-    <div className="relative isolate">
+    <div className="relative isolate px-safe">
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-5 pt-8 pb-44 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:items-center lying:py-4">
         <h1 className="text-center text-5xl font-display">Qui es-tu ?</h1>
         <Panel className="p-5">

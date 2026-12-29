@@ -28,7 +28,7 @@ export function ReportQuestion({
   return (
     <section
       aria-label="Signaler la question"
-      className="mx-auto w-full max-w-md px-1.5 pt-2 lying:max-w-3xl"
+      className="mx-auto w-full max-w-md px-1.5 pt-2 lying:mx-0 lying:w-auto lying:max-w-none lying:pt-0 lying:pb-safe-1 lying:has-data-[slot=panel]:w-full lying:has-data-[slot=panel]:pt-2"
     >
       <output>
         {report === 'sent' && (

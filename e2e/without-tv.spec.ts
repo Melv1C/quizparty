@@ -63,7 +63,7 @@ test.describe('a group without a TV', () => {
 
     await answer(second);
 
-    await expect(scoresOn(captain)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+    await expect(scoresOn(captain)).toHaveText(['Léa …', 'Tom a répondu']);
 
     await expect(second.getByRole('button', { name: 'Arrêter' })).toHaveCount(0);
 

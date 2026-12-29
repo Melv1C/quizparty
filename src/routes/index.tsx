@@ -19,7 +19,7 @@ function HomePage() {
   const [error, setError] = useState<string>();
 
   return (
-    <div className="relative isolate">
+    <div className="relative isolate px-safe">
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-7 px-5 pt-8 pb-44 lg:max-w-4xl lg:gap-10 short:gap-5 short:pt-5 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:gap-5 lying:pt-5">
         <header className="mx-auto w-full max-w-sm text-center lg:max-w-md">
           <div className="mx-auto max-lg:short:max-w-64">

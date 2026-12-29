@@ -5,7 +5,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl text-sm font-semibold motion-safe:transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-[3px] aria-invalid:border-destructive",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl text-sm font-semibold motion-safe:transition-all cursor-pointer touch-manipulation select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring focus-visible:ring-[3px] aria-invalid:border-destructive",
   {
     variants: {
       variant: {
@@ -17,7 +17,7 @@ const buttonVariants = cva(
           'border-2 bg-card text-card-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50',
         secondary:
           'border-2 bg-secondary text-secondary-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-secondary/80',
-        ghost: 'hover:bg-foreground/10 aria-expanded:bg-foreground/15',
+        ghost: 'hover:bg-foreground/10 active:bg-foreground/15 aria-expanded:bg-foreground/15',
         link: 'text-primary underline-offset-4 hover:underline',
         playing: 'border-2 bg-sun text-card-foreground disabled:opacity-100',
         option:
@@ -36,6 +36,7 @@ const buttonVariants = cva(
         tv: "h-16 px-6 text-2xl [&_svg:not([class*='size-'])]:size-8",
         corner: 'h-8 rounded-none rounded-tr-xl px-4 text-xl font-normal',
         icon: 'size-11',
+        'tv-icon': "size-11 [&_svg:not([class*='size-'])]:size-7",
         gesture: 'h-gesture flex-col gap-1 px-0 text-sm/none',
         line: 'h-11 grow rounded-full rounded-bl-none px-3.5 roomy:text-base',
         swatch: 'h-12 w-full rounded-xl px-0',
@@ -49,7 +50,7 @@ const buttonVariants = cva(
         choice:
           'h-auto min-h-platform w-full justify-start gap-4 whitespace-normal rounded-2xl px-4 py-1.5 text-left font-bold shrink',
         'choice-compact':
-          'h-auto min-h-14 w-full justify-start gap-2 whitespace-normal rounded-2xl px-1.5 py-1.5 @max-xs:min-h-11 text-left text-base/tight font-bold shrink roomy:min-h-20 roomy:text-xl/tight',
+          'h-auto min-h-14 w-full justify-start gap-2 whitespace-normal rounded-2xl px-1.5 py-1.5 @max-xs:min-h-11 lying:min-h-12 text-left text-base/tight font-bold shrink roomy:min-h-20 roomy:text-xl/tight',
       },
     },
     defaultVariants: {

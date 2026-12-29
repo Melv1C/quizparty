@@ -121,7 +121,7 @@ test.describe('a slow device', () => {
 
     await answer(remote);
 
-    await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+    await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu']);
 
     await expect(remote.getByText(/Regarde la télé|sur la télé/u)).toHaveCount(0);
   });
@@ -135,7 +135,7 @@ test.describe('a slow device', () => {
 
     await remote.reload();
 
-    await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+    await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu']);
 
     await expect(stage).toBeVisible();
   });

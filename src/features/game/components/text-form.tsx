@@ -7,6 +7,7 @@ export function TextForm({
   label,
   action,
   error,
+  hasCount = false,
   children,
   onSend,
   ...input
@@ -14,6 +15,8 @@ export function TextForm({
   label: string;
   action: string;
   error?: string | undefined;
+  /** Shows how much of `maxLength` is used: the field stops there without a word */
+  hasCount?: boolean;
   onSend: (text: string) => void;
 } & ComponentProps<typeof Input>) {
   const id = useId();
@@ -33,9 +36,14 @@ export function TextForm({
         onSend(text);
       }}
     >
-      <label htmlFor={id} className="font-semibold">
-        {label}
-      </label>
+      <div className="flex justify-between gap-2 font-semibold">
+        <label htmlFor={id}>{label}</label>
+        {hasCount && (
+          <span aria-hidden className="text-muted-foreground tabular-nums">
+            {text.length} / {input.maxLength}
+          </span>
+        )}
+      </div>
       <Input
         id={id}
         value={text}

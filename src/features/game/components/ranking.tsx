@@ -64,9 +64,10 @@ export function Ranking({
   const lines = rankingLines(players, elapsed);
   const me = players.find(({ name, isWaiting }) => name === mine && !isWaiting);
 
+  const hasPoints = players.some(({ points }) => points > 0);
+
   const hasOrder =
-    players.some(({ points }) => points > 0) &&
-    (!hasGains || lines.some(({ place, hasMoved }) => hasMoved || place > 1));
+    hasPoints && (!hasGains || lines.some(({ place, hasMoved }) => hasMoved || place > 1));
 
   const hasMoves = players.some(({ move }) => move !== 0);
 
@@ -94,7 +95,13 @@ export function Ranking({
               )}
               style={{ '--shift': `${shift * 100}%` }}
             >
-              <span className={cn('w-8 shrink-0 font-display @2xl:w-14', !hasOrder && 'opacity-0')}>
+              <span
+                className={cn(
+                  'w-8 shrink-0 font-display @2xl:w-14',
+                  !hasOrder && 'opacity-0',
+                  !hasPoints && 'sr-only',
+                )}
+              >
                 <Moving shown={ordinalOf(place)} final={ordinalOf(player.place)} />
               </span>{' '}
               {hasMoves && (

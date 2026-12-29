@@ -35,10 +35,10 @@ export function Proposals({ players, round }: { players: TvPlayer[]; round: Bluf
             </span>
             <span className="min-w-0 text-sm/tight font-semibold tracking-tighter wrap-break-word flat:text-xs/tight">
               {choice}
-              {!isTold && (
+              {!isTold && step !== 'run' && (
                 <Author
                   name={authors[index] ?? SITE_NAME}
-                  delay={step === 'run' || index === rightAnswer ? null : fallsAt * 1000}
+                  delay={index === rightAnswer ? null : fallsAt * 1000}
                 />
               )}
             </span>
