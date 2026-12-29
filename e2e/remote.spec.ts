@@ -46,7 +46,7 @@ test('a player switches place in the middle of a question, and keeps their answe
 
   await answer(remote);
 
-  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu']);
 
   await remote.getByRole('button', { name: 'Je suis devant la télé' }).click();
 
@@ -56,7 +56,7 @@ test('a player switches place in the middle of a question, and keeps their answe
 
   await remote.getByRole('button', { name: 'Je suis à distance' }).click();
 
-  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu ✓']);
+  await expect(scoresOn(remote)).toHaveText(['Léa …', 'Tom a répondu']);
 });
 
 test.describe('a remote player, with a TV and a phone in front of it', () => {
@@ -94,7 +94,7 @@ test.describe('a remote player, with a TV and a phone in front of it', () => {
     await expect(remote.getByRole('heading', { name: text })).toBeVisible();
 
     for (const screen of [tv, remote]) {
-      await expect(scoresOn(screen)).toHaveText(['Léa a répondu ✓', 'Tom …']);
+      await expect(scoresOn(screen)).toHaveText(['Léa a répondu', 'Tom …']);
     }
 
     await answer(remote);

@@ -108,7 +108,7 @@ test.describe('a full game', () => {
 
     await expect(captain.getByText('C’est validé !')).toBeVisible();
 
-    await expect(scoresOn(tv)).toHaveText(['Léa a répondu ✓', 'Tom …']);
+    await expect(scoresOn(tv)).toHaveText(['Léa a répondu', 'Tom …']);
 
     await question.send(second, question.wrong);
 
