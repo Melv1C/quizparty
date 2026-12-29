@@ -1,5 +1,6 @@
 import { LENGTHS } from '@/features/game/lib/limits';
-import { TIMES, type Settings } from '@/features/game/lib/options/settings';
+import { TIMES } from '@/features/game/lib/options/pace';
+import type { Settings, SettingsChange } from '@/features/game/lib/options/settings';
 import { OPTIONS, TYPES, type Option } from '@/features/game/lib/options/themes-and-types';
 
 import type { Game } from './game';
@@ -9,24 +10,39 @@ import type { Question } from './question';
 export const timeToAnswer = ({ settings }: Game, type: Question['type'] | 'vote') =>
   TIMES[settings.pace][type];
 
-export const changeSettings = (game: Game, change: Partial<Omit<Settings, 'off'>>) =>
-  ({ ...game, settings: { ...game.settings, ...change } }) satisfies Game;
-
-/** Turn these themes and types on or off, unless no type would be left. */
-export function switchOptions(
+const switchOptions = (
   game: Game,
-  { options, isOn }: { options: Option[]; isOn: boolean },
-  count: (settings: Settings) => number,
-) {
-  const isOff = new Set(game.settings.off);
-  const off = OPTIONS.filter(option => (options.includes(option) ? !isOn : isOff.has(option)));
+  { turnOn, turnOff }: { turnOn: Option[]; turnOff: Option[] },
+  count: (off: Option[]) => number,
+) => {
+  const isOff = new Set([
+    ...game.settings.off.filter(option => !turnOn.includes(option)),
+    ...turnOff,
+  ]);
 
-  if (TYPES.every(type => off.includes(type))) {
+  if (turnOn.length + turnOff.length === 0 || TYPES.every(type => isOff.has(type))) {
     return game;
   }
 
-  const settings = { ...game.settings, off };
-  const left = count(settings);
+  const settings: Settings = {
+    ...game.settings,
+    off: OPTIONS.filter(option => isOff.has(option)),
+  };
+
+  const left = count(settings.off);
 
   return { ...game, settings, lengths: LENGTHS.filter(length => length <= left) } satisfies Game;
+};
+
+/** The game with these settings. The themes and the types stay as they are when no type would be left. `count` tells how many questions the ones turned off leave. */
+export function changeSettings(
+  game: Game,
+  { turnOn = [], turnOff = [], ...change }: SettingsChange,
+  count: (off: Option[]) => number,
+) {
+  const switched = switchOptions(game, { turnOn, turnOff }, count);
+
+  return Object.keys(change).length === 0
+    ? switched
+    : ({ ...switched, settings: { ...switched.settings, ...change } } satisfies Game);
 }

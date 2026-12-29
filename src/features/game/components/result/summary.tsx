@@ -1,15 +1,15 @@
 import { Panel } from '@/components/panel';
 import { DoubledGain } from '@/features/game/components/last-question';
+import { wordingOf } from '@/features/game/lib/answer-wording';
 import { pointsOf } from '@/features/game/lib/number';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { progressOf, wordingOf } from '@/features/game/lib/wording';
+import { progressOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { ReactingCharacter } from './reacting-character';
 import { resultTitle, trapTitle } from './titles';
 
-/** What a player won with this question, and in front of the TV, the answers. */
 export function Summary({
   player,
   round,

@@ -1,6 +1,16 @@
 import type { Page } from '@playwright/test';
 
-import { expect, join, open, openPhone, openTv, pathByTv, scoresOn, test } from './fixtures';
+import {
+  expect,
+  join,
+  open,
+  openPhone,
+  openLobby,
+  openTv,
+  pathByTv,
+  scoresOn,
+  test,
+} from './fixtures';
 
 const loadsThree = async (page: Page, path: string) => {
   const scripts: Promise<string>[] = [];
@@ -69,17 +79,7 @@ test('a phone and the TV that reload during a question find their place again', 
   page: tv,
   browser,
 }) => {
-  const code = await openTv(tv);
-
-  const path = pathByTv(code);
-
-  const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
-
-  await join(captain, 'Léa');
-
-  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
-
-  await join(second, 'Tom');
+  const { path, captain, second } = await openLobby(tv, browser);
 
   await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 

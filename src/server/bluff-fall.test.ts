@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { proposalsOn, roundOn, startBluff, TRUTH } from './test-bluff';
+import { roundOn } from './hub-screens';
+import { proposalsOn, startBluff, TRUTH } from './test-bluff';
 
 describe('the fall of the lies', () => {
   it('tells no lie before the vote, and no vote, author or truth before the run and the fall', () => {

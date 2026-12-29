@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test';
 
+import { letterOf } from '@/features/game/lib/answer-wording';
 import { formatNumber } from '@/features/game/lib/number';
-import { letterOf, typeset } from '@/features/game/lib/wording';
+import { typeset } from '@/features/game/lib/wording';
 import { QUESTIONS } from '@/server/questions';
 
 import { expect } from './fixtures';
@@ -10,7 +11,6 @@ const clickOn = async (phone: Page, name: string) => {
   await phone.getByRole('button', { name, exact: true }).click();
 };
 
-/** Pick `choice` and see it selected. */
 export const choose = async (phone: Page, choice: string) => {
   await clickOn(phone, choice);
 
@@ -107,7 +107,6 @@ const expectationsOf = (question: (typeof QUESTIONS)[number]) => {
   };
 };
 
-/** Read the question on this phone, with how to answer it and what the screens then say. */
 export const readQuestion = async (phone: Page) => {
   await expect(phone.getByRole('timer')).toBeVisible();
 

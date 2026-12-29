@@ -47,7 +47,6 @@ const CANE = new TubeGeometry(
   12,
 );
 
-/** A striped candy cane, planted in the chocolate. */
 export function CandyCane({
   position,
   turn,
@@ -73,7 +72,6 @@ export function CandyCane({
 
 const SPRINKLE_COUNT = 22;
 
-/** A donut that lies flat, with icing and sprinkles. */
 export function Donut({ position, icing }: { position: Spot; icing: string }) {
   return (
     <group position={position} rotation-x={-Math.PI / 2}>
@@ -111,7 +109,6 @@ export function Donut({ position, icing }: { position: Spot; icing: string }) {
 
 const CHIP_COUNT = 7;
 
-/** A round biscuit with chocolate chips, which faces the players. */
 export function Cookie({ position, size }: { position: Spot; size: number }) {
   return (
     <group position={position} scale={size} rotation-z={position[0]}>
@@ -137,7 +134,6 @@ export function Cookie({ position, size }: { position: Spot; size: number }) {
   );
 }
 
-/** A macaron, which lies flat. */
 export function Macaron({ position, colour }: { position: Spot; colour: string }) {
   return (
     <group position={position}>

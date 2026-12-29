@@ -1,8 +1,9 @@
-import { bluffHintOf } from '@/features/game/lib/bluff/lies';
-import { isAnswering } from '@/features/game/lib/entered-step';
+import { wordingOf } from '@/features/game/lib/answer-wording';
+import { authorOf, bluffHintOf } from '@/features/game/lib/bluff/lies';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import { progressOf, typeset, wordingOf } from '@/features/game/lib/wording';
-import { SITE_NAME } from '@/lib/site';
+import { isAnswering, isSuspense } from '@/features/game/lib/steps/steps';
+import { RANKING_SHARE, writesScores } from '@/features/game/lib/tv-texts';
+import { progressOf, typeset } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
@@ -10,18 +11,25 @@ import { DoubleBadge, NextQuestion } from './last-question';
 import { Ranking } from './ranking';
 import { Scores } from './scores';
 
-/** What the TV writes over the 3D scene during a question. */
+declare module 'react' {
+  interface CSSProperties {
+    '--ranking-width'?: string;
+  }
+}
+
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, rightAnswer, funFact, isLast } = round;
+  const { step, rightAnswer, funFact } = round;
 
   const isOver = !isAnswering(round);
 
-  const isShownByScene =
-    step === 'reveal' && (round.type === 'choice' || round.type === 'bluff') && !isLast;
+  const isShownByScene = step === 'reveal' && !writesScores(round);
 
   if (step === 'ranking') {
     return (
-      <div className="absolute inset-y-0 left-0 z-10 flex w-2/5 flex-col justify-center gap-6 p-4">
+      <div
+        className="absolute inset-y-0 left-0 z-10 flex w-(--ranking-width) flex-col justify-center gap-6 p-4"
+        style={{ '--ranking-width': `${RANKING_SHARE * 100}%` }}
+      >
         <Ranking title="Classement" progress={progressOf(round)} players={players} hasGains />
         <NextQuestion round={round} />
       </div>
@@ -44,7 +52,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
               {round.type === 'bluff' &&
                 step === 'reveal' &&
                 index !== rightAnswer &&
-                ` par ${round.authors[index] ?? SITE_NAME}`}
+                ` par ${authorOf(round, index)}`}
             </li>
           ))}
         </ol>
@@ -64,7 +72,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
             </p>
           </div>
         )}
-        {step !== 'run' && step !== 'fall' && (
+        {!isSuspense(round) && (
           <div className={cn(isShownByScene && 'sr-only')}>
             <Scores players={players} round={round} />
           </div>

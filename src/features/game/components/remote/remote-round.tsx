@@ -9,42 +9,52 @@ import { Ranking } from '@/features/game/components/ranking';
 import { GoOn } from '@/features/game/components/result/go-on';
 import { PlayerResult } from '@/features/game/components/result/player-result';
 import { RefusedAnswers } from '@/features/game/components/result/refused-answers';
-import { useIsPast } from '@/features/game/components/result/use-is-past';
 import { Scores } from '@/features/game/components/scores';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { wordingOf } from '@/features/game/lib/answer-wording';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { progressOf, suspenseOf, typeset, wordingOf } from '@/features/game/lib/wording';
-import { WINNER_TOLD_AT } from '@/features/stage/lib/podium';
+import { WINNER_TOLD_AT } from '@/features/game/lib/steps/drops';
+import { momentKeyOf } from '@/features/game/lib/steps/moment';
+import { isAnswering, isSuspense } from '@/features/game/lib/steps/steps';
+import { useIsPast } from '@/features/game/lib/use-is-past';
+import {
+  joinsNext,
+  progressOf,
+  suspenseOf,
+  typeset,
+  WINNER_TEASER,
+} from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
-/** What a remote player reads and does next to the stage, from the question to the podium. */
-export function RemoteRound({
-  hasStage,
-  player,
-  players,
-  round,
-  onSend,
-}: {
+interface RemoteRoundProps {
   hasStage: boolean;
   player: PlayerView;
   players: TvPlayer[];
   round: RoundView;
   onSend: (message: ClientMessage) => void;
-}) {
-  const { step, text, isLast } = round;
+}
 
-  if (step === 'question' || step === 'vote') {
+export function RemoteRound({ hasStage, player, players, round, onSend }: RemoteRoundProps) {
+  const { step, text } = round;
+
+  if (isAnswering(round)) {
     return (
       <>
-        <Question key={`${step} ${text}`} isCompact player={player} round={round} onSend={onSend} />
+        <Question
+          key={momentKeyOf(round)}
+          isCompact
+          player={player}
+          round={round}
+          onSend={onSend}
+        />
         <Scores isUpClose players={players} round={round} />
       </>
     );
   }
 
-  if (step === 'run' || step === 'fall') {
+  if (isSuspense(round)) {
     return (
       <div className="my-auto text-center">
         <p className="font-semibold text-muted-foreground">{progressOf(round)}</p>
@@ -57,27 +67,9 @@ export function RemoteRound({
     );
   }
 
-  const board = {
-    reveal: (
-      <>
-        <div className="flex flex-col gap-4 short:flex-col-reverse">
-          <RightAnswer round={round} answer={player.answer} />
-          <RefusedAnswers player={player} onSend={onSend} />
-        </div>
-        {round.type === 'bluff' && <Proposals players={players} round={round} />}
-        <div className={cn(hasStage && 'flat:landscape:sr-only')}>
-          <Scores isUpClose players={players} round={round} />
-        </div>
-      </>
-    ),
-    ranking: (
-      <>
-        <NextQuestion round={round} isCaptain={player.isCaptain} />
-        <Ranking title="Classement" players={players} mine={player.name} hasGains />
-      </>
-    ),
-    podium: <Ranking title="Podium" players={players} mine={player.name} />,
-  }[step];
+  const board = (
+    <Board hasStage={hasStage} player={player} players={players} round={round} onSend={onSend} />
+  );
 
   return (
     <div
@@ -93,7 +85,7 @@ export function RemoteRound({
             title={typeset(`Bienvenue, ${player.name} !`)}
             actions={<GoOn player={player} onSend={onSend} />}
           >
-            Tu joues à la prochaine {step === 'podium' || isLast ? 'partie' : 'question'}.
+            {joinsNext(round)}
           </Message>
           {step === 'podium' ? <OnceToldWinner>{board}</OnceToldWinner> : board}
         </>
@@ -106,11 +98,39 @@ export function RemoteRound({
   );
 }
 
+function Board({ hasStage, player, players, round, onSend }: RemoteRoundProps) {
+  if (round.step === 'podium') {
+    return <Ranking title="Podium" players={players} mine={player.name} />;
+  }
+
+  if (round.step === 'ranking') {
+    return (
+      <>
+        <NextQuestion round={round} isCaptain={player.captain !== null} />
+        <Ranking title="Classement" players={players} mine={player.name} hasGains />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex flex-col gap-4 short:flex-col-reverse">
+        <RightAnswer round={round} answer={player.answer} />
+        <RefusedAnswers captain={player.captain} onSend={onSend} />
+      </div>
+      {round.type === 'bluff' && <Proposals players={players} round={round} />}
+      <div className={cn(hasStage && 'flat:landscape:sr-only')}>
+        <Scores isUpClose players={players} round={round} />
+      </div>
+    </>
+  );
+}
+
 function OnceToldWinner({ children }: { children: ReactNode }) {
   return useIsPast(WINNER_TOLD_AT) ? (
     <>{children}</>
   ) : (
-    <p className="text-center text-3xl font-display">Et le gagnant est…</p>
+    <p className="text-center text-3xl font-display">{WINNER_TEASER}</p>
   );
 }
 

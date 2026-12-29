@@ -2,38 +2,35 @@ import { useFrame } from '@react-three/fiber';
 import { use, useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
-import { toldAt } from '@/features/game/lib/fall/times';
+import { PIECES_TOLD_AT } from '@/features/game/lib/steps/falls';
 import { Foam } from '@/features/stage/components/ground/foam';
 import { Label } from '@/features/stage/components/label';
-import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
-import { BLOCKS, type Cut, type Piece } from '@/features/stage/lib/fall/break-ruler';
-import { HoleContext, pullAway, type Hole } from '@/features/stage/lib/fall/hole';
-import { shiverOf, trembleOf } from '@/features/stage/lib/fall/shake';
-import { hingeOf, THICKNESS, tiltOf } from '@/features/stage/lib/fall/slide';
+import { pullAway, type Hole } from '@/features/stage/lib/fall/hole';
+import { fallOf, RISE_DELAY } from '@/features/stage/lib/fall/plunge';
+import { quakeOf } from '@/features/stage/lib/fall/shake';
 import { barOf } from '@/features/stage/lib/geometry';
-import { PIT } from '@/features/stage/lib/layout';
-import { fallOf, RISE_DELAY, type Part } from '@/features/stage/lib/motion';
-import { RULER, type layRuler } from '@/features/stage/lib/ruler';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { PIT, SLAB } from '@/features/stage/lib/platforms';
+import { BLOCKS, type Cut, type Piece } from '@/features/stage/lib/ruler/break-ruler';
+import { RULER, type layRuler } from '@/features/stage/lib/ruler/ruler';
+import { hingeOf, tiltOf } from '@/features/stage/lib/ruler/slide';
+import { SetContext } from '@/features/stage/lib/set-context';
+import { useFallClock, useStepClock } from '@/features/stage/lib/use-clock';
+import { AmbienceContext } from '@/features/stage/lib/worlds/ambience';
 import { PAINT } from '@/lib/paint';
 
 type Marks = ReturnType<typeof layRuler>['marks'];
 
-const INLAY = 0.35;
-const FOOT = { height: PIT.depth - THICKNESS, inset: 0.07, depth: 0.86 };
+const { thickness: THICKNESS, inlay: INLAY } = SLAB;
+const FOOT = { height: PIT.depth - THICKNESS, inset: 0.07, depth: SLAB.tower };
 const HOLD_SECONDS = 0.6;
 const SINK_SECONDS = 0.45;
-const TOLD_AT = toldAt({ type: 'number' });
 
-/** The giant ruler of a closest-number question. Its cuts only show once a piece falls. */
 export function Ruler({
-  step,
   marks,
   safe,
   pieces,
   isTold,
 }: {
-  step: Part['step'];
   marks: Marks;
   /** What stays, and lights up once everyone knows the right answer */
   safe: Cut[];
@@ -43,39 +40,29 @@ export function Ruler({
   return (
     <>
       {safe.map(cut => (
-        <Moving
-          key={cut.from}
-          step={step}
-          pivot={[0, 0]}
-          moveAt={seconds => ({ x: seconds < TOLD_AT ? shiverOf(seconds) : 0 })}
-        >
+        <Moving key={cut.from} pivot={[0, 0]} fallsAt={null}>
           <Top cut={cut} marks={marks} isRight={isTold} />
           <Foot cut={cut} />
         </Moving>
       ))}
       {pieces.map(piece => (
-        <FallingPiece key={piece.from} step={step} piece={piece} marks={marks} />
+        <FallingPiece key={piece.from} piece={piece} marks={marks} />
       ))}
-      <RulerFoam step={step} safe={safe} pieces={pieces} isTold={isTold} />
+      <RulerFoam safe={safe} pieces={pieces} isTold={isTold} />
     </>
   );
 }
 
-function FallingPiece({ step, piece, marks }: { step: Part['step']; piece: Piece; marks: Marks }) {
-  const { side, fallsAt } = piece;
+function FallingPiece({ piece, marks }: { piece: Piece; marks: Marks }) {
+  const { side, from, to, fallsAt } = piece;
   const hinge = hingeOf(piece);
-  const hole = use(HoleContext);
+  const { hole } = use(SetContext);
 
   if (hole !== null) {
-    const middle = (piece.from + piece.to) / 2;
+    const middle = (from + to) / 2;
 
     return (
-      <Moving
-        step={step}
-        pivot={[middle, 0]}
-        moveAt={seconds => ({ x: shiverOf(seconds) })}
-        pull={{ hole, at: fallsAt }}
-      >
+      <Moving pivot={[middle, 0]} fallsAt={fallsAt} hole={hole}>
         <group position-x={-middle}>
           <Top cut={piece} marks={marks} />
         </group>
@@ -86,27 +73,19 @@ function FallingPiece({ step, piece, marks }: { step: Part['step']; piece: Piece
   return (
     <>
       <Moving
-        step={step}
         pivot={[hinge, -THICKNESS]}
-        moveAt={seconds => ({
-          x: seconds < fallsAt ? shiverOf(seconds) : 0,
-          y: -fallOf(seconds - fallsAt, HOLD_SECONDS),
-          turn: -side * tiltOf(seconds - fallsAt),
-          isGone: seconds > fallsAt + HOLD_SECONDS + SINK_SECONDS,
+        fallsAt={fallsAt}
+        fallTo={late => ({
+          y: -fallOf(late, HOLD_SECONDS),
+          turn: -side * tiltOf(late),
+          isGone: late > HOLD_SECONDS + SINK_SECONDS,
         })}
       >
         <group position={[-hinge, THICKNESS, 0]}>
           <Top cut={piece} marks={marks} />
         </group>
       </Moving>
-      <Moving
-        step={step}
-        pivot={[0, 0]}
-        moveAt={seconds => ({
-          x: seconds < fallsAt ? shiverOf(seconds) : 0,
-          y: -1.6 * fallOf(seconds - fallsAt),
-        })}
-      >
+      <Moving pivot={[0, 0]} fallsAt={fallsAt} fallTo={late => ({ y: -1.6 * fallOf(late) })}>
         <Foot cut={piece} />
       </Moving>
     </>
@@ -114,47 +93,43 @@ function FallingPiece({ step, piece, marks }: { step: Part['step']; piece: Piece
 }
 
 function Moving({
-  step,
   pivot: [x, y],
-  moveAt,
-  pull,
+  fallsAt,
+  fallTo,
+  hole,
   children,
 }: {
-  step: Part['step'];
   pivot: [x: number, y: number];
-  moveAt: (seconds: number) => { x: number; y?: number; turn?: number; isGone?: boolean };
-  pull?: { hole: Hole; at: number };
+  fallsAt: number | null;
+  fallTo?: (late: number) => { y: number; turn?: number; isGone?: boolean };
+  hole?: Hole;
   children: ReactNode;
 }) {
   const groupRef = useRef<Group>(null);
-  const secondsAt = useStepClock(step);
+  const { step } = use(SetContext);
+  const secondsAt = useStepClock();
+  const lateAt = useFallClock(fallsAt);
 
   useFrame(({ clock }) => {
-    const seconds = secondsAt(clock.elapsedTime);
+    const late = lateAt(clock.elapsedTime);
 
     if (groupRef.current === null) {
       return;
     }
 
-    if (step !== 'reveal') {
-      groupRef.current.position.x = x + (step === 'run' ? trembleOf(seconds) : 0);
+    if (hole !== undefined && late >= 0) {
+      pullAway(groupRef.current, { from: [x, y, RULER.z], hole, progress: late / RISE_DELAY });
 
       return;
     }
 
-    if (pull !== undefined && seconds >= pull.at) {
-      pullAway(groupRef.current, {
-        from: [x, y, RULER.z],
-        hole: pull.hole,
-        progress: (seconds - pull.at) / RISE_DELAY,
-      });
+    const { y: fallen, turn = 0, isGone = false } = fallTo?.(late) ?? { y: 0 };
 
-      return;
-    }
-
-    const { x: aside, y: above = 0, turn = 0, isGone = false } = moveAt(seconds);
-
-    groupRef.current.position.set(x + aside, y + above, RULER.z);
+    groupRef.current.position.set(
+      x + quakeOf(step, secondsAt(clock.elapsedTime), fallsAt ?? PIECES_TOLD_AT),
+      y + fallen,
+      RULER.z,
+    );
 
     groupRef.current.rotation.z = turn;
 
@@ -228,17 +203,7 @@ function Mark({ mark: { x, label } }: { mark: Marks[number] }) {
 const footOf = (cut: Cut) => insideBlock(cut, ({ from, to }) => (to - from) * FOOT.inset);
 
 // WARNING: foam around each piece would show the cuts, so the right answer, before the pieces fall
-function RulerFoam({
-  step,
-  safe,
-  pieces,
-  isTold,
-}: {
-  step: Part['step'];
-  safe: Cut[];
-  pieces: Piece[];
-  isTold: boolean;
-}) {
+function RulerFoam({ safe, pieces, isTold }: { safe: Cut[]; pieces: Piece[]; isTold: boolean }) {
   const blocks = BLOCKS.map(block => ({
     cut: block,
     fallsAt: pieces.find(piece => isIn(block, piece))?.fallsAt ?? null,
@@ -255,7 +220,6 @@ function RulerFoam({
       return (
         <Foam
           key={`${cut.from} ${cut.to}`}
-          step={step}
           fallsAt={fallsAt}
           position={[x, RULER.z]}
           size={[width, RULER.depth * FOOT.depth]}
@@ -266,7 +230,7 @@ function RulerFoam({
 }
 
 function Foot({ cut }: { cut: Cut }) {
-  const { tower } = AMBIENCES[use(WorldContext)];
+  const { tower } = use(AmbienceContext);
   const { x, width } = footOf(cut);
 
   if (tower === null) {

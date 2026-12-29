@@ -19,7 +19,6 @@ const matrix = new Matrix4();
 const tilt = new Euler();
 const scale = new Vector3();
 
-/** Rocks that the black hole keeps on its disc, the nearest ones faster. */
 export function Meteorites({ flatness }: { flatness: number }) {
   const rocksRef = useRef<InstancedMesh>(null);
 

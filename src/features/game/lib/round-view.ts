@@ -1,23 +1,16 @@
 import * as z from 'zod';
 
 import { lookSchema } from '@/features/character/lib/look';
-
-import { answerSchema } from './answer';
-import { reactionsSchema } from './reactions';
-
-/** How long it takes until the last character has reached its place, in milliseconds. */
-export const RUN_TIME = 3000;
-
-/** What the last question multiplies the points by. */
-export const LAST_QUESTION_FACTOR = 2;
+import { answerSchema } from '@/features/game/lib/answer';
+import { reactionsSchema } from '@/features/game/lib/reactions';
+import { stepSchema } from '@/features/game/lib/steps/steps';
 
 const anyRoundSchema = z.object({
-  step: z.enum(['question', 'vote', 'run', 'fall', 'reveal', 'ranking', 'podium']),
+  step: stepSchema,
   text: z.string(),
   timeLeft: z.number(),
   fullTime: z.number(),
   isPaused: z.boolean(),
-  rightAnswer: answerSchema,
   funFact: z.string().nullable(),
   position: z.int(),
   total: z.int(),
@@ -25,6 +18,7 @@ const anyRoundSchema = z.object({
 });
 
 const choicesSchema = z.array(z.string());
+const choiceIndexSchema = z.int().nullable();
 const unitSchema = z.string().nullable();
 const authorsSchema = z.array(z.string().nullable());
 
@@ -33,15 +27,25 @@ const authorsSchema = z.array(z.string().nullable());
  * `fullTime` is what the step gave to answer, in milliseconds too.
  * During the `question`, the players of a bluff write their lies. Then its `choices` are what they `vote` among.
  * During the `fall`, the wrong answers fall one by one: the stage knows the right one and who wrote the lies, not the phones.
+ * `rightAnswer` is null until this screen may know it. That of a choice is its index in `choices`.
  * `position` counts from 1, up to `total` for the last question of the game.
  */
 export const roundSchema = z.discriminatedUnion('type', [
-  anyRoundSchema.extend({ type: z.literal('choice'), choices: choicesSchema }),
-  anyRoundSchema.extend({ type: z.literal('number'), unit: unitSchema }),
-  anyRoundSchema.extend({ type: z.literal('text') }),
+  anyRoundSchema.extend({
+    type: z.literal('choice'),
+    choices: choicesSchema,
+    rightAnswer: choiceIndexSchema,
+  }),
+  anyRoundSchema.extend({
+    type: z.literal('number'),
+    unit: unitSchema,
+    rightAnswer: z.number().nullable(),
+  }),
+  anyRoundSchema.extend({ type: z.literal('text'), rightAnswer: z.string().nullable() }),
   anyRoundSchema.extend({
     type: z.literal('bluff'),
     choices: choicesSchema,
+    rightAnswer: choiceIndexSchema,
     /** Who wrote each choice, once the lies fall: null for the truth and for a ready-made lie */
     authors: authorsSchema,
   }),
@@ -71,6 +75,10 @@ export const tvPlayerSchema = z.object({
   ...reactionsSchema.shape,
 });
 
+export type AnyRoundView = z.infer<typeof anyRoundSchema>;
+
 export type RoundView = z.infer<typeof roundSchema>;
+
+export type RoundOf<Type extends RoundView['type']> = Extract<RoundView, { type: Type }>;
 
 export type TvPlayer = z.infer<typeof tvPlayerSchema>;

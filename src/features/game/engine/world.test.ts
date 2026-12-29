@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { send, start, waitForSteps } from '@/features/game/engine/test/game';
+import { lobbyWith } from '@/features/game/engine/test/lobby';
 import type { WorldChoice } from '@/features/game/lib/worlds';
 
 import type { Game } from './game';
 import type { Question } from './question';
-import { send, start, waitForSteps } from './test-game';
-import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const QUESTIONS: Question[] = [

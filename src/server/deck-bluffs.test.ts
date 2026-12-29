@@ -30,7 +30,7 @@ const start = (others: number, bluffs: number) => {
   const settings = { ...DEFAULT_SETTINGS, off: [] };
 
   return {
-    count: count(settings),
+    count: count(settings.off),
     draw: (length: number) => draw(length, { ...settings, difficulty: 'easy' }),
   };
 };

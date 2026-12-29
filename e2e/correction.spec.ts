@@ -1,15 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import {
-  expect,
-  join,
-  openPhone,
-  openTv,
-  pathByTv,
-  scoresOn,
-  skip,
-  test as base,
-} from './fixtures';
+import { expect, openLobby, scoresOn, skip, test as base } from './fixtures';
 
 const skipToText = async (captain: Page) => {
   await expect(captain.getByRole('timer')).toBeVisible();
@@ -24,15 +15,7 @@ const test = base.extend<object, { screens: Record<'tv' | 'captain' | 'second', 
     async ({ browser }, use) => {
       const tv = await browser.newPage();
 
-      const path = pathByTv(await openTv(tv));
-
-      const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
-
-      await join(captain, 'Léa');
-
-      await expect(captain.getByText('Tu es capitaine')).toBeVisible();
-
-      await join(second, 'Tom');
+      const { captain, second } = await openLobby(tv, browser);
 
       await captain.getByRole('button', { name: '25' }).click();
 

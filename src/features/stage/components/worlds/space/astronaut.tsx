@@ -11,7 +11,6 @@ const PACK = '#c4c0de';
 const SHINE = '#8fd0ff';
 const DRIFT = { seconds: 9, height: 0.8 };
 
-/** A toy astronaut who waves, and drifts in space. */
 export function Astronaut({
   position: [x, y, z],
   size,

@@ -5,14 +5,10 @@ import { Button } from '@/components/ui/button';
 import { LENGTHS, type Length } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import { DIFFICULTIES, type Difficulty } from '@/features/game/lib/options/difficulty';
-import {
-  DEFAULT_SETTINGS,
-  PACES,
-  TIMES,
-  type Pace,
-  type Settings,
-} from '@/features/game/lib/options/settings';
+import { PACES, TIMES, type Pace } from '@/features/game/lib/options/pace';
+import { DEFAULT_SETTINGS, type Settings } from '@/features/game/lib/options/settings';
 import { OPTIONS, THEMES, TYPES, type Option } from '@/features/game/lib/options/themes-and-types';
+import { showNearest } from '@/lib/scroll';
 import { cn } from '@/lib/utils';
 
 import { OptionGroup } from './option-group';
@@ -46,9 +42,7 @@ const TYPE_NAMES: Record<(typeof TYPES)[number], string> = {
   bluff: 'Bluff',
 };
 
-const show = (options: HTMLElement | null) => {
-  options?.scrollIntoView({ block: 'nearest' });
-};
+const { off: turnOff, ...DEFAULTS } = DEFAULT_SETTINGS;
 
 const paceHintOf = (pace: Pace) => {
   const { choice, text } = TIMES[pace];
@@ -56,10 +50,11 @@ const paceHintOf = (pace: Pace) => {
   return `${choice / 1000} s pour choisir, ${text / 1000} s pour écrire.`;
 };
 
-const typesLeft = (off: Option[]) => TYPES.filter(type => !off.includes(type));
+const leftOf = (options: readonly Option[], off: Option[]) =>
+  options.filter(option => !off.includes(option)).length;
 
 const typesHintOf = (pace: Pace, off: Option[]) => {
-  if (typesLeft(off).length === 1) {
+  if (leftOf(TYPES, off) === 1) {
     return 'Garde au moins un type.';
   }
 
@@ -87,20 +82,25 @@ const themesHintOf = (lengths: readonly Length[]) => {
 };
 
 const changesOf = ({ pace, difficulty, off }: Settings) => {
-  const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
+  const themesLeft = leftOf(THEMES, off);
 
   const typesOff = TYPES.filter(type => type !== 'bluff' && off.includes(type)).map(
     type => TYPE_NAMES[type],
   );
 
-  return [
-    difficulty !== DEFAULT_SETTINGS.difficulty && DIFFICULTY_NAMES[difficulty],
-    pace !== DEFAULT_SETTINGS.pace && PACE_NAMES[pace],
-    !off.includes('bluff') && `avec ${TYPE_NAMES.bluff}`,
-    typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
-    themesLeft < THEMES.length &&
-      `${themesLeft || 'aucun'}\u{A0}${themesLeft > 1 ? 'thèmes' : 'thème'}`,
-  ]
+  const changes = {
+    difficulty: [difficulty !== DEFAULT_SETTINGS.difficulty && DIFFICULTY_NAMES[difficulty]],
+    pace: [pace !== DEFAULT_SETTINGS.pace && PACE_NAMES[pace]],
+    off: [
+      !off.includes('bluff') && `avec ${TYPE_NAMES.bluff}`,
+      typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
+      themesLeft < THEMES.length &&
+        `${themesLeft || 'aucun'}\u{A0}${themesLeft > 1 ? 'thèmes' : 'thème'}`,
+    ],
+  } satisfies Record<keyof Settings, (string | false)[]>;
+
+  return Object.values(changes)
+    .flat()
     .filter(change => change !== false)
     .join('\u{A0}· ');
 };
@@ -142,24 +142,21 @@ export function AdvancedOptions({ settings, lengths, onSend }: OptionsProps) {
         <ChevronDown aria-hidden className={cn(isOpen && 'rotate-180')} />
       </Button>
       {isOpen && (
-        <div ref={show} className="mt-3 flex scroll-mt-14 flex-col gap-5 px-3 pb-1">
+        <div ref={showNearest} className="mt-3 flex scroll-mt-14 flex-col gap-5 px-3 pb-1">
           <Options settings={settings} lengths={lengths} onSend={onSend} />
           {changes !== '' && (
             <Button
               variant="ghost"
               className="-my-2 self-center"
               onClick={() => {
-                const { pace, difficulty } = DEFAULT_SETTINGS;
-
-                onSend({ type: 'settings', change: { pace, difficulty } });
-
                 onSend({
-                  type: 'switch',
-                  options: OPTIONS.filter(option => !DEFAULT_SETTINGS.off.includes(option)),
-                  isOn: true,
+                  type: 'settings',
+                  change: {
+                    ...DEFAULTS,
+                    turnOn: OPTIONS.filter(option => !turnOff.includes(option)),
+                    turnOff,
+                  },
                 });
-
-                onSend({ type: 'switch', options: DEFAULT_SETTINGS.off, isOn: false });
 
                 foldRef.current?.focus({ preventScroll: true });
               }}
@@ -175,11 +172,14 @@ export function AdvancedOptions({ settings, lengths, onSend }: OptionsProps) {
 }
 
 function Options({ settings: { pace, difficulty, off }, lengths, onSend }: OptionsProps) {
-  const themesLeft = THEMES.filter(theme => !off.includes(theme)).length;
-  const isLastType = typesLeft(off).length === 1;
+  const themesLeft = leftOf(THEMES, off);
+  const isLastType = leftOf(TYPES, off) === 1;
 
   const switchOne = (option: Option) => {
-    onSend({ type: 'switch', options: [option], isOn: off.includes(option) });
+    onSend({
+      type: 'settings',
+      change: off.includes(option) ? { turnOn: [option] } : { turnOff: [option] },
+    });
   };
 
   return (
@@ -223,7 +223,10 @@ function Options({ settings: { pace, difficulty, off }, lengths, onSend }: Optio
             variant="ghost"
             className="relative -my-2 -mr-3 px-3"
             onClick={() => {
-              onSend({ type: 'switch', options: [...THEMES], isOn: themesLeft === 0 });
+              onSend({
+                type: 'settings',
+                change: themesLeft > 0 ? { turnOff: [...THEMES] } : { turnOn: [...THEMES] },
+              });
             }}
           >
             {themesLeft > 0 ? 'Tout enlever' : 'Tout remettre'}

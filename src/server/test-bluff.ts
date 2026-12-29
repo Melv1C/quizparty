@@ -3,7 +3,7 @@ import { vi } from 'vite-plus/test';
 import type { Question } from '@/features/game/engine/question';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
-import { startHub, timeLeftOn } from './hub-screens';
+import { roundOn, startHub, timeLeftOn } from './hub-screens';
 
 /** The right answer of every bluff, as the players read it. */
 export const TRUTH = 'LAMA';
@@ -21,9 +21,6 @@ const BLUFFS = Array.from(
       funFact: 'Une anecdote.',
     }) satisfies Question,
 );
-
-export const roundOn = (view: ServerMessage | undefined) =>
-  view?.type === 'tv' || view?.type === 'player' ? view.round : null;
 
 export const proposalsOn = (view: ServerMessage | undefined) => {
   const round = roundOn(view);
@@ -48,9 +45,7 @@ export const startBluff = (settings: object = {}) => {
     player.send({ type: 'join', name: NAMES[index], look: {}, isRemote: player === zoe });
   }
 
-  lea.send({ type: 'switch', options: ['bluff'], isOn: true });
-
-  lea.send({ type: 'settings', change: settings });
+  lea.send({ type: 'settings', change: { ...settings, turnOn: ['bluff'] } });
 
   lea.send({ type: 'start', length: 10 });
 

@@ -1,11 +1,8 @@
 import { useFrame } from '@react-three/fiber';
-import { use, useLayoutEffect, useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { Matrix4, Vector3, type Color, type Euler, type InstancedMesh, type Texture } from 'three';
 
-import { FallsContext } from '@/features/stage/lib/fall/falls';
-import type { Part } from '@/features/stage/lib/motion';
-import { splashOf } from '@/features/stage/lib/surface';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { useSplash } from '@/features/stage/lib/use-clock';
 
 interface Floater {
   spot: [x: number, y: number, z: number];
@@ -19,23 +16,18 @@ interface Floater {
 const matrix = new Matrix4();
 const scale = new Vector3();
 
-/** Pieces that float and bob, and jump when the wrong platforms land beside them. */
 export function Floaters({
-  step,
   pieces,
   map = null,
   children,
 }: {
-  step: Part['step'];
   pieces: Floater[];
-  /** What is drawn on each piece */
   map?: Texture | null;
   /** The shape of a piece */
   children: ReactNode;
 }) {
   const piecesRef = useRef<InstancedMesh>(null);
-  const falls = use(FallsContext);
-  const secondsAt = useStepClock(step);
+  const splashAt = useSplash();
 
   useLayoutEffect(() => {
     for (const [index, { colour }] of pieces.entries()) {
@@ -44,7 +36,7 @@ export function Floaters({
   }, [pieces]);
 
   useFrame(({ clock }) => {
-    const splash = step === 'reveal' ? splashOf(secondsAt(clock.elapsedTime), falls) : 0;
+    const splash = splashAt(clock.elapsedTime);
 
     if (piecesRef.current === null) {
       return;

@@ -98,7 +98,7 @@ const start = (file?: string, questions = ALL) => {
     logs,
     draw: (length: number, off: Option[] = []) =>
       draw(length, { ...DEFAULT_SETTINGS, off }).map(({ text }) => text),
-    count: (off: Option[]) => count({ ...DEFAULT_SETTINGS, off }),
+    count,
   };
 };
 

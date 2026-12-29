@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import type { RoundView } from '@/features/game/lib/round-view';
-import { choiceRound, textRound } from '@/features/game/lib/test-round';
-import { PLATFORM } from '@/features/stage/lib/layout';
-import { poseOf, type Part } from '@/features/stage/lib/motion';
+import { choiceRound, playerWith, textRound } from '@/features/game/lib/test-round';
+import { poseOf } from '@/features/stage/lib/motion';
+import type { Part } from '@/features/stage/lib/part';
+import { PLATFORM } from '@/features/stage/lib/platforms';
+import { setOf } from '@/features/stage/lib/sets/set-of';
 
-import { holeOf } from './hole';
-import { joinOrbit, SWIRL_SECONDS } from './orbit';
+import { holeOf, type Hole } from './hole';
+import { joinOrbit } from './orbit';
+import { SWIRL_SECONDS } from './swirl';
 
 const FLOAT = -6;
-const CHOICE = choiceRound(['A', 'B', 'C', 'D'], 0);
-const HOLE = holeOf(CHOICE, 12);
+const PLAYERS = Array.from({ length: 12 }, () => playerWith(null));
+const HOLE = holeOf(setOf(PLAYERS, choiceRound(['A', 'B', 'C', 'D'], 0)));
+const HOLE_OF_BLOCKS = holeOf(setOf(PLAYERS, textRound('oui')));
 
 const partsOf = (count: number) =>
   joinOrbit(
@@ -47,16 +50,16 @@ describe('someone who falls over the black hole', () => {
   });
 
   it.each([
-    { from: 'the front of a platform', target: [-9.9, -3.5], round: CHOICE },
-    { from: 'the back of a platform', target: [9.9, -8.4], round: CHOICE },
-    { from: 'the start platform', target: [-5.5, 5.7], round: CHOICE },
-    { from: 'a block at the back', target: [-9.8, -4.2], round: textRound('oui') },
-    { from: 'a block at the front', target: [9.8, 2.4], round: textRound('oui') },
-  ] satisfies { from: string; target: Part['target']; round: RoundView }[])(
+    { from: 'the front of a platform', target: [-9.9, -3.5], hole: HOLE },
+    { from: 'the back of a platform', target: [9.9, -8.4], hole: HOLE },
+    { from: 'the start platform', target: [-5.5, 5.7], hole: HOLE },
+    { from: 'a block at the back', target: [-9.8, -4.2], hole: HOLE_OF_BLOCKS },
+    { from: 'a block at the front', target: [9.8, 2.4], hole: HOLE_OF_BLOCKS },
+  ] satisfies { from: string; target: Part['target']; hole: Hole }[])(
     'spins away slowly from $from, and never far',
-    ({ target, round }) => {
+    ({ target, hole }) => {
       const swirls = [0, 1, 2, 3, 4, 5, 6, 7].map(eighth => {
-        const orbit = { hole: holeOf(round, 12), share: eighth / 8 };
+        const orbit = { hole, share: eighth / 8 };
 
         return Array.from({ length: 300 }, (_, index) =>
           poseOf({ ...faller, target, orbit }, 1 + index / 100),

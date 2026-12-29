@@ -1,5 +1,5 @@
-import { isAnswering } from './entered-step';
-import type { ServerMessage } from './messages';
+import type { ServerMessage } from '@/features/game/lib/messages';
+import { isRevealed } from '@/features/game/lib/steps/steps';
 
 export type TvView = Extract<ServerMessage, { type: 'tv' }>;
 
@@ -18,7 +18,7 @@ export const floorOf = ({ round, isRight, isWaiting }: PlayerView) => {
     return 'podium';
   }
 
-  if (isAnswering(round) || round.step === 'run' || round.step === 'fall' || isWaiting) {
+  if (!isRevealed(round) || isWaiting) {
     return 'question';
   }
 

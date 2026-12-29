@@ -5,10 +5,7 @@ import { Button } from '@/components/ui/button';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
-
-const show = (button: HTMLElement | null) => {
-  button?.scrollIntoView({ block: 'nearest' });
-};
+import { showNearest } from '@/lib/scroll';
 
 /** The player's way out, and to the other place, at the bottom of their screen. "Annuler" takes the place of "Quitter", so a double tap there does nothing. */
 export function LeaveGame({
@@ -41,7 +38,7 @@ export function LeaveGame({
             </p>
             <Button
               key="confirm"
-              ref={show}
+              ref={showNearest}
               variant="destructive"
               className="mr-2.5 ml-auto"
               onClick={() => {

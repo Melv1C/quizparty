@@ -17,9 +17,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { HATS, type HatPart } from '@/features/character/lib/hats';
 import type { Look } from '@/features/character/lib/look';
 
-type Size = [width: number, height: number, depth: number];
+import { onceFor } from './once-for';
 
-const boxes = new Map<string, RoundedBoxGeometry>();
+type Size = [width: number, height: number, depth: number];
 
 const FOOT_SHADE = 0.45;
 
@@ -38,17 +38,11 @@ const shadedDown = <Box extends BufferGeometry>(box: Box, height: number) => {
   return box;
 };
 
-/** A box with soft edges, like a wooden toy. Boxes of the same size share one geometry. With `vertexColors`, it gets darker towards its foot. */
-export const roundedBox = ([width, height, depth]: Size, radius = 0.3) => {
-  const key = [width, height, depth, radius].join(' ');
-
-  const box =
-    boxes.get(key) ?? shadedDown(new RoundedBoxGeometry(width, height, depth, 2, radius), height);
-
-  boxes.set(key, box);
-
-  return box;
-};
+/** A box with soft edges, like a wooden toy. With `vertexColors`, it gets darker towards its foot. */
+export const roundedBox = onceFor(
+  ([width, height, depth]: Size, radius: number | undefined = 0.3) =>
+    shadedDown(new RoundedBoxGeometry(width, height, depth, 2, radius), height),
+);
 
 const extrude = ([width, height, depth]: Size, radius: number) => {
   const [x, y] = [depth / 2, height / 2];
@@ -69,17 +63,10 @@ const extrude = ([width, height, depth]: Size, radius: number) => {
     .translate(-width / 2, 0, 0);
 };
 
-const bars = new Map<string, ExtrudeGeometry>();
-
 /** A box with soft long edges and flat ends: put end to end, bars look like a single one. */
-export const barOf = (size: Size, radius = 0.3) => {
-  const key = [...size, radius].join(' ');
-  const bar = bars.get(key) ?? shadedDown(extrude(size, radius), size[1]);
-
-  bars.set(key, bar);
-
-  return bar;
-};
+export const barOf = onceFor((size: Size, radius: number | undefined = 0.3) =>
+  shadedDown(extrude(size, radius), size[1]),
+);
 
 /** Where the head is on a body, for what has a radius of 1 around the origin. */
 export const HEAD = { y: 1.75, tilt: -0.25, scale: 0.55 };
@@ -112,18 +99,8 @@ const hatPiece = (part: HatPart) => {
   return piece.translate(x, y, z);
 };
 
-const bodies = new Map<string, BufferGeometry>();
-
 /** The body, the head and the hat of a character in one piece, with its colours: the GPU draws it at once. */
-export const bodyOf = (paint: string, hat: Look['hat']) => {
-  const key = `${paint} ${hat}`;
-
-  const known = bodies.get(key);
-
-  if (known !== undefined) {
-    return known;
-  }
-
+export const bodyOf = onceFor((paint: string, hat: Look['hat']) => {
   const trunk = new CapsuleGeometry(0.45, 0.6, 5, 14).translate(0, 0.75, 0);
   const head = onHead(new SphereGeometry(1, 20, 14));
 
@@ -136,7 +113,5 @@ export const bodyOf = (paint: string, hat: Look['hat']) => {
   // WARNING: three draws the transparent pieces from the furthest middle to the nearest: with its own, a body that leans back comes after its face, with a hole around it. It also hides what is out of this sphere's view, so the whole body must fit in
   body.boundingSphere = new Sphere(new Vector3(0, HEAD.y, 0), HEAD.y);
 
-  bodies.set(key, body);
-
   return body;
-};
+});

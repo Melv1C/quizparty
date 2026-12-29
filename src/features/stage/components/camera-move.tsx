@@ -1,33 +1,35 @@
 import { useFrame } from '@react-three/fiber';
-import { useRef } from 'react';
+import { use, useRef } from 'react';
 import { MathUtils, Vector3 } from 'three';
 
-import { shotAt, type Scene } from '@/features/stage/lib/camera';
-import { partStepOf } from '@/features/stage/lib/parts';
-import { shakeOf } from '@/features/stage/lib/surface';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import type { Step } from '@/features/game/lib/steps/steps';
+import { shotOf } from '@/features/stage/lib/camera';
+import { SetContext } from '@/features/stage/lib/set-context';
+import type { Frame, SetPlan } from '@/features/stage/lib/sets/set';
+import { useClock, useStepClock } from '@/features/stage/lib/use-clock';
+import { shakeOf } from '@/features/stage/lib/worlds/surface';
 
 const SPEED = 2.6;
 const MAX_DELTA = 0.1;
 
-/** Leads the eye: the camera glides to the shot of the moment, and shakes when the towers land. */
 export function CameraMove({
-  scene,
-  shocks,
+  roundStep,
+  shotAt,
+  frame,
 }: {
-  scene: Scene;
-  /** When something begins to fall, in seconds after the first tremor */
-  shocks: number[];
+  roundStep: Step | null;
+  shotAt: SetPlan['shotAt'];
+  frame: Frame | null;
 }) {
   const positionRef = useRef<Vector3>(null);
   const targetRef = useRef(new Vector3());
-  const secondsAt = useStepClock(scene.step);
-  const partStep = partStepOf(scene);
-  const partSecondsAt = useStepClock(partStep);
+  const { step, falls, hole } = use(SetContext);
+  const secondsAt = useClock(roundStep ?? 'lobby');
+  const stepSecondsAt = useStepClock();
 
   useFrame(({ camera, clock, size }, delta) => {
-    const seconds = secondsAt(clock.elapsedTime);
-    const shot = shotAt(scene, seconds, size.width / size.height);
+    const shot = shotOf({ shotAt, frame }, secondsAt(clock.elapsedTime), size.width / size.height);
+
     const wanted = { position: new Vector3(...shot.camera), target: new Vector3(...shot.target) };
 
     if (positionRef.current === null) {
@@ -42,9 +44,9 @@ export function CameraMove({
 
     camera.position.copy(positionRef.current);
 
-    const partSeconds = partSecondsAt(clock.elapsedTime);
+    const stepSeconds = stepSecondsAt(clock.elapsedTime);
 
-    camera.position.y += partStep === 'reveal' ? shakeOf(partSeconds, shocks) : 0;
+    camera.position.y += step === 'reveal' && hole === null ? shakeOf(stepSeconds, falls) : 0;
 
     camera.lookAt(targetRef.current.lerp(wanted.target, pull));
   });

@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import type { PickedLook } from '@/features/character/lib/look';
+import { send, start } from '@/features/game/engine/test/game';
+import { lobbyWith, LOOK } from '@/features/game/engine/test/lobby';
 import { MAX_PLAYERS } from '@/features/game/lib/limits';
 
 import type { Game } from './game';
 import type { Question } from './question';
-import { send, start } from './test-game';
-import { lobbyWith, LOOK } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const QUESTION: Question = {

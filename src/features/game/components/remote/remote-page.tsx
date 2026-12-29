@@ -1,13 +1,13 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 
 import { Panel } from '@/components/panel';
-import { TopOfStep } from '@/components/top-of-step';
-import { CaptainControls } from '@/features/game/components/captain-controls';
+import { CaptainControls } from '@/features/game/components/captain/captain-controls';
 import { LeaveGame } from '@/features/game/components/leave-game';
 import { Lobby } from '@/features/game/components/lobby/lobby';
 import { Looks } from '@/features/game/components/looks';
 import { Reacting } from '@/features/game/components/reacting';
 import { ReportQuestion } from '@/features/game/components/result/report-question';
+import { TopOfStep } from '@/features/game/components/top-of-step';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import { floorOf, type PlayerView, type StageView } from '@/features/game/lib/screen-view';
 import { GameSound } from '@/features/sound/components/game-sound';
@@ -45,7 +45,7 @@ export function RemotePage({
   stage: StageView;
   onSend: (message: ClientMessage) => void;
 }) {
-  const { name, round, isCaptain } = player;
+  const { name, round, captain } = player;
   const canDraw = useMemo(() => canDrawStage(), []);
   const [choice, setChoice] = useState(readStageChoice);
   const hasStage = canDraw && choice !== 'dropped';
@@ -126,8 +126,10 @@ export function RemotePage({
             'landscape:h-full landscape:w-96 landscape:flex-none landscape:scroll-pb-60 landscape:overflow-y-auto landscape:border-l-3 roomy:w-md',
         )}
       >
-        <TopOfStep key={`${round?.step} ${round?.text}`} />
-        {isCaptain && <CaptainControls player={player} onSend={onSend} />}
+        <TopOfStep round={round} />
+        {captain !== null && (
+          <CaptainControls round={round} kickable={captain.kickable} onSend={onSend} />
+        )}
         <div className="isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 overflow-clip px-4 pt-4 pb-2 short:gap-3 short:pt-1 flat:landscape:pt-2 roomy:justify-center">
           {round === null ? (
             <Lobby player={player} onSend={onSend} />

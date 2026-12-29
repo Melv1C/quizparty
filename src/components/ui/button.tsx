@@ -14,11 +14,8 @@ const buttonVariants = cva(
         destructive:
           'border-2 bg-destructive text-destructive-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-destructive/90',
         outline:
-          'border-2 bg-card text-card-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50',
-        secondary:
-          'border-2 bg-secondary text-secondary-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-secondary/80',
+          'border-2 bg-card text-card-foreground shadow-block motion-safe:active:translate-y-1 active:shadow-none hover:bg-accent hover:text-accent-foreground',
         ghost: 'hover:bg-foreground/10 active:bg-foreground/15 aria-expanded:bg-foreground/15',
-        link: 'text-primary underline-offset-4 hover:underline',
         playing: 'border-2 bg-sun text-card-foreground disabled:opacity-100',
         option:
           'border-2 border-transparent bg-secondary text-secondary-foreground hover:border-border/40 aria-pressed:border-border aria-pressed:bg-sun aria-pressed:shadow-block disabled:bg-transparent',
@@ -81,4 +78,4 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+export { Button };

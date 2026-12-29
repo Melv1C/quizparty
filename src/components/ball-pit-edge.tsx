@@ -25,7 +25,7 @@ const BALLS = ROWS.flatMap(({ shift, top, colour }) =>
   })),
 );
 
-/** The balls of the toy box, along the bottom of the nearest `relative` parent, which keeps `pb-28` free for them. */
+/** The balls of the toy box, along the bottom of the nearest `relative` parent. */
 export function BallPitEdge() {
   const id = useId();
 

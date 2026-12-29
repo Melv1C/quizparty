@@ -1,12 +1,22 @@
 import { Object3D, Vector3 } from 'three';
 import { describe, expect, it } from 'vite-plus/test';
 
-import { choiceRound, numberRound, textRound } from '@/features/game/lib/test-round';
-import { PLATFORM } from '@/features/stage/lib/layout';
+import type { RoundView } from '@/features/game/lib/round-view';
+import { choiceRound, numberRound, playerWith, textRound } from '@/features/game/lib/test-round';
+import { PLATFORM } from '@/features/stage/lib/platforms';
+import { setOf } from '@/features/stage/lib/sets/set-of';
 
 import { BELOW_ORBIT, holeOf, pullAway } from './hole';
 
-const HOLE = holeOf(choiceRound(['A', 'B', 'C', 'D'], 0), 12);
+const holeIn = (round: RoundView, count: number) =>
+  holeOf(
+    setOf(
+      Array.from({ length: count }, () => playerWith(null)),
+      round,
+    ),
+  );
+
+const HOLE = holeIn(choiceRound(['A', 'B', 'C', 'D'], 0), 12);
 const FROM = [-9.9, 0, PLATFORM.z] satisfies [number, number, number];
 
 describe('a platform over the black hole', () => {
@@ -45,10 +55,10 @@ describe('a platform over the black hole', () => {
 
 describe('the black hole', () => {
   it('comes nearer when the blocks of the texts stand nearer', () => {
-    const few = holeOf(textRound('oui'), 6);
-    const many = holeOf(textRound('oui'), 12);
+    const few = holeIn(textRound('oui'), 6);
+    const many = holeIn(textRound('oui'), 12);
 
-    expect(holeOf(numberRound(3), 12)).toStrictEqual(HOLE);
+    expect(holeIn(numberRound(3), 12)).toStrictEqual(HOLE);
     expect(few.z).toBeGreaterThan(HOLE.z);
     expect(many.z).toBeGreaterThan(few.z);
   });

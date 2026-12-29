@@ -1,8 +1,5 @@
-import { stepEndOf } from '@/features/game/engine/clock';
 import type { Game } from '@/features/game/engine/game';
-import { handoverAt, updatePresence } from '@/features/game/engine/presence';
-import { reactionsChangeAt } from '@/features/game/engine/reactions';
-import { moveOn } from '@/features/game/engine/round';
+import { advance, nextChangeAt } from '@/features/game/engine/time';
 import { playerView, remoteView, tvView } from '@/features/game/engine/views';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
@@ -45,7 +42,7 @@ const connectedPlayers = (room: Room) =>
 export const moveOnAndShow = (room: Room) => {
   const presence = { now: Date.now(), connected: connectedPlayers(room) };
 
-  room.game = moveOn(updatePresence(room.game, presence), presence.now, shuffle);
+  room.game = advance(room.game, presence, shuffle);
 
   for (const screen of room.screens.values()) {
     show(room, screen);
@@ -53,18 +50,11 @@ export const moveOnAndShow = (room: Room) => {
 
   clearTimeout(room.nextStep);
 
-  const times = [
-    stepEndOf(room.game),
-    handoverAt(room.game),
-    reactionsChangeAt(room.game, presence.now),
-  ].filter(time => time !== null);
+  const nextAt = nextChangeAt(room.game, presence.now);
 
-  if (times.length > 0) {
-    room.nextStep = setTimeout(
-      () => {
-        moveOnAndShow(room);
-      },
-      Math.min(...times) - Date.now(),
-    ).unref();
+  if (nextAt !== null) {
+    room.nextStep = setTimeout(() => {
+      moveOnAndShow(room);
+    }, nextAt - Date.now()).unref();
   }
 };

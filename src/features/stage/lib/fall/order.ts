@@ -1,14 +1,10 @@
 import { votesOn } from '@/features/game/lib/bluff/lies';
-import { lieFalls, pieceFalls, platformFalls } from '@/features/game/lib/fall/times';
-import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import type { RoundOf, TvPlayer } from '@/features/game/lib/round-view';
+import { lieFalls, pieceFalls, platformFalls } from '@/features/game/lib/steps/falls';
 import { scatter } from '@/features/stage/lib/scatter';
 
 /** When the platform where they waited falls, with those who did not answer, in seconds after the first tremor. */
 export const START_FALLS_AT = 0.25;
-
-type Choice = Extract<RoundView, { type: 'choice' }>;
-
-type Bluff = Extract<RoundView, { type: 'bluff' }>;
 
 const seedOf = (text: string) => {
   let seed = 7;
@@ -29,34 +25,35 @@ const shuffle = (numbers: number[], text: string) => {
 const fallsOf = (order: number[], times: number[]) =>
   new Map(order.map((index, rank) => [index, times[rank] ?? 0]));
 
-/**
- * When each wrong platform falls, by choice, in seconds after the first tremor. The order looks
- * random, and is the same on every screen: from left to right, it would give the answer away.
- */
-export const platformOrder = ({ text, choices, rightAnswer }: Choice) =>
-  fallsOf(
-    shuffle(
-      choices.map((_, choice) => choice).filter(choice => choice !== rightAnswer),
-      text,
-    ),
-    platformFalls(choices.length),
+const wrongOnes = ({ text, choices, rightAnswer }: RoundOf<'choice' | 'bluff'>) =>
+  shuffle(
+    choices.map((_, choice) => choice).filter(choice => choice !== rightAnswer),
+    text,
   );
+
+/**
+ * When each wrong platform falls, by choice, and when everyone knows the right one, in seconds after
+ * the first tremor. The order looks random, and is the same on every screen: from left to right, it
+ * would give the answer away.
+ */
+export const platformOrder = (round: RoundOf<'choice'>) => {
+  const { falls, toldAt } = platformFalls(round.choices.length);
+
+  return { falls: fallsOf(wrongOnes(round), falls), toldAt };
+};
 
 /**
  * When each lie of a bluff falls, by proposal, and when everyone knows the truth, in seconds after the
  * first tremor. The votes only change the times: in their order, a block with few votes that still
  * stands would be the truth.
  */
-export const lieOrder = (players: TvPlayer[], { text, choices, rightAnswer }: Bluff) => {
+export const lieOrder = (players: TvPlayer[], round: RoundOf<'bluff'>) => {
   const votes = votesOn(
-    choices.length,
+    round.choices.length,
     players.map(({ answer }) => answer),
   );
 
-  const order = shuffle(
-    choices.map((_, choice) => choice).filter(choice => choice !== rightAnswer),
-    text,
-  );
+  const order = wrongOnes(round);
 
   const { falls, toldAt } = lieFalls(order.map(lie => votes[lie] ?? 0));
 

@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { answer, start, waitForSteps } from '@/features/game/engine/test/game';
+import { join, lobbyWith } from '@/features/game/engine/test/lobby';
+
 import type { Game } from './game';
 import { updatePresence } from './presence';
 import type { Question } from './question';
-import { answer, start, waitForSteps } from './test-game';
-import { join, lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const SECOND = 1000;
@@ -28,7 +29,7 @@ const captainsOf = (game: Game) =>
     .filter(({ secret }) => {
       const view = playerView(game, secret, 0);
 
-      return view.type === 'player' && view.isCaptain;
+      return view.type === 'player' && view.captain !== null;
     })
     .map(({ name }) => name);
 
@@ -118,9 +119,8 @@ describe('a latecomer', () => {
     const captain = see(see(late, 0, 'Max'), 30 * SECOND, 'Max');
 
     expect(playerView(captain, 'Max', 0)).toMatchObject({
-      isCaptain: true,
       isWaiting: true,
-      canStart: true,
+      captain: { canStart: true },
     });
   });
 });

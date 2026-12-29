@@ -3,17 +3,19 @@ import { useRef, type ReactNode } from 'react';
 import { MathUtils, type Group } from 'three';
 
 import { COLOURS } from '@/features/character/lib/drawing';
-import { lookDuring } from '@/features/character/lib/gesture-look';
 import type { Look } from '@/features/character/lib/look';
+import { lookDuring } from '@/features/game/lib/gesture-look';
 import { REACTION_TIMES } from '@/features/game/lib/reactions';
 import type { TvPlayer } from '@/features/game/lib/round-view';
 import { bodyOf, HEAD } from '@/features/stage/lib/geometry';
 import { handsOf } from '@/features/stage/lib/hands';
-import { poseOf, type Part } from '@/features/stage/lib/motion';
+import { NAME_WIDTH } from '@/features/stage/lib/layout';
+import { poseOf } from '@/features/stage/lib/motion';
+import type { Part } from '@/features/stage/lib/part';
 import { gestureHandsOf, moveOf } from '@/features/stage/lib/reactions/gestures';
 import { useReactionClock } from '@/features/stage/lib/reactions/use-reaction-clock';
 import { addRim } from '@/features/stage/lib/render/shine';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { useStepClock } from '@/features/stage/lib/use-clock';
 
 import { Face } from './face';
 import { Footing } from './ground/footing';
@@ -50,7 +52,7 @@ export function Character({
   const bodyRef = useRef<Group>(null);
   const handsRef = useRef<Group>(null);
   const restRef = useRef(0);
-  const secondsAt = useStepClock(part.step);
+  const secondsAt = useStepClock();
   const gestureSecondsAt = useReactionClock(gesture, REACTION_TIMES.gesture);
 
   useFrame(({ clock }, delta) => {
@@ -81,7 +83,9 @@ export function Character({
     bodyRef.current?.scale.set(width, move.size * move.squash * squash, width);
 
     const hands =
-      gesture === null ? handsOf(part, seconds) : gestureHandsOf(gesture.gesture, gestureSeconds);
+      gesture === null
+        ? handsOf(pose, { seconds, isHolding: part.isHolding })
+        : gestureHandsOf(gesture.gesture, gestureSeconds);
 
     const glide = gesture === null ? GLIDE : GESTURE_GLIDE;
 
@@ -127,7 +131,7 @@ export function Character({
           </group>
           {gesture?.gesture === 'cry' && <Tears secondsAt={gestureSecondsAt} />}
         </group>
-        <Label text={name} width={2.2} height={2.95 + lift} />
+        <Label text={name} width={NAME_WIDTH} height={2.95 + lift} />
         {children}
       </group>
     </>

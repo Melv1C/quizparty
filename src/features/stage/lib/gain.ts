@@ -1,6 +1,12 @@
 /** Just over a name. */
 export const GAIN_HEIGHT = 3.28;
 
+/** The most room the points take above their lower edge. */
+export const GAIN_ROOM = 0.9;
+
+/** Where the middle and the top of the points are above their lower edge, in widths of the points. */
+export const GAIN_SHAPE = { middle: 0.2, top: 0.42 };
+
 const DELAY = 0.3;
 
 const POP_SECONDS = 0.35;

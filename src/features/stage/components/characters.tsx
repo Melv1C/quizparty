@@ -1,23 +1,21 @@
 import { use, type ReactNode } from 'react';
 
 import type { TvPlayer } from '@/features/game/lib/round-view';
-import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
-import { HoleContext } from '@/features/stage/lib/fall/hole';
 import { joinOrbit } from '@/features/stage/lib/fall/orbit';
-import { GAIN_HEIGHT } from '@/features/stage/lib/gain';
+import { GAIN_HEIGHT, GAIN_ROOM, GAIN_SHAPE } from '@/features/stage/lib/gain';
 import { homeOf, isCrowd } from '@/features/stage/lib/layout';
 import { MineContext } from '@/features/stage/lib/mine';
-import type { Part } from '@/features/stage/lib/motion';
 import { mouthOf } from '@/features/stage/lib/reactions/bubbles';
+import { SetContext } from '@/features/stage/lib/set-context';
+import type { PartOf } from '@/features/stage/lib/sets/set';
+import { AmbienceContext } from '@/features/stage/lib/worlds/ambience';
 
 import { Character } from './character';
 import { Gain } from './gain';
 import { Mark } from './mark';
 
-/** Everyone on the stage, each with their look, and what the scene puts above their head. */
 export function Characters({
   players,
-  step,
   partOf,
   captions,
   hasGains = false,
@@ -25,8 +23,7 @@ export function Characters({
   labelsOf,
 }: {
   players: TvPlayer[];
-  step: Part['step'];
-  partOf?: (index: number) => Partial<Part>;
+  partOf: PartOf;
   /** One for each player */
   captions?: ReactNode[];
   /** Whether the points they win pop up */
@@ -37,9 +34,8 @@ export function Characters({
   labelsOf?: (index: number) => { lift: number; room?: number };
 }) {
   const mine = use(MineContext);
-  const { float } = AMBIENCES[use(WorldContext)];
-
-  const hole = use(HoleContext);
+  const { float } = use(AmbienceContext);
+  const { step, hole } = use(SetContext);
 
   const lastTurn = Math.max(1, players.filter(({ hasAnswered }) => hasAnswered).length - 1);
 
@@ -52,7 +48,7 @@ export function Characters({
       turn: player.faster / lastTurn,
       outcome: 'falls' as const,
       surface: float,
-      ...partOf?.(index),
+      ...partOf(index),
     })),
     hole,
   );
@@ -62,7 +58,7 @@ export function Characters({
     const { lift = 0, room = Infinity } = labelsOf?.(index) ?? {};
     const gainHeight = (gainHeightOf?.(index) ?? GAIN_HEIGHT) + lift;
     const gainWidth = Math.min(room, isCrowd(players.length) ? 1.45 : 1.9);
-    const top = gainHeight + (gain > 0 ? gainWidth * 0.42 : 0);
+    const top = gainHeight + (gain > 0 ? gainWidth * GAIN_SHAPE.top : 0);
 
     return (
       <Character
@@ -77,7 +73,7 @@ export function Characters({
         {captions?.[index]}
         <Gain gain={gain} width={gainWidth} height={gainHeight} />
         {player.name === mine && player.line === null && (
-          <Mark height={gainHeight + (gain > 0 ? 0.9 : 0)} />
+          <Mark height={gainHeight + (gain > 0 ? GAIN_ROOM : 0)} />
         )}
         <group name={mouthOf(player.name)} position-y={top} />
       </Character>

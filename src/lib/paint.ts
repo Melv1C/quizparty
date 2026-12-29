@@ -14,5 +14,11 @@ export const PAINT = {
   ink: INK,
 } as const;
 
-/** The paints of the choices, on every screen. None is green, the colour of a right answer. */
-export const CHOICE_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, '#b98aff'];
+/** The paint of each place on the podium. */
+export const MEDALS = { 1: '#ffc21a', 2: '#c9ced9', 3: '#e0915a' } as const;
+
+const CHOICE_PAINTS = [PAINT.coral, PAINT.sky, PAINT.sun, '#b98aff'];
+
+/** The paint of a choice, on every screen. None is green, the colour of a right answer. */
+export const choicePaint = (choice: number) =>
+  CHOICE_PAINTS[choice % CHOICE_PAINTS.length] ?? PAINT.sun;

@@ -1,58 +1,38 @@
-import { isAnswering } from '@/features/game/lib/entered-step';
 import type { ServerMessage } from '@/features/game/lib/messages';
-import type { RoundView } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
+import { isAnswering, isRevealed } from '@/features/game/lib/steps/steps';
 
-import { ownLieOf } from './bluff/lies';
-import { trappedBy } from './bluff/votes';
+import { ownLieOf, trappedBy } from './bluff/lies';
+import { acceptableAnswersOf } from './captain';
 import { timeLeft } from './clock';
-import { isCaptain, isRevealed, type Game, type Round } from './game';
+import { isCaptain, type Game, type Round } from './game';
 import { rankingOf } from './ranking';
 import { canReact, reactionsOf } from './reactions';
 import { reportOf } from './report';
 import { canStart } from './round';
-import { gainOf, refusedAnswersOf, wasRight, worthOf } from './score';
+import { rulesOf } from './rules/rules-of';
+import { gainOf, wasRight, worthOf } from './score';
 import { takenColours } from './wardrobe';
 
 const isKnownOnStage = (round: Round) => round.step === 'fall' || isRevealed(round);
 
 const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) => {
-  const { step, question, proposals, fullTime, position, upcoming } = round;
+  const { step, question, fullTime, position, upcoming } = round;
 
-  const view = {
-    step,
-    text: question.text,
-    timeLeft: timeLeft(round, now),
-    fullTime,
-    isPaused: round.pausedAt !== null,
-    rightAnswer: isRightKnown ? question.rightAnswer : null,
-    funFact: isRevealed(round) ? question.funFact : null,
-    position,
-    total: position + upcoming.length,
-    isLast: upcoming.length === 0,
-  };
-
-  if (question.type === 'text') {
-    return { ...view, type: question.type } satisfies RoundView;
-  }
-
-  if (question.type === 'bluff') {
-    const right = proposals.findIndex(({ isTrue }) => isTrue);
-
-    return {
-      ...view,
-      type: question.type,
-      choices: proposals.map(({ text }) => text),
-      authors: isRightKnown ? proposals.map(({ author }) => author?.name ?? null) : [],
-      rightAnswer: isRightKnown && right !== -1 ? right : null,
-    } satisfies RoundView;
-  }
-
-  return (
-    question.type === 'number'
-      ? { ...view, type: question.type, unit: question.unit ?? null }
-      : { ...view, type: question.type, choices: question.choices }
-  ) satisfies RoundView;
+  return rulesOf(round).viewOf(
+    {
+      step,
+      text: question.text,
+      timeLeft: timeLeft(round, now),
+      fullTime,
+      isPaused: round.pausedAt !== null,
+      funFact: isRevealed(round) ? question.funFact : null,
+      position,
+      total: position + upcoming.length,
+      isLast: upcoming.length === 0,
+    },
+    isRightKnown,
+  );
 };
 
 const bluffView = (round: Round | null, secret: string) => {
@@ -129,6 +109,18 @@ export function tvView(game: Game, now: number) {
   } satisfies ServerMessage;
 }
 
+const captainView = (game: Game, secret: string) => {
+  const { settings, lengths, round, players } = game;
+
+  return {
+    canStart: canStart(game),
+    settings,
+    lengths: [...lengths],
+    refusedAnswers: acceptableAnswersOf(round),
+    kickable: players.filter(other => other.secret !== secret).map(({ name }) => name),
+  };
+};
+
 /** What a player sees on their own screen. In front of the TV, they learn their result once the TV has shown it. */
 export function playerView(game: Game, secret: string, now: number) {
   const { code, hasTv, players, kicked, round } = game;
@@ -143,7 +135,6 @@ export function playerView(game: Game, secret: string, now: number) {
     return { type: 'left' } satisfies ServerMessage;
   }
 
-  const isInCharge = isCaptain(game, secret);
   const { gesture, line } = reactionsOf(round, secret, now);
 
   return {
@@ -153,12 +144,9 @@ export function playerView(game: Game, secret: string, now: number) {
     name: player.name,
     look: player.look,
     takenColours: takenColours(game, secret),
-    isCaptain: isInCharge,
     secret,
-    canStart: isInCharge && canStart(game),
+    captain: isCaptain(game, secret) ? captainView(game, secret) : null,
     pickedWorld: game.pickedWorld,
-    settings: isInCharge ? game.settings : null,
-    lengths: isInCharge ? [...game.lengths] : [],
     isWaiting: isWaiting(round, secret),
     points: player.points,
     place: rankingOf(game)(secret).place,
@@ -170,8 +158,6 @@ export function playerView(game: Game, secret: string, now: number) {
     gesture,
     line,
     report: reportOf(round, secret),
-    refusedAnswers: isInCharge && round?.step === 'reveal' ? refusedAnswersOf(round) : [],
-    kickable: isInCharge ? players.filter(other => other !== player).map(({ name }) => name) : [],
     round: round === null ? null : roundView(round, now),
   } satisfies ServerMessage;
 }

@@ -24,7 +24,7 @@ const questionsOn = (theme: string, count: number) =>
 const questionOn = (view: ServerMessage | undefined) =>
   QUESTIONS.filter(({ text }) => view?.type === 'tv' && view.round?.text === text);
 
-const openLobby = (questions?: Question[]) => {
+const openLobby = (questions: Question[] = QUESTIONS) => {
   vi.useFakeTimers();
 
   const hub = startHub(questions);
@@ -36,7 +36,7 @@ const openLobby = (questions?: Question[]) => {
   second.send({ type: 'join', name: 'Tom', look: {} });
 
   const turn = (isOn: boolean, options: readonly Option[], screen = captain) => {
-    screen.send({ type: 'switch', options, isOn });
+    screen.send({ type: 'settings', change: isOn ? { turnOn: options } : { turnOff: options } });
   };
 
   const start = (length: number) => {
@@ -80,15 +80,20 @@ describe('the themes and the types of a game', () => {
 
     turn(false, ['Culture générale' as Option]);
 
-    expect(captain.shows()).toMatchObject({ settings: { off: ['bluff'] }, lengths: [10, 15, 25] });
+    expect(captain.shows()).toMatchObject({
+      captain: { settings: { off: ['bluff'] }, lengths: [10, 15, 25] },
+    });
 
     turn(false, ['Sport']);
 
     turn(false, ['text']);
 
-    expect(captain.shows()).toMatchObject({ settings: { off: ['Sport', 'text', 'bluff'] } });
-    expect(second.shows()).toMatchObject({ settings: null, lengths: [] });
-    expect(tv.shows()).not.toHaveProperty('lengths');
+    expect(captain.shows()).toMatchObject({
+      captain: { settings: { off: ['Sport', 'text', 'bluff'] } },
+    });
+
+    expect(second.shows()).toMatchObject({ captain: null });
+    expect(tv.shows()).not.toHaveProperty('captain');
   });
 
   it('cannot change during a game', () => {
@@ -100,7 +105,7 @@ describe('the themes and the types of a game', () => {
 
     expect(captain.shows()).toMatchObject({
       round: { step: 'question' },
-      settings: { off: ['bluff'] },
+      captain: { settings: { off: ['bluff'] } },
     });
   });
 
@@ -113,7 +118,9 @@ describe('the themes and the types of a game', () => {
 
     turn(false, ['text']);
 
-    expect(captain.shows()).toMatchObject({ settings: { off: ['choice', 'number', 'bluff'] } });
+    expect(captain.shows()).toMatchObject({
+      captain: { settings: { off: ['choice', 'number', 'bluff'] } },
+    });
   });
 
   it('only leave the lengths that they can fill', () => {
@@ -124,7 +131,7 @@ describe('the themes and the types of a game', () => {
 
     turn(false, ['Musique']);
 
-    expect(captain.shows()).toMatchObject({ lengths: [10] });
+    expect(captain.shows()).toMatchObject({ captain: { lengths: [10] } });
 
     start(15);
 
@@ -132,7 +139,7 @@ describe('the themes and the types of a game', () => {
 
     turn(true, ['Musique']);
 
-    expect(captain.shows()).toMatchObject({ lengths: [10, 15, 25] });
+    expect(captain.shows()).toMatchObject({ captain: { lengths: [10, 15, 25] } });
 
     turn(false, ['Musique']);
 
@@ -151,6 +158,6 @@ describe('the themes and the types of a game', () => {
 
     start(10);
 
-    expect(captain.shows()).toMatchObject({ round: null, lengths: [] });
+    expect(captain.shows()).toMatchObject({ round: null, captain: { lengths: [] } });
   });
 });

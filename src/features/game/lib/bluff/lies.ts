@@ -1,7 +1,8 @@
 import * as z from 'zod';
 
 import type { AnswerValue } from '@/features/game/lib/answer';
-import type { RoundView } from '@/features/game/lib/round-view';
+import type { RoundOf, RoundView } from '@/features/game/lib/round-view';
+import { SITE_NAME } from '@/lib/site';
 
 /** How many characters a lie has at most: it must fit on a sign. */
 export const MAX_LIE_LENGTH = 26;
@@ -22,6 +23,10 @@ export const votesOn = (count: number, answers: (AnswerValue | null)[]) =>
     { length: count },
     (_, proposal) => answers.filter(answer => answer === proposal).length,
   );
+
+/** Who signs this proposal once it is known: the game itself when no player wrote it. */
+export const authorOf = ({ authors }: Pick<RoundOf<'bluff'>, 'authors'>, proposal: number) =>
+  authors[proposal] ?? SITE_NAME;
 
 /** What the players of a bluff do at each of its two steps. */
 export const bluffHintOf = ({ step }: Pick<RoundView, 'step'>) =>

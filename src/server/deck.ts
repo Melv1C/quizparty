@@ -5,6 +5,7 @@ import * as z from 'zod';
 import type { Question } from '@/features/game/engine/question';
 import type { Difficulty, Level } from '@/features/game/lib/options/difficulty';
 import type { Settings } from '@/features/game/lib/options/settings';
+import type { Option } from '@/features/game/lib/options/themes-and-types';
 
 import { QUESTIONS } from './questions';
 import { shuffle } from './shuffle';
@@ -128,7 +129,7 @@ export function openDeck({
 
   let played = read();
 
-  const matching = ({ off }: Settings) => {
+  const matching = (off: Option[]) => {
     const isOff = new Set<string>(off);
 
     const asked = isOff.has('bluff') ? questions : questions.map(question => asBluff(question));
@@ -137,7 +138,7 @@ export function openDeck({
   };
 
   const draw = (count: number, settings: Settings) => {
-    const matches = matching(settings);
+    const matches = matching(settings.off);
     const ofBluff = matches.filter(({ type }) => type === 'bluff');
     const ofOthers = matches.filter(({ type }) => type !== 'bluff');
     const share = Math.max(Math.floor(count / QUESTIONS_PER_BLUFF), count - ofOthers.length);
@@ -158,7 +159,7 @@ export function openDeck({
     return drawn;
   };
 
-  return { draw, count: (settings: Settings) => matching(settings).length };
+  return { draw, count: (off: Option[]) => matching(off).length };
 }
 
 export type Deck = ReturnType<typeof openDeck>;

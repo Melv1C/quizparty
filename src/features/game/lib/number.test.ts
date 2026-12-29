@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { formatNumber, parseNumber } from './number';
+import { formatNumber, parseNumber } from '@/features/game/lib/number';
 
 describe(parseNumber, () => {
   it.each([

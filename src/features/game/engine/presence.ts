@@ -2,7 +2,6 @@ import type { Game } from './game';
 
 const CAPTAIN_ABSENCE = 30_000;
 
-/** The next connected player in joining order, if there is one. */
 export const nextCaptain = ({ players, captain }: Game) => {
   const index = players.findIndex(({ secret }) => secret === captain);
 
@@ -18,7 +17,6 @@ export function handoverAt(game: Game) {
   return leftAt === null || nextCaptain(game) === undefined ? null : leftAt + CAPTAIN_ABSENCE;
 }
 
-/** Note who is connected, and replace a captain who has been gone for too long. */
 export function updatePresence(
   game: Game,
   { now, connected }: { now: number; connected: Set<string> },

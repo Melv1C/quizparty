@@ -1,7 +1,8 @@
-import { enteredStep, isAnswering } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
-import { fallsIn } from '@/features/stage/lib/fall/falls';
+import { enteredStep } from '@/features/game/lib/steps/moment';
+import { isAnswering } from '@/features/game/lib/steps/steps';
+import { setOf } from '@/features/stage/lib/sets/set-of';
 
 import type { Cue, Music } from './sounds';
 
@@ -53,7 +54,6 @@ const reactionCues = (before: TvPlayer[], after: TvPlayer[]) => {
   });
 };
 
-/** The sounds to play when a screen goes from `before` to `after`. */
 export function cuesBetween(before: HeardView, after: HeardView) {
   const cues: Cue[] = [];
   const step = after.round?.step;
@@ -90,7 +90,7 @@ export function cuesBetween(before: HeardView, after: HeardView) {
 
 /** When something falls, in seconds from now, when a screen goes from `before` to `after`. */
 export const fallsBetween = (before: HeardView, after: HeardView) =>
-  enteredStep(before.round, after.round) === 'fall' ? fallsIn(after.players, after.round) : [];
+  enteredStep(before.round, after.round) === 'fall' ? setOf(after.players, after.round).falls : [];
 
 export const musicOf = ({ round }: HeardView) => {
   if (round === null) {

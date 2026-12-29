@@ -16,7 +16,7 @@ interface Move {
 
 const STILL: Move = { x: 0, y: 0, lean: 0, turn: 0, roll: 0, size: 1, squash: 1 };
 
-const SPIN = { start: 1.2, seconds: 0.8 };
+const SPIN = { start: SECONDS / 2, seconds: SECONDS / 3 };
 
 const spinAt = (seconds: number) => {
   const progress = Math.max(0, Math.min(1, (seconds - SPIN.start) / SPIN.seconds));
@@ -99,6 +99,5 @@ export function moveOf(gesture: Gesture | null, seconds: number) {
   return { ...STILL, ...GESTURES[gesture].moveAt(seconds, on) } satisfies Move;
 }
 
-/** Where the hands go during a gesture, around the feet of its character. */
 export const gestureHandsOf = (gesture: Gesture, seconds: number) =>
   GESTURES[gesture].handsAt(seconds);

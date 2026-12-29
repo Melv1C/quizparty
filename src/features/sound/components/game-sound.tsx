@@ -13,7 +13,6 @@ import {
 } from '@/features/sound/lib/sound-settings';
 import { cn } from '@/lib/utils';
 
-/** The music and the effects of the game, with their controls. */
 export function GameSound({
   view,
   screen,

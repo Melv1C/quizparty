@@ -2,46 +2,38 @@ import { useFrame } from '@react-three/fiber';
 import { use, useRef } from 'react';
 import { MathUtils, type Mesh, type MeshBasicMaterial } from 'three';
 
-import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
-import type { Part } from '@/features/stage/lib/motion';
 import { collarOf } from '@/features/stage/lib/render/soft';
-import { LANDING_SECONDS, SURFACE } from '@/features/stage/lib/surface';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { useFallClock } from '@/features/stage/lib/use-clock';
+import { AmbienceContext } from '@/features/stage/lib/worlds/ambience';
+import { LANDING_SECONDS, SURFACE } from '@/features/stage/lib/worlds/surface';
 
 const THICKNESS = 0.3;
 const WAVE = { seconds: 1.1, reach: 2 };
 const OPACITY = 0.85;
 
-/** The foam at the foot of a tower that stands in water or lava, which spreads in a wave when the tower lands in it. */
 export function Foam({
-  step,
   fallsAt,
   position: [x, z],
   size: [width, depth],
   turn = 0,
 }: {
-  step: Part['step'];
   /** In seconds after the first tremor: null when it is safe */
   fallsAt: number | null;
   position: [x: number, z: number];
   size: [width: number, depth: number];
   turn?: number;
 }) {
-  const { foam } = AMBIENCES[use(WorldContext)];
+  const { foam } = use(AmbienceContext);
   const meshRef = useRef<Mesh>(null);
   const materialRef = useRef<MeshBasicMaterial>(null);
-  const secondsAt = useStepClock(step);
+  const lateAt = useFallClock(fallsAt);
 
   useFrame(({ clock }, delta) => {
     if (meshRef.current === null || materialRef.current === null) {
       return;
     }
 
-    const late =
-      step === 'reveal' && fallsAt !== null
-        ? secondsAt(clock.elapsedTime) - fallsAt - LANDING_SECONDS
-        : 0;
-
+    const late = lateAt(clock.elapsedTime) - LANDING_SECONDS;
     const wave = Math.min(1, Math.max(0, late / WAVE.seconds));
     const reach = Math.sin(clock.elapsedTime * 1.8 + x) * 0.05 + wave * WAVE.reach;
 

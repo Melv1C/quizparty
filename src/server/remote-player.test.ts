@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { TvView } from '@/features/game/lib/screen-view';
 
-import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
+import { secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const startMixedGame = () => {
   const { openTv, openPhone, openRemote, wait } = startHub();
@@ -37,9 +37,9 @@ describe('a remote player of a Hub', () => {
 
     expectSameStage({ step: 'question' });
 
-    phone.send({ type: 'answer', answer: answerOn(phone.shows()) });
+    phone.send({ type: 'answer', answer: 0 });
 
-    remote.send({ type: 'answer', answer: answerOn(remote.shows()) });
+    remote.send({ type: 'answer', answer: 0 });
 
     expectSameStage({ step: 'run' });
 
@@ -55,7 +55,7 @@ describe('a remote player of a Hub', () => {
 
     phone.send({ type: 'start', length: 10 });
 
-    phone.send({ type: 'answer', answer: answerOn(phone.shows()) });
+    phone.send({ type: 'answer', answer: 0 });
 
     expect(remote.shows()).toMatchObject({
       answer: null,
@@ -74,7 +74,7 @@ describe('a remote player of a Hub', () => {
 
     phone.send({ type: 'start', length: 10 });
 
-    const answer = answerOn(remote.shows());
+    const answer = 0;
 
     remote.send({ type: 'answer', answer });
 
@@ -92,7 +92,7 @@ describe('a remote player of a Hub', () => {
 
     phone.send({ type: 'start', length: 10 });
 
-    const answer = answerOn(remote.shows());
+    const answer = 0;
 
     remote.send({ type: 'answer', answer });
 

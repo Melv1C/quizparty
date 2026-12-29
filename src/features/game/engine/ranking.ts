@@ -3,7 +3,6 @@ import { gainOf } from './score';
 
 const placeOf = (points: number, all: number[]) => all.filter(other => other > points).length + 1;
 
-/** Read a player's place, and how many places this round won them. */
 export function rankingOf({ players, round }: Game) {
   const points = new Map(players.map(player => [player.secret, player.points]));
 

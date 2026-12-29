@@ -1,9 +1,9 @@
 import { withoutPlayer } from './bluff/lies';
-import type { Game } from './game';
-import { refusedAnswersOf, withGains } from './score';
+import type { Game, Round } from './game';
+import { refusedAnswersOf } from './rules/text';
+import { withGains } from './score';
 import { isSameText } from './text-answer';
 
-/** Remove a player other than the captain for good, and give the points of the question again. */
 export function kickPlayer(game: Game, name: string) {
   const kicked = game.players.find(player => player.name === name);
 
@@ -18,12 +18,16 @@ export function kickPlayer(game: Game, name: string) {
   return round === null ? left : withGains(left, withoutPlayer(round, kicked));
 }
 
-/** Accept a refused free-text answer for everyone who gave it, during the reveal only. */
+/** The answers that the captain can accept now. */
+export const acceptableAnswersOf = (round: Round | null) =>
+  round?.step === 'reveal' ? refusedAnswersOf(round) : [];
+
 export function acceptAnswer(game: Game, answer: string) {
   const { round } = game;
 
-  const canAccept =
-    round?.step === 'reveal' && refusedAnswersOf(round).some(other => isSameText(other, answer));
+  const canAccept = acceptableAnswersOf(round).some(other => isSameText(other, answer));
 
-  return canAccept ? withGains(game, { ...round, accepted: [...round.accepted, answer] }) : game;
+  return round !== null && canAccept
+    ? withGains(game, { ...round, accepted: [...round.accepted, answer] })
+    : game;
 }

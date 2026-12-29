@@ -1,16 +1,14 @@
-import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import { lieOrder, START_FALLS_AT } from '@/features/stage/lib/fall/order';
+import type { RoundOf, TvPlayer } from '@/features/game/lib/round-view';
+import { START_FALLS_AT, type lieOrder } from '@/features/stage/lib/fall/order';
 import { keepApart } from '@/features/stage/lib/keep-apart';
-import { homeOf } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { homeOf, NAME_WIDTH } from '@/features/stage/lib/layout';
+import type { PartOf } from '@/features/stage/lib/sets/set';
 
 import { blocksOf, labelsOn, spotOn } from './blocks';
 
-const IN_FRONT = { z: -1, gap: 2.2 };
+const IN_FRONT = { z: -1, gap: NAME_WIDTH };
 
-type Bluff = Extract<RoundView, { type: 'bluff' }>;
-
-const placesOf = (players: TvPlayer[], { choices }: Bluff) => {
+const placesOf = (players: TvPlayer[], { choices }: RoundOf<'bluff'>) => {
   const blocks = blocksOf(choices.length);
   const fastestFirst = players.toSorted((a, b) => a.faster - b.faster);
 
@@ -23,8 +21,11 @@ const placesOf = (players: TvPlayer[], { choices }: Bluff) => {
 };
 
 /** The part of each player on the blocks of a bluff. All those who fall come back up in one row, in front of the boards that stay in the air. */
-export const playOnProposals = (players: TvPlayer[], round: Bluff) => {
-  const { falls, toldAt } = lieOrder(players, round);
+export const playOnProposals = (
+  players: TvPlayer[],
+  round: RoundOf<'bluff'>,
+  { falls, toldAt }: ReturnType<typeof lieOrder>,
+) => {
   const places = placesOf(players, round);
 
   const parts = players.map(({ answer }, index) => {
@@ -51,19 +52,20 @@ export const playOnProposals = (players: TvPlayer[], round: Bluff) => {
     IN_FRONT.gap,
   );
 
-  return (index: number) => {
+  const partOf: PartOf = index => {
     const part = parts[index];
     const x = part === undefined ? undefined : xs[fallen.indexOf(part)];
 
     return {
       ...part,
-      ...(x !== undefined && { afloat: [x, IN_FRONT.z] satisfies [number, number] }),
-    } satisfies Partial<Part>;
+      ...(x !== undefined && { afloat: [x, IN_FRONT.z] }),
+    };
   };
+
+  return partOf;
 };
 
-/** Where the name and the points of each player go on a crowded block. */
-export const labelsOnProposals = (players: TvPlayer[], round: Bluff) => {
+export const labelsOnProposals = (players: TvPlayer[], round: RoundOf<'bluff'>) => {
   const places = placesOf(players, round);
 
   return (index: number) => {

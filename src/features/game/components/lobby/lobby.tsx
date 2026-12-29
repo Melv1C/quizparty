@@ -1,14 +1,13 @@
 import { Panel } from '@/components/panel';
 import { LookPicker } from '@/features/character/components/look-picker';
 import { keepPickedLook } from '@/features/character/lib/picked-look';
-import { StartForm } from '@/features/game/components/start-form';
+import { StartForm } from '@/features/game/components/captain/start-form';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { typeset } from '@/features/game/lib/wording';
 
 import { Invite } from './invite';
 
-/** What a player does before the game: pick a look, invite the others, and start it when they are the captain. */
 export function Lobby({
   player,
   onSend,
@@ -16,13 +15,15 @@ export function Lobby({
   player: PlayerView;
   onSend: (message: ClientMessage) => void;
 }) {
+  const { captain } = player;
+
   return (
     <div className="flex flex-1 flex-col gap-4 lying:col-span-2 lying:grid lying:grid-cols-2 lying:items-start roomy:flex-none">
       <header className="text-center lying:col-start-2 lying:self-end">
         <h1 className="text-4xl/none font-display wrap-break-word">
           {typeset(`Bienvenue, ${player.name} !`)}
         </h1>
-        {!player.isCaptain && (
+        {captain === null && (
           <p className="mt-2 font-medium text-balance text-muted-foreground">
             C’est le capitaine qui lance la partie.
           </p>
@@ -50,10 +51,12 @@ export function Lobby({
             action="Inviter"
             canShare
             size="default"
-            variant={player.isCaptain && !player.canStart ? 'default' : 'outline'}
+            variant={captain?.canStart === false ? 'default' : 'outline'}
           />
         </Panel>
-        {player.isCaptain && <StartForm isSticky player={player} onSend={onSend} />}
+        {captain !== null && (
+          <StartForm isSticky player={player} captain={captain} onSend={onSend} />
+        )}
       </div>
     </div>
   );

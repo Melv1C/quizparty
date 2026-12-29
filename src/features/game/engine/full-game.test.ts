@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { answer, send, start, waitForSteps } from '@/features/game/engine/test/game';
+import { lobbyWith } from '@/features/game/engine/test/lobby';
+
 import type { Game } from './game';
 import type { Question } from './question';
-import { answer, send, start, waitForSteps } from './test-game';
-import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const NAMES = ['Léa', 'Tom', 'Zoé'];
@@ -114,6 +115,6 @@ describe('a full game', () => {
 
     expect(waitForSteps(game)).toBe(game);
     expect(playerView(game, 'Zoé', 0)).toMatchObject({ place: 1, gain: 300 });
-    expect(playerView(game, 'Léa', 0)).toMatchObject({ place: 3, canStart: true });
+    expect(playerView(game, 'Léa', 0)).toMatchObject({ place: 3, captain: { canStart: true } });
   });
 });

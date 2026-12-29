@@ -9,6 +9,8 @@ import {
   type BufferGeometry,
 } from 'three';
 
+import { onceFor } from '@/features/stage/lib/once-for';
+
 const faded = (geometry: BufferGeometry, alphaAt: (x: number, y: number, z: number) => number) => {
   const position = geometry.getAttribute('position');
   const colours = new BufferAttribute(new Float32Array(position.count * 4), 4);
@@ -50,30 +52,14 @@ const outline = <Line extends Path>(line: Line, [width, depth, radius]: [number,
     .lineTo(-width, radius - depth)
     .quadraticCurveTo(-width, -depth, radius - width, -depth);
 
-const collars = new Map<string, ShapeGeometry>();
-
 /** The foam around something that stands in the water: a flat ring with round corners. */
-export const collarOf = (width: number, depth: number, thickness: number) => {
-  const key = [width, depth, thickness].join(' ');
-  const known = collars.get(key);
-
-  if (known !== undefined) {
-    return known;
-  }
-
+export const collarOf = onceFor((width: number, depth: number, thickness: number) => {
   const shape = outline(new Shape(), [width / 2 + thickness, depth / 2 + thickness, thickness * 2]);
 
   shape.holes.push(outline(new Path(), [width / 2 - 0.1, depth / 2 - 0.1, 0.3]));
 
-  const collar = new ShapeGeometry(shape, 6);
+  return new ShapeGeometry(shape, 6).rotateX(-Math.PI / 2);
+});
 
-  collar.rotateX(-Math.PI / 2);
-
-  collars.set(key, collar);
-
-  return collar;
-};
-
-/** The foam around a round thing. */
 export const rippleOf = (radius: number, thickness: number) =>
   new RingGeometry(radius, radius + thickness, 32).rotateX(-Math.PI / 2);

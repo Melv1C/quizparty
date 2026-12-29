@@ -2,10 +2,10 @@ import { pointsOf } from '@/features/game/lib/number';
 import { LINES_MOVE_AT } from '@/features/game/lib/ranking-lines';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { WINNER_TOLD_AT } from '@/features/stage/lib/podium';
+import { WINNER_TOLD_AT } from '@/features/game/lib/steps/drops';
+import { useIsPast } from '@/features/game/lib/use-is-past';
 
 import { resultTitle, titleOnPodium, titleOnRanking, trapTitle } from './titles';
-import { useIsPast } from './use-is-past';
 
 const TOLD_AT: Partial<Record<RoundView['step'], number>> = {
   ranking: LINES_MOVE_AT,

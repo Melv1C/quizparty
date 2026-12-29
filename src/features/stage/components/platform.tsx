@@ -2,25 +2,23 @@ import { useFrame } from '@react-three/fiber';
 import { use, useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
-import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
-import { HoleContext, pullAway } from '@/features/stage/lib/fall/hole';
-import { shiverOf, trembleOf } from '@/features/stage/lib/fall/shake';
+import { pullAway } from '@/features/stage/lib/fall/hole';
+import { fallOf, RISE_DELAY } from '@/features/stage/lib/fall/plunge';
+import { quakeOf } from '@/features/stage/lib/fall/shake';
 import { roundedBox } from '@/features/stage/lib/geometry';
-import { PIT } from '@/features/stage/lib/layout';
-import { fallOf, RISE_DELAY, type Part } from '@/features/stage/lib/motion';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { PIT, SLAB } from '@/features/stage/lib/platforms';
+import { SetContext } from '@/features/stage/lib/set-context';
+import { useFallClock, useStepClock } from '@/features/stage/lib/use-clock';
+import { AmbienceContext } from '@/features/stage/lib/worlds/ambience';
 import { PAINT } from '@/lib/paint';
 
 import { Foam } from './ground/foam';
 import { Bulbs } from './lights/bulbs';
 
-const TOP = 2;
-const INLAY = 0.35;
-const TOWER = { scale: 0.86, turn: 0.12 };
+const { thickness: TOP, inlay: INLAY } = SLAB;
+const TOWER = { scale: SLAB.tower, turn: 0.12 };
 
-/** A tower of toy blocks that characters stand on. At the reveal it shakes with the others, and collapses unless it is safe. */
 export function Platform({
-  step,
   fallsAt,
   steadyAt = 0,
   position: [x, z],
@@ -30,7 +28,6 @@ export function Platform({
   colour,
   children,
 }: {
-  step: Part['step'];
   /** In seconds after the first tremor: null when it is safe */
   fallsAt: number | null;
   /** When a safe one stops shaking */
@@ -44,17 +41,15 @@ export function Platform({
   /** What hangs on it, and falls with it */
   children?: ReactNode;
 }) {
-  const { tower } = AMBIENCES[use(WorldContext)];
-  const hole = use(HoleContext);
+  const { tower } = use(AmbienceContext);
+  const { step, hole } = use(SetContext);
   const baseHeight = top + PIT.depth - TOP;
   const groupRef = useRef<Group>(null);
-  const secondsAt = useStepClock(step);
+  const secondsAt = useStepClock();
+  const lateAt = useFallClock(fallsAt);
 
   useFrame(({ clock }) => {
-    const seconds = secondsAt(clock.elapsedTime);
-    const late = step === 'reveal' && fallsAt !== null ? Math.max(0, seconds - fallsAt) : 0;
-    const isShaking = step === 'reveal' && seconds < (fallsAt ?? steadyAt);
-    const tremble = step === 'run' ? trembleOf(seconds) : 0;
+    const late = Math.max(0, lateAt(clock.elapsedTime));
 
     if (hole !== null && late > 0 && groupRef.current !== null) {
       pullAway(groupRef.current, { from: [x, top, z], hole, progress: late / RISE_DELAY });
@@ -63,7 +58,7 @@ export function Platform({
     }
 
     groupRef.current?.position.set(
-      x + (isShaking ? shiverOf(seconds) : tremble),
+      x + quakeOf(step, secondsAt(clock.elapsedTime), fallsAt ?? steadyAt),
       top - fallOf(late),
       z,
     );
@@ -107,7 +102,6 @@ export function Platform({
         {children}
       </group>
       <Foam
-        step={step}
         fallsAt={fallsAt}
         position={[x, z]}
         size={[width * TOWER.scale, depth * TOWER.scale]}

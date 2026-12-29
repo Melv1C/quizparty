@@ -1,9 +1,8 @@
-import { CHOICE_PAINTS, INK, PAINT } from '@/lib/paint';
+import { choicePaint, INK, PAINT } from '@/lib/paint';
 import { SITE_NAME } from '@/lib/site';
 
 const BLOCK = 20;
 
-/** The name of the game, written with toy blocks. */
 export function GameTitle() {
   return (
     <h1>
@@ -25,7 +24,7 @@ export function GameTitle() {
                     width={18.4}
                     height={18.4}
                     rx={4}
-                    fill={CHOICE_PAINTS[(index + row) % CHOICE_PAINTS.length]}
+                    fill={choicePaint(index + row)}
                     stroke={INK}
                     strokeWidth={1.4}
                   />

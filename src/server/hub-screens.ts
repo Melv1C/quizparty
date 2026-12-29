@@ -3,12 +3,25 @@ import { randomUUID } from 'node:crypto';
 import { vi } from 'vite-plus/test';
 
 import type { Question } from '@/features/game/engine/question';
-import { PING_INTERVAL } from '@/features/game/lib/heartbeat';
 import type { ServerMessage } from '@/features/game/lib/messages';
+import { PING_INTERVAL } from '@/features/game/lib/socket/heartbeat';
 
 import { openDeck, type DeckQuestion } from './deck';
 import { Hub } from './hub';
 import type { QuestionReport } from './reports/issue';
+
+const CHOICES = Array.from(
+  { length: 25 },
+  (_, index) =>
+    ({
+      type: 'choice',
+      text: `Choix ${index + 1} ?`,
+      choices: ['Vrai', 'Faux'],
+      rightAnswer: 0,
+      theme: 'Géographie',
+      funFact: 'Une anecdote.',
+    }) satisfies Question,
+);
 
 const withLevel = (question: Question) =>
   ({ ...question, difficulty: 'medium' }) satisfies DeckQuestion;
@@ -49,15 +62,15 @@ const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   };
 };
 
-/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, or from the real ones. `wait` lets the time pass while the open screens ping. */
-export const startHub = (questions?: Question[]) => {
+/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, enough of them for any length. `wait` lets the time pass while the open screens ping. */
+export const startHub = (questions: Question[] = CHOICES) => {
   const reports: QuestionReport[] = [];
 
   const hub = new Hub(
     report => {
       reports.push(report);
     },
-    openDeck({ file: undefined, questions: questions?.map(question => withLevel(question)) }),
+    openDeck({ file: undefined, questions: questions.map(question => withLevel(question)) }),
   );
 
   const pinging = new Map<string, () => void>();
@@ -120,12 +133,11 @@ export const startHub = (questions?: Question[]) => {
   return { openScreen, openTv, createGame, openPhone, openRemote, wait, reports };
 };
 
-/** An answer that the question on this phone accepts. */
-export const answerOn = (view: ServerMessage | undefined) =>
-  view?.type === 'player' && view.round?.type === 'text' ? 'Bonjour' : 0;
-
 export const secretOn = (view: ServerMessage | undefined) =>
   view?.type === 'player' ? view.secret : null;
+
+export const roundOn = (view: ServerMessage | undefined) =>
+  view?.type === 'tv' || view?.type === 'player' ? view.round : null;
 
 /** How long the step on this TV still lasts, in milliseconds. */
 export const timeLeftOn = (view: ServerMessage | undefined) =>

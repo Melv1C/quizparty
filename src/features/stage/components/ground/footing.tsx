@@ -2,35 +2,30 @@ import { useFrame } from '@react-three/fiber';
 import { use, useRef } from 'react';
 import type { Mesh } from 'three';
 
-import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
-import { poseOf, type Part } from '@/features/stage/lib/motion';
+import { poseOf } from '@/features/stage/lib/motion';
+import type { Part } from '@/features/stage/lib/part';
 import { rippleOf, SPOT } from '@/features/stage/lib/render/soft';
-import { SURFACE } from '@/features/stage/lib/surface';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { useStepClock } from '@/features/stage/lib/use-clock';
+import { AmbienceContext } from '@/features/stage/lib/worlds/ambience';
+import { SURFACE } from '@/features/stage/lib/worlds/surface';
 import { INK } from '@/lib/paint';
 
 const SHADOW = { radius: 0.8, reach: 1.6, leapReach: 0.5 };
 const RIPPLE = rippleOf(0.55, 0.13);
 const NEAR_SURFACE = 0.5;
 
-/** What ties a character to the ground: a soft shadow under its feet, or ripples around it when it floats. */
 export function Footing({ part, opacity }: { part: Part; opacity: number }) {
-  const { foam } = AMBIENCES[use(WorldContext)];
+  const { foam } = use(AmbienceContext);
   const shadowRef = useRef<Mesh>(null);
   const rippleRef = useRef<Mesh>(null);
-  const secondsAt = useStepClock(part.step);
+  const secondsAt = useStepClock();
 
   useFrame(({ clock }) => {
-    const seconds = secondsAt(clock.elapsedTime);
-    const { x, y, z, isLeaping, ground } = poseOf(part, seconds);
-
-    const isDropped =
-      part.step === 'reveal' && part.outcome === 'falls' && seconds >= (part.actsAt ?? 0);
-
-    const isGrounded = !isDropped && y >= ground - 0.01;
+    const { act, x, y, z, ground } = poseOf(part, secondsAt(clock.elapsedTime));
+    const isGrounded = act !== 'falls' && act !== 'floats' && y >= ground - 0.01;
 
     const spread = isGrounded
-      ? Math.max(0, 1 - (y - ground) / (isLeaping ? SHADOW.leapReach : SHADOW.reach))
+      ? Math.max(0, 1 - (y - ground) / (act === 'leaps' ? SHADOW.leapReach : SHADOW.reach))
       : 0;
 
     shadowRef.current?.position.set(x, ground + 0.02, z);

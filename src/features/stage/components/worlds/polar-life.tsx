@@ -13,7 +13,6 @@ const BEAK = '#ff9f2e';
 const SNOW = '#f7fcff';
 const JOINT = '#a9d4f2';
 
-/** A toy penguin that sways from one foot to the other. */
 export function Penguin({ position, size, turn }: { position: Spot; size: number; turn: number }) {
   const bodyRef = useRef<Group>(null);
 
@@ -79,7 +78,6 @@ const drawBricks = (context: CanvasRenderingContext2D) => {
   }
 };
 
-/** An igloo, with its door towards the players. */
 export function Igloo({ position, turn }: { position: Spot; turn: number }) {
   const bricks = useDrawnTexture(TILE, drawBricks);
 

@@ -27,7 +27,6 @@ const bentLeaf = () => {
 
 const LEAF = bentLeaf();
 
-/** Leaves that spread from one point, like the top of a palm tree or a fern. */
 export function Leaves({
   count,
   length,
@@ -52,7 +51,6 @@ export function Leaves({
 const RINGS = 7;
 const RING_HEIGHT = 1.25;
 
-/** A palm tree made of toy rings, which leans to one side. */
 export function PalmTree({ position, lean }: { position: Spot; lean: number }) {
   const leanAt = (ring: number) => lean * (ring / RINGS) ** 2;
 
@@ -79,7 +77,6 @@ export function PalmTree({ position, lean }: { position: Spot; lean: number }) {
 
 const PETALS = 6;
 
-/** A big flower that faces the players. */
 export function Flower({
   position,
   size,
@@ -107,7 +104,6 @@ export function Flower({
   );
 }
 
-/** A round leaf that floats on the river. */
 export function LilyPad({ position, size }: { position: Spot; size: number }) {
   return (
     <mesh position={position} rotation-y={size * 9} scale={[size, 1, size]}>

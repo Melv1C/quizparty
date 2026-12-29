@@ -5,8 +5,8 @@ import { newGame } from '@/features/game/engine/game';
 import { joinGame } from '@/features/game/engine/join';
 import { play, type PlayMessage } from '@/features/game/engine/play';
 import { allCodes } from '@/features/game/lib/code';
-import { MAX_SCREEN_SILENCE } from '@/features/game/lib/heartbeat';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
+import { MAX_SCREEN_SILENCE } from '@/features/game/lib/socket/heartbeat';
 
 import type { Deck } from './deck';
 import { randomLook } from './random-look';
@@ -29,7 +29,6 @@ const parseJson = (text: string) => {
   }
 };
 
-/** The live games, and the screens connected to each one. */
 export class Hub {
   readonly #rooms = new Map<string, Room>();
   readonly #roomOf = new Map<string, Room>();

@@ -1,16 +1,8 @@
-import { answer, expect, join, openPhone, openTv, pathByTv, skip, test } from './fixtures';
+import { answer, expect, openLobby, skip, test } from './fixtures';
 import { readQuestion } from './questions';
 
 test('a player reports the question once they know its answer', async ({ page: tv, browser }) => {
-  const path = pathByTv(await openTv(tv));
-
-  const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
-
-  await join(captain, 'Léa');
-
-  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
-
-  await join(second, 'Tom');
+  const { captain, second } = await openLobby(tv, browser);
 
   await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 

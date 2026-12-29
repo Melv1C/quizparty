@@ -1,16 +1,15 @@
 import { Still } from '@/features/stage/components/still';
-import { platesOf } from '@/features/stage/lib/flow-drawings';
-import { PIT } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { PIT } from '@/features/stage/lib/platforms';
 import { scatter } from '@/features/stage/lib/scatter';
-import { SURFACE, somewhere } from '@/features/stage/lib/surface';
+import { platesOf } from '@/features/stage/lib/worlds/flow-drawings';
+import { SURFACE, somewhere } from '@/features/stage/lib/worlds/surface';
 import { PAINT } from '@/lib/paint';
 
 import { Eyes, Foliage } from './foliage';
 import { Aside } from './parts/aside';
 import { Flow } from './parts/flow';
+import { Lake } from './parts/lake';
 import { Puffs } from './parts/puffs';
-import { Splash } from './parts/splash';
 import { TitleBlocks } from './parts/title-blocks';
 import { Flower, Leaves, LilyPad, PalmTree } from './plants';
 
@@ -38,8 +37,7 @@ const FOAM_SPOTS = FALLS.flatMap(x =>
 
 const FIREFLIES = Array.from({ length: 36 }, (_, index) => somewhere(index + 0.7));
 
-/** A river in a toy jungle: the bushes and what lives in them, and the water below. */
-export function Jungle({ step }: { step: Part['step'] }) {
+export function Jungle() {
   return (
     <>
       <Foliage />
@@ -65,11 +63,13 @@ export function Jungle({ step }: { step: Part['step'] }) {
       <Eyes position={[-22.8, 2.4, PIT.back + 3]} />
       <Eyes position={[23, 3.8, PIT.back + 3]} />
       <TitleBlocks colours={BLOCK_COLOURS} />
-      <group position-y={SURFACE} rotation-x={-Math.PI / 2}>
-        <Flow size={[60, 70]} tile={16} speed={0.03} draw={drawWater} />
-      </group>
+      <Lake
+        tile={16}
+        speed={0.03}
+        draw={drawWater}
+        drop={{ colour: WATER.bright, glow: WATER.middle }}
+      />
       <Puffs spots={FIREFLIES} size={0.13} rise={9} seconds={8} colour={FIREFLY} />
-      <Splash step={step} colour={WATER.bright} glow={WATER.middle} />
     </>
   );
 }

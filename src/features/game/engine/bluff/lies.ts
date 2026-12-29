@@ -1,25 +1,23 @@
 import type { Game, Round } from '@/features/game/engine/game';
-import type { Proposal } from '@/features/game/engine/question';
+import type { BluffQuestion, Proposal } from '@/features/game/engine/question';
 import { matchesText, onBoard } from '@/features/game/engine/text-answer';
 import type { AnswerValue } from '@/features/game/lib/answer';
-import { MAX_LIE_LENGTH } from '@/features/game/lib/bluff/lies';
 
 const MIN_PROPOSALS = 4;
 
-/** Which of the proposals is the lie of this player, if they wrote one. */
 export const ownLieOf = ({ proposals }: Round, secret: string) => {
   const index = proposals.findIndex(({ author }) => author?.secret === secret);
 
   return index === -1 ? null : index;
 };
 
-/** Whether a player of a bluff can send this now: a lie to write, or any proposal but their own to vote for. */
-export const canAnswerBluff = (round: Round, secret: string, value: AnswerValue) =>
-  round.step === 'question'
-    ? typeof value === 'string' && value.length <= MAX_LIE_LENGTH
-    : typeof value === 'number' &&
-      round.proposals[value] !== undefined &&
-      value !== ownLieOf(round, secret);
+export const trappedBy = (round: Round, secret: string) => {
+  const ownLie = ownLieOf(round, secret);
+
+  return ownLie === null
+    ? 0
+    : [...round.answers.values()].filter(vote => vote?.value === ownLie).length;
+};
 
 const liesOf = ({ answers, leftLies }: Round) => [
   ...[...answers.values()].flatMap(answer => (answer === null ? [] : [String(answer.value)])),
@@ -45,31 +43,15 @@ export const withoutPlayer = (round: Round, player: Author) =>
   }) satisfies Round;
 
 /** Whether this lie is the truth or the lie of someone else: the players must not learn which. */
-export const isTaken = (round: Round, value: AnswerValue) => {
-  const { step, question } = round;
-
-  if (step !== 'question' || question.type !== 'bluff') {
-    return false;
-  }
-
-  const { choices, rightAnswer, otherWordings } = question;
-
-  return matchesText(String(value), [
-    choices[rightAnswer] ?? '',
-    ...otherWordings,
-    ...liesOf(round),
-  ]);
-};
+export const isTaken = (
+  round: Round,
+  { choices, rightAnswer, otherWordings }: BluffQuestion,
+  lie: AnswerValue,
+) => matchesText(String(lie), [choices[rightAnswer] ?? '', ...otherWordings, ...liesOf(round)]);
 
 /** What the players vote for: their lies, the truth, and ready-made lies when these are too few. */
-export const proposalsOf = ({ players }: Game, round: Round) => {
-  const { question, leftLies } = round;
-
-  if (question.type !== 'bluff') {
-    return [];
-  }
-
-  const written = [...leftLies, ...players.flatMap(player => lieOf(round, player))];
+export const proposalsOf = ({ players }: Game, round: Round, question: BluffQuestion) => {
+  const written = [...round.leftLies, ...players.flatMap(player => lieOf(round, player))];
 
   const readyMade = question.choices
     .filter((_, index) => index !== question.rightAnswer)

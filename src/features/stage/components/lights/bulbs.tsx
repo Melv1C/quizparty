@@ -7,11 +7,11 @@ import {
   RepeatWrapping,
   SphereGeometry,
   SRGBColorSpace,
-  type BufferGeometry,
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-import { SuspenseContext } from '@/features/stage/lib/ambience';
+import { onceFor } from '@/features/stage/lib/once-for';
+import { SuspenseContext } from '@/features/stage/lib/worlds/ambience';
 
 const RADIUS = 0.13;
 const GAP = 1.05;
@@ -64,21 +64,10 @@ const bulbAt = ([x, z]: readonly [number, number], index: number) => {
   return bulb;
 };
 
-const strings = new Map<string, BufferGeometry>();
+const stringOf = onceFor((width: number, depth: number) =>
+  mergeGeometries(placesAround(width, depth).map((place, index) => bulbAt(place, index))),
+);
 
-const stringOf = (width: number, depth: number) => {
-  const key = `${width} ${depth}`;
-
-  const string =
-    strings.get(key) ??
-    mergeGeometries(placesAround(width, depth).map((place, index) => bulbAt(place, index)));
-
-  strings.set(key, string);
-
-  return string;
-};
-
-/** The bulbs of a show, along the edge of a rectangle. Their light runs around it, faster during the suspense. */
 export function Bulbs({ size: [width, depth] }: { size: [width: number, depth: number] }) {
   const suspenseRef = use(SuspenseContext);
 

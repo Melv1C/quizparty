@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
+import { secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const DANCING = { gesture: { gesture: 'dance' } };
 
@@ -18,7 +18,7 @@ const startMixedReveal = () => {
   phone.send({ type: 'start', length: 10 });
 
   for (const player of [phone, remote]) {
-    player.send({ type: 'answer', answer: answerOn(player.shows()) });
+    player.send({ type: 'answer', answer: 0 });
   }
 
   for (const step of ['run', 'fall']) {

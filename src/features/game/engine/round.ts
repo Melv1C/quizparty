@@ -1,23 +1,25 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
-import { isAnswering } from '@/features/game/lib/entered-step';
-import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
-import { RUN_TIME } from '@/features/game/lib/round-view';
+import { WINNER_TOLD_AT } from '@/features/game/lib/steps/drops';
+import { RUN_SECONDS } from '@/features/game/lib/steps/run';
+import { isAnswering } from '@/features/game/lib/steps/steps';
 
-import { canAnswerBluff, isTaken, proposalsOf } from './bluff/lies';
-import { lieFallTime } from './bluff/votes';
+import { proposalsOf } from './bluff/lies';
 import { stepEndOf, timeLeft } from './clock';
 import type { Game, Round } from './game';
-import { isPossible, type Question } from './question';
-import { refusedAnswersOf, withGains } from './score';
+import type { BluffQuestion, Question } from './question';
+import { rulesOf } from './rules/rules-of';
+import { refusedAnswersOf } from './rules/text';
+import { withGains } from './score';
 import { timeToAnswer } from './settings';
 
+const RUN_TIME = 1000 * RUN_SECONDS;
 const SUSPENSE = 1800;
 const REVEAL_TIME = 8500;
 const CORRECTION_TIME = 11_500;
 
 const REVEAL_REACTIONS_DELAY = 1000;
-const PODIUM_REACTIONS_DELAY = 5500;
+const PODIUM_REACTIONS_DELAY = WINNER_TOLD_AT + 1300;
 
 const MAX_SPEED_BONUS = 50;
 
@@ -67,7 +69,6 @@ export const startGame = (game: Game, questions: Question[], now: number) =>
     now,
   );
 
-/** Set a player's answer, once per question, and once per step of a bluff. */
 export function answerQuestion(
   game: Game,
   { secret, answer: value, now }: { secret: string; answer: AnswerValue; now: number },
@@ -78,26 +79,16 @@ export function answerQuestion(
     return game;
   }
 
-  const { question, fullTime } = round;
+  const rules = rulesOf(round);
   const left = timeLeft(round, now);
 
-  const canAnswer =
-    question.type === 'bluff' ? canAnswerBluff(round, secret, value) : isPossible(question, value);
-
-  if (round.pausedAt !== null || left === 0 || !canAnswer) {
+  if (round.pausedAt !== null || left === 0 || !rules.accepts(value, secret)) {
     return game;
   }
 
-  if (isTaken(round, value)) {
-    const takenLies = new Map(round.takenLies).set(secret, String(value));
+  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / round.fullTime);
 
-    return { ...game, round: { ...round, takenLies } };
-  }
-
-  const speedBonus = Math.round((MAX_SPEED_BONUS * left) / fullTime);
-  const answers = new Map(round.answers).set(secret, { value, timeLeft: left, speedBonus });
-
-  return { ...game, round: { ...round, answers } };
+  return { ...game, round: rules.withAnswer(secret, { value, timeLeft: left, speedBonus }) };
 }
 
 const onPodium = (round: Round, now: number) =>
@@ -116,7 +107,7 @@ const unanswered = ({ answers }: Round) =>
 
 const openVote = (
   game: Game,
-  round: Round,
+  { round, question }: { round: Round; question: BluffQuestion },
   { now, shuffle }: { now: number; shuffle: Shuffle },
 ) => {
   const fullTime = timeToAnswer(game, 'vote');
@@ -127,17 +118,12 @@ const openVote = (
     fullTime,
     beganAt: now,
     endsAt: now + fullTime,
-    proposals: shuffle(proposalsOf(game, round)),
+    proposals: shuffle(proposalsOf(game, round, question)),
     answers: unanswered(round),
   };
 
   return { ...game, round: voting };
 };
-
-const fallTimeOf = (round: Round) =>
-  Math.round(
-    1000 * (round.question.type === 'bluff' ? lieFallTime(round) : toldAt(round.question)),
-  );
 
 const nextStep = (game: Game, round: Round, now: number) => {
   if (isAnswering(round)) {
@@ -156,7 +142,7 @@ const nextStep = (game: Game, round: Round, now: number) => {
       ...round,
       step: 'fall',
       beganAt: now,
-      endsAt: now + fallTimeOf(round),
+      endsAt: now + Math.round(1000 * rulesOf(round).fallSeconds()),
     };
 
     return { ...game, round: falling };
@@ -188,7 +174,6 @@ const nextStep = (game: Game, round: Round, now: number) => {
   return { ...game, round: ranked };
 };
 
-/** Go to the next step of the round, if it is time. `shuffle` puts what the players vote for in a random order. */
 export function moveOn(game: Game, now: number, shuffle: Shuffle) {
   const { round } = game;
   const end = stepEndOf(game);
@@ -197,8 +182,10 @@ export function moveOn(game: Game, now: number, shuffle: Shuffle) {
     return game;
   }
 
-  return round.step === 'question' && round.question.type === 'bluff'
-    ? openVote(game, round, { now, shuffle })
+  const { step, question } = round;
+
+  return step === 'question' && question.type === 'bluff'
+    ? openVote(game, { round, question }, { now, shuffle })
     : nextStep(game, round, now);
 }
 

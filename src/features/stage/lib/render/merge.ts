@@ -12,7 +12,7 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-import { SURFACE } from '@/features/stage/lib/surface';
+import { SURFACE } from '@/features/stage/lib/worlds/surface';
 
 const SHADE = { low: 0.62, height: 3 };
 

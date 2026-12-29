@@ -1,33 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { answer, moveOn, send, start } from '@/features/game/engine/test/game';
+import { lobby, phasesOf, QUESTIONS } from '@/features/game/engine/test/phases';
+
 import type { Game } from './game';
-import type { Question } from './question';
-import { answer, moveOn, send, start, waitForSteps } from './test-game';
-import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
-
-const NAMES = ['Léa', 'Tom', 'Zoé'];
-
-const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
-  type: 'number',
-  text,
-  rightAnswer: 10,
-  margin: 10,
-  theme: 'Géographie',
-  funFact: 'Dix.',
-}));
-
-const lobby = () => lobbyWith(NAMES);
-
-const phasesOf = (count = 2) => {
-  const asked = start(lobby(), QUESTIONS.slice(0, count));
-  const question = answer(answer(answer(asked, ['Léa', 13]), ['Tom', 11]), ['Zoé', 12]);
-  const run = waitForSteps(question);
-  const fall = waitForSteps(run);
-  const reveal = waitForSteps(fall);
-
-  return { question, run, fall, reveal, next: waitForSteps(reveal) };
-};
 
 const timedPhases = () => {
   const { question, run, fall, reveal } = phasesOf();
@@ -111,7 +88,7 @@ describe('a skip', () => {
       expect(pointsOf(skipped)).toStrictEqual([0, 0, 0]);
 
       expect(tvView(skipped, 0)).toMatchObject({
-        players: NAMES.map(() => ({ hasAnswered: false })),
+        players: Array.from({ length: 3 }, () => ({ hasAnswered: false })),
         round: { step: 'question', text: 'Question 2' },
       });
     },
@@ -121,7 +98,7 @@ describe('a skip', () => {
     const skipped = skip(phasesOf(1).question);
 
     expect(tvView(skipped, 0)).toMatchObject({
-      players: NAMES.map(() => ({ points: 0, gain: 0, place: 1 })),
+      players: Array.from({ length: 3 }, () => ({ points: 0, gain: 0, place: 1 })),
       round: { step: 'podium' },
     });
   });
@@ -200,8 +177,11 @@ describe('a kick', () => {
   });
 
   it('shows the names to the captain only', () => {
-    expect(playerView(lobby(), 'Léa', 0)).toMatchObject({ kickable: ['Tom', 'Zoé'] });
-    expect(playerView(lobby(), 'Tom', 0)).toMatchObject({ kickable: [] });
+    expect(playerView(lobby(), 'Léa', 0)).toMatchObject({
+      captain: { kickable: ['Tom', 'Zoé'] },
+    });
+
+    expect(playerView(lobby(), 'Tom', 0)).toMatchObject({ captain: null });
   });
 });
 

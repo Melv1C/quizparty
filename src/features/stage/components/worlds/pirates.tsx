@@ -1,18 +1,16 @@
 import { Color, Euler } from 'three';
 
 import { Still } from '@/features/stage/components/still';
-import { wavesOf } from '@/features/stage/lib/flow-drawings';
-import { PIT } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { PIT } from '@/features/stage/lib/platforms';
 import { scatter } from '@/features/stage/lib/scatter';
-import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
+import { wavesOf } from '@/features/stage/lib/worlds/flow-drawings';
+import { SURFACE, somewhere } from '@/features/stage/lib/worlds/surface';
 import { PAINT } from '@/lib/paint';
 
 import { Aside } from './parts/aside';
 import { Floaters } from './parts/floaters';
-import { Flow } from './parts/flow';
-import { Splash } from './parts/splash';
+import { Lake } from './parts/lake';
 import { TitleBlocks } from './parts/title-blocks';
 import { PirateShip } from './pirate-ship';
 import { PalmTree } from './plants';
@@ -47,18 +45,17 @@ const drawBarrel = (context: CanvasRenderingContext2D) => {
   context.fillRect(0, 47, 128, 7);
 };
 
-function Barrels({ step }: { step: Part['step'] }) {
+function Barrels() {
   const barrel = useDrawnTexture(TILE, drawBarrel);
 
   return (
-    <Floaters step={step} pieces={BARRELS} map={barrel}>
+    <Floaters pieces={BARRELS} map={barrel}>
       <cylinderGeometry args={[0.85, 0.85, 2.2, 16]} />
     </Floaters>
   );
 }
 
-/** The open sea beside a pirate ship: islands, a treasure, and sharks between the barrels. */
-export function Pirates({ step }: { step: Part['step'] }) {
+export function Pirates() {
   return (
     <>
       <Still>
@@ -83,11 +80,14 @@ export function Pirates({ step }: { step: Part['step'] }) {
       <SharkFin position={[-18, -1.5]} radius={2} seconds={9} />
       <SharkFin position={[16, 0.5]} radius={3} seconds={11} />
       <SharkFin position={[-3.5, -14]} radius={1.8} seconds={8} />
-      <group position-y={SURFACE} rotation-x={-Math.PI / 2}>
-        <Flow size={[300, 300]} tile={18} speed={0.025} draw={drawSea} />
-      </group>
-      <Barrels step={step} />
-      <Splash step={step} colour="#c9f7ee" glow={SEA.middle} />
+      <Lake
+        size={[300, 300]}
+        tile={18}
+        speed={0.025}
+        draw={drawSea}
+        drop={{ colour: '#c9f7ee', glow: SEA.middle }}
+      />
+      <Barrels />
     </>
   );
 }

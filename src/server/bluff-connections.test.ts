@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { secretOn, timeLeftOn } from './hub-screens';
-import { proposalsOn, roundOn, startBluff, TRUTH } from './test-bluff';
+import { roundOn, secretOn, timeLeftOn } from './hub-screens';
+import { proposalsOn, startBluff, TRUTH } from './test-bluff';
 
 type Screens = ReturnType<typeof startBluff>;
 

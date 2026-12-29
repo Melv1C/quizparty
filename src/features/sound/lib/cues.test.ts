@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vite-plus/test';
 import { newGame, type Game } from '@/features/game/engine/game';
 import type { PlayMessage } from '@/features/game/engine/play';
 import type { Question } from '@/features/game/engine/question';
-import { answer, send, start, waitForSteps } from '@/features/game/engine/test-game';
-import { join, lobbyWith } from '@/features/game/engine/test-lobby';
+import { answer, send, start, waitForSteps } from '@/features/game/engine/test/game';
+import { join, lobbyWith } from '@/features/game/engine/test/lobby';
 import { tvView } from '@/features/game/engine/views';
 
 import { cuesBetween, fallsBetween, musicOf } from './cues';

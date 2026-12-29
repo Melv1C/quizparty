@@ -1,11 +1,10 @@
-import type { Piece } from './fall/break-ruler';
-import type { Hole } from './fall/hole';
-import { swirlOf } from './fall/orbit';
-import { slideOff } from './fall/slide';
+import { slideOff } from '@/features/stage/lib/ruler/slide';
 
-type Point = [x: number, z: number];
+import { fallOf, GRAVITY, RISE_DELAY } from './fall/plunge';
+import { swirlOf } from './fall/swirl';
+import { START } from './layout';
+import type { Part, Point } from './part';
 
-const GRAVITY = 30;
 const DROP_HEIGHT = 9;
 const HANG_SECONDS = 0.35;
 const SLIDE_SECONDS = 0.8;
@@ -16,49 +15,11 @@ const CROUCH_SECONDS = 0.13;
 const LEAP_SECONDS = 0.88;
 const LANDING_SECONDS = 0.28;
 
-/** The platform they wait on, then leap from. */
-export const START = { size: [14, 6] satisfies Point, z: 3.9 };
-
 const EDGE = { x: START.size[0] / 2 - 0.8, z: START.z - START.size[1] / 2 + 0.4 };
 
-/** Where a character plays this round, and what happens to it. */
-export interface Part {
-  /** The `reveal` begins with the first tremor, and lasts until the next question */
-  step: 'lobby' | 'question' | 'run' | 'reveal' | 'podium';
-  home: Point;
-  /** The height of the ground at home */
-  ground?: number;
-  /** The seconds before it drops from the sky */
-  delay?: number;
-  target: Point;
-  /** The height of the target */
-  rise?: number;
-  /** When it starts to run, from 0 for the first one to 1 for the last one */
-  turn?: number;
-  /** Where the run ended, when the reveal moves the target */
-  runEnd?: Point;
-  outcome: 'wins' | 'stays' | 'falls';
-  /** When the reveal makes them fall or jump for joy, in seconds after the first tremor */
-  actsAt?: number;
-  /** When they come back up after a fall */
-  risesAt?: number;
-  /** What they slide off when they fall from the ruler */
-  piece?: Piece | undefined;
-  /** Where they come back up after a fall, when it is not the target */
-  afloat?: Point;
-  /** Their place around the black hole that they fall into, `share` of the way round it */
-  orbit?: { hole: Hole; share: number } | undefined;
-  /** The height of their feet when they float at the bottom of the world */
-  surface: number;
-  /** Whether their hands hold a sign over their head */
-  isHolding?: boolean;
-}
+type Act = 'calm' | 'leaps' | 'cheers' | 'falls' | 'floats';
 
-/** How far something has fallen after `seconds`, once it has hung in the air for a moment. */
-export const fallOf = (seconds: number, hang = 0) =>
-  (GRAVITY * Math.max(0, seconds - hang) ** 2) / 2;
-
-const STILL = { y: 0, lean: 0, roll: 0, stride: 0, squash: 1, isLeaping: false, ground: 0 };
+const STILL = { act: 'calm' as Act, y: 0, lean: 0, roll: 0, stride: 0, squash: 1, ground: 0 };
 
 const mix = (from: Point, to: Point, progress: number) => ({
   x: from[0] + (to[0] - from[0]) * progress,
@@ -102,7 +63,7 @@ const leap = ({ target, rise = 0 }: Way, edge: Point, progress: number) => {
     ground,
     lean: 0.9 * progress - 0.65,
     squash: 1 + 0.18 * arc,
-    isLeaping: true,
+    act: 'leaps' as const,
   };
 };
 
@@ -145,9 +106,6 @@ const runPoseOf = (way: Way, running: number) => {
 
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
 
-/** How long those who fall stay under, in seconds. */
-export const RISE_DELAY = 1.7;
-
 const RISE_SECONDS = 0.45;
 const RISE_DEPTH = 4;
 const RISE_LEAP = 1.2;
@@ -173,13 +131,15 @@ const DROP_SECONDS = Math.sqrt((2 * DROP_HEIGHT) / GRAVITY);
 
 const waitPoseOf = ({ home: [x, z], ground = 0, delay = 0, outcome }: Part, seconds: number) => {
   const landed = seconds - delay - DROP_SECONDS;
+  const act = outcome === 'wins' ? ('cheers' as const) : STILL.act;
 
   if (landed < 0) {
-    return { ...STILL, x, y: ground + DROP_HEIGHT - fallOf(seconds, delay), z, ground };
+    return { ...STILL, act, x, y: ground + DROP_HEIGHT - fallOf(seconds, delay), z, ground };
   }
 
   return {
     ...STILL,
+    act,
     x,
     y: ground + (outcome === 'wins' ? hopOf(Math.max(0, landed - LANDING_SECONDS)) : 0),
     z,
@@ -188,13 +148,10 @@ const waitPoseOf = ({ home: [x, z], ground = 0, delay = 0, outcome }: Part, seco
   };
 };
 
-/** The pose of a character, `seconds` after its step began. */
-export function poseOf(part: Part, seconds: number) {
+const fatePoseOf = (part: Part, seconds: number) => {
   const {
-    step,
     target,
     rise = 0,
-    turn = 0,
     runEnd = target,
     outcome,
     actsAt = 0,
@@ -207,43 +164,52 @@ export function poseOf(part: Part, seconds: number) {
 
   const standing = { ...STILL, x: target[0], z: target[1], ground: rise };
 
-  if (step === 'lobby' || step === 'question' || step === 'podium') {
-    return waitPoseOf(part, seconds);
-  }
-
-  if (step === 'run') {
-    return runPoseOf(part, seconds - turn * LAST_START);
-  }
-
   const late = seconds - actsAt;
 
   if (outcome !== 'falls' || late < 0) {
     return {
       ...standing,
+      act: outcome === 'wins' && late >= 0 ? ('cheers' as const) : STILL.act,
       ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
       y: rise + (outcome === 'wins' ? joyOf(Math.max(0, late)) : 0),
     };
   }
 
+  const act = seconds < risesAt ? ('falls' as const) : ('floats' as const);
+
   if (orbit !== undefined) {
-    return { ...standing, ...swirlOf({ target, rise, surface, orbit }, { seconds, late }) };
+    return { ...standing, act, ...swirlOf({ target, rise, surface, orbit }, { seconds, late }) };
   }
 
   if (seconds >= risesAt) {
     const [x, z] = afloat;
     const { height, lean, roll } = floatOf(seconds - risesAt, x);
 
-    return { ...standing, x, y: surface + height, z, lean, roll };
+    return { ...standing, act, x, y: surface + height, z, lean, roll };
   }
 
   if (piece !== undefined) {
-    return { ...standing, ...slideOff(piece, target[0], late) };
+    return { ...standing, act, ...slideOff(piece, target[0], late) };
   }
 
   return {
     ...standing,
+    act,
     y: rise - fallOf(late, HANG_SECONDS),
     lean: Math.max(0, late - HANG_SECONDS) * 3,
     roll: Math.sin(late * 25) * 0.25,
   };
+};
+
+/** The pose of a character, `seconds` after its step began. */
+export function poseOf(part: Part, seconds: number) {
+  if (part.step === 'reveal') {
+    return fatePoseOf(part, seconds);
+  }
+
+  if (part.step === 'run') {
+    return runPoseOf(part, seconds - (part.turn ?? 0) * LAST_START);
+  }
+
+  return waitPoseOf(part, seconds);
 }

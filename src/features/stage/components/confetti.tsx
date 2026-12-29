@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { Color, DoubleSide, Object3D, type InstancedMesh } from 'three';
 
 import { scatter } from '@/features/stage/lib/scatter';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { useClock } from '@/features/stage/lib/use-clock';
 import { PAINT } from '@/lib/paint';
 
 const COLOURS = [PAINT.coral, PAINT.sun, PAINT.sky, PAINT.candy, PAINT.leaf];
@@ -23,7 +23,7 @@ const piece = new Object3D();
 /** Confetti that rains on the podium, once the winner has landed after `delay` seconds. */
 export function Confetti({ delay }: { delay: number }) {
   const piecesRef = useRef<InstancedMesh>(null);
-  const secondsAt = useStepClock('confetti');
+  const secondsAt = useClock();
 
   useLayoutEffect(() => {
     for (const [index, { colour }] of PIECES.entries()) {

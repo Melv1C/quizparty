@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { answer, start, waitForSteps } from '@/features/game/engine/test-game';
-import { lobbyWith } from '@/features/game/engine/test-lobby';
+import { answer, start, waitForSteps } from '@/features/game/engine/test/game';
+import { lobbyWith } from '@/features/game/engine/test/lobby';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
 import { moveOnAndShow, type Screen } from './room';

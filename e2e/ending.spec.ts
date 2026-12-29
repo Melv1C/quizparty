@@ -1,22 +1,10 @@
-import { expect, join, openPhone, openTv, pathByTv, scoresOn, test } from './fixtures';
+import { expect, join, openLobby, scoresOn, test } from './fixtures';
 
 test('the laptop stops a game, the captain starts another one, then leaves it', async ({
   page: tv,
   browser,
 }) => {
-  const code = await openTv(tv);
-
-  const path = pathByTv(code);
-
-  const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
-
-  await join(captain, 'Léa');
-
-  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
-
-  await join(second, 'Tom');
-
-  await expect(second.getByRole('heading', { name: 'Bienvenue, Tom !' })).toBeVisible();
+  const { code, captain, second } = await openLobby(tv, browser);
 
   await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 

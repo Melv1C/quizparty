@@ -1,4 +1,6 @@
-import { isRevealed, type Game, type Round } from './game';
+import { isRevealed } from '@/features/game/lib/steps/steps';
+
+import type { Game, Round } from './game';
 
 /** Whether this player can report the question, or did: only those it was asked to, once they know its answer. */
 export const reportOf = (round: Round | null, secret: string) => {
@@ -9,7 +11,6 @@ export const reportOf = (round: Round | null, secret: string) => {
   return round.reported.includes(secret) ? 'sent' : 'open';
 };
 
-/** Note that a player reported the question, once per question. */
 export function reportQuestion(game: Game, secret: string) {
   const { round } = game;
 
