@@ -1,6 +1,5 @@
 import type { Page } from '@playwright/test';
 
-import type { Question } from '@/features/game/engine/question';
 import { formatNumber } from '@/features/game/lib/number';
 import { letterOf, typeset } from '@/features/game/lib/wording';
 import { QUESTIONS } from '@/server/questions';
@@ -61,7 +60,7 @@ const giveText = async (phone: Page, text: string) => {
 
 const RIGHT_TEXT = /· \+1[0-5]\d · \d+ points$/u;
 
-const expectationsOf = (question: Question) => {
+const expectationsOf = (question: (typeof QUESTIONS)[number]) => {
   if (question.type === 'choice') {
     const right = question.choices[question.rightAnswer] ?? '';
 

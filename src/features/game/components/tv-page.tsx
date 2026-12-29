@@ -7,6 +7,7 @@ import { PageLoading } from '@/components/layout/page-loading';
 import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
 import { Mascot } from '@/features/character/components/mascot';
+import { isAnswering } from '@/features/game/lib/entered-step';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import type { TvView } from '@/features/game/lib/screen-view';
@@ -114,7 +115,7 @@ function TvScreen({
             <div
               className={cn(
                 'absolute inset-0 z-20 flex bg-border/50',
-                round.step === 'question'
+                isAnswering(round)
                   ? 'items-end justify-center pb-60'
                   : 'items-center justify-end pr-8',
               )}

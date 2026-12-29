@@ -2,7 +2,7 @@ import { momentOf } from '@/features/game/lib/lines';
 import { REACTION_TIMES, type Gesture, type Line } from '@/features/game/lib/reactions';
 
 import type { Game, Round } from './game';
-import { gainOf } from './score';
+import { wasRight } from './score';
 
 /** Whether it is the time of the reactions for this player: everyone has seen the result, and they played. */
 export const canReact = (round: Round | null, secret: string, now: number) =>
@@ -56,7 +56,7 @@ export function sayLine(
   if (
     !isReady(round, secret, now) ||
     reactionsOf(round, secret, now).line !== null ||
-    line.moment !== momentOf(round.step, gainOf(round, secret))
+    line.moment !== momentOf(round.step, wasRight(round, secret))
   ) {
     return game;
   }

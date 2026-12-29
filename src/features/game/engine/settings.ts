@@ -5,8 +5,9 @@ import { OPTIONS, TYPES, type Option } from '@/features/game/lib/options/themes-
 import type { Game } from './game';
 import type { Question } from './question';
 
-/** The time to answer this question, in milliseconds. */
-export const timeToAnswer = ({ settings }: Game, { type }: Question) => TIMES[settings.pace][type];
+/** The time to answer this type of question, or to vote, in milliseconds. */
+export const timeToAnswer = ({ settings }: Game, type: Question['type'] | 'vote') =>
+  TIMES[settings.pace][type];
 
 export const changeSettings = (game: Game, change: Partial<Omit<Settings, 'off'>>) =>
   ({ ...game, settings: { ...game.settings, ...change } }) satisfies Game;

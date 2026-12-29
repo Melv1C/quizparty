@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Message } from '@/components/full-page-message';
 import { Panel } from '@/components/panel';
+import { Proposals } from '@/features/game/components/bluff/proposals';
 import { NextQuestion } from '@/features/game/components/last-question';
 import { Question } from '@/features/game/components/question';
 import { Ranking } from '@/features/game/components/ranking';
@@ -34,10 +35,10 @@ export function RemoteRound({
 }) {
   const { step, text, isLast } = round;
 
-  if (step === 'question') {
+  if (step === 'question' || step === 'vote') {
     return (
       <>
-        <Question key={text} isCompact player={player} round={round} onSend={onSend} />
+        <Question key={`${step} ${text}`} isCompact player={player} round={round} onSend={onSend} />
         <Scores isUpClose players={players} round={round} />
       </>
     );
@@ -60,6 +61,7 @@ export function RemoteRound({
           <RightAnswer round={round} answer={player.answer} />
           <RefusedAnswers player={player} onSend={onSend} />
         </div>
+        {round.type === 'bluff' && <Proposals isUpClose round={round} />}
         <div className={cn(hasStage && 'flat:landscape:sr-only')}>
           <Scores isUpClose players={players} round={round} />
         </div>

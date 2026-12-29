@@ -70,6 +70,15 @@ export function Scenery({
   const isTold = rightAnswer !== null && round.step !== 'fall';
   const hasGains = round.step === 'reveal';
 
+  if (round.type === 'bluff') {
+    return (
+      <>
+        <StartPlatform step={step} />
+        <Characters players={players} step={step} hasGains={hasGains} />
+      </>
+    );
+  }
+
   if (round.type === 'text') {
     return <SignScene players={players} round={round} step={step} />;
   }

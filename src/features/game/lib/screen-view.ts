@@ -1,3 +1,4 @@
+import { isAnswering } from './entered-step';
 import type { ServerMessage } from './messages';
 
 export type TvView = Extract<ServerMessage, { type: 'tv' }>;
@@ -8,7 +9,7 @@ export type PlayerView = Extract<ServerMessage, { type: 'player' }>;
 export type StageView = NonNullable<PlayerView['stage']>;
 
 /** The colour under a player's screen: it changes with the moment of the game, and with their result. */
-export const floorOf = ({ round, gain, isWaiting }: PlayerView) => {
+export const floorOf = ({ round, isRight, isWaiting }: PlayerView) => {
   if (round === null) {
     return 'lobby';
   }
@@ -17,9 +18,9 @@ export const floorOf = ({ round, gain, isWaiting }: PlayerView) => {
     return 'podium';
   }
 
-  if (round.step === 'question' || round.step === 'run' || round.step === 'fall' || isWaiting) {
+  if (isAnswering(round) || round.step === 'run' || round.step === 'fall' || isWaiting) {
     return 'question';
   }
 
-  return gain > 0 ? 'right' : 'wrong';
+  return isRight ? 'right' : 'wrong';
 };

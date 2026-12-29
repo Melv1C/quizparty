@@ -1,8 +1,10 @@
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { isAnswering } from '@/features/game/lib/entered-step';
 import { toldAt } from '@/features/game/lib/fall/times';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import { RUN_TIME } from '@/features/game/lib/round-view';
 
+import { canAnswerBluff, isTaken, proposalsOf } from './bluff/lies';
 import { stepEndOf, timeLeft } from './clock';
 import type { Game, Round } from './game';
 import { isPossible, type Question } from './question';
@@ -20,6 +22,8 @@ const MAX_SPEED_BONUS = 50;
 
 const DOUBLE_TAP = 1000;
 
+type Shuffle = <Item>(items: Item[]) => Item[];
+
 export const isBetweenGames = ({ round }: Game) => round === null || round.step === 'podium';
 
 export const canStart = (game: Game) => game.players.length >= MIN_PLAYERS && isBetweenGames(game);
@@ -29,7 +33,7 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     return game;
   }
 
-  const fullTime = timeToAnswer(game, question);
+  const fullTime = timeToAnswer(game, question.type);
 
   const round: Round = {
     step: 'question',
@@ -41,6 +45,8 @@ const askNext = (game: Game, [question, ...upcoming]: Question[], now: number) =
     endsAt: now + fullTime,
     pausedAt: null,
     answers: new Map(game.players.map(player => [player.secret, null])),
+    takenLies: new Map(),
+    proposals: [],
     accepted: [],
     reported: [],
     reactionsAt: null,
@@ -58,22 +64,31 @@ export const startGame = (game: Game, questions: Question[], now: number) =>
     now,
   );
 
-/** Set a player's answer, once per question. */
+/** Set a player's answer, once per question, and once per step of a bluff. */
 export function answerQuestion(
   game: Game,
   { secret, answer: value, now }: { secret: string; answer: AnswerValue; now: number },
 ) {
   const { round } = game;
 
-  if (round?.step !== 'question' || round.answers.get(secret) !== null) {
+  if (round === null || !isAnswering(round) || round.answers.get(secret) !== null) {
     return game;
   }
 
   const { question, fullTime } = round;
   const left = timeLeft(round, now);
 
-  if (round.pausedAt !== null || left === 0 || !isPossible(question, value)) {
+  const canAnswer =
+    question.type === 'bluff' ? canAnswerBluff(round, secret, value) : isPossible(question, value);
+
+  if (round.pausedAt !== null || left === 0 || !canAnswer) {
     return game;
+  }
+
+  if (isTaken(round, value)) {
+    const takenLies = new Map(round.takenLies).set(secret, String(value));
+
+    return { ...game, round: { ...round, takenLies } };
   }
 
   const speedBonus = Math.round((MAX_SPEED_BONUS * left) / fullTime);
@@ -93,6 +108,29 @@ const onPodium = (round: Round, now: number) =>
     lines: new Map(),
   }) satisfies Round;
 
+const unanswered = ({ answers }: Round) =>
+  new Map([...answers.keys()].map(secret => [secret, null]));
+
+const openVote = (
+  game: Game,
+  round: Round,
+  { now, shuffle }: { now: number; shuffle: Shuffle },
+) => {
+  const fullTime = timeToAnswer(game, 'vote');
+
+  const voting: Round = {
+    ...round,
+    step: 'vote',
+    fullTime,
+    beganAt: now,
+    endsAt: now + fullTime,
+    proposals: shuffle(proposalsOf(game, round)),
+    answers: unanswered(round),
+  };
+
+  return { ...game, round: voting };
+};
+
 const nextStep = (game: Game, round: Round, now: number) => {
   if (round.step === 'question') {
     const running: Round = {
@@ -105,7 +143,7 @@ const nextStep = (game: Game, round: Round, now: number) => {
     return { ...game, round: running };
   }
 
-  if (round.step === 'run') {
+  if (round.step === 'run' && round.question.type !== 'bluff') {
     const falling: Round = {
       ...round,
       step: 'fall',
@@ -116,7 +154,7 @@ const nextStep = (game: Game, round: Round, now: number) => {
     return { ...game, round: falling };
   }
 
-  if (round.step === 'fall') {
+  if (round.step === 'fall' || round.step === 'vote') {
     const revealTime = refusedAnswersOf(round).length > 0 ? CORRECTION_TIME : REVEAL_TIME;
 
     return withGains(game, {
@@ -142,16 +180,18 @@ const nextStep = (game: Game, round: Round, now: number) => {
   return { ...game, round: ranked };
 };
 
-/** Go to the next step of the round, if it is time. */
-export function moveOn(game: Game, now: number) {
+/** Go to the next step of the round, if it is time. `shuffle` puts what the players vote for in a random order. */
+export function moveOn(game: Game, now: number, shuffle: Shuffle) {
   const { round } = game;
   const end = stepEndOf(game);
 
-  if (round === null || end === null) {
+  if (round === null || end === null || now < end) {
     return game;
   }
 
-  return now >= end ? nextStep(game, round, now) : game;
+  return round.step === 'question' && round.question.type === 'bluff'
+    ? openVote(game, round, { now, shuffle })
+    : nextStep(game, round, now);
 }
 
 /** Leave a question without points, cut its fall or its reveal short, or go on from the ranking. */
@@ -175,7 +215,5 @@ export function skipStep(game: Game, now: number) {
     return askNext(game, round.upcoming, now);
   }
 
-  const answers: Round['answers'] = new Map([...round.answers.keys()].map(key => [key, null]));
-
-  return { ...game, round: onPodium({ ...round, answers }, now) };
+  return { ...game, round: onPodium({ ...round, answers: unanswered(round) }, now) };
 }

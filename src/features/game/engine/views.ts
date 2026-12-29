@@ -1,19 +1,22 @@
+import { isAnswering } from '@/features/game/lib/entered-step';
 import type { ServerMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { StageView } from '@/features/game/lib/screen-view';
 
+import { ownLieOf, trappedBy } from './bluff/lies';
 import { timeLeft } from './clock';
 import { isCaptain, isRevealed, type Game, type Round } from './game';
+import { rankingOf } from './ranking';
 import { canReact, reactionsOf } from './reactions';
 import { reportOf } from './report';
 import { canStart } from './round';
-import { gainOf, rankingOf, refusedAnswersOf, worthOf } from './score';
+import { gainOf, refusedAnswersOf, wasRight, worthOf } from './score';
 import { takenColours } from './wardrobe';
 
 const isKnownOnStage = (round: Round) => round.step === 'fall' || isRevealed(round);
 
 const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) => {
-  const { step, question, fullTime, position, upcoming } = round;
+  const { step, question, proposals, fullTime, position, upcoming } = round;
 
   const view = {
     step,
@@ -32,11 +35,37 @@ const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) 
     return { ...view, type: question.type } satisfies RoundView;
   }
 
+  if (question.type === 'bluff') {
+    const right = proposals.findIndex(({ isTrue }) => isTrue);
+
+    return {
+      ...view,
+      type: question.type,
+      choices: proposals.map(({ text }) => text),
+      authors: isRevealed(round) ? proposals.map(({ author }) => author?.name ?? null) : [],
+      rightAnswer: isRevealed(round) && right !== -1 ? right : null,
+    } satisfies RoundView;
+  }
+
   return (
     question.type === 'number'
       ? { ...view, type: question.type, unit: question.unit ?? null }
       : { ...view, type: question.type, choices: question.choices }
   ) satisfies RoundView;
+};
+
+const bluffView = (round: Round | null, secret: string) => {
+  if (round?.question.type !== 'bluff') {
+    return null;
+  }
+
+  const ownLie = ownLieOf(round, secret);
+
+  return {
+    takenLie: round.takenLies.get(secret) ?? null,
+    ownLie,
+    trapped: ownLie !== null && isRevealed(round) ? trappedBy(round, secret) : null,
+  };
 };
 
 const isWaiting = (round: Round | null, secret: string) =>
@@ -72,9 +101,10 @@ function stageView(game: Game, now: number) {
         isConnected: leftAt === null,
         isWaiting: isWaiting(round, secret),
         hasAnswered: answer !== null,
-        answer: round === null || round.step === 'question' ? null : (answer?.value ?? null),
+        answer: round === null || isAnswering(round) ? null : (answer?.value ?? null),
         faster: fasterThan(round, secret),
         gain: round !== null && isKnownOnStage(round) ? worthOf(round, secret) : 0,
+        isRight: wasRight(round, secret),
         place,
         placeBefore,
         move,
@@ -133,6 +163,8 @@ export function playerView(game: Game, secret: string, now: number) {
     place: rankingOf(game)(secret).place,
     answer: round?.answers.get(secret)?.value ?? null,
     gain: gainOf(round, secret),
+    isRight: wasRight(round, secret),
+    bluff: bluffView(round, secret),
     canReact: canReact(round, secret, now),
     gesture,
     line,

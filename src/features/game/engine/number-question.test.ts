@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vite-plus/test';
 
 import type { Game } from './game';
 import type { Question } from './question';
-import { moveOn } from './round';
-import { answer, start, waitForSteps } from './test-game';
+import { answer, moveOn, start, waitForSteps } from './test-game';
 import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 

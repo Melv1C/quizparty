@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Panel } from '@/components/panel';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { bluffHintOf, MAX_LIE_LENGTH } from '@/features/game/lib/bluff/lies';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
@@ -13,11 +14,11 @@ import { cn } from '@/lib/utils';
 import { Countdown } from './countdown';
 import { DoubleBadge } from './last-question';
 import { NumberForm } from './number-form';
-import { Choice } from './question/choice';
+import { Choices, type RoundWithChoices } from './question/choices';
 import { useIsPast } from './result/use-is-past';
 import { TextForm } from './text-form';
 
-const hintOf = ({ answer, isWaiting }: PlayerView, { type, isLast, isPaused }: RoundView) => {
+const hintOf = ({ answer, isWaiting }: PlayerView, { type, step, isLast, isPaused }: RoundView) => {
   if (isWaiting) {
     return `Tu joues à la prochaine ${isLast ? 'partie' : 'question'}. Regarde la partie en attendant.`;
   }
@@ -30,6 +31,10 @@ const hintOf = ({ answer, isWaiting }: PlayerView, { type, isLast, isPaused }: R
 
   if (type === 'choice') {
     return 'Un seul essai, et la vitesse paie !';
+  }
+
+  if (type === 'bluff') {
+    return bluffHintOf({ step });
   }
 
   return type === 'number'
@@ -49,6 +54,9 @@ const titleSizeOf = (isCompact: boolean, isTyped: boolean) => {
 
 const LATE_REACTION_TAP = 500;
 
+const hasChoices = (round: RoundView): round is RoundWithChoices =>
+  round.type === 'choice' || (round.type === 'bluff' && round.step === 'vote');
+
 /** A question on a player's own screen, where they answer it once, with a hint about what they can do. */
 export function Question({
   player,
@@ -67,8 +75,7 @@ export function Question({
   };
 
   const canTap = useIsPast(LATE_REACTION_TAP);
-  const hasAnswered = player.answer !== null;
-  const isTyped = round.type !== 'choice';
+  const isTyped = !hasChoices(round);
   const hasForm = isTyped && !player.isWaiting;
 
   return (
@@ -109,43 +116,14 @@ export function Question({
           {hasForm && <Typed player={player} round={round} onAnswer={sendAnswer} />}
         </Panel>
       </div>
-      {round.type === 'choice' && !player.isWaiting && (
-        <fieldset
-          disabled={round.isPaused || hasAnswered}
-          aria-label="Réponses"
-          className="contents"
-        >
-          <div
-            className={cn(
-              '@container',
-              !isCompact && 'flex flex-1 flex-col lying:row-span-2 lying:h-full',
-            )}
-          >
-            <div
-              className={cn(
-                'grid',
-                isCompact
-                  ? 'gap-1.5 @xs:grid-cols-2 @xs:gap-2'
-                  : 'flex-1 auto-rows-fr gap-3 short:gap-2',
-                !canTap && 'pointer-events-none',
-              )}
-            >
-              {round.choices.map((choice, index) => (
-                <Choice
-                  key={choice}
-                  index={index}
-                  isCompact={isCompact}
-                  isChosen={player.answer === index}
-                  onChoose={() => {
-                    sendAnswer(index);
-                  }}
-                >
-                  {choice}
-                </Choice>
-              ))}
-            </div>
-          </div>
-        </fieldset>
+      {hasChoices(round) && !player.isWaiting && (
+        <Choices
+          player={player}
+          round={round}
+          isCompact={isCompact}
+          canTap={canTap}
+          onChoose={sendAnswer}
+        />
       )}
       <Hint player={player} round={round} className={cn(isTyped && 'lying:col-span-2')} />
     </>
@@ -197,7 +175,7 @@ function Header({ round }: { round: RoundView }) {
 }
 
 function Typed({
-  player: { answer },
+  player: { answer, bluff },
   round,
   onAnswer,
 }: {
@@ -206,6 +184,7 @@ function Typed({
   onAnswer: (answer: AnswerValue) => void;
 }) {
   const [error, setError] = useState<string>();
+  const [sentLie, setSentLie] = useState<string>();
   const formRef = useRef<HTMLFieldSetElement>(null);
 
   useEffect(() => {
@@ -218,7 +197,7 @@ function Typed({
     return (
       <p className="rounded-2xl border-3 bg-sun px-4 py-3 text-center font-semibold lying:col-start-2 lying:row-span-2 lying:row-start-1">
         <Check aria-hidden className="mr-1.5 inline size-5 stroke-4" />
-        Ta réponse :{' '}
+        {bluff === null ? 'Ta réponse' : 'Ton mensonge'} :{' '}
         <strong className="block text-3xl font-display wrap-break-word">
           {wordingOf(round, answer)}
         </strong>
@@ -232,9 +211,27 @@ function Typed({
       disabled={round.isPaused}
       className="lying:col-start-2 lying:row-span-2 lying:row-start-1"
     >
-      {round.type === 'number' ? (
-        <NumberForm unit={round.unit} onSend={onAnswer} />
-      ) : (
+      {round.type === 'number' && <NumberForm unit={round.unit} onSend={onAnswer} />}
+      {round.type === 'bluff' && (
+        <TextForm
+          label="Ton mensonge"
+          action="Valider"
+          maxLength={MAX_LIE_LENGTH}
+          error={sentLie === bluff?.takenLie ? typeset('Déjà pris !') : error}
+          onSend={text => {
+            const lie = text.trim();
+
+            setSentLie(lie);
+
+            if (lie === '') {
+              setError('Écris ton mensonge.');
+            } else {
+              onAnswer(lie);
+            }
+          }}
+        />
+      )}
+      {round.type === 'text' && (
         <TextForm
           label="Ta réponse"
           action="Valider"

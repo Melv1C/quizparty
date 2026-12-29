@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 
+import { isAnswering } from './entered-step';
 import type { ServerMessage } from './messages';
 import { LAST_SECOND, lastPulses, vibrationBetween } from './vibration';
 
@@ -26,11 +27,13 @@ export function useVibration(message: ServerMessage | undefined) {
       vibrate(pattern);
     }
 
-    if (player?.round?.step !== 'question' || player.round.isPaused || player.isWaiting) {
+    const round = player?.round ?? null;
+
+    if (round === null || !isAnswering(round) || round.isPaused || player?.isWaiting === true) {
       return;
     }
 
-    const pulses = lastPulses(player.round.timeLeft).map(delay =>
+    const pulses = lastPulses(round.timeLeft).map(delay =>
       // oxlint-disable-next-line react-x/web-api-no-leaked-timeout -- the cleanup clears them all
       setTimeout(() => {
         vibrate(LAST_SECOND);

@@ -85,7 +85,6 @@ export function Stage({
   const bubblesRef = useRef<HTMLDivElement>(null);
   const suspenseRef = useRef(0);
   const speakers = speakersOf(players);
-  const step = partStepOf(round?.step ?? 'lobby');
   const falls = fallsIn(players, round);
   const hole = tower === null ? holeOf(round, players.length) : null;
 
@@ -95,6 +94,8 @@ export function Stage({
     focusX: round === null ? null : focusOf(players, round),
     frame: round === null ? null : frameOf(players, round, { float, hole, isUnderTexts }),
   };
+
+  const step = partStepOf(scene);
 
   if (!isFontReady) {
     return null;

@@ -1,4 +1,3 @@
-import { randomInt } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
 import * as z from 'zod';
@@ -8,6 +7,7 @@ import type { Difficulty, Level } from '@/features/game/lib/options/difficulty';
 import type { Settings } from '@/features/game/lib/options/settings';
 
 import { QUESTIONS } from './questions';
+import { shuffle } from './shuffle';
 
 /** A question with its level, which the engine and the screens never need. */
 export type DeckQuestion = Question & { difficulty: Level };
@@ -16,11 +16,15 @@ const playedSchema = z.array(z.string());
 
 const LEVEL_SHARE = 0.7;
 
-const shuffle = (questions: DeckQuestion[]) =>
-  questions
-    .map(question => ({ question, order: randomInt(2 ** 32) }))
-    .toSorted((a, b) => a.order - b.order)
-    .map(({ question }) => question);
+const asBluff = (question: DeckQuestion) => {
+  if (question.type !== 'choice' || question.otherWordings === undefined) {
+    return question;
+  }
+
+  const { otherWordings } = question;
+
+  return { ...question, type: 'bluff', otherWordings } satisfies DeckQuestion;
+};
 
 const takeTurns = (
   questions: DeckQuestion[],
@@ -105,7 +109,9 @@ export function openDeck({
   const matching = ({ off }: Settings) => {
     const isOff = new Set<string>(off);
 
-    return questions.filter(({ theme, type }) => !isOff.has(theme) && !isOff.has(type));
+    const asked = isOff.has('bluff') ? questions : questions.map(question => asBluff(question));
+
+    return asked.filter(({ theme, type }) => !isOff.has(theme) && !isOff.has(type));
   };
 
   const draw = (count: number, settings: Settings) => {

@@ -1,3 +1,5 @@
+import { isAnswering } from '@/features/game/lib/entered-step';
+
 import type { Game, Round } from './game';
 
 const DROPPED_PHONE_WAIT = 5000;
@@ -24,9 +26,7 @@ export const stepEndOf = (game: Game) => {
     return null;
   }
 
-  return round.step === 'question'
-    ? Math.min(round.endsAt, answersEndOf(game, round))
-    : round.endsAt;
+  return isAnswering(round) ? Math.min(round.endsAt, answersEndOf(game, round)) : round.endsAt;
 };
 
 /** The time until the step ends, in milliseconds. It stands still during a pause. */

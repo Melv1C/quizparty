@@ -17,7 +17,7 @@ const GESTURES: Record<Gesture, { icon: string; label: string }> = {
 
 /** The gestures and the lines of a player: each block rests while one of its reactions plays. It keeps its place at the bottom before it opens, and its height when the lines change. */
 export function ReactionPad({
-  player: { canReact, gesture, line, gain },
+  player: { canReact, gesture, line, isRight },
   round: { step, isPaused },
   isCompact,
   onSend,
@@ -28,7 +28,7 @@ export function ReactionPad({
   isCompact: boolean;
   onSend: (message: ClientMessage) => void;
 }) {
-  const moment = momentOf(step, gain);
+  const moment = momentOf(step, isRight);
   const fade = cn('transition-opacity duration-300', !canReact && 'opacity-0');
 
   return (

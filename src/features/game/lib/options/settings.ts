@@ -17,11 +17,11 @@ export type Pace = (typeof PACES)[number];
 
 export type Settings = z.infer<typeof settingsSchema>;
 
-/** The time to answer each type of question, in milliseconds. */
-export const TIMES: Record<Pace, Record<(typeof TYPES)[number], number>> = {
-  fast: { choice: 10_000, number: 20_000, text: 20_000 },
-  normal: { choice: 20_000, number: 30_000, text: 30_000 },
-  relaxed: { choice: 30_000, number: 45_000, text: 45_000 },
+/** The time to answer each type of question, in milliseconds. A bluff gives its own to write, then the one to `vote`. */
+export const TIMES: Record<Pace, Record<(typeof TYPES)[number] | 'vote', number>> = {
+  fast: { choice: 10_000, number: 20_000, text: 20_000, bluff: 30_000, vote: 20_000 },
+  normal: { choice: 20_000, number: 30_000, text: 30_000, bluff: 45_000, vote: 30_000 },
+  relaxed: { choice: 30_000, number: 45_000, text: 45_000, bluff: 60_000, vote: 45_000 },
 };
 
-export const DEFAULT_SETTINGS: Settings = { pace: 'normal', difficulty: 'mixed', off: [] };
+export const DEFAULT_SETTINGS: Settings = { pace: 'normal', difficulty: 'mixed', off: ['bluff'] };

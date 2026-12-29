@@ -1,4 +1,5 @@
 import { HeadDrawing } from '@/features/character/components/drawings';
+import { isAnswering } from '@/features/game/lib/entered-step';
 import {
   LAST_QUESTION_FACTOR,
   type RoundView,
@@ -37,7 +38,7 @@ export function Scores({
       aria-label="Scores"
       className={cn(
         'flex flex-wrap justify-center',
-        isUpClose || round.step !== 'question' ? 'gap-2' : 'gap-3',
+        isUpClose || !isAnswering(round) ? 'gap-2' : 'gap-3',
       )}
     >
       {players.map(player => (
@@ -45,19 +46,19 @@ export function Scores({
           key={player.name}
           className={cn(
             'flex items-center border-2 font-semibold transition-colors',
-            (round.step === 'question' ? player.hasAnswered : player.gain > 0 && !isUpClose)
+            (isAnswering(round) ? player.hasAnswered : player.isRight && !isUpClose)
               ? 'bg-success text-success-foreground'
               : 'bg-card text-card-foreground',
             isUpClose
               ? 'min-w-0 gap-1.5 rounded-xl py-0.5 pr-2.5 pl-1'
               : 'gap-2 rounded-2xl py-1 pr-3 pl-2',
-            !isUpClose && (round.step === 'question' ? 'text-3xl' : 'text-2xl'),
+            !isUpClose && (isAnswering(round) ? 'text-3xl' : 'text-2xl'),
           )}
         >
           <HeadDrawing look={player.look} className={isUpClose ? 'size-6' : 'size-10'} />
           <span className="min-w-0">
             {player.name}{' '}
-            {round.step === 'question' ? (
+            {isAnswering(round) ? (
               answeredMark(player)
             ) : (
               <Result player={player} round={round} isUpClose={isUpClose} />
@@ -71,7 +72,7 @@ export function Scores({
 }
 
 function Result({
-  player: { answer, gain, points },
+  player: { answer, gain, isRight, points },
   round,
   isUpClose,
 }: {
@@ -104,7 +105,8 @@ function Result({
       <span
         className={cn(
           isUpClose || (isTyped && !round.isLast && gain > 0) ? 'ml-1' : 'sr-only',
-          gain > 0 && 'rounded-full bg-success px-1.5 font-display text-success-foreground',
+          gain > 0 && 'rounded-full px-1.5 font-display',
+          gain > 0 && (isRight ? 'bg-success text-success-foreground' : 'bg-sun'),
         )}
       >
         +{gain}

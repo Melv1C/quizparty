@@ -16,11 +16,11 @@ export const LINES = {
   podium: ['Merci, merci', 'On refait !', 'Bravo !', 'J’étais fatigué', 'Volé !', 'Quel talent'],
 } satisfies Record<Line['moment'], string[]>;
 
-/** The moment whose lines a player can say. They are right when they won points on this question. */
-export const momentOf = (step: RoundView['step'], gain: number) => {
+/** The moment whose lines a player can say. */
+export const momentOf = (step: RoundView['step'], isRight: boolean) => {
   if (step === 'ranking' || step === 'podium') {
     return step;
   }
 
-  return gain > 0 ? 'right' : 'wrong';
+  return isRight ? 'right' : 'wrong';
 };

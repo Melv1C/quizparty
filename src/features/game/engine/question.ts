@@ -13,6 +13,17 @@ interface ChoiceQuestion extends AnyQuestion {
   choices: [string, string] | [string, string, string] | [string, string, string, string];
   /** Index in `choices` */
   rightAnswer: 0 | 1 | 2 | 3;
+  /** What else its right answer could be called: a question that has them can be played as a bluff */
+  otherWordings?: string[];
+}
+
+/** Players write lies, then vote for the truth among them. The wrong choices are ready-made lies. */
+export interface BluffQuestion extends AnyQuestion {
+  type: 'bluff';
+  choices: string[];
+  /** Index in `choices` */
+  rightAnswer: number;
+  otherWordings: string[];
 }
 
 /** The closer the number, the more points, and the closest wins a bonus. */
@@ -34,9 +45,17 @@ interface TextQuestion extends AnyQuestion {
   variants: string[];
 }
 
-export type Question = ChoiceQuestion | NumberQuestion | TextQuestion;
+/** What the players of a bluff can vote for. */
+export interface Proposal {
+  text: string;
+  /** Null for the truth and for a ready-made lie */
+  author: { secret: string; name: string } | null;
+  isTrue: boolean;
+}
 
-export const isPossible = (question: Question, value: AnswerValue) => {
+export type Question = ChoiceQuestion | NumberQuestion | TextQuestion | BluffQuestion;
+
+export const isPossible = (question: Exclude<Question, BluffQuestion>, value: AnswerValue) => {
   if (question.type === 'choice') {
     return typeof value === 'number' && question.choices[value] !== undefined;
   }

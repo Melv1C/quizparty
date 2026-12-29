@@ -1,5 +1,6 @@
 import { Message } from '@/components/full-page-message';
 import { CharacterDrawing } from '@/features/character/components/drawings';
+import { isAnswering } from '@/features/game/lib/entered-step';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
@@ -19,11 +20,16 @@ export function PhoneRound({
   round: RoundView;
   onSend: (message: ClientMessage) => void;
 }) {
-  if (round.step === 'question') {
+  if (isAnswering(round)) {
     return (
       <>
-        <Question key={round.text} player={player} round={round} onSend={onSend} />
-        {round.type !== 'choice' && player.answer !== null && (
+        <Question
+          key={`${round.step} ${round.text}`}
+          player={player}
+          round={round}
+          onSend={onSend}
+        />
+        {round.type !== 'choice' && round.step === 'question' && player.answer !== null && (
           <CharacterDrawing
             look={player.look}
             className="mx-auto mt-6 h-40 short:h-32 lying:hidden"

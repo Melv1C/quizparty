@@ -124,6 +124,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     text: 'Quel était le premier nom du moteur de recherche Google ?',
     choices: ['PageRank', 'AltaVista', 'WebCrawler', 'BackRub'],
     rightAnswer: 3,
+    otherWordings: [],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
     funFact: '« Google » vient de « googol » : un 1 suivi de cent zéros.',

@@ -18,12 +18,15 @@ export function Choice({
   index,
   isCompact,
   isChosen,
+  isOwnLie = false,
   onChoose,
   children,
 }: {
   index: number;
   isCompact: boolean;
   isChosen: boolean;
+  /** Nobody can vote for the lie they wrote */
+  isOwnLie?: boolean;
   onChoose: () => void;
   children: string;
 }) {
@@ -31,8 +34,9 @@ export function Choice({
     <Button
       size={isCompact ? 'choice-compact' : 'choice'}
       variant="platform"
+      disabled={isOwnLie}
       aria-pressed={isChosen}
-      style={{ '--paint': CHOICE_PAINTS[index] }}
+      style={{ '--paint': CHOICE_PAINTS[index % CHOICE_PAINTS.length] }}
       onClick={onChoose}
     >
       <span
@@ -59,6 +63,7 @@ export function Choice({
         )}
       >
         {children}
+        {isOwnLie && <span className="block text-sm font-medium">Ton mensonge</span>}
       </span>
     </Button>
   );

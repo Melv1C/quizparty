@@ -41,6 +41,7 @@ export const MUSIC: ThemeQuestion[] = [
     text: 'De quel instrument électronique joue-t-on sans le toucher ?',
     choices: ['Le mellotron', 'Le thérémine', 'L’orgue Hammond', 'Les ondes Martenot'],
     rightAnswer: 1,
+    otherWordings: ['Theremin vox', 'Éthérophone'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
     funFact: 'Léon Thérémine l’a inventé en 1920 : on bouge les mains près de deux antennes.',

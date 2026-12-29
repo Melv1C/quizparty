@@ -1,9 +1,9 @@
 import { LAST_QUESTION_FACTOR } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { ordinalOf } from '@/features/game/lib/wording';
+import { ordinalOf, typeset } from '@/features/game/lib/wording';
 
 /** What a player reads first at the reveal. */
-export const resultTitle = ({ gain, answer, round }: PlayerView) => {
+export const resultTitle = ({ gain, isRight, answer, round }: PlayerView) => {
   if (round?.type === 'number' && gain > 0) {
     if (answer === round.rightAnswer) {
       return 'Pile !';
@@ -14,11 +14,28 @@ export const resultTitle = ({ gain, answer, round }: PlayerView) => {
     }
   }
 
-  if (gain > 0) {
+  if (isRight) {
     return 'Bien joué !';
   }
 
-  return answer === null ? 'Tu n’as pas répondu !' : 'Raté !';
+  if (answer !== null) {
+    return 'Raté !';
+  }
+
+  return round?.type === 'bluff' ? 'Tu n’as pas voté !' : 'Tu n’as pas répondu !';
+};
+
+/** How many players a lie trapped, for the one who wrote it. */
+export const trapTitle = ({ bluff }: PlayerView) => {
+  const trapped = bluff?.trapped ?? null;
+
+  if (trapped === null) {
+    return null;
+  }
+
+  return trapped === 0
+    ? 'Personne n’a cru ton mensonge.'
+    : typeset(`Tu as piégé ${trapped} ${trapped === 1 ? 'joueur' : 'joueurs'} !`);
 };
 
 /** What a player reads first at the ranking. */
