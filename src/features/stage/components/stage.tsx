@@ -3,13 +3,18 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
-import { AMBIENCES, SuspenseContext, WorldContext } from '@/features/stage/lib/ambience';
+import {
+  AMBIENCES,
+  AsideContext,
+  SuspenseContext,
+  WorldContext,
+} from '@/features/stage/lib/ambience';
 import type { Scene } from '@/features/stage/lib/camera';
 import { FallsContext, fallsIn } from '@/features/stage/lib/fall/falls';
 import { HoleContext, holeOf } from '@/features/stage/lib/fall/hole';
 import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
 import { MineContext } from '@/features/stage/lib/mine';
-import { focusOf, partStepOf } from '@/features/stage/lib/parts';
+import { focusDepthOf, focusOf, partStepOf } from '@/features/stage/lib/parts';
 import { speakersOf } from '@/features/stage/lib/reactions/bubbles';
 import { loadFont } from '@/features/stage/lib/texture';
 
@@ -92,6 +97,7 @@ export function Stage({
     step: round?.step ?? 'lobby',
     type: round?.type ?? 'choice',
     focusX: round === null ? null : focusOf(players, round),
+    focusZ: focusDepthOf(round),
     frame: round === null ? null : frameOf(players, round, { float, hole, isUnderTexts }),
   };
 
@@ -130,7 +136,9 @@ export function Stage({
           />
           <HoleContext value={hole}>
             <FallsContext value={falls}>
-              <Decor step={step} />
+              <AsideContext value={round?.type === 'bluff' && round.step !== 'podium'}>
+                <Decor step={step} />
+              </AsideContext>
             </FallsContext>
             <group key={round?.step === 'podium' ? 'podium' : round?.text}>
               <WorldContext value={world}>

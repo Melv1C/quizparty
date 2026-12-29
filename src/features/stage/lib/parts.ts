@@ -1,6 +1,7 @@
 import { toldAt } from '@/features/game/lib/fall/times';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
+import { blocksOf } from './bluff/blocks';
 import { blockOf } from './fall/blocks';
 import { blockOrder, platformOrder, START_FALLS_AT } from './fall/order';
 import { absentBefore, playOnRuler } from './fall/play-on-ruler';
@@ -86,10 +87,6 @@ export const playOnPlatforms = (
   };
 };
 
-/** The part of each player of a bluff: they stay where they wait. */
-export const waitForBluff = (index: number) =>
-  ({ target: homeOf(index), outcome: 'stays' }) satisfies Partial<Part>;
-
 const BEFORE_BLOCKS = 5.4;
 
 /** The part of each player on the blocks of a free-text question. Those at the back come back up before the front row, whose blocks and signs would hide them. */
@@ -113,14 +110,8 @@ export const playOnBlocks = (players: TvPlayer[], text: string) => {
 };
 
 /** What happens on the stage at this step of the round. */
-export const partStepOf = ({
-  step,
-  type,
-}: {
-  step: RoundView['step'] | 'lobby';
-  type: RoundView['type'];
-}) => {
-  if (step === 'vote' || (type === 'bluff' && step !== 'podium')) {
+export const partStepOf = ({ step }: { step: RoundView['step'] | 'lobby' }) => {
+  if (step === 'vote') {
     return 'question';
   }
 
@@ -135,11 +126,21 @@ export const focusOf = (players: TvPlayer[], round: RoundView) => {
     return 0;
   }
 
-  if (typeof rightAnswer !== 'number' || round.type === 'bluff') {
+  if (typeof rightAnswer !== 'number') {
     return null;
+  }
+
+  if (round.type === 'bluff') {
+    return blocksOf(round.choices.length)[rightAnswer]?.x ?? null;
   }
 
   return round.type === 'choice'
     ? platformX(rightAnswer, round.choices.length)
     : playOnRuler(players, rightAnswer).ruler.xOf(rightAnswer);
 };
+
+/** How far the right answer is: one of a bluff can be in the back row. */
+export const focusDepthOf = (round: RoundView | null) =>
+  round?.type === 'bluff' && round.step !== 'podium' && typeof round.rightAnswer === 'number'
+    ? blocksOf(round.choices.length)[round.rightAnswer]?.z
+    : undefined;

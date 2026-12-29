@@ -1,4 +1,4 @@
-import { PerspectiveCamera, Vector3 } from 'three';
+import { Vector3, type PerspectiveCamera } from 'three';
 import { describe, expect, it } from 'vite-plus/test';
 
 import type { AnswerValue } from '@/features/game/lib/answer';
@@ -6,20 +6,19 @@ import type { RoundView } from '@/features/game/lib/round-view';
 import { choiceRound, numberRound, playerWith, textRound } from '@/features/game/lib/test-round';
 
 import { AMBIENCES } from './ambience';
-import { shotAt, type Scene } from './camera';
 import { BLOCK, blockOf } from './fall/blocks';
 import { holeOf } from './fall/hole';
 import { orbitAt } from './fall/orbit';
-import { FIELD_OF_VIEW, frameOf, placesOf } from './framing';
+import { frameOf, placesOf } from './framing';
 import { PLATFORM } from './layout';
 import { focusOf, playOnBlocks } from './parts';
+import { cameraOn, onScreen, SCREEN } from './render/test-camera';
 
 const FLOAT = -6;
-const SCREEN = { width: 1920, height: 1080 };
 
 interface Moment {
   name: string;
-  round: RoundView;
+  round: Exclude<RoundView, { type: 'bluff' }>;
   answers: (AnswerValue | null)[];
   cardTop: number;
 }
@@ -56,25 +55,6 @@ const EYES = 1.75;
 
 const playersOf = ({ round, answers }: Pick<Moment, 'round' | 'answers'>) =>
   answers.map(answer => playerWith(answer, answer === round.rightAnswer ? 100 : 0));
-
-const cameraOn = (scene: Scene, aspect = SCREEN.width / SCREEN.height) => {
-  const shot = shotAt(scene, 5, aspect);
-  const camera = new PerspectiveCamera(FIELD_OF_VIEW, aspect);
-
-  camera.position.set(...shot.camera);
-
-  camera.lookAt(new Vector3(...shot.target));
-
-  camera.updateMatrixWorld();
-
-  return camera;
-};
-
-const onScreen = (eye: Vector3, camera: PerspectiveCamera) => {
-  const { x, y } = eye.clone().project(camera);
-
-  return { x: ((1 + x) * SCREEN.width) / 2, y: ((1 - y) * SCREEN.height) / 2 };
-};
 
 const waysTo = (eye: Vector3, camera: PerspectiveCamera) =>
   Array.from({ length: 200 }, (_, index) => camera.position.clone().lerp(eye, index / 200));

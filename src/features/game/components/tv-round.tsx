@@ -2,9 +2,9 @@ import { bluffHintOf } from '@/features/game/lib/bluff/lies';
 import { isAnswering } from '@/features/game/lib/entered-step';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { progressOf, typeset, wordingOf } from '@/features/game/lib/wording';
+import { SITE_NAME } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
-import { Proposals } from './bluff/proposals';
 import { Countdown } from './countdown';
 import { DoubleBadge, NextQuestion } from './last-question';
 import { Ranking } from './ranking';
@@ -15,7 +15,9 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
   const { step, rightAnswer, funFact, isLast } = round;
 
   const isOver = !isAnswering(round);
-  const isShownByScene = step === 'reveal' && round.type === 'choice' && !isLast;
+
+  const isShownByScene =
+    step === 'reveal' && (round.type === 'choice' || round.type === 'bluff') && !isLast;
 
   if (step === 'ranking') {
     return (
@@ -30,18 +32,23 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
     <div
       className={cn(
         'pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-between gap-4 p-8 pb-12 text-center',
-        isOver && 'pt-4',
+        (isOver || step === 'vote') && 'pt-4',
       )}
     >
       <QuestionCard round={round} isOver={isOver} />
-      {round.type === 'choice' && (
-        <ol className="sr-only">
-          {round.choices.map(choice => (
-            <li key={choice}>{choice}</li>
+      {(round.type === 'choice' || round.type === 'bluff') && (
+        <ol aria-label="Propositions" className="sr-only">
+          {round.choices.map((choice, index) => (
+            <li key={choice}>
+              {choice}
+              {round.type === 'bluff' &&
+                step === 'reveal' &&
+                index !== rightAnswer &&
+                ` par ${round.authors[index] ?? SITE_NAME}`}
+            </li>
           ))}
         </ol>
       )}
-      {round.type === 'bluff' && <Proposals round={round} />}
       <div
         className={cn(
           'flex flex-col items-center gap-4',
@@ -68,13 +75,15 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
 }
 
 function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) {
-  const { text, isLast } = round;
+  const { step, text, isLast } = round;
+  const isVote = step === 'vote';
+  const isSmall = isOver || isVote;
 
   return (
     <div
       className={cn(
         'relative flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 shadow-block',
-        isOver ? 'py-3' : 'py-6',
+        isSmall ? 'py-3' : 'py-6',
         isLast && 'mt-4 pl-32',
       )}
     >
@@ -82,7 +91,7 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
         <DoubleBadge
           className={cn(
             'absolute',
-            isOver
+            isSmall
               ? '-top-2 -left-10 size-32 border-6 text-6xl'
               : '-top-8 -left-16 size-44 border-6 text-8xl',
           )}
@@ -92,19 +101,33 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
         <p
           className={cn(
             'font-semibold text-muted-foreground',
-            isOver ? 'text-2xl' : 'mb-2 text-3xl',
+            isSmall ? 'text-2xl' : 'mb-2 text-3xl',
           )}
         >
           {progressOf(round)}
         </p>
-        <h2 className={cn('font-display', isOver ? 'text-3xl/tight' : 'text-6xl/tight')}>
+        <h2
+          className={cn(
+            'font-display',
+            isOver && 'text-3xl/tight',
+            isVote && 'text-4xl/tight',
+            !isSmall && 'text-6xl/tight',
+          )}
+        >
           {typeset(text)}
         </h2>
         {round.type === 'bluff' && !isOver && (
-          <p className="mt-2 text-4xl font-medium">{bluffHintOf(round)}</p>
+          <p className={cn('font-medium', isVote ? 'text-2xl' : 'mt-2 text-4xl')}>
+            {bluffHintOf(round)}
+          </p>
         )}
       </div>
-      {!isOver && <Countdown round={round} className="relative -my-1 -mr-3 size-44 text-7xl" />}
+      {!isOver && (
+        <Countdown
+          round={round}
+          className={cn('relative -my-1 -mr-3', isVote ? 'size-32 text-5xl' : 'size-44 text-7xl')}
+        />
+      )}
     </div>
   );
 }

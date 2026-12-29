@@ -22,8 +22,7 @@ export function Footing({ part, opacity }: { part: Part; opacity: number }) {
 
   useFrame(({ clock }) => {
     const seconds = secondsAt(clock.elapsedTime);
-    const { x, y, z, isLeaping } = poseOf(part, seconds);
-    const ground = part.ground ?? 0;
+    const { x, y, z, isLeaping, ground } = poseOf(part, seconds);
 
     const isDropped =
       part.step === 'reveal' && part.outcome === 'falls' && seconds >= (part.actsAt ?? 0);

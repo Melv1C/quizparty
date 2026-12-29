@@ -81,11 +81,12 @@ function Result({
   isUpClose: boolean;
 }) {
   const isTyped = round.type !== 'choice';
+  const isShownByScene = round.type === 'bluff' && !isUpClose;
 
   return (
     <>
       {isTyped && answer !== null && (
-        <span className={cn(answer === round.rightAnswer && 'sr-only')}>
+        <span className={cn((isShownByScene || answer === round.rightAnswer) && 'sr-only')}>
           :{' '}
           <span
             className={

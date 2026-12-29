@@ -31,6 +31,8 @@ export interface Part {
   /** The seconds before it drops from the sky */
   delay?: number;
   target: Point;
+  /** The height of the target */
+  rise?: number;
   /** When it starts to run, from 0 for the first one to 1 for the last one */
   turn?: number;
   /** Where the run ended, when the reveal moves the target */
@@ -56,7 +58,7 @@ export interface Part {
 export const fallOf = (seconds: number, hang = 0) =>
   (GRAVITY * Math.max(0, seconds - hang) ** 2) / 2;
 
-const STILL = { y: 0, lean: 0, roll: 0, stride: 0, squash: 1, isLeaping: false };
+const STILL = { y: 0, lean: 0, roll: 0, stride: 0, squash: 1, isLeaping: false, ground: 0 };
 
 const mix = (from: Point, to: Point, progress: number) => ({
   x: from[0] + (to[0] - from[0]) * progress,
@@ -71,6 +73,8 @@ const distanceOf = (from: Point, to: Point) => Math.hypot(to[0] - from[0], to[1]
 
 const edgeOf = (home: Point, target: Point) =>
   [Math.max(-EDGE.x, Math.min(EDGE.x, mix(home, target, 0.45).x)), EDGE.z] satisfies Point;
+
+type Way = Pick<Part, 'home' | 'target' | 'rise'>;
 
 const squashOf = (progress: number) => 1 - 0.38 * Math.sin(progress * Math.PI);
 
@@ -87,20 +91,24 @@ const runUp = (home: Point, edge: Point, progress: number) => {
   };
 };
 
-const leap = (edge: Point, target: Point, progress: number) => {
+const leap = ({ target, rise = 0 }: Way, edge: Point, progress: number) => {
   const arc = 4 * progress * (1 - progress);
+  const ground = rise * progress;
 
   return {
     ...STILL,
     ...mix(edge, target, progress),
-    y: arc * (1.5 + distanceOf(edge, target) * 0.12),
+    y: ground + arc * (1.5 + distanceOf(edge, target) * 0.12),
+    ground,
     lean: 0.9 * progress - 0.65,
     squash: 1 + 0.18 * arc,
     isLeaping: true,
   };
 };
 
-const runPoseOf = (home: Point, target: Point, running: number) => {
+const runPoseOf = (way: Way, running: number) => {
+  const { home, target, rise = 0 } = way;
+
   if (running <= 0 || distanceOf(home, target) === 0) {
     return { ...STILL, x: home[0], z: home[1] };
   }
@@ -120,12 +128,19 @@ const runPoseOf = (home: Point, target: Point, running: number) => {
   const leaping = crouching - CROUCH_SECONDS;
 
   if (leaping < LEAP_SECONDS) {
-    return leap(edge, target, leaping / LEAP_SECONDS);
+    return leap(way, edge, leaping / LEAP_SECONDS);
   }
 
   const landing = Math.min(1, (leaping - LEAP_SECONDS) / LANDING_SECONDS);
 
-  return { ...STILL, x: target[0], z: target[1], squash: squashOf(landing) };
+  return {
+    ...STILL,
+    x: target[0],
+    y: rise,
+    z: target[1],
+    ground: rise,
+    squash: squashOf(landing),
+  };
 };
 
 const hopOf = (seconds: number) => Math.abs(Math.sin(seconds * 6)) * 0.9;
@@ -160,7 +175,7 @@ const waitPoseOf = ({ home: [x, z], ground = 0, delay = 0, outcome }: Part, seco
   const landed = seconds - delay - DROP_SECONDS;
 
   if (landed < 0) {
-    return { ...STILL, x, y: ground + DROP_HEIGHT - fallOf(seconds, delay), z };
+    return { ...STILL, x, y: ground + DROP_HEIGHT - fallOf(seconds, delay), z, ground };
   }
 
   return {
@@ -168,6 +183,7 @@ const waitPoseOf = ({ home: [x, z], ground = 0, delay = 0, outcome }: Part, seco
     x,
     y: ground + (outcome === 'wins' ? hopOf(Math.max(0, landed - LANDING_SECONDS)) : 0),
     z,
+    ground,
     squash: squashOf(Math.min(1, landed / LANDING_SECONDS)),
   };
 };
@@ -176,8 +192,8 @@ const waitPoseOf = ({ home: [x, z], ground = 0, delay = 0, outcome }: Part, seco
 export function poseOf(part: Part, seconds: number) {
   const {
     step,
-    home,
     target,
+    rise = 0,
     turn = 0,
     runEnd = target,
     outcome,
@@ -189,14 +205,14 @@ export function poseOf(part: Part, seconds: number) {
     orbit,
   } = part;
 
-  const standing = { ...STILL, x: target[0], z: target[1] };
+  const standing = { ...STILL, x: target[0], z: target[1], ground: rise };
 
   if (step === 'lobby' || step === 'question' || step === 'podium') {
     return waitPoseOf(part, seconds);
   }
 
   if (step === 'run') {
-    return runPoseOf(home, target, seconds - turn * LAST_START);
+    return runPoseOf(part, seconds - turn * LAST_START);
   }
 
   const late = seconds - actsAt;
@@ -205,12 +221,12 @@ export function poseOf(part: Part, seconds: number) {
     return {
       ...standing,
       ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
-      y: outcome === 'wins' ? joyOf(Math.max(0, late)) : 0,
+      y: rise + (outcome === 'wins' ? joyOf(Math.max(0, late)) : 0),
     };
   }
 
   if (orbit !== undefined) {
-    return { ...standing, ...swirlOf({ target, surface, orbit }, { seconds, late }) };
+    return { ...standing, ...swirlOf({ target, rise, surface, orbit }, { seconds, late }) };
   }
 
   if (seconds >= risesAt) {
@@ -226,7 +242,7 @@ export function poseOf(part: Part, seconds: number) {
 
   return {
     ...standing,
-    y: -fallOf(late, HANG_SECONDS),
+    y: rise - fallOf(late, HANG_SECONDS),
     lean: Math.max(0, late - HANG_SECONDS) * 3,
     roll: Math.sin(late * 25) * 0.25,
   };

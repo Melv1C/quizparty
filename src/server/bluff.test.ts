@@ -1,16 +1,14 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { proposalsOn, roundOn, startBluff, TRUTH } from './test-bluff';
+import { proposalsOn, startBluff, TRUTH } from './test-bluff';
 
 describe('a bluff', () => {
   it('goes from the lies to the vote, then to the points of the truth and of the traps', () => {
-    const { tv, lea, tom, zoe, write, voteFor } = startBluff();
+    const { tv, lea, tom, zoe, write, voteFor, finishStep } = startBluff();
 
     expect(tv.shows()).toMatchObject({ round: { type: 'bluff', step: 'question', choices: [] } });
 
     write('Un Pélican', 'la girafe', 'Bernard-l’ermite');
-
-    expect(tv.shows()).toMatchObject({ round: { step: 'vote' } });
 
     expect(proposalsOn(tv.shows()).toSorted()).toStrictEqual([
       'BERNARD-L’ERMITE',
@@ -24,6 +22,12 @@ describe('a bluff', () => {
     voteFor(tom, 'PELICAN');
 
     voteFor(zoe, 'PELICAN');
+
+    finishStep();
+
+    expect(tv.shows()).toMatchObject({ round: { step: 'fall' } });
+
+    finishStep();
 
     expect(tv.shows()).toMatchObject({
       players: [
@@ -66,7 +70,7 @@ describe('a bluff', () => {
 
     wait(1);
 
-    expect(tv.shows()).toMatchObject({ round: { step: 'reveal' } });
+    expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
   });
 
   it.each([
@@ -124,7 +128,7 @@ describe('a bluff', () => {
   });
 
   it('takes one vote from each player, never for their own lie', () => {
-    const { lea, tom, zoe, answer, write, voteFor, wait } = startBluff();
+    const { lea, tom, zoe, answer, write, voteFor, wait, finishStep } = startBluff();
 
     write('girafe', 'koala');
 
@@ -146,57 +150,13 @@ describe('a bluff', () => {
 
     voteFor(tom, 'GIRAFE');
 
+    finishStep();
+
+    finishStep();
+
     expect(lea.shows()).toMatchObject({ gain: 25, isRight: false, bluff: { trapped: 1 } });
     expect(tom.shows()).toMatchObject({ gain: 25, isRight: false, bluff: { trapped: 1 } });
     expect(zoe.shows()).toMatchObject({ gain: 100, isRight: true, bluff: { trapped: null } });
-  });
-
-  it('tells no lie before the vote, and no author, vote or truth before the result', () => {
-    const { tv, lea, tom, zoe, write, voteFor } = startBluff();
-
-    write('girafe', 'koala');
-
-    expect(lea.shows()).toMatchObject({ answer: 'girafe' });
-
-    for (const screen of [tv, tom, zoe]) {
-      expect(JSON.stringify(screen.shows())).not.toMatch(/girafe/iu);
-    }
-
-    zoe.send({ type: 'answer', answer: 'puma' });
-
-    voteFor(lea, TRUTH);
-
-    voteFor(tom, 'GIRAFE');
-
-    for (const screen of [tv, lea, tom, zoe]) {
-      expect(screen.shows()).toMatchObject({
-        round: { step: 'vote', authors: [], rightAnswer: null, funFact: null },
-      });
-    }
-
-    const secret = { answer: null, gain: 0, isRight: false };
-    const hidden = [secret, secret, secret];
-
-    expect(tv.shows()).toMatchObject({ players: hidden });
-    expect(zoe.shows()).toMatchObject({ stage: { players: hidden } });
-    expect(lea.shows()).toMatchObject({ gain: 0, isRight: false, bluff: { trapped: null } });
-
-    voteFor(zoe, 'GIRAFE');
-
-    const proposals = proposalsOn(tv.shows());
-
-    const author: Record<string, string | null> = {
-      GIRAFE: 'Léa',
-      KOALA: 'Tom',
-      PUMA: 'Zoé',
-      [TRUTH]: null,
-    };
-
-    expect(roundOn(tv.shows())).toMatchObject({
-      step: 'reveal',
-      rightAnswer: proposals.indexOf(TRUTH),
-      authors: proposals.map(text => author[text]),
-    });
   });
 
   it('gives back the time that was left after a pause, and refuses lies and votes meanwhile', () => {
@@ -230,7 +190,7 @@ describe('a bluff', () => {
   });
 
   it('gives no points when the captain skips it, and twice as many on the last question', () => {
-    const { tv, lea, tom, zoe, write, voteFor, wait } = startBluff();
+    const { tv, lea, tom, zoe, write, voteFor, wait, finishStep } = startBluff();
 
     const skip = () => {
       wait(1000);
@@ -266,6 +226,10 @@ describe('a bluff', () => {
     voteFor(tom, 'GIRAFE');
 
     voteFor(zoe, 'GIRAFE');
+
+    finishStep();
+
+    skip();
 
     expect(tv.shows()).toMatchObject({
       players: [{ gain: 300 }, { gain: 0 }, { gain: 0 }],

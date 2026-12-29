@@ -32,7 +32,7 @@ const authorsSchema = z.array(z.string().nullable());
  * A question as a screen sees it. `timeLeft` is in milliseconds, until the end of the step: 0 when it waits for the captain.
  * `fullTime` is what the step gave to answer, in milliseconds too.
  * During the `question`, the players of a bluff write their lies. Then its `choices` are what they `vote` among.
- * During the `fall`, the wrong answers fall one by one: the stage knows the right one, not the phones.
+ * During the `fall`, the wrong answers fall one by one: the stage knows the right one and who wrote the lies, not the phones.
  * `position` counts from 1, up to `total` for the last question of the game.
  */
 export const roundSchema = z.discriminatedUnion('type', [
@@ -42,7 +42,7 @@ export const roundSchema = z.discriminatedUnion('type', [
   anyRoundSchema.extend({
     type: z.literal('bluff'),
     choices: choicesSchema,
-    /** Who wrote each choice, once everyone knows: null for the truth and for a ready-made lie */
+    /** Who wrote each choice, once the lies fall: null for the truth and for a ready-made lie */
     authors: authorsSchema,
   }),
 ]);

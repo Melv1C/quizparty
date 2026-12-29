@@ -15,6 +15,15 @@ const ROUND = {
 export const choiceRound = (choices: string[], rightAnswer: number) =>
   ({ ...ROUND, type: 'choice', choices, rightAnswer }) satisfies RoundView;
 
+export const bluffRound = (choices: string[], rightAnswer: number) =>
+  ({
+    ...ROUND,
+    type: 'bluff',
+    choices,
+    authors: choices.map(() => null),
+    rightAnswer,
+  }) satisfies RoundView;
+
 export const numberRound = (rightAnswer: number) =>
   ({ ...ROUND, type: 'number', unit: null, rightAnswer }) satisfies RoundView;
 

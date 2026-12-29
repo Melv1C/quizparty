@@ -3,7 +3,7 @@ import { vi } from 'vite-plus/test';
 import type { Question } from '@/features/game/engine/question';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
-import { startHub } from './hub-screens';
+import { startHub, timeLeftOn } from './hub-screens';
 
 /** The right answer of every bluff, as the players read it. */
 export const TRUTH = 'LAMA';
@@ -68,5 +68,9 @@ export const startBluff = (settings: object = {}) => {
     answer(player, proposalsOn(tv.shows()).indexOf(text));
   };
 
-  return { ...hub, tv, lea, tom, zoe, players, answer, write, voteFor };
+  const finishStep = () => {
+    hub.wait(timeLeftOn(tv.shows()));
+  };
+
+  return { ...hub, tv, lea, tom, zoe, players, answer, write, voteFor, finishStep };
 };

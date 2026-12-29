@@ -1,4 +1,5 @@
-import { pieceFalls, platformFalls } from '@/features/game/lib/fall/times';
+import { votesOn } from '@/features/game/lib/bluff/lies';
+import { lieFalls, pieceFalls, platformFalls } from '@/features/game/lib/fall/times';
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import { scatter } from '@/features/stage/lib/scatter';
 
@@ -6,6 +7,8 @@ import { scatter } from '@/features/stage/lib/scatter';
 export const START_FALLS_AT = 0.25;
 
 type Choice = Extract<RoundView, { type: 'choice' }>;
+
+type Bluff = Extract<RoundView, { type: 'bluff' }>;
 
 const seedOf = (text: string) => {
   let seed = 7;
@@ -38,6 +41,27 @@ export const platformOrder = ({ text, choices, rightAnswer }: Choice) =>
     ),
     platformFalls(choices.length),
   );
+
+/**
+ * When each lie of a bluff falls, by proposal, and when everyone knows the truth, in seconds after the
+ * first tremor. The votes only change the times: in their order, a block with few votes that still
+ * stands would be the truth.
+ */
+export const lieOrder = (players: TvPlayer[], { text, choices, rightAnswer }: Bluff) => {
+  const votes = votesOn(
+    choices.length,
+    players.map(({ answer }) => answer),
+  );
+
+  const order = shuffle(
+    choices.map((_, choice) => choice).filter(choice => choice !== rightAnswer),
+    text,
+  );
+
+  const { falls, toldAt } = lieFalls(order.map(lie => votes[lie] ?? 0));
+
+  return { falls: fallsOf(order, falls), toldAt };
+};
 
 /** When the block of each player without points falls, by index, on a free-text question. */
 export const blockOrder = (players: TvPlayer[], text: string) => {

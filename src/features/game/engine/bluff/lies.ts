@@ -2,7 +2,8 @@ import type { Game, Round } from '@/features/game/engine/game';
 import type { Proposal } from '@/features/game/engine/question';
 import { matchesText, onBoard } from '@/features/game/engine/text-answer';
 import type { AnswerValue } from '@/features/game/lib/answer';
-import { MAX_LIE_LENGTH } from '@/features/game/lib/bluff/lies';
+import { MAX_LIE_LENGTH, votesOn } from '@/features/game/lib/bluff/lies';
+import { lieFalls } from '@/features/game/lib/fall/times';
 
 const MIN_PROPOSALS = 4;
 
@@ -72,6 +73,16 @@ export const proposalsOf = ({ players }: Game, round: Round) => {
     author,
     isTrue,
   })) satisfies Proposal[];
+};
+
+/** How long the lies take to fall, in seconds. */
+export const lieFallTime = ({ proposals, answers }: Round) => {
+  const votes = votesOn(
+    proposals.length,
+    [...answers.values()].map(vote => vote?.value ?? null),
+  );
+
+  return lieFalls(votes.filter((_, index) => !proposals[index]?.isTrue)).toldAt;
 };
 
 /** How many players voted for the lie of this one. */

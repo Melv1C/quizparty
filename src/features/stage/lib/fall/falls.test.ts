@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { toldAt } from '@/features/game/lib/fall/times';
-import { choiceRound, playerWith } from '@/features/game/lib/test-round';
+import { bluffRound, choiceRound, playerWith } from '@/features/game/lib/test-round';
 import type { Part } from '@/features/stage/lib/motion';
 
-import { blockOrder, platformOrder } from './order';
+import { blockOrder, lieOrder, platformOrder } from './order';
 import { playOnRuler } from './play-on-ruler';
 
 describe('the wrong platforms', () => {
@@ -32,6 +32,60 @@ describe('the wrong platforms', () => {
     );
 
     expect(new Set(orders).size).toBeGreaterThan(3);
+  });
+});
+
+const waitAfter = (isVoted: boolean, isBeforeLast: boolean, reading: number) =>
+  (isVoted ? reading : 0.4) + (isBeforeLast ? 0.5 : 0);
+
+describe('the lies of a bluff', () => {
+  const PROPOSALS = Array.from({ length: 13 }, (_, index) => `Proposition ${index}`);
+  const TRUTH = 4;
+
+  const fallsAfter = (votes: number[], text = 'Question') => {
+    const { falls, toldAt: told } = lieOrder(
+      votes.map(vote => playerWith(vote)),
+      { ...bluffRound(PROPOSALS, TRUTH), text },
+    );
+
+    const inTime = [...falls].toSorted(([, a], [, b]) => a - b);
+    const times = inTime.map(([, time]) => time);
+
+    return {
+      order: inTime.map(([lie]) => lie),
+      waits: times.slice(1).map((time, rank) => time - (times[rank] ?? 0)),
+      told,
+    };
+  };
+
+  it.each([
+    { votes: [TRUTH, 0, 1, 2, 3, 0, 0], reading: 0.95, told: 8.5 },
+    { votes: [0, 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12], reading: 0.75, told: 10.5 },
+  ])(
+    'all fall one by one, and leave time to read who trapped someone: $votes',
+    ({ votes, reading, told }) => {
+      const fallen = fallsAfter(votes);
+
+      const expected = fallen.order
+        .slice(0, -1)
+        .map((lie, rank) => waitAfter(votes.includes(lie), rank === 10, reading));
+
+      expect(fallen.order.toSorted((a, b) => a - b)).toStrictEqual(
+        PROPOSALS.map((_, index) => index).filter(index => index !== TRUTH),
+      );
+
+      expect(fallen.waits).toStrictEqual(expected.map(wait => expect.closeTo(wait)));
+
+      expect(fallen.told).toBeCloseTo(told);
+    },
+  );
+
+  it('fall in an order that changes with the question, never with the votes', () => {
+    const orders = Array.from({ length: 20 }, (_, i) => fallsAfter([0, 1], `Question ${i}`).order);
+
+    expect(new Set(orders.map(String)).size).toBeGreaterThan(15);
+
+    expect(fallsAfter([0, 0, 0]).order).toStrictEqual(fallsAfter([12, 7, TRUTH]).order);
   });
 });
 

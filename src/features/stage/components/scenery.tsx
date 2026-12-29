@@ -11,6 +11,7 @@ import { finishOf, playOnPlatforms } from '@/features/stage/lib/parts';
 import { PODIUM, WINNER_DELAY } from '@/features/stage/lib/podium';
 import { CHOICE_PAINTS, PAINT } from '@/lib/paint';
 
+import { BluffScene } from './bluff/bluff-scene';
 import { Characters } from './characters';
 import { ChoiceBoard } from './choice-board';
 import { Confetti } from './confetti';
@@ -74,7 +75,7 @@ export function Scenery({
     return (
       <>
         <StartPlatform step={step} />
-        <Characters players={players} step={step} hasGains={hasGains} />
+        <BluffScene players={players} round={round} step={step} />
       </>
     );
   }

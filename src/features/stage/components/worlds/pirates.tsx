@@ -9,6 +9,7 @@ import { SURFACE, somewhere } from '@/features/stage/lib/surface';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
 import { PAINT } from '@/lib/paint';
 
+import { Aside } from './parts/aside';
 import { Floaters } from './parts/floaters';
 import { Flow } from './parts/flow';
 import { Splash } from './parts/splash';
@@ -64,12 +65,20 @@ export function Pirates({ step }: { step: Part['step'] }) {
         <group position-z={PIT.back - 1}>
           <PirateShip />
         </group>
-        <Island position={[-20, -10]} radius={5.4} />
-        <PalmTree position={[-22.5, SURFACE + 0.6, -12]} lean={-1.4} />
-        <PalmTree position={[-18.5, SURFACE + 0.4, -9.5]} lean={1.4} />
-        <Island position={[20, -10]} radius={5.4} />
-        <TreasureChest position={[19.6, SURFACE + 0.9, -9.6]} turn={-0.45} />
       </Still>
+      <Aside side={-1}>
+        <Still>
+          <Island position={[-20, -10]} radius={5.4} />
+          <PalmTree position={[-22.5, SURFACE + 0.6, -12]} lean={-1.4} />
+          <PalmTree position={[-18.5, SURFACE + 0.4, -9.5]} lean={1.4} />
+        </Still>
+      </Aside>
+      <Aside side={1}>
+        <Still>
+          <Island position={[20, -10]} radius={5.4} />
+          <TreasureChest position={[19.6, SURFACE + 0.9, -9.6]} turn={-0.45} />
+        </Still>
+      </Aside>
       <TitleBlocks colours={BLOCK_COLOURS} />
       <SharkFin position={[-18, -1.5]} radius={2} seconds={9} />
       <SharkFin position={[16, 0.5]} radius={3} seconds={11} />
