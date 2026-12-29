@@ -7,7 +7,6 @@ import { PAINT } from '@/lib/paint';
 
 import { Astronaut } from './astronaut';
 import { BlackHole } from './black-hole';
-import { Meteorites } from './meteorites';
 import { Earth, RingedPlanet } from './planets';
 import { Rocket } from './rocket';
 
@@ -30,7 +29,6 @@ export function Space() {
   return (
     <>
       <BlackHole />
-      <Meteorites />
       <Puffs spots={STARS} size={0.17} rise={0} seconds={7} colour={STARLIGHT} />
       <Earth position={[-1.4, 1.5, PIT.back - 12]} radius={6} />
       <Still>

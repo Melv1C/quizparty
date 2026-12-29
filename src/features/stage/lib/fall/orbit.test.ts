@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { choiceRound } from '@/features/game/lib/test-round';
+import type { RoundView } from '@/features/game/lib/round-view';
+import { choiceRound, textRound } from '@/features/game/lib/test-round';
 import { PLATFORM } from '@/features/stage/lib/layout';
 import { poseOf, type Part } from '@/features/stage/lib/motion';
 
@@ -8,7 +9,8 @@ import { holeOf } from './hole';
 import { joinOrbit, SWIRL_SECONDS } from './orbit';
 
 const FLOAT = -6;
-const HOLE = holeOf(choiceRound(['A', 'B', 'C', 'D'], 0), 12);
+const CHOICE = choiceRound(['A', 'B', 'C', 'D'], 0);
+const HOLE = holeOf(CHOICE, 12);
 
 const partsOf = (count: number) =>
   joinOrbit(
@@ -38,21 +40,41 @@ const gapsAt = (parts: Part[], seconds: number) => {
 describe('someone who falls over the black hole', () => {
   const [faller] = partsOf(1);
 
-  it('stands until their turn comes, then leaves without a jolt', () => {
+  it('stands until their turn comes', () => {
     const { x, y, z } = poseOf(faller, 1);
 
     expect([x, y, z]).toStrictEqual([expect.closeTo(-9.9), 0, expect.closeTo(PLATFORM.z)]);
+  });
 
-    const steps = Array.from({ length: 600 }, (_, index) => poseOf(faller, index / 100));
+  it.each([
+    { from: 'the front of a platform', target: [-9.9, -3.5], round: CHOICE },
+    { from: 'the back of a platform', target: [9.9, -8.4], round: CHOICE },
+    { from: 'the start platform', target: [-5.5, 5.7], round: CHOICE },
+    { from: 'a block at the back', target: [-9.8, -4.2], round: textRound('oui') },
+    { from: 'a block at the front', target: [9.8, 2.4], round: textRound('oui') },
+  ] satisfies { from: string; target: Part['target']; round: RoundView }[])(
+    'spins away slowly from $from, and never far',
+    ({ target, round }) => {
+      const swirls = [0, 1, 2, 3, 4, 5, 6, 7].map(eighth => {
+        const orbit = { hole: holeOf(round, 12), share: eighth / 8 };
 
-    const jumps = steps
-      .slice(1)
-      .map((pose, index) =>
-        Math.hypot(pose.x - steps[index].x, pose.y - steps[index].y, pose.z - steps[index].z),
+        return Array.from({ length: 300 }, (_, index) =>
+          poseOf({ ...faller, target, orbit }, 1 + index / 100),
+        );
+      });
+
+      const speeds = swirls.flatMap(poses =>
+        poses
+          .slice(1)
+          .map(({ x, y, z }, index) =>
+            Math.hypot(x - poses[index].x, y - poses[index].y, z - poses[index].z),
+          ),
       );
 
-    expect(Math.max(...jumps)).toBeLessThan(0.6);
-  });
+      expect(Math.max(...swirls.flat().map(({ x }) => Math.abs(x)))).toBeLessThan(12);
+      expect(Math.max(...speeds) * 100).toBeLessThan(45);
+    },
+  );
 
   it('sinks below the platforms before it goes round', () => {
     const drift = Array.from({ length: 240 }, (_, index) => poseOf(faller, 1 + index / 100));

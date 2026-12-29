@@ -5,6 +5,8 @@ import { Color, LatheGeometry, MathUtils, ShaderMaterial, Vector2, type Group } 
 import { AMBIENCES, SuspenseContext } from '@/features/stage/lib/ambience';
 import { BELOW_ORBIT, HoleContext } from '@/features/stage/lib/fall/hole';
 
+import { Meteorites } from './meteorites';
+
 const DISC = { inner: 2.3, outer: 34, flatness: 0.62 };
 const FUNNEL = { steps: 32, depth: 5, neck: 0.1 };
 const GLIDE = 1.6;
@@ -74,7 +76,7 @@ const MATERIAL = new ShaderMaterial({
   fragmentShader: FRAGMENT,
 });
 
-/** The hole at the bottom of space, and the bright disc that swirls into it. It glides to the middle of the orbit of those who fall. */
+/** The hole at the bottom of space, and the bright disc that swirls into it with its rocks. It glides to the middle of the orbit of those who fall. */
 export function BlackHole() {
   const hole = use(HoleContext);
   const suspenseRef = use(SuspenseContext);
@@ -96,8 +98,9 @@ export function BlackHole() {
   });
 
   return (
-    <group ref={groupRef} position-y={BELOW_ORBIT.y} scale-z={DISC.flatness}>
-      <mesh geometry={FUNNEL_SHAPE} material={MATERIAL} renderOrder={2} />
+    <group ref={groupRef} position-y={BELOW_ORBIT.y}>
+      <mesh geometry={FUNNEL_SHAPE} material={MATERIAL} renderOrder={2} scale-z={DISC.flatness} />
+      <Meteorites flatness={DISC.flatness} />
     </group>
   );
 }

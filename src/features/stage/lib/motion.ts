@@ -214,9 +214,10 @@ export function poseOf(part: Part, seconds: number) {
   }
 
   if (seconds >= risesAt) {
-    const { height, ...tilt } = floatOf(seconds - risesAt, afloat[0]);
+    const [x, z] = afloat;
+    const { height, lean, roll } = floatOf(seconds - risesAt, x);
 
-    return { ...standing, x: afloat[0], y: surface + height, z: afloat[1], ...tilt };
+    return { ...standing, x, y: surface + height, z, lean, roll };
   }
 
   if (piece !== undefined) {

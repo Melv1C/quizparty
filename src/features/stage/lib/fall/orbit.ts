@@ -39,13 +39,12 @@ const angleAt = (share: number) => {
   return (turns + (step + (way - start) / (end - start)) / STEPS) * FULL_TURN;
 };
 
-const placeAt = ({ z }: Hole, angle: number, reach: number) => ({
-  x: ORBIT.x * reach * Math.cos(angle),
-  z: z + ORBIT.z * reach * Math.sin(angle),
-});
-
 /** A place on the orbit, `share` of the way round it. The same share is always as long, so everyone keeps their distance. */
-export const orbitAt = (hole: Hole, share: number) => placeAt(hole, angleAt(share), 1);
+export const orbitAt = ({ z }: Hole, share: number) => {
+  const angle = angleAt(share);
+
+  return { x: ORBIT.x * Math.cos(angle), z: z + ORBIT.z * Math.sin(angle) };
+};
 
 /** Gives each of those who fall a place on the orbit, as far from the others as it can be. */
 export const joinOrbit = <Player extends Pick<Part, 'outcome'>>(
@@ -65,7 +64,7 @@ const DIP = 0.55;
 const LEAST_TURN = Math.PI / 3;
 
 /** How long someone swirls before they settle on the orbit. */
-export const SWIRL_SECONDS = 2.4;
+export const SWIRL_SECONDS = 2.6;
 
 /** The pose of someone who fell from `target` `late` seconds ago: they swirl, then go round the hole. */
 export const swirlOf = (
@@ -81,21 +80,19 @@ export const swirlOf = (
   const sinking = MathUtils.smoothstep(progress, 0, 0.7);
   const turning = MathUtils.smoothstep(progress, 0.25, 1);
 
-  const [across, along] = [x / ORBIT.x, (z - hole.z) / ORBIT.z];
-  const from = Math.atan2(along, across);
+  const from = Math.atan2(z - hole.z, x);
   const arrival = angleAt(share + (seconds - late + SWIRL_SECONDS) / ORBIT.seconds);
   const angle = angleAt(share + seconds / ORBIT.seconds);
   const turns = Math.ceil((from + LEAST_TURN - arrival) / FULL_TURN) * FULL_TURN;
-  const reach = MathUtils.lerp(Math.hypot(across, along), 1, turning);
+  const turned = MathUtils.lerp(from, angle + turns, turning);
+  const far = Math.hypot(x, z - hole.z);
+  const dip = 1 - DIP * Math.sin(turning * Math.PI);
   const settled = Math.max(0, late - SWIRL_SECONDS);
   const tumble = Math.min(1, settled);
 
   return {
-    ...placeAt(
-      hole,
-      MathUtils.lerp(from, angle + turns, turning),
-      reach - DIP * Math.sin(turning * Math.PI),
-    ),
+    x: MathUtils.lerp(far, ORBIT.x, turning) * dip * Math.cos(turned),
+    z: hole.z + MathUtils.lerp(far, ORBIT.z, turning) * dip * Math.sin(turned),
     y: surface * sinking + Math.sin(settled * 1.6) * 0.18,
     lean: -0.12 * turning,
     roll: turning * FULL_TURN + tumble * Math.sin(settled * 0.9 + share * FULL_TURN) * 0.3,
