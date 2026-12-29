@@ -248,6 +248,16 @@ export const MYTHS: ThemeQuestion[] = [
     text: 'Dans les légendes d’Ardenne, où vivent les nutons ?',
     choices: ['Dans les arbres', 'Dans les étangs', 'Dans les grottes', 'Dans les greniers'],
     rightAnswer: 2,
+    otherWordings: [
+      'Des grottes',
+      'Dans une grotte',
+      'Des cavernes',
+      'Dans des cavernes',
+      'Dans une caverne',
+      'Sous la terre',
+      'Dans des souterrains',
+      'Dans des trous',
+    ],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     funFact:
@@ -456,6 +466,12 @@ export const MYTHS: ThemeQuestion[] = [
     text: 'Que sont les « macralles », dans la région de Liège ?',
     choices: ['Des lutins', 'Des géants', 'Des sorcières', 'Des fantômes'],
     rightAnswer: 2,
+    otherWordings: [
+      'Des magiciennes',
+      'Des ensorceleuses',
+      'Des envoûteuses',
+      'Des jeteuses de sorts',
+    ],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     funFact:
@@ -543,5 +559,23 @@ export const MYTHS: ThemeQuestion[] = [
     difficulty: 'hard',
     funFact:
       'Le calmar géant peut dépasser dix mètres. On l’a filmé vivant dans les profondeurs en 2012.',
+  },
+  {
+    type: 'choice',
+    text: 'Comment Thor se déguise-t-il pour tromper le géant Thrym ?',
+    choices: ['En berger', 'En corbeau', 'En mariée', 'En vieillard'],
+    rightAnswer: 2,
+    otherWordings: [
+      'Une mariée',
+      'En jeune mariée',
+      'En femme',
+      'Femme',
+      'En fiancée',
+      'En déesse',
+      'En Freyja',
+      'Freyja',
+    ],
+    difficulty: 'hard',
+    funFact: 'Le géant attendait la déesse Freyja. Loki accompagnait Thor, déguisé en servante.',
   },
 ];

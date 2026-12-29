@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 
 import { matchesText } from '@/features/game/engine/text-answer';
+import { MAX_LIE_LENGTH } from '@/features/game/lib/bluff/lies';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import { formatNumber, parseNumber } from '@/features/game/lib/number';
 import { signLines } from '@/features/stage/lib/sign';
@@ -8,6 +9,8 @@ import { signLines } from '@/features/stage/lib/sign';
 import { QUESTIONS } from './questions';
 
 const TWELVE_NORMAL_GAMES = 180;
+
+const TWELVE_LONGEST_SHARES = 60;
 
 const byTheme = [...Map.groupBy(QUESTIONS, ({ theme }) => theme).values()];
 
@@ -62,6 +65,46 @@ describe('the multiple-choice questions', () => {
 
     expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(2);
   });
+});
+
+const bluffs = choiceQuestions.flatMap(({ text, choices, rightAnswer, otherWordings }) =>
+  otherWordings
+    ? [
+        {
+          text,
+          choices,
+          otherWordings,
+          truth: choices[rightAnswer] ?? '',
+          readyMade: choices.filter((_, index) => index !== rightAnswer),
+        },
+      ]
+    : [],
+);
+
+describe('the questions marked for the bluff', () => {
+  it('fill the share of bluffs of twelve of the longest games', () => {
+    expect(bluffs.length).toBeGreaterThanOrEqual(TWELVE_LONGEST_SHARES);
+  });
+
+  it.each(bluffs)('have 3 ready-made lies, none of them the truth: $text', bluff => {
+    const { truth, readyMade, otherWordings } = bluff;
+
+    expect(readyMade).toHaveLength(3);
+    expect(readyMade.filter(lie => matchesText(lie, [truth, ...otherWordings]))).toStrictEqual([]);
+  });
+
+  it.each(bluffs)('have choices and wordings as short as a lie: $text', bluff => {
+    const texts = [...bluff.choices, ...bluff.otherWordings];
+
+    expect(texts.filter(({ length }) => length > MAX_LIE_LENGTH)).toStrictEqual([]);
+  });
+
+  it.each(bluffs)(
+    'list only wordings that the truth does not already match: $text',
+    ({ truth, otherWordings }) => {
+      expect(otherWordings.filter(wording => matchesText(wording, [truth]))).toStrictEqual([]);
+    },
+  );
 });
 
 describe('the number questions', () => {

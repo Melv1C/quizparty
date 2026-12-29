@@ -39,7 +39,7 @@ vp run dev              # the URL worktree:setup printed
 - **Sound**: music and effects on the TV and for remote players, never on the phones in front of the TV. Each world has its own falling sound, and each gesture its own short sound, below the effects. Phones vibrate where they can.
 - **No database, no accounts**: live games stay in the server's memory, so a restart or a deployment ends them. Only the list of the played questions is kept, in a file.
 
-Later, in this order: the full bluff (60 questions), a quiz editor with AI drafts (accounts and a database), more fun in the same room (blind test, mini-games, a presenter voice), then coins and a shop.
+Later, in this order: a quiz editor with AI drafts (accounts and a database), more fun in the same room (blind test, mini-games, a presenter voice), then coins and a shop.
 
 ## Deployments
 

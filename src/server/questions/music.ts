@@ -527,4 +527,14 @@ export const MUSIC: ThemeQuestion[] = [
     funFact:
       'C’est « Comme d’habitude », de Claude François. Paul Anka en a écrit le texte anglais.',
   },
+  {
+    type: 'choice',
+    text: 'À quel animal de compagnie Mozart a-t-il offert un enterrement, en 1787 ?',
+    choices: ['Un chat', 'Un écureuil', 'Un canari', 'Un étourneau'],
+    rightAnswer: 3,
+    otherWordings: ['Un sansonnet', 'Un oiseau'],
+    otherThemes: ['Animaux'],
+    difficulty: 'hard',
+    funFact: 'Cet oiseau savait siffler un air d’un de ses concertos pour piano.',
+  },
 ];

@@ -534,4 +534,23 @@ export const BOOKS: ThemeQuestion[] = [
     difficulty: 'hard',
     funFact: 'L’« Iliade » s’arrête avant : c’est l’« Odyssée » qui parle du cheval.',
   },
+  {
+    type: 'choice',
+    text: 'Quel animal Lord Byron gardait-il avec lui, quand il étudiait à Cambridge ?',
+    choices: ['Un singe', 'Un ours', 'Un corbeau', 'Un serpent'],
+    rightAnswer: 1,
+    otherWordings: ['Un ours brun', 'Un ours apprivoisé', 'Un ourson', 'Une ourse'],
+    otherThemes: ['Animaux'],
+    difficulty: 'hard',
+    funFact: 'Le règlement interdisait les chiens, mais il ne disait rien des ours.',
+  },
+  {
+    type: 'choice',
+    text: 'Quel prénom Scarlett O’Hara portait-elle avant la parution d’« Autant en emporte le vent » ?',
+    choices: ['Daisy', 'Violet', 'Ruby', 'Pansy'],
+    rightAnswer: 3,
+    otherWordings: ['Pansy O’Hara'],
+    difficulty: 'hard',
+    funFact: 'L’autrice, Margaret Mitchell, ne l’a changé que juste avant l’impression.',
+  },
 ];
