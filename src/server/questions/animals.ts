@@ -526,7 +526,7 @@ export const ANIMALS: ThemeQuestion[] = [
   {
     type: 'choice',
     text: 'Quel animal communiquerait en pétant, d’après des chercheurs ?',
-    choices: ['Le phoque', 'Le lamentin', 'Le castor', 'Le hareng'],
+    choices: ['Le phoque', 'Le lamantin', 'Le castor', 'Le hareng'],
     rightAnswer: 3,
     otherWordings: ['Hareng de l’Atlantique', 'Hareng du Pacifique', 'Un poisson'],
     difficulty: 'hard',

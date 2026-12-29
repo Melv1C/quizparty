@@ -540,6 +540,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: [
       'Mie de pain',
+      'La mie',
       'Du pain',
       'Boule de pain',
       'Miettes de pain',

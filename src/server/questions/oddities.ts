@@ -512,7 +512,7 @@ export const ODDITIES: ThemeQuestion[] = [
     text: 'Quel aliment a-t-on volé dans un entrepôt en 2011 et 2012, près de 3 000 tonnes en tout ?',
     choices: ['Du homard', 'Du fromage', 'Du sirop d’érable', 'Du chocolat'],
     rightAnswer: 2,
-    otherWordings: ['Du sirop', 'De l’érable'],
+    otherWordings: ['Du sirop', 'Érable'],
     difficulty: 'hard',
     funFact:
       'C’était au Québec. Pour cacher le vol, une partie des tonneaux avait été remplie d’eau.',

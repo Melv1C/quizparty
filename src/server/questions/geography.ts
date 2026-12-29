@@ -530,6 +530,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: [
       'Un AK-47',
+      'Une kalach',
       'Un fusil',
       'Un fusil d’assaut',
       'Une mitraillette',

@@ -549,7 +549,7 @@ export const WORDS: ThemeQuestion[] = [
     text: 'En latin, que voulait dire « musculus », qui a donné le mot « muscle » ?',
     choices: ['Petite corde', 'Petit serpent', 'Petite souris', 'Petit bras'],
     rightAnswer: 2,
-    otherWordings: ['Souris', 'Souriceau', 'Petit rat', 'Rat', 'Mulot', 'Moule'],
+    otherWordings: ['Souris', 'Souriceau', 'Petit rat', 'Rat', 'Mulot'],
     difficulty: 'hard',
     funFact: 'Un muscle qui roule sous la peau rappelait une souris qui court.',
   },

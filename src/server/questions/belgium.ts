@@ -574,7 +574,7 @@ export const BELGIUM: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Lors d’une fête à Grammont, quel animal vivant les notables avalent-ils avec leur vin ?',
+    text: 'Lors d’une vieille fête à Grammont, quel animal vivant avalait-on avec du vin ?',
     choices: ['Un escargot', 'Un petit poisson', 'Une grenouille', 'Un ver de terre'],
     rightAnswer: 1,
     otherWordings: [
@@ -589,6 +589,7 @@ export const BELGIUM: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Ils le boivent dans une coupe en argent, vieille d’environ 400 ans.',
+    funFact:
+      'En 2026, la ville a arrêté : on montre les poissons dans un bocal, puis on les relâche.',
   },
 ];

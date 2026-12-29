@@ -475,7 +475,7 @@ export const TELEVISION: ThemeQuestion[] = [
     text: 'Quelle tarte l’agent Cooper adore-t-il, dans « Twin Peaks » ?',
     choices: ['Aux pommes', 'Au citron', 'Aux noix de pécan', 'Aux cerises'],
     rightAnswer: 3,
-    otherWordings: ['Cerises', 'Tarte aux cerises', 'À la cerise'],
+    otherWordings: ['Cerises', 'Tarte aux cerises', 'Tarte à la cerise', 'À la cerise'],
     difficulty: 'hard',
     funFact: 'Le vrai café de la série, près de Seattle, en vend toujours.',
   },
