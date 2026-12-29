@@ -125,7 +125,7 @@ function NearPage({
     >
       <TopOfStep key={`${round?.step} ${round?.text}`} />
       {player.isCaptain && <CaptainControls player={player} onSend={onSend} />}
-      <main className="relative isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 short:gap-3 short:pt-2 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:content-center">
+      <main className="relative isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 short:gap-3 short:pt-2 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:content-center lying:pt-1">
         <output className="contents">
           {round?.isPaused === true && !hasDial && (
             <div className="mx-auto flex h-10 items-center gap-2 rounded-full bg-foreground px-5 text-lg font-display text-background lying:col-span-2">
@@ -136,7 +136,7 @@ function NearPage({
         </output>
         <PlayerScreen player={player} onSend={onSend} />
       </main>
-      <div className="mx-auto w-full max-w-md lying:flex lying:max-w-3xl lying:flex-wrap lying:items-center">
+      <div className="mx-auto w-full max-w-md lying:flex lying:max-w-3xl lying:flex-wrap lying:items-end">
         <ReportQuestion player={player} onSend={onSend} />
         <LeaveGame player={player} isRemote={false} onSend={onSend} />
       </div>

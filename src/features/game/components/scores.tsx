@@ -23,7 +23,7 @@ const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer, isUpClose: boolean) 
           aria-hidden
           className={cn(
             'absolute rounded-full border-2 bg-success stroke-4 p-0.5 text-success-foreground',
-            isUpClose ? '-top-2 -right-2 size-5' : '-top-3 -right-3 size-8',
+            isUpClose ? '-top-2.5 -right-2.5 size-5' : '-top-3.5 -right-3.5 size-7',
           )}
         />
       )}

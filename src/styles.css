@@ -287,7 +287,6 @@
   html {
     /* The bars at the bottom never cover what has the focus */
     @apply scroll-pb-36;
-    -webkit-tap-highlight-color: transparent;
   }
   * {
     @apply border-border outline-ring/50;
