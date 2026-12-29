@@ -99,7 +99,7 @@ function Result({
           :{' '}
           <span
             className={
-              isUpClose ? 'wrap-break-word' : 'inline-block max-w-72 truncate align-bottom'
+              isUpClose ? 'wrap-break-word' : 'inline-block max-w-96 truncate align-bottom'
             }
           >
             {wordingOf(round, answer)}
