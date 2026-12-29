@@ -47,11 +47,11 @@ export function LookPicker({
   };
 
   return (
-    <section aria-label="Ton personnage">
-      <Panel className="overflow-hidden">
-        <div className="relative flex h-38 items-end justify-center border-b-3 bg-primary bg-spots text-primary-foreground short:h-36">
-          <div className="absolute inset-x-0 bottom-0 h-8 border-t-3 bg-sun" />
-          <CharacterDrawing look={look} className="relative mb-3 h-32 short:h-30" />
+    <section aria-label="Ton personnage" className="flex flex-1 flex-col">
+      <Panel className="flex flex-1 flex-col overflow-hidden">
+        <div className="relative min-h-38 flex-1 border-b-3 bg-primary bg-spots text-primary-foreground short:min-h-36">
+          <div className="absolute inset-x-0 bottom-0 h-1/5 border-t-3 bg-sun" />
+          <CharacterDrawing look={look} className="absolute inset-x-0 bottom-3 h-5/6 w-full" />
         </div>
         <div role="tablist" aria-label="Ce que tu changes" className="flex gap-1 px-3 pt-3">
           {PARTS.map(({ part, title }, index) => (
