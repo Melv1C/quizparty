@@ -33,11 +33,15 @@ export function ShowLights({
   scene: { step, focusX },
   ambience: { background, light },
   hasShadows,
+  aim,
 }: {
   scene: Scene;
   ambience: Ambience;
   hasShadows: boolean;
+  /** PROTOTYPE: where the spotlight looks, some seconds after the step began */
+  aim?: (seconds: number) => { x: number; z: number } | null;
 }) {
+  const stepSecondsAt = useStepClock(step);
   const roomRef = useRef<HemisphereLight>(null);
   const sunRef = useRef<DirectionalLight>(null);
   const spotRef = useRef<SpotLight>(null);
@@ -57,6 +61,7 @@ export function ShowLights({
     const isFound = (step === 'reveal' || step === 'podium') && !isSearching && focusX !== null;
     const { room, sun, sky } = isSearching ? DIM : BRIGHT;
     const x = isSearching ? Math.sin(seconds * 2.4) * 10 : (focusX ?? 0);
+    const aimed = aim?.(stepSecondsAt(clock.elapsedTime)) ?? null;
     const shine = isSearching || isFound ? 1 : 0;
 
     const follow = (from: number, to: number) => MathUtils.damp(from, to, SPEED, delta);
@@ -79,15 +84,30 @@ export function ShowLights({
       );
     }
 
-    spotRef.current.intensity = follow(spotRef.current.intensity, shine * 1.3);
+    spotRef.current.intensity = follow(
+      spotRef.current.intensity,
+      shine * (aimed === null ? 1.3 : 3),
+    );
 
-    beamRef.current.position.x = follow(beamRef.current.position.x, x);
+    beamRef.current.position.x =
+      aimed === null
+        ? follow(beamRef.current.position.x, x)
+        : MathUtils.damp(beamRef.current.position.x, aimed.x, 13, delta);
+
+    beamRef.current.position.z = MathUtils.damp(
+      beamRef.current.position.z,
+      aimed?.z ?? PLATFORM.z,
+      13,
+      delta,
+    );
+
+    spotRef.current.position.z = beamRef.current.position.z + 1;
 
     beamRef.current.scale.setScalar(Math.max(0.001, follow(beamRef.current.scale.x, shine)));
 
     spotRef.current.position.x = beamRef.current.position.x;
 
-    spotRef.current.target.position.set(beamRef.current.position.x, 0, PLATFORM.z);
+    spotRef.current.target.position.set(beamRef.current.position.x, 0, beamRef.current.position.z);
 
     spotRef.current.target.updateMatrixWorld();
   });

@@ -30,14 +30,16 @@ import { loadFont } from '@/features/stage/lib/texture';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
 
-import { Board, Signature } from './board';
+import { Board, Lit, Signature } from './board';
 import {
   blocksOf,
   fallsOf,
+  isSurprise,
   letterOf,
   signatureOf,
   spotOn,
   type Fall,
+  type Look,
   type Params,
   type Proposal,
 } from './model';
@@ -91,6 +93,7 @@ function Camera({
   step,
   blocks,
   falls,
+  looks,
   params,
   playerCount,
   floaters,
@@ -98,6 +101,7 @@ function Camera({
   step: Step;
   blocks: Blocks;
   falls: Fall[];
+  looks: Look[];
   params: Params;
   playerCount: number;
   floaters: Vector[];
@@ -138,10 +142,17 @@ function Camera({
     // Between two lies the camera stays on the last one: going back each time would make it swing
     const named =
       step === 'fall'
-        ? falls.findLast(({ namedAt }) => namedAt !== null && seconds >= namedAt - 0.35)
+        ? falls.findLast(
+            ({ namedAt }) =>
+              namedAt !== null && seconds >= namedAt - (isSurprise(params.rythme) ? 0 : 0.35),
+          )
         : undefined;
 
-    const block = named === undefined ? undefined : blocks[named.index];
+    // Before a fall, the camera only follows the spotlight, which also goes to the truth
+    const look = step === 'fall' ? looks.findLast(({ at: from }) => seconds >= from) : undefined;
+    const isLooking = look !== undefined && look.at > (named?.fallsAt ?? 0) + 0.3;
+    const index = isLooking ? look.index : named?.index;
+    const block = index === undefined ? undefined : blocks[index];
     const wanted = { position: new Vector3(...whole.camera), target: new Vector3(...whole.target) };
 
     if (block !== undefined && params.camera !== 'fixe') {
@@ -151,7 +162,7 @@ function Camera({
         9,
       );
 
-      const share = params.camera === 'zoom' ? 1 : LEAN;
+      const share = params.camera === 'zoom' ? (isLooking ? 0.6 : 0.9) : LEAN;
 
       wanted.position.lerp(new Vector3(...close.camera), share);
 
@@ -194,7 +205,9 @@ export function BluffStage({
   const { float, tower } = AMBIENCES[monde];
   const Decor = DECORS[monde];
   const blocks = blocksOf(blocs, disposition);
-  const { falls, toldAt } = fallsOf(proposals, rythme);
+  const { falls, looks, toldAt } = fallsOf(proposals, rythme);
+  const isLate = isSurprise(rythme);
+  const lookAt = (seconds: number) => looks.findLast(({ at }) => seconds >= at);
   const partStep: Part['step'] = step === 'fall' ? 'reveal' : step;
   const isTold = step === 'reveal';
   const truth = proposals.findIndex(({ isTrue }) => isTrue);
@@ -265,6 +278,7 @@ export function BluffStage({
         step={step}
         blocks={blocks}
         falls={falls}
+        looks={looks}
         params={params}
         playerCount={players.length}
         floaters={floaters}
@@ -275,7 +289,17 @@ export function BluffStage({
         }}
       />
       <SuspenseContext value={suspenseRef}>
-        <ShowLights key={monde} scene={scene} ambience={AMBIENCES[monde]} hasShadows={hasShadows} />
+        <ShowLights
+          key={monde}
+          scene={scene}
+          ambience={AMBIENCES[monde]}
+          hasShadows={hasShadows}
+          aim={seconds => {
+            const look = step === 'fall' ? lookAt(seconds) : undefined;
+
+            return look === undefined ? null : (blocks[look.index] ?? null);
+          }}
+        />
         <HoleContext value={hole}>
           <FallsContext
             value={
@@ -324,13 +348,18 @@ export function BluffStage({
                       </mesh>
                     )}
                     <group position={isInAir ? [0, 4.4, -size[1] / 2 + 0.2] : [0, -1, size[1] / 2]}>
-                      <Board
-                        letter={letterOf(index)}
-                        text={proposal.text}
-                        colour={colour}
-                        width={boardWidth}
-                      />
-                      {signedAt !== null && (
+                      <Lit
+                        step={partStep}
+                        isLitAt={seconds => seconds < toldAt && lookAt(seconds)?.index === index}
+                      >
+                        <Board
+                          letter={letterOf(index)}
+                          text={proposal.text}
+                          colour={colour}
+                          width={boardWidth}
+                        />
+                      </Lit>
+                      {signedAt !== null && (!isLate || proposal.isTrue) && (
                         <group renderOrder={1} position={[0, -0.52 * boardWidth, 0.3]}>
                           <Signature
                             step={partStep}
@@ -345,6 +374,31 @@ export function BluffStage({
                   </Platform>
                 );
               })}
+              {isLate &&
+                proposals.map((proposal, index) => {
+                  const block = blocks[index];
+                  const namedAt = falls.find(fall => fall.index === index)?.namedAt ?? null;
+
+                  return (
+                    block !== undefined &&
+                    namedAt !== null && (
+                      <group
+                        key={proposal.text}
+                        renderOrder={2}
+                        position={[block.x, block.top - 0.6, block.z + block.size[1] / 2]}
+                      >
+                        <Signature
+                          step={partStep}
+                          at={namedAt + 0.12}
+                          lasts={1.7}
+                          text={signatureOf(proposal)}
+                          isTrue={false}
+                          width={boardWidth * 1.3}
+                        />
+                      </group>
+                    )
+                  );
+                })}
               <Characters players={players} step={partStep} partOf={partOf} hasGains={isTold} />
             </MineContext>
           </WorldContext>

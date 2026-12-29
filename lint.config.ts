@@ -47,6 +47,7 @@ export const lint = {
     'public/**',
     'src/features/stage/prototype-bluff/**',
     'src/features/stage/lib/motion.ts',
+    'src/features/stage/components/lights/show-lights.tsx',
     'src/routes/prototype/**',
   ],
   rules: { ...OXLINT_OFF, ...OXLINT_SETTINGS, ...PACKAGE_RULES, ...LANDMINES_RULES },

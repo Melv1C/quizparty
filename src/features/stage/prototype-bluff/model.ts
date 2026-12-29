@@ -11,10 +11,10 @@ import { scatter } from '@/features/stage/lib/scatter';
 export const searchSchema = z.object({
   disposition: z.enum(['rangs', 'gradins', 'pancartes']).catch('rangs'),
   camera: z.enum(['fixe', 'penche', 'zoom']).catch('fixe'),
-  rythme: z.enum(['pose', 'accelere', 'rafale']).catch('accelere'),
+  rythme: z.enum(['hesite', 'rapide', 'pose', 'accelere', 'rafale']).catch('hesite'),
   blocs: z.literal([4, 8, 13]).catch(13),
   joueurs: z.literal([2, 6, 12]).catch(12),
-  cas: z.enum(['repartis', 'verite', 'mensonge', 'pieges']).catch('repartis'),
+  cas: z.enum(['repartis', 'verite', 'mensonge', 'pieges', 'personne']).catch('repartis'),
   monde: z.enum(WORLDS).catch('toy-box'),
   ecran: z.enum(['tv', 'distance']).catch('tv'),
   /** Without the bar, for the screenshots */
@@ -30,12 +30,19 @@ export const LABELS = {
     pancartes: 'C · Pancartes en l’air',
   },
   camera: { fixe: 'Fixe', penche: 'Se penche', zoom: 'Zoome' },
-  rythme: { pose: 'Posé', accelere: 'Accéléré', rafale: 'Rafale' },
+  rythme: {
+    hesite: 'Le projecteur hésite',
+    rapide: 'Rapide, nom à la chute',
+    pose: 'Posé',
+    accelere: 'Accéléré',
+    rafale: 'Rafale',
+  },
   cas: {
     repartis: 'Votes répartis',
     verite: 'Tous sur la vérité',
     mensonge: 'Tous sur un mensonge',
     pieges: 'Chaque mensonge piège',
+    personne: 'Personne ne trouve',
   },
 } as const;
 
@@ -121,6 +128,10 @@ export const roundOf = ({ blocs, joueurs, cas }: Params) => {
       return player === 0 ? truth : 0;
     }
 
+    if (cas === 'personne') {
+      return [1, 0, 3, 4][player % 4] === player ? 5 : ([1, 0, 3, 4][player % 4] ?? 0);
+    }
+
     if (cas === 'pieges') {
       return (player + 1) % Math.min(lies, joueurs);
     }
@@ -202,32 +213,81 @@ export interface Fall {
   fallsAt: number;
 }
 
+/** The spotlight goes to a block at this time, whether it is true or not. */
+export interface Look {
+  index: number;
+  at: number;
+}
+
+/** The author shows only once the block falls: a name or a close-up before would say that it is a lie. */
+export const isSurprise = (rythme: Params['rythme']) => rythme === 'hesite' || rythme === 'rapide';
+
 /**
  * The lies without a vote fall together, then the others one by one. The order must look random:
  * from the fewest votes to the most, a block with few votes that still stands would be the truth.
+ * When nobody found the truth, the lies without a vote stay until the end: alone without a vote, it would show.
  */
 export const fallsOf = (proposals: Proposal[], rythme: Params['rythme']) => {
   const lies = proposals.flatMap(({ isTrue }, index) => (isTrue ? [] : [index]));
+  const truth = proposals.findIndex(({ isTrue }) => isTrue);
+  const isFound = (proposals[truth]?.voters.length ?? 0) > 0;
   const useless = lies.filter(index => proposals[index]?.voters.length === 0);
 
   const useful = lies
     .filter(index => !useless.includes(index))
     .toSorted((a, b) => scatter(a * 7.3 + 1) - scatter(b * 7.3 + 1));
 
-  const falls: Fall[] = useless.map(index => ({ index, namedAt: null, fallsAt: USELESS_AT }));
-  let at = useless.length > 0 ? USELESS_AT + AFTER_USELESS : 0.4;
+  const together = (fallsAt: number) => useless.map(index => ({ index, namedAt: null, fallsAt }));
+  const isFirst = useless.length > 0 && isFound;
+  const falls: Fall[] = isFirst ? together(USELESS_AT) : [];
+  const looks: Look[] = [];
+  let at = isFirst ? USELESS_AT + (rythme === 'rapide' ? 0.3 : AFTER_USELESS) : 0.4;
 
   for (const [rank, index] of useful.entries()) {
     const isLast = rank === useful.length - 1;
-    const { gap, lead } = isLast && rythme !== 'pose' ? LAST : RHYTHMS[rythme](rank);
-    const namedAt = at + gap;
 
-    at = namedAt + lead;
+    if (rythme === 'rapide') {
+      at += isLast ? 1.4 : 0.85;
 
-    falls.push({ index, namedAt, fallsAt: at });
+      falls.push({ index, namedAt: at, fallsAt: at });
+    } else if (rythme === 'hesite') {
+      const others = [...useful.slice(rank + 1), truth];
+      const hops = isLast ? 4 : Math.max(1, 3 - rank);
+      const pace = isLast ? 0.5 : 0.38;
+      const seed = Math.floor(scatter(rank * 3.1 + 0.7) * others.length);
+
+      for (let hop = 0; hop < hops; hop += 1) {
+        const other = others[(seed + hop) % others.length] ?? truth;
+
+        looks.push({ index: isLast && hop % 2 === 0 ? index : other, at });
+
+        at += pace;
+      }
+
+      looks.push({ index, at });
+
+      at += isLast ? 0.8 : 0.45;
+
+      falls.push({ index, namedAt: at, fallsAt: at });
+
+      at += Math.max(0.35, 0.9 - rank * 0.15);
+    } else {
+      const { gap, lead } = isLast && rythme !== 'pose' ? LAST : RHYTHMS[rythme](rank);
+      const namedAt = at + gap;
+
+      at = namedAt + lead;
+
+      falls.push({ index, namedAt, fallsAt: at });
+    }
   }
 
-  return { falls, toldAt: at + 0.7 };
+  if (useless.length > 0 && !isFound) {
+    at += 1.6;
+
+    falls.push(...together(at));
+  }
+
+  return { falls, looks, toldAt: at + 0.7 };
 };
 
 interface Spot {

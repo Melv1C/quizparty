@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber';
-import { useCallback, useRef } from 'react';
-import type { Group } from 'three';
+import { useCallback, useRef, type ReactNode } from 'react';
+import { MathUtils, type Group } from 'three';
 
 import { Billboard } from '@/features/stage/components/billboard';
 import type { Part } from '@/features/stage/lib/motion';
@@ -102,9 +102,12 @@ export function Signature({
   text,
   isTrue,
   width,
+  lasts = Infinity,
 }: {
   step: Part['step'];
   at: number;
+  /** In seconds, for a name that does not fall with its block */
+  lasts?: number;
   text: string;
   isTrue: boolean;
   width: number;
@@ -136,7 +139,8 @@ export function Signature({
   );
 
   useFrame(({ clock }) => {
-    const progress = Math.min(1, (secondsAt(clock.elapsedTime) - at) / 0.25);
+    const late = secondsAt(clock.elapsedTime) - at;
+    const progress = late > lasts ? 0 : Math.min(1, late / 0.25);
     const isShown = step === 'reveal' && progress > 0;
 
     groupRef.current?.scale.setScalar(
@@ -149,4 +153,27 @@ export function Signature({
       <Billboard size={TAG} width={width} draw={draw} />
     </group>
   );
+}
+
+/** Grows while the spotlight is on it. */
+export function Lit({
+  step,
+  isLitAt,
+  children,
+}: {
+  step: Part['step'];
+  isLitAt: (seconds: number) => boolean;
+  children: ReactNode;
+}) {
+  const groupRef = useRef<Group>(null);
+  const secondsAt = useStepClock(step);
+
+  useFrame(({ clock }, delta) => {
+    const isLit = step === 'reveal' && isLitAt(secondsAt(clock.elapsedTime));
+    const scale = groupRef.current?.scale.x ?? 1;
+
+    groupRef.current?.scale.setScalar(MathUtils.damp(scale, isLit ? 1.22 : 1, 16, delta));
+  });
+
+  return <group ref={groupRef}>{children}</group>;
 }
