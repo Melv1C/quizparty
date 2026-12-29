@@ -9,18 +9,19 @@ export const open = async (page: Page, path: string) => {
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
 };
 
-export const drawSlowly = async (page: Page) => {
+/** Draw a frame on `page` every `wait` milliseconds at most. */
+export const drawSlowly = async (page: Page, wait = 500) => {
   // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
-  await page.addInitScript(() => {
+  await page.addInitScript(delay => {
     const draw = globalThis.requestAnimationFrame;
 
     globalThis.requestAnimationFrame = step =>
       Number(
         setTimeout(() => {
           draw(step);
-        }, 500),
+        }, delay),
       );
-  });
+  }, wait);
 };
 
 const blockSound = () => {

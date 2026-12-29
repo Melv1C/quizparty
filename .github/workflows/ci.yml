@@ -36,8 +36,13 @@ jobs:
       - run: vp pm audit -- --audit-level=high
 
   e2e:
-    name: E2E
+    # Release requires each of these checks by name (release.yml)
+    name: E2E ${{ matrix.shard }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
 
@@ -48,12 +53,12 @@ jobs:
 
       - run: vp exec playwright install --with-deps chromium
 
-      - run: vp run test:e2e
+      - run: vp run test:e2e --shard=${{ matrix.shard }}/${{ strategy.job-total }}
 
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.shard }}
           path: |
             playwright-report/
             test-results/
