@@ -23,7 +23,7 @@ export function LeaveGame({
   const [isAsking, setIsAsking] = useState(false);
 
   return (
-    <footer className="mx-auto w-full max-w-md px-1.5 pb-safe-1 lying:max-w-3xl">
+    <footer className="mx-auto w-full max-w-md px-1.5 pb-safe-1 lying:w-auto lying:max-w-none lying:flex-1">
       <div className="flex min-h-14 flex-wrap items-center gap-x-2">
         {isAsking ? (
           <>

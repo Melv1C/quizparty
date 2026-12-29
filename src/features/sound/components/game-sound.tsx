@@ -105,7 +105,7 @@ export function GameSound({
             }}
           />
           <Button
-            size="icon"
+            size={screen === 'tv' ? 'tv-icon' : 'icon'}
             variant="ghost"
             aria-label="Couper le son"
             aria-pressed={isMuted}

@@ -32,7 +32,7 @@ export function PhoneRound({
         {round.type !== 'choice' && round.step === 'question' && player.answer !== null && (
           <CharacterDrawing
             look={player.look}
-            className="mx-auto mt-6 h-40 short:h-32 lying:hidden"
+            className="mx-auto mt-6 h-40 short:mt-0 short:h-24 lying:hidden"
           />
         )}
       </>

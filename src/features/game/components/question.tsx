@@ -217,6 +217,7 @@ function Typed({
           label="Ton mensonge"
           action="Valider"
           maxLength={MAX_LIE_LENGTH}
+          hasCount
           error={sentLie === bluff?.takenLie ? typeset('Déjà pris !') : error}
           onSend={text => {
             const lie = text.trim();

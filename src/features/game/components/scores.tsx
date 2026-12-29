@@ -1,3 +1,5 @@
+import { Check } from 'lucide-react';
+
 import { HeadDrawing } from '@/features/character/components/drawings';
 import { isAnswering } from '@/features/game/lib/entered-step';
 import {
@@ -8,21 +10,28 @@ import {
 import { wordingOf } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
-const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer) => {
+const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer, isUpClose: boolean) => {
   if (isWaiting) {
     return 'arrive';
   }
 
-  return hasAnswered ? (
+  return (
     <>
-      <span className="sr-only">a répondu</span> ✓
+      <span className="sr-only">{hasAnswered ? 'a répondu' : '…'}</span>
+      {hasAnswered && (
+        <Check
+          aria-hidden
+          className={cn(
+            'absolute rounded-full border-2 bg-success stroke-4 p-0.5 text-success-foreground',
+            isUpClose ? '-top-2 -right-2 size-5' : '-top-3 -right-3 size-8',
+          )}
+        />
+      )}
     </>
-  ) : (
-    <span className="sr-only">…</span>
   );
 };
 
-/** Who has answered, then what everyone answered and won. The scene of the TV already shows the gains. */
+/** Who has answered, then what everyone answered and won. The scene of the TV already shows the gains. The mark sits on the corner, so nobody moves when a player answers. */
 export function Scores({
   players,
   round,
@@ -45,7 +54,7 @@ export function Scores({
         <li
           key={player.name}
           className={cn(
-            'flex items-center border-2 font-semibold transition-colors',
+            'relative flex items-center border-2 font-semibold transition-colors',
             (isAnswering(round) ? player.hasAnswered : player.isRight && !isUpClose)
               ? 'bg-success text-success-foreground'
               : 'bg-card text-card-foreground',
@@ -59,7 +68,7 @@ export function Scores({
           <span className="min-w-0">
             {player.name}{' '}
             {isAnswering(round) ? (
-              answeredMark(player)
+              answeredMark(player, isUpClose)
             ) : (
               <Result player={player} round={round} isUpClose={isUpClose} />
             )}
@@ -105,7 +114,7 @@ function Result({
       <span className="sr-only"> · </span>
       <span
         className={cn(
-          isUpClose || (isTyped && !round.isLast && gain > 0) ? 'ml-1' : 'sr-only',
+          gain > 0 && (isUpClose || (isTyped && !round.isLast)) ? 'ml-1' : 'sr-only',
           gain > 0 && 'rounded-full px-1.5 font-display',
           gain > 0 && (isRight ? 'bg-success text-success-foreground' : 'bg-sun'),
         )}
