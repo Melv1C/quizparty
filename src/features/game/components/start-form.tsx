@@ -3,6 +3,7 @@ import {
   Dices,
   Flame,
   Play,
+  Rocket,
   Skull,
   Snowflake,
   ToyBrick,
@@ -29,6 +30,7 @@ const WORLD_OPTIONS: Record<WorldChoice, { name: string; Icon: LucideIcon }> = {
   snack: { name: 'Goûter géant', Icon: CakeSlice },
   ice: { name: 'Banquise', Icon: Snowflake },
   pirates: { name: 'Pirates', Icon: Skull },
+  space: { name: 'Espace', Icon: Rocket },
 };
 
 /** The settings of the next game, and the button to start it. */
@@ -84,7 +86,6 @@ export function StartForm({
                   key={world}
                   size="world"
                   variant="option"
-                  className={cn(world === 'surprise' && 'col-span-2')}
                   aria-pressed={world === pickedWorld}
                   onClick={() => {
                     onSend({ type: 'world', world });

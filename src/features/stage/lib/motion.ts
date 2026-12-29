@@ -1,4 +1,6 @@
 import type { Piece } from './fall/break-ruler';
+import type { Hole } from './fall/hole';
+import { swirlOf } from './fall/orbit';
 import { slideOff } from './fall/slide';
 
 type Point = [x: number, z: number];
@@ -42,6 +44,8 @@ export interface Part {
   piece?: Piece | undefined;
   /** Where they come back up after a fall, when it is not the target */
   afloat?: Point;
+  /** Their place around the black hole that they fall into, `share` of the way round it */
+  orbit?: { hole: Hole; share: number } | undefined;
   /** The height of their feet when they float at the bottom of the world */
   surface: number;
   /** Whether their hands hold a sign over their head */
@@ -182,6 +186,7 @@ export function poseOf(part: Part, seconds: number) {
     piece,
     afloat = target,
     surface,
+    orbit,
   } = part;
 
   const standing = { ...STILL, x: target[0], z: target[1] };
@@ -202,6 +207,10 @@ export function poseOf(part: Part, seconds: number) {
       ...between(runEnd, target, Math.min(1, seconds / SLIDE_SECONDS)),
       y: outcome === 'wins' ? joyOf(Math.max(0, late)) : 0,
     };
+  }
+
+  if (orbit !== undefined) {
+    return { ...standing, ...swirlOf({ target, surface, orbit }, { seconds, late }) };
   }
 
   if (seconds >= risesAt) {

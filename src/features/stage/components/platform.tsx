@@ -3,10 +3,11 @@ import { use, useRef, type ReactNode } from 'react';
 import type { Group } from 'three';
 
 import { AMBIENCES, WorldContext } from '@/features/stage/lib/ambience';
+import { HoleContext, pullAway } from '@/features/stage/lib/fall/hole';
 import { shiverOf, trembleOf } from '@/features/stage/lib/fall/shake';
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { PIT } from '@/features/stage/lib/layout';
-import { fallOf, type Part } from '@/features/stage/lib/motion';
+import { fallOf, RISE_DELAY, type Part } from '@/features/stage/lib/motion';
 import { useStepClock } from '@/features/stage/lib/use-step-clock';
 import { PAINT } from '@/lib/paint';
 
@@ -44,6 +45,7 @@ export function Platform({
   children?: ReactNode;
 }) {
   const { tower } = AMBIENCES[use(WorldContext)];
+  const hole = use(HoleContext);
   const baseHeight = top + PIT.depth - TOP;
   const groupRef = useRef<Group>(null);
   const secondsAt = useStepClock(step);
@@ -53,6 +55,12 @@ export function Platform({
     const late = step === 'reveal' && fallsAt !== null ? Math.max(0, seconds - fallsAt) : 0;
     const isShaking = step === 'reveal' && seconds < (fallsAt ?? steadyAt);
     const tremble = step === 'run' ? trembleOf(seconds) : 0;
+
+    if (hole !== null && late > 0 && groupRef.current !== null) {
+      pullAway(groupRef.current, { from: [x, top, z], hole, progress: late / RISE_DELAY });
+
+      return;
+    }
 
     groupRef.current?.position.set(
       x + (isShaking ? shiverOf(seconds) : tremble),
@@ -81,14 +89,16 @@ export function Platform({
         >
           <meshLambertMaterial color={PAINT.cream} />
         </mesh>
-        <mesh
-          receiveShadow
-          position-y={-TOP - baseHeight / 2}
-          rotation-y={TOWER.turn}
-          geometry={roundedBox([width * TOWER.scale, baseHeight, depth * TOWER.scale])}
-        >
-          <meshLambertMaterial vertexColors color={tower} />
-        </mesh>
+        {tower !== null && (
+          <mesh
+            receiveShadow
+            position-y={-TOP - baseHeight / 2}
+            rotation-y={TOWER.turn}
+            geometry={roundedBox([width * TOWER.scale, baseHeight, depth * TOWER.scale])}
+          >
+            <meshLambertMaterial vertexColors color={tower} />
+          </mesh>
+        )}
         {hasBulbs && (
           <group position-y={0.02}>
             <Bulbs size={[width - INLAY, depth - INLAY]} />
