@@ -22,10 +22,10 @@ function HomePage() {
     <div className="relative isolate">
       <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-7 px-5 pt-8 pb-44 lg:max-w-4xl lg:gap-10 short:gap-5 short:pt-5 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:gap-5 lying:pt-5">
         <header className="mx-auto w-full max-w-sm text-center lg:max-w-md">
-          <div className="mx-auto short:max-w-64">
+          <div className="mx-auto max-lg:short:max-w-64">
             <GameTitle />
           </div>
-          <p className="mt-3 text-lg/snug font-medium text-balance short:mt-2 short:text-base/snug">
+          <p className="mt-3 text-lg/snug font-medium text-balance max-lg:short:mt-2 max-lg:short:text-base/snug">
             Le quiz en 3D à jouer entre amis, sur la télé ou à distance.
           </p>
         </header>
