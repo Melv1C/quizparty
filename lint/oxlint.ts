@@ -37,6 +37,7 @@ export const OXLINT_OFF: Rules = {
   ]),
   ...severity('oxc', 'off', [
     'no-async-await',
+    'no-map-spread',
     'no-optional-chaining',
     'no-rest-spread-properties',
   ]),
@@ -106,6 +107,7 @@ const UNTYPED: Rules = severity('typescript', 'off', [
 ]);
 
 export const TEST_RELAXED: Rules = {
+  'eslint/max-lines': 'off',
   'eslint/max-lines-per-function': 'off',
   'node/no-sync': 'off',
   ...UNTYPED,

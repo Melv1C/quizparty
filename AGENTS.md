@@ -33,6 +33,7 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 - User-facing text is French and says "tu". Code and commits are English. Commits follow Conventional Commits.
 - `src/routes/` holds the pages, `src/features/<feature>/` each feature's `components/` and `lib/` (pure logic, unit-tested beside it), `src/server/` the WebSocket handler, `src/lib/` the infrastructure. The 3D lives in `src/features/stage/`, where the lint accepts Three.js props.
 - Every WebSocket message is untrusted: parse it with a Zod schema shared by both sides.
+- Lint caps sizes, so plan the split before you write: 300 lines a file (tests and questions aside), 50 lines a function (`.tsx` and tests aside), 3 parameters, 6 exports a module, 20 source files a directory (`.test.ts` aside) and 5 `expect` a unit test.
 - Lint bans comments, except `// WARNING:` for a real footgun and JSDoc on exports. Style shadcn components through their variants, and use tokens from `src/styles.css`, never raw colours or arbitrary values.
 - 3D models, sounds and fonts are self-hosted and free to use. Record the source and the licence of each in `public/CREDITS.md`.
 
