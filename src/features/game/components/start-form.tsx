@@ -98,7 +98,9 @@ export function StartForm({
             })}
           </div>
         </fieldset>
-        {settings !== null && <AdvancedOptions settings={settings} onSend={onSend} />}
+        {settings !== null && (
+          <AdvancedOptions settings={settings} lengths={lengths} onSend={onSend} />
+        )}
       </Panel>
       <div
         className={cn(

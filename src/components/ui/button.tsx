@@ -22,6 +22,10 @@ const buttonVariants = cva(
         playing: 'border-2 bg-sun text-card-foreground disabled:opacity-100',
         option:
           'border-2 border-transparent bg-secondary text-secondary-foreground hover:border-border/40 aria-pressed:border-border aria-pressed:bg-sun aria-pressed:shadow-block disabled:bg-transparent',
+        segment:
+          'border-2 border-transparent text-secondary-foreground hover:border-border/40 aria-pressed:border-border aria-pressed:bg-sun aria-pressed:shadow-block',
+        switch:
+          'relative border-2 border-border/20 text-muted-foreground line-through decoration-foreground/50 after:absolute after:-inset-1.5 hover:border-border/40 aria-pressed:border-border aria-pressed:bg-secondary aria-pressed:text-secondary-foreground aria-pressed:no-underline aria-pressed:[&_svg]:text-primary disabled:opacity-100 disabled:aria-pressed:border-transparent [&_svg]:stroke-3',
         tab: 'text-muted-foreground hover:text-foreground aria-selected:bg-foreground aria-selected:text-card',
         platform:
           'border-3 bg-(--paint) text-card-foreground shadow-platform hover:brightness-105 motion-safe:active:translate-y-1.5 active:shadow-none disabled:border-transparent disabled:bg-foreground/10 disabled:text-foreground disabled:opacity-100 disabled:shadow-none disabled:aria-pressed:border-border disabled:aria-pressed:bg-(--paint) disabled:aria-pressed:text-card-foreground aria-pressed:ring-4 aria-pressed:ring-card',
@@ -35,9 +39,9 @@ const buttonVariants = cva(
         gesture: 'h-gesture flex-col gap-1 px-0 text-sm/none',
         line: 'h-11 grow rounded-full rounded-bl-none px-3.5 roomy:text-base',
         swatch: 'h-12 w-full rounded-xl px-0',
-        theme: 'h-11 grow px-3',
+        theme: 'h-9 gap-1 rounded-full px-2.5',
         world: 'h-auto min-h-18 w-full flex-col gap-1 whitespace-normal px-0 py-1.5 text-xs/tight',
-        fold: "h-auto min-h-11 w-full justify-between whitespace-normal px-3 py-2 text-base [&_svg:not([class*='size-'])]:size-5",
+        fold: "h-auto min-h-11 w-full justify-between whitespace-normal px-3 py-2 text-left text-base [&_svg:not([class*='size-'])]:size-5",
         start: 'h-auto min-h-14 w-full flex-col gap-0.5 px-6 py-2 text-lg/tight font-bold',
         place: 'h-auto min-h-20 flex-col gap-1.5 whitespace-normal px-2 py-3 text-base/tight',
         tab: 'h-11 flex-1 rounded-xl px-2',
