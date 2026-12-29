@@ -519,4 +519,23 @@ export const SPORT: ThemeQuestion[] = [
     difficulty: 'hard',
     funFact: 'De 1912 à 1948, on a récompensé des peintres, des poètes et des architectes.',
   },
+  {
+    type: 'choice',
+    text: 'Quel cadeau le tournoi de Gstaad a-t-il fait à Roger Federer, en 2003 ?',
+    choices: ['Une vache', 'Un chalet', 'Un cor des Alpes', 'Une montre'],
+    rightAnswer: 0,
+    otherWordings: ['Une vache laitière', 'Une vache suisse', 'Une génisse', 'Un veau', 'Un bovin'],
+    otherThemes: ['Animaux'],
+    difficulty: 'hard',
+    funFact: 'Elle s’appelait Juliette. Dix ans plus tard, il en a reçu une deuxième, Désirée.',
+  },
+  {
+    type: 'choice',
+    text: 'Que boit le vainqueur des 500 miles d’Indianapolis, juste après la course ?',
+    choices: ['Du champagne', 'De la bière', 'Du lait', 'Du cola'],
+    rightAnswer: 2,
+    otherWordings: ['Du lait frais', 'Un verre de lait', 'Une bouteille de lait'],
+    difficulty: 'hard',
+    funFact: 'En 1993, Emerson Fittipaldi a préféré du jus d’orange : le public l’a hué.',
+  },
 ];

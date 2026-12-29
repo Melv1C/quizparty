@@ -511,6 +511,7 @@ export const BELGIUM: ThemeQuestion[] = [
     text: 'Que portent autour du cou certains Gantois, fiers de leur révolte contre Charles Quint ?',
     choices: ['Une corde', 'Une cloche', 'Une chaîne', 'Un foulard'],
     rightAnswer: 0,
+    otherWordings: ['Un nœud coulant', 'Un nœud de pendu', 'Une corde de pendu', 'La corde au cou'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     funFact: 'En 1540, l’empereur a forcé des habitants à défiler ainsi, pour les humilier.',
@@ -528,14 +529,13 @@ export const BELGIUM: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Qu’a inventé Jean-Joseph Merlin, né à Huy en 1735 ?',
+    text: 'Avec quelle invention Jean-Joseph Merlin, né à Huy, aurait-il brisé un miroir à Londres ?',
     choices: ['Le parapluie', 'La bicyclette', 'Les patins à roulettes', 'Le trampoline'],
     rightAnswer: 2,
     otherWordings: ['Rollers', 'Patins'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact:
-      'On raconte qu’il les a montrés à Londres en jouant du violon, avant de percuter un miroir.',
+    funFact: 'Il roulait en jouant du violon, lors d’un bal masqué, et ne savait pas freiner.',
   },
   {
     type: 'choice',
@@ -571,5 +571,25 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'hard',
     funFact: 'Elle tiendrait environ dix-huit fois dans la France métropolitaine.',
+  },
+  {
+    type: 'choice',
+    text: 'Lors d’une vieille fête à Grammont, quel animal vivant avalait-on avec du vin ?',
+    choices: ['Un escargot', 'Un petit poisson', 'Une grenouille', 'Un ver de terre'],
+    rightAnswer: 1,
+    otherWordings: [
+      'Un poisson',
+      'Des poissons',
+      'Un poisson vivant',
+      'Un petit poisson vivant',
+      'Un poisson rouge',
+      'Un alevin',
+      'Un goujon',
+      'Un vairon',
+    ],
+    otherThemes: ['Animaux'],
+    difficulty: 'hard',
+    funFact:
+      'En 2026, la ville a arrêté : on montre les poissons dans un bocal, puis on les relâche.',
   },
 ];

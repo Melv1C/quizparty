@@ -537,4 +537,20 @@ export const POP_CULTURE: ThemeQuestion[] = [
     funFact:
       'Elles voyagent sur la sonde Juno : ce sont Galilée et deux dieux romains, en aluminium.',
   },
+  {
+    type: 'choice',
+    text: 'Quel objet en panne a été la première vente d’eBay, en 1995 ?',
+    choices: ['Un pointeur laser', 'Un grille-pain', 'Un baladeur', 'Une souris'],
+    rightAnswer: 0,
+    otherWordings: [
+      'Un laser',
+      'Un pointeur',
+      'Un stylo laser',
+      'Un crayon laser',
+      'Une lampe laser',
+      'Un pointeur laser cassé',
+    ],
+    difficulty: 'hard',
+    funFact: 'L’acheteur l’a payé 14,83 dollars, en sachant qu’il était cassé.',
+  },
 ];

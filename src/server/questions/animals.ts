@@ -124,8 +124,8 @@ export const ANIMALS: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Quel animal a des empreintes digitales presque identiques aux nôtres ?',
-    choices: ['Le koala', 'Le raton laveur', 'Le panda roux', 'Le lémurien'],
+    text: 'À part les singes, quel animal a des empreintes digitales presque identiques aux nôtres ?',
+    choices: ['Le koala', 'Le raton laveur', 'Le panda roux', 'Le castor'],
     rightAnswer: 0,
     otherWordings: ['Ours koala'],
     otherThemes: ['Insolite'],
@@ -438,9 +438,10 @@ export const ANIMALS: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Lequel de ces animaux est le plus proche parent de l’éléphant ?',
+    text: 'Quel animal terrestre est le plus proche parent de l’éléphant ?',
     choices: ['L’hippopotame', 'Le daman', 'Le rhinocéros', 'Le tapir'],
     rightAnswer: 1,
+    otherWordings: ['Daman des rochers', 'Daman du Cap', 'Hyrax'],
     difficulty: 'hard',
     funFact: 'Cette petite bête ressemble à une marmotte, mais elle a deux mini-défenses.',
   },
@@ -521,5 +522,14 @@ export const ANIMALS: ThemeQuestion[] = [
     nearMisses: ['Le gorille', 'Le babouin', 'L’orang-outan'],
     difficulty: 'hard',
     funFact: 'À l’état sauvage, ce singe ne vit que dans un seul pays : la RD Congo.',
+  },
+  {
+    type: 'choice',
+    text: 'Quel animal communiquerait en pétant, d’après des chercheurs ?',
+    choices: ['Le phoque', 'Le lamantin', 'Le castor', 'Le hareng'],
+    rightAnswer: 3,
+    otherWordings: ['Hareng de l’Atlantique', 'Hareng du Pacifique', 'Un poisson'],
+    difficulty: 'hard',
+    funFact: 'Il le fait surtout la nuit, peut-être pour rester avec les autres dans le noir.',
   },
 ];
