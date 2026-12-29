@@ -16,6 +16,8 @@ const playedSchema = z.array(z.string());
 
 const LEVEL_SHARE = 0.7;
 
+const QUESTIONS_PER_BLUFF = 5;
+
 const asBluff = (question: DeckQuestion) => {
   if (question.type !== 'choice' || question.otherWordings === undefined) {
     return question;
@@ -45,12 +47,13 @@ const takeTurns = (
 const mixThemes = (questions: DeckQuestion[], before?: DeckQuestion[]) =>
   takeTurns(shuffle(questions), 'theme', before);
 
-const spread = (...groups: DeckQuestion[][]) =>
+const place = (questions: DeckQuestion[], within: () => number = () => 0.5) =>
+  questions.map((question, index) => ({ question, at: (index + within()) / questions.length }));
+
+const spread = (...groups: ReturnType<typeof place>[]) =>
   groups
-    .flatMap(group =>
-      group.map((question, index) => ({ question, place: (index + 0.5) / group.length })),
-    )
-    .toSorted((a, b) => a.place - b.place)
+    .flat()
+    .toSorted((a, b) => a.at - b.at)
     .map(({ question }) => question);
 
 const drawFresh = (unplayed: DeckQuestion[], count: number, difficulty: Difficulty) => {
@@ -64,14 +67,33 @@ const drawFresh = (unplayed: DeckQuestion[], count: number, difficulty: Difficul
   const level = mixThemes(ofLevel).slice(0, share);
   const others = takeTurns(mixThemes(ofOthers, level), 'difficulty').slice(0, count - level.length);
 
-  return spread(level, others);
+  return spread(place(level), place(others));
+};
+
+const drawAmong = (
+  questions: DeckQuestion[],
+  played: string[],
+  { count, difficulty }: { count: number; difficulty: Difficulty },
+) => {
+  const lastPlayed = ({ text }: DeckQuestion) => played.indexOf(text);
+  const unplayed = questions.filter(question => lastPlayed(question) === -1);
+  const fresh = drawFresh(unplayed, count, difficulty);
+
+  const oldest = questions
+    .filter(question => !unplayed.includes(question))
+    .toSorted((a, b) => lastPlayed(a) - lastPlayed(b))
+    .slice(0, count - fresh.length);
+
+  return [...fresh, ...mixThemes(oldest)];
 };
 
 /**
  * Draws the questions of each game among those that its settings leave, or all of these when there
- * are fewer than asked. Those never played come first, mostly of the picked level, then those played
- * the longest ago, whatever their level. The texts of the played ones, oldest first, stay in `file`
- * for the next start of the server: without it, or when it fails, only in memory.
+ * are fewer than asked. A few are bluffs, at random places, unless the settings leave too few of
+ * them or of the others. Among the bluffs and among the others, those never played come first, then
+ * those played the longest ago. Only the new ones of the others are mostly of the picked level.
+ * The texts of the played ones, oldest first, stay in `file` for the next start of the server:
+ * without it, or when it fails, only in memory.
  */
 export function openDeck({
   file,
@@ -115,17 +137,18 @@ export function openDeck({
   };
 
   const draw = (count: number, settings: Settings) => {
-    const lastPlayed = ({ text }: DeckQuestion) => played.indexOf(text);
     const matches = matching(settings);
-    const unplayed = matches.filter(question => lastPlayed(question) === -1);
-    const fresh = drawFresh(unplayed, count, settings.difficulty);
+    const ofBluff = matches.filter(({ type }) => type === 'bluff');
+    const ofOthers = matches.filter(({ type }) => type !== 'bluff');
+    const share = Math.max(Math.floor(count / QUESTIONS_PER_BLUFF), count - ofOthers.length);
+    const bluffs = drawAmong(ofBluff, played, { count: share, difficulty: 'mixed' });
 
-    const oldest = matches
-      .filter(question => !unplayed.includes(question))
-      .toSorted((a, b) => lastPlayed(a) - lastPlayed(b))
-      .slice(0, count - fresh.length);
+    const others = drawAmong(ofOthers, played, {
+      count: count - bluffs.length,
+      difficulty: settings.difficulty,
+    });
 
-    const drawn = [...fresh, ...mixThemes(oldest)];
+    const drawn = spread(place(bluffs, Math.random), place(others));
     const texts = drawn.map(({ text }) => text);
 
     played = [...played.filter(text => !texts.includes(text)), ...texts];
