@@ -1,9 +1,10 @@
 import type { Look } from '@/features/character/lib/look';
 import type { AnswerValue } from '@/features/game/lib/answer';
 import { LENGTHS, type Length } from '@/features/game/lib/limits';
+import type { Line } from '@/features/game/lib/lines';
 import { DEFAULT_SETTINGS, type Settings } from '@/features/game/lib/options/settings';
-import type { Gesture, Line } from '@/features/game/lib/reactions';
-import type { RoundView } from '@/features/game/lib/round-view';
+import type { Gesture } from '@/features/game/lib/reactions';
+import type { Step } from '@/features/game/lib/steps/steps';
 import type { World, WorldChoice } from '@/features/game/lib/worlds';
 
 import type { Proposal, Question } from './question';
@@ -19,7 +20,7 @@ interface Player {
   leftAt: number | null;
 }
 
-interface Answer {
+export interface Answer {
   value: AnswerValue;
   /** The time that was left on the question, in milliseconds */
   timeLeft: number;
@@ -27,7 +28,7 @@ interface Answer {
 }
 
 export interface Round {
-  step: RoundView['step'];
+  step: Step;
   question: Question;
   /** From 1 for the first question of the game, skipped ones included */
   position: number;
@@ -106,7 +107,3 @@ export function newGame(code: string, tvSecret: string, hasTv: boolean) {
 }
 
 export const isCaptain = ({ captain }: Game, secret: string) => captain === secret;
-
-/** Whether everyone knows the right answer, and has their points. */
-export const isRevealed = ({ step }: Round) =>
-  step === 'reveal' || step === 'ranking' || step === 'podium';

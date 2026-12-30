@@ -5,13 +5,13 @@ import { pointsOf } from '@/features/game/lib/number';
 import { LINES_MOVE_AT } from '@/features/game/lib/ranking-lines';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
-import { ordinalOf } from '@/features/game/lib/wording';
-import { WINNER_TOLD_AT } from '@/features/stage/lib/podium';
+import { WINNER_TOLD_AT } from '@/features/game/lib/steps/drops';
+import { useIsPast } from '@/features/game/lib/use-is-past';
+import { ordinalOf, WINNER_TEASER } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { ReactingCharacter } from './reacting-character';
 import { titleOnPodium, titleOnRanking } from './titles';
-import { useIsPast } from './use-is-past';
 
 const STEPS = ['h-24 short:h-14 bg-gold', 'h-18 short:h-12 bg-silver', 'h-14 short:h-10 bg-bronze'];
 
@@ -40,7 +40,6 @@ function OnStep({ player, mood }: { player: PlayerView; mood: 'happy' | 'calm' }
   );
 }
 
-/** The end of the game, once the stage has shown the winner. */
 export function Podium({
   player,
   isCompact,
@@ -66,7 +65,7 @@ export function Podium({
           look={player.look}
           className="mx-auto mb-5 h-52 motion-safe:animate-run short:h-24"
         />
-        <h1 className="text-4xl/none font-display">{'Et\u00A0le\u00A0gagnant est…'}</h1>
+        <h1 className="text-4xl/none font-display">{WINNER_TEASER}</h1>
         {!isCompact && (
           <p className="mt-3 text-lg font-medium text-muted-foreground">
             Regarde {sharedScreen(player)} !

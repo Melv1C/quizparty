@@ -1,34 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { answer, moveOn, send, start, waitForSteps } from '@/features/game/engine/test/game';
+import { join } from '@/features/game/engine/test/lobby';
+import { lobby, phasesOf, QUESTIONS } from '@/features/game/engine/test/phases';
+
 import type { Game } from './game';
 import { updatePresence } from './presence';
-import type { Question } from './question';
-import { answer, moveOn, send, start, waitForSteps } from './test-game';
-import { join, lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
-
-const NAMES = ['Léa', 'Tom', 'Zoé'];
-
-const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
-  type: 'number',
-  text,
-  rightAnswer: 10,
-  margin: 10,
-  theme: 'Géographie',
-  funFact: 'Dix.',
-}));
-
-const lobby = () => lobbyWith(NAMES);
-
-const phasesOf = (count = 2) => {
-  const asked = start(lobby(), QUESTIONS.slice(0, count));
-  const question = answer(answer(answer(asked, ['Léa', 13]), ['Tom', 11]), ['Zoé', 12]);
-  const run = waitForSteps(question);
-  const fall = waitForSteps(run);
-  const reveal = waitForSteps(fall);
-
-  return { question, run, fall, reveal, next: waitForSteps(reveal) };
-};
 
 const pause = (game: Game) => send(game, { type: 'pause' });
 
@@ -51,7 +29,7 @@ const namesOf = (game: Game) => tvView(game, 0).players.map(({ name }) => name);
 const isCaptain = (game: Game, secret: string) => {
   const view = playerView(game, secret, 0);
 
-  return view.type === 'player' && view.isCaptain;
+  return view.type === 'player' && view.captain !== null;
 };
 
 const stop = (game: Game, secret: string) => send(game, { type: 'stop', secret });

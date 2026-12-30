@@ -2,8 +2,9 @@ import { useFrame } from '@react-three/fiber';
 import { use, useRef } from 'react';
 import { Color, LatheGeometry, MathUtils, ShaderMaterial, Vector2, type Group } from 'three';
 
-import { AMBIENCES, SuspenseContext } from '@/features/stage/lib/ambience';
-import { BELOW_ORBIT, HoleContext } from '@/features/stage/lib/fall/hole';
+import { BELOW_ORBIT } from '@/features/stage/lib/fall/hole';
+import { SetContext } from '@/features/stage/lib/set-context';
+import { AMBIENCES, SuspenseContext } from '@/features/stage/lib/worlds/ambience';
 
 import { Meteorites } from './meteorites';
 
@@ -76,9 +77,8 @@ const MATERIAL = new ShaderMaterial({
   fragmentShader: FRAGMENT,
 });
 
-/** The hole at the bottom of space, and the bright disc that swirls into it with its rocks. It glides to the middle of the orbit of those who fall. */
 export function BlackHole() {
-  const hole = use(HoleContext);
+  const { hole } = use(SetContext);
   const suspenseRef = use(SuspenseContext);
   const groupRef = useRef<Group>(null);
 

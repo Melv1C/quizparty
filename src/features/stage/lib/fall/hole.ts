@@ -1,11 +1,6 @@
-import { createContext } from 'react';
 import { MathUtils, type Object3D } from 'three';
 
-import type { RoundView } from '@/features/game/lib/round-view';
-import { PLATFORM } from '@/features/stage/lib/layout';
-import { SURFACE } from '@/features/stage/lib/surface';
-
-import { frontOf } from './blocks';
+import { SURFACE } from '@/features/stage/lib/worlds/surface';
 
 /** The black hole of a world without a ground. */
 export interface Hole {
@@ -13,19 +8,13 @@ export interface Hole {
   z: number;
 }
 
-/** The hole that pulls in what falls: null in a world with a ground. */
-export const HoleContext = createContext<Hole | null>(null);
-
 /** Where the hole is from the middle of the orbit: low, and further back so that the camera, high above, sees it there. */
 export const BELOW_ORBIT = { y: SURFACE - 1.4, z: -3.4 };
 
 const CLEARANCE = 2.9;
 
-/** The hole is just in front of what may still stand, which would hide the back of the orbit. */
-export const holeOf = (round: RoundView | null, count: number) =>
-  ({
-    z: CLEARANCE + (round?.type === 'text' ? frontOf(count) : PLATFORM.z + PLATFORM.size[1] / 2),
-  }) satisfies Hole;
+/** The hole of a set is just in front of what may still stand, which would hide the back of the orbit. */
+export const holeOf = ({ front }: { front: number }) => ({ z: CLEARANCE + front }) satisfies Hole;
 
 const PLATFORM_TURN = 4.2;
 

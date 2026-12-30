@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { answerOn, startHub, timeLeftOn } from './hub-screens';
-import { QUESTIONS } from './questions';
+import { roundOn, startHub, timeLeftOn } from './hub-screens';
 
 describe('the reports on a Hub', () => {
   it('pass on the question with the answer of the player, once', () => {
@@ -17,7 +16,7 @@ describe('the reports on a Hub', () => {
 
     captain.send({ type: 'start', length: 10 });
 
-    const answer = answerOn(second.shows());
+    const answer = 0;
 
     second.send({ type: 'answer', answer });
 
@@ -37,7 +36,8 @@ describe('the reports on a Hub', () => {
 
     captain.send({ type: 'report', reason: 'wrong-fact' });
 
-    const question = QUESTIONS.find(({ text }) => JSON.stringify(tv.shows()).includes(text));
+    const text = roundOn(tv.shows())?.text;
+    const question = expect.objectContaining({ type: 'choice', text });
 
     expect(reports).toStrictEqual([
       { question, reason: 'outdated', answer },

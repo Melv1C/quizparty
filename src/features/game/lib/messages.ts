@@ -1,17 +1,17 @@
 import * as z from 'zod';
 
 import { lookSchema, pickedLookSchema } from '@/features/character/lib/look';
-
-import { answerSchema } from './answer';
-import { bluffSchema } from './bluff/lies';
-import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from './limits';
-import { MAX_NUMBER } from './number';
-import { settingsSchema } from './options/settings';
-import { optionSchema } from './options/themes-and-types';
-import { gestureSchema, lineSchema, reactionsSchema } from './reactions';
-import { reportReasonSchema, reportSchema } from './report/reasons';
-import { roundSchema, tvPlayerSchema } from './round-view';
-import { WORLD_CHOICES, WORLDS } from './worlds';
+import { answerSchema } from '@/features/game/lib/answer';
+import { bluffSchema } from '@/features/game/lib/bluff/lies';
+import { captainSchema } from '@/features/game/lib/captain-view';
+import { LENGTHS, MAX_NAME_LENGTH, MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
+import { lineSchema } from '@/features/game/lib/lines';
+import { MAX_NUMBER } from '@/features/game/lib/number';
+import { settingsChangeSchema } from '@/features/game/lib/options/settings';
+import { gestureSchema, reactionsSchema } from '@/features/game/lib/reactions';
+import { reportReasonSchema, reportSchema } from '@/features/game/lib/report/reasons';
+import { roundSchema, tvPlayerSchema } from '@/features/game/lib/round-view';
+import { WORLD_CHOICES, WORLDS } from '@/features/game/lib/worlds';
 
 const numberSchema = z.number().min(-MAX_NUMBER).max(MAX_NUMBER);
 
@@ -19,7 +19,6 @@ const isRemoteSchema = z.boolean().default(false);
 
 const textSchema = z.string().trim().min(1).max(MAX_TEXT_LENGTH);
 
-/** What a screen sends to the server. */
 export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('host'), secret: z.string().nullable() }),
   z.object({ type: z.literal('create') }),
@@ -40,8 +39,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('place'), isRemote: z.boolean() }),
   z.object({ type: z.literal('look'), change: pickedLookSchema }),
   z.object({ type: z.literal('world'), world: z.enum(WORLD_CHOICES) }),
-  z.object({ type: z.literal('settings'), change: settingsSchema.omit({ off: true }).partial() }),
-  z.object({ type: z.literal('switch'), options: z.array(optionSchema), isOn: z.boolean() }),
+  z.object({ type: z.literal('settings'), change: settingsChangeSchema }),
   z.object({ type: z.literal('start'), length: z.literal(LENGTHS) }),
   z.object({
     type: z.literal('answer'),
@@ -61,12 +59,6 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
 ]);
 
 const refusalSchema = z.enum(['name-empty', 'name-taken', 'game-full']);
-
-const refusedAnswersSchema = z.array(z.string());
-
-const lengthsSchema = z.array(z.literal(LENGTHS));
-
-const kickableSchema = z.array(z.string());
 
 const takenColoursSchema = z.array(lookSchema.shape.colour);
 
@@ -98,15 +90,11 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     look: lookSchema,
     /** The colours of the others, which they cannot pick */
     takenColours: takenColoursSchema,
-    isCaptain: z.boolean(),
     secret: z.string(),
-    canStart: z.boolean(),
+    /** Null for the other players */
+    captain: captainSchema.nullable(),
     /** For the next game */
     pickedWorld: z.enum(WORLD_CHOICES),
-    /** For the next game too: null for the other players */
-    settings: settingsSchema.nullable(),
-    /** The ones that the settings can fill: empty for the other players */
-    lengths: lengthsSchema,
     /** They joined too late for this question */
     isWaiting: z.boolean(),
     points: z.number(),
@@ -121,10 +109,6 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
     canReact: z.boolean(),
     ...reactionsSchema.shape,
     report: reportSchema,
-    /** What the captain can still accept: empty for the other players */
-    refusedAnswers: refusedAnswersSchema,
-    /** The names of those the captain can remove: empty for the other players */
-    kickable: kickableSchema,
     round: roundSchema.nullable(),
     /** For a remote player only */
     stage: stageSchema.optional(),

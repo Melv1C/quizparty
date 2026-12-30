@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-/** One advanced option: its name, what the current pick means, and its buttons. */
 export function OptionGroup({
   name,
   count,

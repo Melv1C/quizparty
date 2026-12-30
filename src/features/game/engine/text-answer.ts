@@ -59,10 +59,8 @@ export const onBoard = (text: string) =>
     .replace(/^(?:l[’ ] ?|(?:le|la|les|un|une|des|du) )(?=.)/u, '')
     .toUpperCase();
 
-/** Whether two texts differ only by accents, capitals, punctuation, spaces or a leading article. */
 export const isSameText = (a: string, b: string) => normalise(a) === normalise(b);
 
-/** Whether a player's text is one of these right answers, small typos forgiven. */
 export function matchesText(text: string, rightAnswers: string[]) {
   const given = normalise(text);
 

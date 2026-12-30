@@ -1,8 +1,9 @@
+import { isRevealed } from '@/features/game/lib/steps/steps';
+
 import { withoutPlayer } from './bluff/lies';
-import { isRevealed, type Game } from './game';
+import type { Game } from './game';
 import { nextCaptain } from './presence';
 
-/** Back to the lobby, with the same players and no points. */
 export const stopGame = (game: Game) =>
   ({
     ...game,

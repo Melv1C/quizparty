@@ -1,13 +1,10 @@
 import { Check } from 'lucide-react';
 
 import { HeadDrawing } from '@/features/character/components/drawings';
-import { isAnswering } from '@/features/game/lib/entered-step';
-import {
-  LAST_QUESTION_FACTOR,
-  type RoundView,
-  type TvPlayer,
-} from '@/features/game/lib/round-view';
-import { wordingOf } from '@/features/game/lib/wording';
+import { wordingOf } from '@/features/game/lib/answer-wording';
+import { LAST_QUESTION_FACTOR } from '@/features/game/lib/points';
+import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
+import { isAnswering } from '@/features/game/lib/steps/steps';
 import { cn } from '@/lib/utils';
 
 const answeredMark = ({ hasAnswered, isWaiting }: TvPlayer, isUpClose: boolean) => {

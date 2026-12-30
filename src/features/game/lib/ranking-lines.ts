@@ -1,4 +1,4 @@
-import type { TvPlayer } from './round-view';
+import type { TvPlayer } from '@/features/game/lib/round-view';
 
 const HOLD_TIME = 1000;
 const COUNT_TIME = 900;

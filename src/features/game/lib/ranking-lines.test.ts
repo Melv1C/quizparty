@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { rankingLines } from './ranking-lines';
+import { rankingLines } from '@/features/game/lib/ranking-lines';
 
 const PLAYERS = [
   { name: 'Léa', points: 1010, gain: 30, place: 2, placeBefore: 1 },

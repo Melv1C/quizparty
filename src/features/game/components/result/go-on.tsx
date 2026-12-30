@@ -4,7 +4,6 @@ import type { PlayerView } from '@/features/game/lib/screen-view';
 
 import { Replay } from './replay';
 
-/** What only the captain can do to go on: the next question at the ranking, the next game on the podium. */
 export function GoOn({
   player,
   onSend,
@@ -12,14 +11,17 @@ export function GoOn({
   player: PlayerView;
   onSend: (message: ClientMessage) => void;
 }) {
-  const { round, isCaptain, canStart } = player;
+  const { round, captain } = player;
 
-  if (canStart) {
-    return <Replay player={player} onSend={onSend} />;
+  if (captain === null) {
+    return null;
+  }
+
+  if (round?.step === 'podium') {
+    return <Replay player={player} captain={captain} onSend={onSend} />;
   }
 
   return (
-    isCaptain &&
     round?.step === 'ranking' && (
       <Button
         size="lg"

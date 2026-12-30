@@ -1,19 +1,17 @@
 import { Color, Euler } from 'three';
 
 import { Still } from '@/features/stage/components/still';
-import { wavesOf } from '@/features/stage/lib/flow-drawings';
-import { PIT } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { PIT } from '@/features/stage/lib/platforms';
 import { scatter } from '@/features/stage/lib/scatter';
-import { SURFACE, somewhere } from '@/features/stage/lib/surface';
+import { wavesOf } from '@/features/stage/lib/worlds/flow-drawings';
+import { SURFACE, somewhere } from '@/features/stage/lib/worlds/surface';
 import { PAINT } from '@/lib/paint';
 
 import { Aurora } from './aurora';
 import { Floaters } from './parts/floaters';
-import { Flow } from './parts/flow';
+import { Lake } from './parts/lake';
 import { Puffs } from './parts/puffs';
-import { RockWall } from './parts/rock-wall';
-import { Splash } from './parts/splash';
+import { RockWalls } from './parts/rock-walls';
 import { TitleBlocks } from './parts/title-blocks';
 import { Igloo, Penguin } from './polar-life';
 
@@ -23,8 +21,7 @@ const drawWater = wavesOf(WATER);
 const DROP = '#c4e8ff';
 const SNOW = '#ffffff';
 
-const CLIFF = { height: 10, side: 27, front: 14 };
-const CLIFF_Y = CLIFF.height / 2 - PIT.depth - 2;
+const CLIFF_HEIGHT = 10;
 
 const BLOCK_COLOURS = [PAINT.coral, PAINT.sun, PAINT.candy, PAINT.grape];
 
@@ -48,8 +45,7 @@ const SNOWFLAKES = Array.from({ length: 70 }, (_, index) => {
   return [x, 11, z] satisfies [number, number, number];
 });
 
-/** The ice floe at night: cliffs of ice, its penguins, and northern lights above the cold water. */
-export function Ice({ step }: { step: Part['step'] }) {
+export function Ice() {
   return (
     <>
       <group position={[0, 6, PIT.back - 14]}>
@@ -62,29 +58,15 @@ export function Ice({ step }: { step: Part['step'] }) {
             <meshLambertMaterial color={ICE.dark} flatShading />
           </mesh>
         ))}
-        <group position={[0, CLIFF_Y, PIT.back - 1]}>
-          <RockWall size={[2 * CLIFF.side, CLIFF.height]} bump={2.2} colours={ICE} />
-        </group>
-        {[-1, 1].map(side => (
-          <group
-            key={side}
-            position={[side * CLIFF.side, CLIFF_Y, (PIT.back + CLIFF.front) / 2]}
-            rotation-y={(-side * Math.PI) / 2}
-          >
-            <RockWall size={[CLIFF.front - PIT.back + 2, CLIFF.height]} bump={2.2} colours={ICE} />
-          </group>
-        ))}
+        <RockWalls height={CLIFF_HEIGHT} colours={ICE} />
       </Still>
       <TitleBlocks colours={BLOCK_COLOURS} />
       <Banks />
-      <group position-y={SURFACE} rotation-x={-Math.PI / 2}>
-        <Flow size={[60, 70]} tile={18} speed={0.02} draw={drawWater} />
-      </group>
-      <Floaters step={step} pieces={FLOES}>
+      <Lake tile={18} speed={0.02} draw={drawWater} drop={{ colour: DROP, glow: WATER.middle }} />
+      <Floaters pieces={FLOES}>
         <cylinderGeometry args={[1, 1.1, 0.4, 7]} />
       </Floaters>
       <Puffs spots={SNOWFLAKES} size={0.12} rise={-17} seconds={9} colour={SNOW} />
-      <Splash step={step} colour={DROP} glow={WATER.middle} />
     </>
   );
 }

@@ -4,7 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 import { Still } from '@/features/stage/components/still';
 import { roundedBox } from '@/features/stage/lib/geometry';
-import { PIT } from '@/features/stage/lib/layout';
+import { PIT } from '@/features/stage/lib/platforms';
 import { fontOf, useDrawnTexture } from '@/features/stage/lib/texture';
 import { PAINT } from '@/lib/paint';
 import { SITE_NAME } from '@/lib/site';
@@ -75,7 +75,6 @@ const drawLetter = (context: CanvasRenderingContext2D, letter: string, colour: s
   context.fillText(letter, 64, 71);
 };
 
-/** The name of the game, in blocks along the back wall. */
 export function TitleBlocks({ colours }: { colours: string[] }) {
   const draw = useCallback(
     (context: CanvasRenderingContext2D) => {

@@ -3,15 +3,13 @@ import { useState } from 'react';
 
 import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
+import { wordingOf } from '@/features/game/lib/answer-wording';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import { REPORT_REASONS, reportReasonSchema } from '@/features/game/lib/report/reasons';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { typeset, wordingOf } from '@/features/game/lib/wording';
-
-const show = (button: HTMLElement | null) => {
-  button?.scrollIntoView({ block: 'nearest' });
-};
+import { typeset } from '@/features/game/lib/wording';
+import { showNearest } from '@/lib/scroll';
 
 /** What a player reports the question with, from the reveal to the next question. "Annuler" takes the place of "Signaler la question", so a double tap there does nothing. */
 export function ReportQuestion({
@@ -96,7 +94,7 @@ function ReportForm({
       </Panel>
       <Button
         key={round.step}
-        ref={show}
+        ref={showNearest}
         variant="ghost"
         className="scroll-mb-14"
         onClick={() => {

@@ -1,28 +1,16 @@
-import type { Browser, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 
-import { expect, join, openPhone, openTv, pathByTv, skip, test } from './fixtures';
+import { expect, openLobby, skip, test } from './fixtures';
 
-const openLobby = async (tv: Page, browser: Browser) => {
-  const path = pathByTv(await openTv(tv));
-
-  const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
-
-  await join(captain, 'Léa');
-
-  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
-
-  await join(second, 'Tom');
-
-  await expect(second.getByRole('heading', { name: 'Bienvenue, Tom !' })).toBeVisible();
-
-  return { captain, second, options: captain.getByRole('button', { name: 'Options avancées' }) };
-};
+const optionsOf = (captain: Page) => captain.getByRole('button', { name: 'Options avancées' });
 
 test('the captain picks a difficulty and a pace, and finds them again on the podium', async ({
   page: tv,
   browser,
 }) => {
-  const { captain, second, options } = await openLobby(tv, browser);
+  const { captain, second } = await openLobby(tv, browser);
+
+  const options = optionsOf(captain);
 
   const pace = captain.getByRole('group', { name: 'Temps de réponse' });
   const relaxed = pace.getByRole('button', { name: 'Détendu' });
@@ -73,7 +61,9 @@ test('the captain only starts a game that the themes and the types can fill', as
   page: tv,
   browser,
 }) => {
-  const { captain, options } = await openLobby(tv, browser);
+  const { captain } = await openLobby(tv, browser);
+
+  const options = optionsOf(captain);
 
   const turn = async (name: string) => {
     await captain.getByRole('button', { name, exact: true }).click();

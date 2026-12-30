@@ -1,7 +1,7 @@
 import { Still } from '@/features/stage/components/still';
 import { Puffs } from '@/features/stage/components/worlds/parts/puffs';
 import { TitleBlocks } from '@/features/stage/components/worlds/parts/title-blocks';
-import { PIT } from '@/features/stage/lib/layout';
+import { PIT } from '@/features/stage/lib/platforms';
 import { scatter } from '@/features/stage/lib/scatter';
 import { PAINT } from '@/lib/paint';
 
@@ -24,7 +24,6 @@ const STARS = Array.from(
     ] satisfies [number, number, number],
 );
 
-/** Space around a black hole: astronauts who drift between a rocket and the planets. */
 export function Space() {
   return (
     <>

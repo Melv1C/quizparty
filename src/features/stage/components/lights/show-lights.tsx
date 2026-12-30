@@ -10,12 +10,14 @@ import {
   type SpotLight,
 } from 'three';
 
-import { SuspenseContext, type Ambience } from '@/features/stage/lib/ambience';
-import type { Scene } from '@/features/stage/lib/camera';
-import { PLATFORM } from '@/features/stage/lib/layout';
-import { WINNER_DELAY } from '@/features/stage/lib/podium';
+import type { RoundView } from '@/features/game/lib/round-view';
+import { podiumDropAt } from '@/features/game/lib/steps/drops';
+import { isSuspense, type Step } from '@/features/game/lib/steps/steps';
+import { PLATFORM } from '@/features/stage/lib/platforms';
 import { beamOf } from '@/features/stage/lib/render/soft';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import type { SetPlan } from '@/features/stage/lib/sets/set';
+import { useClock } from '@/features/stage/lib/use-clock';
+import { AmbienceContext, SuspenseContext } from '@/features/stage/lib/worlds/ambience';
 
 const HEIGHT = 20;
 const WARM = '#fff1d0';
@@ -28,14 +30,26 @@ const BEAM = beamOf(0.6, RADIUS, HEIGHT);
 
 const colour = new Color();
 
-/** The light of the world: it dims for the suspense while a spotlight searches, until the last wrong answer has fallen. */
+const beamAt = (
+  { step, isWaiting, focus }: { step: Step | 'lobby'; isWaiting: boolean; focus: SetPlan['focus'] },
+  seconds: number,
+) => {
+  if (isWaiting || (step === 'podium' && seconds < podiumDropAt(1))) {
+    return { isSearching: true, x: Math.sin(seconds * 2.4) * 10, z: PLATFORM.z, shine: 1 };
+  }
+
+  const isFound = (step === 'reveal' || step === 'podium') && focus !== null;
+
+  return { isSearching: false, x: 0, z: PLATFORM.z, ...focus, shine: isFound ? 1 : 0 };
+};
+
 export function ShowLights({
-  scene: { step, focusX, focusZ = PLATFORM.z },
-  ambience: { background, light },
+  round,
+  focus,
   hasShadows,
 }: {
-  scene: Scene;
-  ambience: Ambience;
+  round: RoundView | null;
+  focus: SetPlan['focus'];
   hasShadows: boolean;
 }) {
   const roomRef = useRef<HemisphereLight>(null);
@@ -43,8 +57,10 @@ export function ShowLights({
   const spotRef = useRef<SpotLight>(null);
   const beamRef = useRef<Group>(null);
   const suspenseRef = use(SuspenseContext);
-  const isSuspense = step === 'run' || step === 'fall';
-  const secondsAt = useStepClock(isSuspense ? 'run' : step);
+  const { background, light } = use(AmbienceContext);
+  const step = round?.step ?? 'lobby';
+  const isWaiting = round !== null && isSuspense(round);
+  const secondsAt = useClock(isWaiting ? 'suspense' : step);
 
   useFrame(({ clock, scene: world }, delta) => {
     const seconds = secondsAt(clock.elapsedTime);
@@ -53,12 +69,8 @@ export function ShowLights({
       return;
     }
 
-    const isSearching = isSuspense || (step === 'podium' && seconds < WINNER_DELAY);
-    const isFound = (step === 'reveal' || step === 'podium') && !isSearching && focusX !== null;
+    const { isSearching, x, z, shine } = beamAt({ step, isWaiting, focus }, seconds);
     const { room, sun, sky } = isSearching ? DIM : BRIGHT;
-    const x = isSearching ? Math.sin(seconds * 2.4) * 10 : (focusX ?? 0);
-    const z = isSearching ? PLATFORM.z : focusZ;
-    const shine = isSearching || isFound ? 1 : 0;
 
     const follow = (from: number, to: number) => MathUtils.damp(from, to, SPEED, delta);
 

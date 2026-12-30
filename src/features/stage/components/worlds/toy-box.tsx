@@ -2,18 +2,16 @@ import { DoubleSide, RepeatWrapping } from 'three';
 
 import { Still } from '@/features/stage/components/still';
 import { roundedBox } from '@/features/stage/lib/geometry';
-import { PIT } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { PIT } from '@/features/stage/lib/platforms';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
+import { WALL, wallTopOf } from '@/features/stage/lib/worlds/walls';
 import { PAINT } from '@/lib/paint';
 
 import { BallPit } from './ball-pit';
 import { TitleBlocks } from './parts/title-blocks';
+import { Walls } from './parts/walls';
 
-const WALL_HEIGHT = 16;
-const WALL_TOP = WALL_HEIGHT - PIT.depth - 2;
-const SIDE = 27;
-const FRONT = 14;
+const WALL_TOP = wallTopOf(WALL.height);
 const FLOOR = '#24359c';
 
 const BLOCK_COLOURS = [PAINT.coral, PAINT.sun, PAINT.sky, PAINT.leaf, PAINT.candy];
@@ -39,56 +37,42 @@ const drawDots = (context: CanvasRenderingContext2D) => {
   }
 };
 
-/** The inside of the giant toy box: its walls, the toys left along them, and its ball pit. */
-export function ToyBox({ step }: { step: Part['step'] }) {
+export function ToyBox() {
   const dots = useDrawnTexture(TILE, drawDots);
 
-  const wall = (
-    <meshLambertMaterial
-      map={dots}
-      map-wrapS={RepeatWrapping}
-      map-wrapT={RepeatWrapping}
-      map-repeat={[14, 4]}
-      side={DoubleSide}
-    />
+  const wallOf = (width: number) => (
+    <mesh renderOrder={2}>
+      <planeGeometry args={[width, WALL.height]} />
+      <meshLambertMaterial
+        map={dots}
+        map-wrapS={RepeatWrapping}
+        map-wrapT={RepeatWrapping}
+        map-repeat={[14, 4]}
+        side={DoubleSide}
+      />
+    </mesh>
   );
-
-  const wallY = WALL_TOP - WALL_HEIGHT / 2;
 
   return (
     <>
-      <mesh renderOrder={2} position={[0, wallY, PIT.back]}>
-        <planeGeometry args={[2 * SIDE, WALL_HEIGHT]} />
-        {wall}
-      </mesh>
-      {[-1, 1].map(side => (
-        <mesh
-          key={side}
-          renderOrder={2}
-          position={[side * SIDE, wallY, (PIT.back + FRONT) / 2]}
-          rotation-y={(-side * Math.PI) / 2}
-        >
-          <planeGeometry args={[FRONT - PIT.back, WALL_HEIGHT]} />
-          {wall}
-        </mesh>
-      ))}
+      <Walls back={wallOf(2 * WALL.side)} flank={wallOf(WALL.length)} />
       <mesh renderOrder={2} position-y={-PIT.depth - 1} rotation-x={-Math.PI / 2}>
-        <planeGeometry args={[2 * SIDE, 70]} />
+        <planeGeometry args={[2 * WALL.side, 70]} />
         <meshBasicMaterial color={FLOOR} />
       </mesh>
       <Still>
-        <Rim position={[0, WALL_TOP, PIT.back]} size={[2 * SIDE + 1.6, 1.6]} />
+        <Rim position={[0, WALL_TOP, PIT.back]} size={[2 * WALL.side + 1.6, 1.6]} />
         {[-1, 1].map(side => (
           <Rim
             key={side}
-            position={[side * SIDE, WALL_TOP, (PIT.back + FRONT) / 2]}
+            position={[side * WALL.side, WALL_TOP, PIT.back + WALL.length / 2]}
             size={[1.6, 34]}
           />
         ))}
         <Toys />
       </Still>
       <TitleBlocks colours={BLOCK_COLOURS} />
-      <BallPit step={step} />
+      <BallPit />
     </>
   );
 }

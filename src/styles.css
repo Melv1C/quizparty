@@ -3,7 +3,6 @@
 /* Self-hosted fonts: no third-party request */
 @import '@fontsource-variable/rubik/index.css';
 
-@custom-variant dark (&:is(.dark *));
 @custom-variant short (@media (max-height: 42rem));
 @custom-variant flat (@media (max-height: 30rem));
 
@@ -21,57 +20,64 @@
 
 :root {
   /* The paints of the toy box, as in src/lib/paint.ts */
-  --background: #ffd23f;
-  --foreground: #1c1a2e;
-  --card: #ffffff;
-  --card-foreground: #1c1a2e;
-  --primary: #3557f0;
-  --primary-foreground: #ffffff;
-  --success: #1fd673;
-  --success-foreground: #1c1a2e;
-  --secondary: #fff3d6;
-  --secondary-foreground: #1c1a2e;
-  --muted-foreground: #4a4763;
+  --ink: #1c1a2e;
+  --wall: #3557f0;
   --sun: #ffd23f;
-  --hurry: #ff5d4d;
-  --accent: #fff3d6;
-  --accent-foreground: #1c1a2e;
-  --destructive: #a3124b;
-  --destructive-foreground: #ffffff;
-  --border: #1c1a2e;
-  --input: #1c1a2e;
-  --ring: #3557f0;
+  --cream: #fff3d6;
+  --coral: #ff5d4d;
+  --leaf: #1fd673;
   --gold: #ffc21a;
   --silver: #c9ced9;
   --bronze: #e0915a;
+  --faded-ink: #4a4763;
+
+  --background: var(--sun);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --primary: var(--wall);
+  --primary-foreground: #ffffff;
+  --success: var(--leaf);
+  --success-foreground: var(--ink);
+  --secondary: var(--cream);
+  --secondary-foreground: var(--ink);
+  --muted-foreground: var(--faded-ink);
+  --hurry: var(--coral);
+  --accent: var(--cream);
+  --accent-foreground: var(--ink);
+  --destructive: #a3124b;
+  --destructive-foreground: #ffffff;
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--wall);
 }
 
 /* The floor under a player's screen tells how their game goes, from across the room */
 :root:has([data-floor='question']) {
-  --background: #3557f0;
+  --background: var(--wall);
   --foreground: #ffffff;
   --muted-foreground: #e4e9ff;
   --ring: #ffffff;
 }
 
 :root:has([data-floor='right']) {
-  --background: #1fd673;
-  --muted-foreground: #1c1a2e;
-  --ring: #1c1a2e;
+  --background: var(--leaf);
+  --muted-foreground: var(--ink);
+  --ring: var(--ink);
 }
 
 :root:has([data-floor='wrong']) {
-  --background: #ff5d4d;
-  --muted-foreground: #1c1a2e;
-  --ring: #1c1a2e;
+  --background: var(--coral);
+  --muted-foreground: var(--ink);
+  --ring: var(--ink);
 }
 
 :root:has([data-floor='podium']) {
   --background: #6d2cc0;
   --foreground: #ffffff;
   --muted-foreground: #f0e4ff;
-  --primary: #ffd23f;
-  --primary-foreground: #1c1a2e;
+  --primary: var(--sun);
+  --primary-foreground: var(--ink);
   --ring: #ffffff;
 }
 
@@ -301,8 +307,8 @@
   /* A sheet of paper on any floor */
   [data-slot='panel'] {
     --foreground: var(--card-foreground);
-    --muted-foreground: #4a4763;
-    --primary: #3557f0;
+    --muted-foreground: var(--faded-ink);
+    --primary: var(--wall);
     --primary-foreground: #ffffff;
     --ring: var(--primary);
   }

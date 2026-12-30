@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useLayoutEffect, useRef } from 'react';
 import { Color, Matrix4, Vector3, type Group, type InstancedMesh } from 'three';
 
-import { PIT } from '@/features/stage/lib/layout';
+import { PIT } from '@/features/stage/lib/platforms';
 import { scatter } from '@/features/stage/lib/scatter';
 import { INK, PAINT } from '@/lib/paint';
 
@@ -33,7 +33,6 @@ const BUSHES = Array.from({ length: 40 * ROWS }, (_, index) => {
 const matrix = new Matrix4();
 const scale = new Vector3();
 
-/** The bushes that close the jungle, at the back and on the sides. */
 export function Foliage() {
   const bushesRef = useRef<InstancedMesh>(null);
 
@@ -62,7 +61,6 @@ export function Foliage() {
 
 const BLINK_SECONDS = 0.18;
 
-/** Two eyes that watch from the bushes, and blink. */
 export function Eyes({ position }: { position: [x: number, y: number, z: number] }) {
   const eyesRef = useRef<Group>(null);
   const seed = scatter(position[0]);

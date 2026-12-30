@@ -2,9 +2,9 @@ import { useFrame } from '@react-three/fiber';
 import { use, useRef } from 'react';
 import { MathUtils, RepeatWrapping, type MeshBasicMaterial } from 'three';
 
-import { SuspenseContext } from '@/features/stage/lib/ambience';
-import { TILE } from '@/features/stage/lib/flow-drawings';
 import { useDrawnTexture } from '@/features/stage/lib/texture';
+import { SuspenseContext } from '@/features/stage/lib/worlds/ambience';
+import { TILE } from '@/features/stage/lib/worlds/flow-drawings';
 
 const DIM = 0.5;
 

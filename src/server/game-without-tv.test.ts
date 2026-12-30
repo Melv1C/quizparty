@@ -22,8 +22,8 @@ describe('a game without a TV', () => {
 
     second.send({ type: 'join', name: 'Tom', look: {}, isRemote: false });
 
-    expect(captain.shows()).toMatchObject({ isCaptain: true, code, hasTv: false, stage: {} });
-    expect(second.shows()).toMatchObject({ isCaptain: false, code, hasTv: false });
+    expect(captain.shows()).toMatchObject({ captain: {}, code, hasTv: false, stage: {} });
+    expect(second.shows()).toMatchObject({ captain: null, code, hasTv: false });
   });
 
   it('is removed after an hour without anyone, even when its creator never joined', () => {

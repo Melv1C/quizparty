@@ -2,12 +2,13 @@ import { useFrame } from '@react-three/fiber';
 import { useRef } from 'react';
 import type { Group } from 'three';
 
+import { REACTION_TIMES } from '@/features/game/lib/reactions';
 import { PAINT } from '@/lib/paint';
 
 const TEARS = Array.from({ length: 10 }, (_, index) => index);
 const FLIGHT_SECONDS = 0.8;
 const FIRST_SECONDS = 0.25;
-const LAST_SECONDS = 2.2;
+const LAST_SECONDS = REACTION_TIMES.gesture / 1000 - 0.2;
 
 /** The tears that spring from the eyes of a character, `secondsAt` after it began to cry. */
 export function Tears({ secondsAt }: { secondsAt: (elapsed: number) => number }) {

@@ -9,10 +9,8 @@ import { GoOn } from './go-on';
 import { Podium, Standing } from './podium';
 import { ReactionPad } from './reaction-pad';
 import { RefusedAnswers } from './refused-answers';
-import { Replay } from './replay';
 import { Summary } from './summary';
 
-/** What a player reads and does on their own screen from the reveal to the podium: their result, then their reactions. */
 export function PlayerResult({
   player,
   round,
@@ -25,6 +23,7 @@ export function PlayerResult({
   children?: ReactNode;
   onSend: (message: ClientMessage) => void;
 }) {
+  const { captain } = player;
   const isCompact = children !== undefined;
 
   return (
@@ -32,9 +31,9 @@ export function PlayerResult({
       <div className="my-auto flex flex-col gap-4">
         {round.step === 'podium' ? (
           <Podium player={player} isCompact={isCompact}>
-            {player.isCaptain && <Replay player={player} onSend={onSend} />}
+            <GoOn player={player} onSend={onSend} />
             {children}
-            {!player.isCaptain && (
+            {captain === null && (
               <p className="text-center font-semibold">Une revanche ? Le capitaine la lance.</p>
             )}
           </Podium>
@@ -47,11 +46,11 @@ export function PlayerResult({
                 <Summary player={player} round={round} isCompact={false} />
               </Standing>
             )}
-            {!isCompact && !player.isCaptain && round.step === 'ranking' && (
+            {!isCompact && captain === null && round.step === 'ranking' && (
               <NextQuestion round={round} />
             )}
             <GoOn player={player} onSend={onSend} />
-            {!isCompact && <RefusedAnswers player={player} onSend={onSend} />}
+            {!isCompact && <RefusedAnswers captain={captain} onSend={onSend} />}
             {children}
           </>
         )}

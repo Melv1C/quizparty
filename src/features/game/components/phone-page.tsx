@@ -5,20 +5,20 @@ import { useEffect } from 'react';
 import { FullPageMessage, Message } from '@/components/full-page-message';
 import { HomeButton } from '@/components/home-button';
 import { PageLoading } from '@/components/layout/page-loading';
-import { TopOfStep } from '@/components/top-of-step';
 import { Button } from '@/components/ui/button';
 import { CharacterDrawing } from '@/features/character/components/drawings';
 import { Mascot } from '@/features/character/components/mascot';
 import { readPickedLook } from '@/features/character/lib/picked-look';
-import { isAnswering } from '@/features/game/lib/entered-step';
+import { CaptainControls } from '@/features/game/components/captain/captain-controls';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import { floorOf, type PlayerView } from '@/features/game/lib/screen-view';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
-import { useGameSocket } from '@/features/game/lib/use-game-socket';
-import { useVibration } from '@/features/game/lib/use-vibration';
-import { typeset } from '@/features/game/lib/wording';
+import { useGameSocket } from '@/features/game/lib/socket/use-game-socket';
+import { momentKeyOf } from '@/features/game/lib/steps/moment';
+import { isAnswering } from '@/features/game/lib/steps/steps';
+import { useVibration } from '@/features/game/lib/vibration/use-vibration';
+import { joinsNext, typeset } from '@/features/game/lib/wording';
 
-import { CaptainControls } from './captain-controls';
 import { JoinForm } from './join-form';
 import { LeaveGame } from './leave-game';
 import { Lobby } from './lobby/lobby';
@@ -28,6 +28,7 @@ import { RemotePage } from './remote/remote-page';
 import { Announcement } from './result/announcement';
 import { GoOn } from './result/go-on';
 import { ReportQuestion } from './result/report-question';
+import { TopOfStep } from './top-of-step';
 
 const secretKey = (code: string) => `secret-${code}`;
 const remoteKey = (code: string) => `remote-${code}`;
@@ -102,7 +103,7 @@ function PhoneScreen({
         <RemotePage player={message} stage={message.stage} onSend={onSend} />
       )}
       <output className="sr-only">
-        <Announcement key={`${message.round?.step} ${message.round?.text}`} player={message} />
+        <Announcement key={momentKeyOf(message.round)} player={message} />
       </output>
     </>
   );
@@ -115,7 +116,7 @@ function NearPage({
   player: PlayerView;
   onSend: (message: ClientMessage) => void;
 }) {
-  const { round, isWaiting } = player;
+  const { round, captain, isWaiting } = player;
   const hasDial = round !== null && isAnswering(round) && !isWaiting;
 
   return (
@@ -123,8 +124,10 @@ function NearPage({
       data-floor={floorOf(player)}
       className="flex min-h-dvh flex-col overflow-clip pt-safe px-safe"
     >
-      <TopOfStep key={`${round?.step} ${round?.text}`} />
-      {player.isCaptain && <CaptainControls player={player} onSend={onSend} />}
+      <TopOfStep round={round} />
+      {captain !== null && (
+        <CaptainControls round={round} kickable={captain.kickable} onSend={onSend} />
+      )}
       <main className="relative isolate mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 short:gap-3 short:pt-2 lying:grid lying:max-w-3xl lying:grid-cols-2 lying:content-center lying:pt-1">
         <output className="contents">
           {round?.isPaused === true && !hasDial && (
@@ -217,9 +220,13 @@ function PlayerScreen({
   player: PlayerView;
   onSend: (message: ClientMessage) => void;
 }) {
-  if (player.isWaiting) {
-    const isOver = player.round?.step === 'podium' || player.round?.isLast === true;
+  const { round } = player;
 
+  if (round === null) {
+    return <Lobby player={player} onSend={onSend} />;
+  }
+
+  if (player.isWaiting) {
     return (
       <div className="my-auto lying:col-span-2 lying:mx-auto">
         <Message
@@ -227,16 +234,11 @@ function PlayerScreen({
           picture={<CharacterDrawing look={player.look} className="h-52 short:h-32" />}
           actions={<GoOn player={player} onSend={onSend} />}
         >
-          Tu joues à la prochaine {isOver ? 'partie' : 'question'}. Regarde {sharedScreen(player)}{' '}
-          en attendant.
+          {joinsNext(round)} Regarde {sharedScreen(player)} en attendant.
         </Message>
       </div>
     );
   }
 
-  if (player.round !== null) {
-    return <PhoneRound player={player} round={player.round} onSend={onSend} />;
-  }
-
-  return <Lobby player={player} onSend={onSend} />;
+  return <PhoneRound player={player} round={round} onSend={onSend} />;
 }

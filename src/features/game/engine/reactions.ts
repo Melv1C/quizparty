@@ -1,5 +1,5 @@
-import { momentOf } from '@/features/game/lib/lines';
-import { REACTION_TIMES, type Gesture, type Line } from '@/features/game/lib/reactions';
+import { momentOf, type Line } from '@/features/game/lib/lines';
+import { REACTION_TIMES, type Gesture } from '@/features/game/lib/reactions';
 
 import type { Game, Round } from './game';
 import { wasRight } from './score';
@@ -21,7 +21,6 @@ const withTimeLeft = <Reaction extends { beganAt: number }>(
   return reaction === undefined || timeLeft <= 0 ? null : { ...reaction, timeLeft };
 };
 
-/** What a player is doing and saying now. */
 export const reactionsOf = (round: Round | null, secret: string, now: number) => ({
   gesture: withTimeLeft(round?.gestures.get(secret), REACTION_TIMES.gesture, now),
   line: withTimeLeft(round?.lines.get(secret), REACTION_TIMES.line, now),
@@ -30,7 +29,6 @@ export const reactionsOf = (round: Round | null, secret: string, now: number) =>
 const isReady = (round: Round | null, secret: string, now: number): round is Round =>
   round?.pausedAt === null && canReact(round, secret, now);
 
-/** Make the character of a player move, once the last gesture is over. */
 export function playGesture(
   game: Game,
   { secret, gesture, now }: { secret: string; gesture: Gesture; now: number },
@@ -46,7 +44,6 @@ export function playGesture(
   return { ...game, round: { ...round, gestures } };
 }
 
-/** Make a player say one of the lines of this moment, once the last one is over. */
 export function sayLine(
   game: Game,
   { secret, line, now }: { secret: string; line: Line; now: number },

@@ -1,13 +1,16 @@
 import { PerspectiveCamera, Vector3 } from 'three';
 
-import { shotAt, type Scene } from '@/features/stage/lib/camera';
-import { FIELD_OF_VIEW } from '@/features/stage/lib/framing';
+import { FIELD_OF_VIEW, shotOf } from '@/features/stage/lib/camera';
+import type { SetPlan, View } from '@/features/stage/lib/sets/set';
 
 export const SCREEN = { width: 1920, height: 1080 };
 
-/** The camera once it has reached its shot. */
-export const cameraOn = (scene: Scene, aspect = SCREEN.width / SCREEN.height) => {
-  const shot = shotAt(scene, 5, aspect);
+export const cameraOn = (
+  { shotAt, frameOf }: Pick<SetPlan, 'shotAt' | 'frameOf'>,
+  view: View,
+  aspect = SCREEN.width / SCREEN.height,
+) => {
+  const shot = shotOf({ shotAt, frame: frameOf(view) }, 5, aspect);
   const camera = new PerspectiveCamera(FIELD_OF_VIEW, aspect);
 
   camera.position.set(...shot.camera);

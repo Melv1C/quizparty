@@ -23,7 +23,6 @@ const COLUMNS = { colour: 'grid-cols-6', hat: 'grid-cols-4', face: 'grid-cols-3'
 
 const STEPS: Partial<Record<string, number>> = { ArrowLeft: -1, ArrowRight: 1 };
 
-/** The dressing room of a player: their character, and one part of its look at a time. */
 export function LookPicker({
   look,
   takenColours,

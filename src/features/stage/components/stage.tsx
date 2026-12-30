@@ -3,20 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 import type { World } from '@/features/game/lib/worlds';
-import {
-  AMBIENCES,
-  AsideContext,
-  SuspenseContext,
-  WorldContext,
-} from '@/features/stage/lib/ambience';
-import type { Scene } from '@/features/stage/lib/camera';
-import { FallsContext, fallsIn } from '@/features/stage/lib/fall/falls';
-import { HoleContext, holeOf } from '@/features/stage/lib/fall/hole';
-import { FIELD_OF_VIEW, frameOf } from '@/features/stage/lib/framing';
+import { FIELD_OF_VIEW } from '@/features/stage/lib/camera';
+import { holeOf } from '@/features/stage/lib/fall/hole';
 import { MineContext } from '@/features/stage/lib/mine';
-import { focusDepthOf, focusOf, partStepOf } from '@/features/stage/lib/parts';
 import { speakersOf } from '@/features/stage/lib/reactions/bubbles';
+import { SetContext, stageStepOf } from '@/features/stage/lib/set-context';
+import { setOf } from '@/features/stage/lib/sets/set-of';
 import { loadFont } from '@/features/stage/lib/texture';
+import { AMBIENCES, AmbienceContext, SuspenseContext } from '@/features/stage/lib/worlds/ambience';
 
 import { CameraMove } from './camera-move';
 import { GiveUp } from './give-up';
@@ -63,7 +57,6 @@ const useFontReady = () => {
   return isReady;
 };
 
-/** The 3D scene: a toy world, where each moment of the game brings its own blocks. */
 export function Stage({
   world,
   players,
@@ -82,7 +75,7 @@ export function Stage({
   /** Drawing fewer pixels was not enough */
   onTooSlow?: (() => void) | undefined;
 }) {
-  const { float, tower } = AMBIENCES[world];
+  const ambience = AMBIENCES[world];
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
   const [hasShadows, setHasShadows] = useState(true);
@@ -90,18 +83,11 @@ export function Stage({
   const bubblesRef = useRef<HTMLDivElement>(null);
   const suspenseRef = useRef(0);
   const speakers = speakersOf(players);
-  const falls = fallsIn(players, round);
-  const hole = tower === null ? holeOf(round, players.length) : null;
-
-  const scene: Scene = {
-    step: round?.step ?? 'lobby',
-    type: round?.type ?? 'choice',
-    focusX: round === null ? null : focusOf(players, round),
-    focusZ: focusDepthOf(round),
-    frame: round === null ? null : frameOf(players, round, { float, hole, isUnderTexts }),
-  };
-
-  const step = partStepOf(scene);
+  const set = setOf(players, round);
+  const { falls, isWide, focus, shotAt } = set;
+  const hole = ambience.tower === null ? holeOf(set) : null;
+  const frame = set.frameOf({ float: ambience.float, hole, isUnderTexts });
+  const step = stageStepOf(round);
 
   if (!isFontReady) {
     return null;
@@ -116,7 +102,6 @@ export function Stage({
         dpr={[Math.min(1, maxDpr), maxDpr]}
         camera={{ fov: FIELD_OF_VIEW }}
       >
-        <CameraMove scene={scene} shocks={hole === null ? falls : []} />
         <KeepSmooth
           onSlow={() => {
             if (hasShadows) {
@@ -127,29 +112,21 @@ export function Stage({
           }}
         />
         {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
-        <SuspenseContext value={suspenseRef}>
-          <ShowLights
-            key={world}
-            scene={scene}
-            ambience={AMBIENCES[world]}
-            hasShadows={hasShadows}
-          />
-          <HoleContext value={hole}>
-            <FallsContext value={falls}>
-              <AsideContext value={round?.type === 'bluff' && round.step !== 'podium'}>
-                <Decor step={step} />
-              </AsideContext>
-            </FallsContext>
-            <group key={round?.step === 'podium' ? 'podium' : round?.text}>
-              <WorldContext value={world}>
-                <MineContext value={mine}>
-                  <Scenery players={players} round={round} step={step} />
-                </MineContext>
-              </WorldContext>
-            </group>
-          </HoleContext>
-        </SuspenseContext>
-        <BubbleMove speakers={speakers} bubblesRef={bubblesRef} frame={scene.frame} />
+        <SetContext value={{ step, falls, isWide, hole }}>
+          <SuspenseContext value={suspenseRef}>
+            <AmbienceContext value={ambience}>
+              <MineContext value={mine}>
+                <CameraMove roundStep={round?.step ?? null} shotAt={shotAt} frame={frame} />
+                <ShowLights key={world} round={round} focus={focus} hasShadows={hasShadows} />
+                <Decor />
+                <group key={round?.step === 'podium' ? 'podium' : round?.text}>
+                  <Scenery players={players} set={set} />
+                </group>
+              </MineContext>
+            </AmbienceContext>
+          </SuspenseContext>
+        </SetContext>
+        <BubbleMove speakers={speakers} bubblesRef={bubblesRef} frame={frame} />
       </Canvas>
       <Bubbles ref={bubblesRef} speakers={speakers} />
     </>

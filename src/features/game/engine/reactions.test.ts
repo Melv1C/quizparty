@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import type { Line } from '@/features/game/lib/reactions';
+import { answer, send, start, waitForSteps } from '@/features/game/engine/test/game';
+import { join, lobbyWith } from '@/features/game/engine/test/lobby';
+import type { Line } from '@/features/game/lib/lines';
 
 import type { Game } from './game';
 import type { PlayMessage } from './play';
 import type { Question } from './question';
-import { answer, send, start, waitForSteps } from './test-game';
-import { join, lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const QUESTION: Question = {

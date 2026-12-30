@@ -3,22 +3,19 @@ import { Matrix4, type InstancedMesh } from 'three';
 
 import { Still } from '@/features/stage/components/still';
 import { roundedBox } from '@/features/stage/lib/geometry';
-import { PIT } from '@/features/stage/lib/layout';
-import type { Part } from '@/features/stage/lib/motion';
+import { PIT } from '@/features/stage/lib/platforms';
 import { scatter } from '@/features/stage/lib/scatter';
+import { WALL } from '@/features/stage/lib/worlds/walls';
 import { PAINT } from '@/lib/paint';
 
 import { ChocolateFall, HotChocolate } from './chocolate';
 import { TitleBlocks } from './parts/title-blocks';
+import { Walls } from './parts/walls';
 import { CandyCane, Cookie, Donut, Macaron } from './sweets';
 
 const BAR = '#ff9cc4';
 const ICING = '#fff6ea';
 
-const WALL_HEIGHT = 16;
-const WALL_Y = WALL_HEIGHT / 2 - PIT.depth - 2;
-const SIDE = 27;
-const FRONT = 14;
 const SQUARE = { width: 3.6, height: 3.2 };
 
 const BLOCK_COLOURS = [PAINT.sky, PAINT.sun, PAINT.grape, PAINT.coral];
@@ -59,7 +56,7 @@ const dripsOf = (columns: number) =>
 
     return new Matrix4()
       .makeScale(1, length, 1)
-      .setPosition((index - columns + 0.5) * (SQUARE.width / 2), WALL_HEIGHT / 2 - length, 0.5);
+      .setPosition((index - columns + 0.5) * (SQUARE.width / 2), WALL.height / 2 - length, 0.5);
   });
 
 const BACK = { columns: 15, squares: squaresOf(15), drips: dripsOf(15) };
@@ -77,7 +74,7 @@ function ChocolateBar({ wall: { columns, squares, drips } }: { wall: typeof BACK
         <meshLambertMaterial color={ICING} />
       </Pieces>
       <mesh
-        position={[0, WALL_HEIGHT / 2 + 0.3, 0]}
+        position={[0, WALL.height / 2 + 0.3, 0]}
         geometry={roundedBox([columns * SQUARE.width, 1.8, 2.8], 0.8)}
       >
         <meshLambertMaterial color={ICING} />
@@ -86,27 +83,22 @@ function ChocolateBar({ wall: { columns, squares, drips } }: { wall: typeof BACK
   );
 }
 
-/** A giant afternoon snack: walls of pink chocolate, sweets all around, and hot chocolate below. */
-export function Snack({ step }: { step: Part['step'] }) {
+export function Snack() {
   return (
     <>
-      <group position={[0, WALL_Y, PIT.back]}>
-        <ChocolateBar wall={BACK} />
-        {[-17, 17].map(x => (
-          <group key={x} position={[x, 0, 1.6]}>
-            <ChocolateFall size={[3.6, WALL_HEIGHT]} />
-          </group>
-        ))}
-      </group>
-      {[-1, 1].map(side => (
-        <group
-          key={side}
-          position={[side * SIDE, WALL_Y, (PIT.back + FRONT) / 2]}
-          rotation-y={(-side * Math.PI) / 2}
-        >
-          <ChocolateBar wall={FLANK} />
-        </group>
-      ))}
+      <Walls
+        back={
+          <>
+            <ChocolateBar wall={BACK} />
+            {[-17, 17].map(x => (
+              <group key={x} position={[x, 0, 1.6]}>
+                <ChocolateFall size={[3.6, WALL.height]} />
+              </group>
+            ))}
+          </>
+        }
+        flank={<ChocolateBar wall={FLANK} />}
+      />
       <Still>
         <Cookie position={[-11.5, 3.6, PIT.back + 0.8]} size={1.5} />
         <Cookie position={[-2, 4.4, PIT.back + 0.8]} size={1.2} />
@@ -122,7 +114,7 @@ export function Snack({ step }: { step: Part['step'] }) {
       <TitleBlocks colours={BLOCK_COLOURS} />
       <CandyCane position={[21.5, -PIT.depth, -12]} turn={Math.PI} tilt={0.1} />
       <CandyCane position={[19, -PIT.depth, -9]} turn={0.4} tilt={-0.12} />
-      <HotChocolate step={step} />
+      <HotChocolate />
     </>
   );
 }

@@ -21,7 +21,6 @@ export const THEMES = [
   'Actualité',
 ] as const;
 
-/** The types of question. */
 export const TYPES = ['choice', 'number', 'text', 'bluff'] as const;
 
 /** What the captain can turn off: a game only asks questions whose main theme and type are on. */

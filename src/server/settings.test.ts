@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vite-plus/test';
 
 import type { Question } from '@/features/game/engine/question';
 
-import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
+import { secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const ANY = { theme: 'Géographie', funFact: 'Une anecdote.' };
 
@@ -91,7 +91,7 @@ describe('the pace of a game', () => {
 
       wait(timeLeftOn(tv.shows()) / 2);
 
-      captain.send({ type: 'answer', answer: answerOn(captain.shows()) });
+      captain.send({ type: 'answer', answer: 0 });
 
       wait(timeLeftOn(tv.shows()));
 
@@ -108,19 +108,19 @@ describe('the pace of a game', () => {
   it('is normal until the captain picks another one, which only they see', () => {
     const { tv, captain, second, pick } = openLobby();
 
-    expect(captain.shows()).toMatchObject({ settings: { pace: 'normal' } });
+    expect(captain.shows()).toMatchObject({ captain: { settings: { pace: 'normal' } } });
 
     pick('fast', second);
 
     pick('endless');
 
-    expect(captain.shows()).toMatchObject({ settings: { pace: 'normal' } });
+    expect(captain.shows()).toMatchObject({ captain: { settings: { pace: 'normal' } } });
 
     pick('fast');
 
-    expect(captain.shows()).toMatchObject({ settings: { pace: 'fast' } });
-    expect(second.shows()).toMatchObject({ settings: null });
-    expect(tv.shows()).not.toHaveProperty('settings');
+    expect(captain.shows()).toMatchObject({ captain: { settings: { pace: 'fast' } } });
+    expect(second.shows()).toMatchObject({ captain: null });
+    expect(tv.shows()).not.toHaveProperty('captain');
   });
 
   it('cannot change during a game, but can on the podium', () => {
@@ -130,7 +130,7 @@ describe('the pace of a game', () => {
 
     pick('fast');
 
-    expect(captain.shows()).toMatchObject({ settings: { pace: 'normal' } });
+    expect(captain.shows()).toMatchObject({ captain: { settings: { pace: 'normal' } } });
 
     wait(60_000);
 
@@ -138,7 +138,7 @@ describe('the pace of a game', () => {
 
     pick('fast');
 
-    expect(captain.shows()).toMatchObject({ settings: { pace: 'fast' } });
+    expect(captain.shows()).toMatchObject({ captain: { settings: { pace: 'fast' } } });
   });
 
   it('stays after a stopped game', () => {
@@ -150,16 +150,18 @@ describe('the pace of a game', () => {
 
     captain.send({ type: 'stop' });
 
-    expect(captain.shows()).toMatchObject({ round: null, settings: { pace: 'relaxed' } });
+    expect(captain.shows()).toMatchObject({
+      round: null,
+      captain: { settings: { pace: 'relaxed' } },
+    });
   });
 
   it('stays after a game, a reload and with a new captain', () => {
     const { tv, captain, second, pick, start, wait, openPhone } = openLobby();
 
     const kept = {
-      isCaptain: true,
       round: { step: 'podium' },
-      settings: { pace: 'relaxed' },
+      captain: { settings: { pace: 'relaxed' } },
     };
 
     pick('relaxed');
@@ -195,12 +197,14 @@ describe('the difficulty of a game', () => {
 
     captain.send({ type: 'settings', change: { difficulty: 'endless' } });
 
-    expect(captain.shows()).toMatchObject({ settings: { difficulty: 'mixed' } });
+    expect(captain.shows()).toMatchObject({ captain: { settings: { difficulty: 'mixed' } } });
 
     captain.send({ type: 'settings', change: { difficulty: 'hard' } });
 
-    captain.send({ type: 'switch', options: ['text'], isOn: false });
+    captain.send({ type: 'settings', change: { turnOff: ['text'] } });
 
-    expect(captain.shows()).toMatchObject({ settings: { difficulty: 'hard' }, lengths: [10] });
+    expect(captain.shows()).toMatchObject({
+      captain: { settings: { difficulty: 'hard' }, lengths: [10] },
+    });
   });
 });

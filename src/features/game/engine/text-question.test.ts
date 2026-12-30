@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { answer, send, start, waitForSteps } from '@/features/game/engine/test/game';
+import { lobbyWith } from '@/features/game/engine/test/lobby';
+
 import type { Game } from './game';
 import type { Question } from './question';
-import { answer, send, start, waitForSteps } from './test-game';
-import { lobbyWith } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const NAMES = ['Léa', 'Tom', 'Zoé', 'Max'];
@@ -36,7 +37,8 @@ const accept = (game: Game, text: string, secret = 'Léa') =>
 
 const scoresOf = (game: Game) => tvView(game, 0).players.map(({ gain, points }) => [gain, points]);
 
-const refusedOn = (game: Game, secret: string) => playerView(game, secret, 0).refusedAnswers;
+const refusedOn = (game: Game, secret: string) =>
+  playerView(game, secret, 0).captain?.refusedAnswers ?? [];
 
 const answeredByAll = (count?: number) => {
   let game = answer(ask(count), ['Léa', 'new-york']);

@@ -1,5 +1,3 @@
-import type { AnswerValue } from '@/features/game/lib/answer';
-
 interface AnyQuestion {
   text: string;
   theme: string;
@@ -7,7 +5,7 @@ interface AnyQuestion {
   funFact: string;
 }
 
-interface ChoiceQuestion extends AnyQuestion {
+export interface ChoiceQuestion extends AnyQuestion {
   type: 'choice';
   /** From 2, such as "Vrai" and "Faux", to 4 */
   choices: [string, string] | [string, string, string] | [string, string, string, string];
@@ -37,11 +35,10 @@ export interface NumberQuestion extends AnyQuestion {
 }
 
 /** Players type their answer. Accents, capitals, a leading article and small typos do not matter. */
-interface TextQuestion extends AnyQuestion {
+export interface TextQuestion extends AnyQuestion {
   type: 'text';
   /** The answer that the screens show */
   rightAnswer: string;
-  /** What is also right */
   variants: string[];
 }
 
@@ -54,11 +51,3 @@ export interface Proposal {
 }
 
 export type Question = ChoiceQuestion | NumberQuestion | TextQuestion | BluffQuestion;
-
-export const isPossible = (question: Exclude<Question, BluffQuestion>, value: AnswerValue) => {
-  if (question.type === 'choice') {
-    return typeof value === 'number' && question.choices[value] !== undefined;
-  }
-
-  return typeof value === (question.type === 'number' ? 'number' : 'string');
-};

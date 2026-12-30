@@ -1,17 +1,16 @@
-import { PLATFORM, spread } from '@/features/stage/lib/layout';
+import { spread } from '@/features/stage/lib/layout';
+import { PLATFORM, PLATFORM_FRONT } from '@/features/stage/lib/platforms';
 
 /** A block of the vote of a bluff, with a proposal on its front. */
 export interface Block {
   x: number;
   z: number;
-  /** Its width and its depth */
   size: [width: number, depth: number];
-  /** The height of its top */
   top: number;
 }
 
 const ONE_ROW = 4;
-const ROWS = { width: 31.4, gap: 0.45, widest: 5.6, depth: 4, front: -5, back: -10.4, top: 3.2 };
+const ROWS = { width: 31.4, gap: 0.45, widest: 5.6, depth: 4, back: -10.4, top: 3.2 };
 
 const rowOf = (
   count: number,
@@ -30,18 +29,19 @@ export const blocksOf = (count: number) => {
     return rowOf(count, { size, gap: gap - size[0], z, top: 0 });
   }
 
-  const { width, gap, widest, depth, front, back, top } = ROWS;
+  const { width, gap, widest, depth, back, top } = ROWS;
   const behind = Math.ceil(count / 2);
   const size = [Math.min(widest, (width + gap) / behind - gap), depth] satisfies Block['size'];
 
   return [
     ...rowOf(behind, { size, gap, z: back, top }),
-    ...rowOf(count - behind, { size, gap, z: front, top: 0 }),
+    ...rowOf(count - behind, { size, gap, z: PLATFORM_FRONT - depth / 2, top: 0 }),
   ];
 };
 
 const MOST_SPACE = 1.7;
-const LIFT = 0.32;
+/** How much higher the names and the points of every other one go on a crowded block. */
+export const LIFT = 0.32;
 
 const crowdOn = ({ size: [width] }: Block, count: number) => {
   const perRow = count <= 6 ? Math.min(3, count) : 4;

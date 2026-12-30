@@ -2,9 +2,9 @@ import { useFrame } from '@react-three/fiber';
 import { useCallback, useRef } from 'react';
 import type { Group } from 'three';
 
-import { popOf } from '@/features/stage/lib/gain';
-import { fontOf } from '@/features/stage/lib/texture';
-import { useStepClock } from '@/features/stage/lib/use-step-clock';
+import { GAIN_SHAPE, popOf } from '@/features/stage/lib/gain';
+import { drawBoard, fontOf } from '@/features/stage/lib/texture';
+import { useClock } from '@/features/stage/lib/use-clock';
 import { PAINT } from '@/lib/paint';
 
 import { Billboard } from './billboard';
@@ -12,18 +12,7 @@ import { Billboard } from './billboard';
 const SIZE = { width: 340, height: 150 };
 
 const drawGain = (context: CanvasRenderingContext2D, gain: number) => {
-  context.beginPath();
-
-  context.roundRect(7, 7, SIZE.width - 14, SIZE.height - 14, 50);
-
-  context.fillStyle = '#ffffff';
-
-  context.fill();
-
-  context.lineWidth = 12;
-  context.strokeStyle = PAINT.ink;
-
-  context.stroke();
+  drawBoard(context, SIZE, { inset: 7, radius: 50, line: 12 });
 
   context.font = fontOf(900, 112);
   context.fillStyle = PAINT.wall;
@@ -31,7 +20,6 @@ const drawGain = (context: CanvasRenderingContext2D, gain: number) => {
   context.fillText(`+${gain}`, SIZE.width / 2, SIZE.height / 2 + 6, SIZE.width - 50);
 };
 
-/** The points a player just won, which pop up above them. */
 export function Gain({
   gain,
   width,
@@ -43,7 +31,7 @@ export function Gain({
   height: number;
 }) {
   const groupRef = useRef<Group>(null);
-  const secondsAt = useStepClock(String(gain));
+  const secondsAt = useClock(gain);
 
   const draw = useCallback(
     (context: CanvasRenderingContext2D) => {
@@ -59,7 +47,7 @@ export function Gain({
   });
 
   return (
-    <group ref={groupRef} position-y={height + width * 0.2} scale={0.001}>
+    <group ref={groupRef} position-y={height + width * GAIN_SHAPE.middle} scale={0.001}>
       {gain > 0 && <Billboard size={SIZE} width={width} draw={draw} />}
     </group>
   );

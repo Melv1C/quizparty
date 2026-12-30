@@ -4,7 +4,7 @@ import { Shape, type Group } from 'three';
 
 import { roundedBox } from '@/features/stage/lib/geometry';
 import { scatter } from '@/features/stage/lib/scatter';
-import { SURFACE } from '@/features/stage/lib/surface';
+import { SURFACE } from '@/features/stage/lib/worlds/surface';
 import { PAINT } from '@/lib/paint';
 
 type Spot = [x: number, y: number, z: number];
@@ -14,7 +14,6 @@ const WOOD = '#8a4f2c';
 const GOLD = '#ffc928';
 const SHARK = '#5d6f86';
 
-/** A round island of sand. */
 export function Island({
   position: [x, z],
   radius,
@@ -42,7 +41,6 @@ const COINS = Array.from({ length: 26 }, (_, index) => {
   };
 });
 
-/** An open chest, full of gold. */
 export function TreasureChest({ position, turn }: { position: Spot; turn: number }) {
   return (
     <group position={position} rotation-y={turn}>
@@ -82,7 +80,6 @@ FIN.quadraticCurveTo(0.35, 0.8, 0.8, 0);
 
 const FIN_DEPTH = { depth: 0.24, bevelSize: 0.08, bevelThickness: 0.08 };
 
-/** The fin of a shark that swims in circles. */
 export function SharkFin({
   position: [x, z],
   radius,

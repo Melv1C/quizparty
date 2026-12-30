@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import {
+  answer as answerAt,
+  moveOn,
+  start as startWith,
+  waitForSteps,
+} from '@/features/game/engine/test/game';
+import { join, lobbyWith, LOOK } from '@/features/game/engine/test/lobby';
+
 import type { Game } from './game';
 import { joinGame } from './join';
 import { updatePresence } from './presence';
 import type { Question } from './question';
-import { answer as answerAt, moveOn, start as startWith, waitForSteps } from './test-game';
-import { join, lobbyWith, LOOK } from './test-lobby';
 import { playerView, tvView } from './views';
 
 const START = 1_000_000;
@@ -31,11 +37,7 @@ const start = (game: Game, { name = 'Léa', count = 2 } = {}) =>
 
 const answer = (game: Game, given: [string, number], now = START) => answerAt(game, given, now);
 
-const reveal = (game: Game, now: number) => {
-  const running = moveOn(game, now);
-
-  return waitForSteps(running, 2);
-};
+const reveal = (game: Game, now: number) => waitForSteps(moveOn(game, now), 2);
 
 const pointsOf = (game: Game, now = START) => tvView(game, now).players.map(({ points }) => points);
 
@@ -77,12 +79,12 @@ describe(joinGame, () => {
 
     expect(playerView(game, 'Léa', START)).toMatchObject({
       name: 'Léa',
-      isCaptain: true,
+      captain: {},
     });
 
     expect(playerView(game, 'Tom', START)).toMatchObject({
       name: 'Tom',
-      isCaptain: false,
+      captain: null,
     });
   });
 

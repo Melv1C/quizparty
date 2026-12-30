@@ -9,7 +9,6 @@ export const open = async (page: Page, path: string) => {
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
 };
 
-/** Draw 2 frames a second on `page`. */
 export const drawSlowly = async (page: Page) => {
   // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
   await page.addInitScript(() => {
@@ -34,7 +33,6 @@ const blockSound = () => {
   };
 };
 
-/** Open the TV page and read the code of its game. */
 export const openTv = async (page: Page) => {
   // WARNING: the browser takes the calls of Playwright for clicks, so it would allow the sound at once
   await page.addInitScript(blockSound);
@@ -70,18 +68,35 @@ export const openPhone = async (
   return phone;
 };
 
-/** Join the game as `name`. */
 export const join = async (phone: Page, name: string) => {
   await phone.getByLabel('Ton prénom').fill(name);
 
   await phone.getByRole('button', { name: 'Rejoindre la partie' }).click();
 };
 
+/** The TV with the captain Léa and Tom in its lobby. */
+export const openLobby = async (tv: Page, browser: Browser) => {
+  const code = await openTv(tv);
+
+  const path = pathByTv(code);
+
+  const [captain, second] = [await openPhone(browser, path), await openPhone(browser, path)];
+
+  await join(captain, 'Léa');
+
+  await expect(captain.getByText('Tu es capitaine')).toBeVisible();
+
+  await join(second, 'Tom');
+
+  await expect(second.getByRole('heading', { name: 'Bienvenue, Tom !' })).toBeVisible();
+
+  return { code, path, captain, second };
+};
+
 /** What the captain skips a step with, or goes on from the ranking with. */
 export const skipButton = (captain: Page) =>
   captain.getByRole('button', { name: /^(?:Passer|Prochaine question|Dernière question)$/u });
 
-/** Skip what the captain sees, or go on from the ranking. */
 export const skip = async (captain: Page) => {
   const title = captain.getByRole('heading');
 
@@ -99,7 +114,6 @@ export const skip = async (captain: Page) => {
 export const scoresOn = (tv: Page) =>
   tv.getByRole('list', { name: 'Scores' }).getByRole('listitem');
 
-/** Send any answer to the question on this page. */
 export const answer = async (page: Page) => {
   const number = page.getByLabel('Ton nombre');
   const text = page.getByLabel('Ta réponse');

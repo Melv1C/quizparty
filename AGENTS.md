@@ -23,9 +23,10 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 - **The server decides, the screens show.** The server holds the games, the clock, the answers and the points. The TV and the phones only send intentions and render the state they receive. The 3D scene animates a result, it never computes one.
 - **One pure game engine.** The rules in `src/features/game/engine/` are functions of the state, an event and the time, without sockets, timers or 3D, so unit tests can play a whole game. Every message of a player in the game goes through `play()`, which checks the captain's role.
 - **Screens never import the engine.** It holds the right answers. What the server and the screens share, such as the messages and the limits, is in `src/features/game/lib/`, which never imports the engine either.
+- **One place per kind of question.** Its rules (what counts as an answer, its points, how long its fall lasts, its view) are in `engine/rules/`, and its set (where the players stand, what falls, the camera) in `src/features/stage/lib/sets/`. The steps, and the times that the server and the stage share, are in `lib/steps/`; how long the others last is in `engine/round.ts` and `lib/options/pace.ts`. The server asks only `engine/time.ts` what comes next, and when.
 - **Never send a secret early.** What each player chose leaves the server only when everyone runs, and the right answer only at the `fall`, for the screens with the stage: they must not tell it before the last fall. A phone in front of the TV gets only its own answer until the reveal.
 - **Everything about a game goes through the WebSocket.** The WebSocket handler and the TanStack routes are bundled apart: a module imported by both has two copies, so a server route or a server function never sees the games in memory.
-- **Phones in front of the TV stay light.** Three.js loads only on the TV page and for a remote player.
+- **Phones in front of the TV stay light.** Three.js loads only on the TV page and for a remote player. The sounds of a remote player follow the sets, so nothing that `stage/lib/sets/` imports may import `three`.
 - **Headless Chromium renders the 3D in software, slowly.** E2E tests run without 3D, except `e2e/stage.spec.ts`. Check what the page says, not pixels, and look at the 3D itself in screenshots.
 
 ## Conventions

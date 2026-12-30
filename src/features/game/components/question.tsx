@@ -3,24 +3,27 @@ import { useEffect, useRef, useState } from 'react';
 
 import { Panel } from '@/components/panel';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { wordingOf } from '@/features/game/lib/answer-wording';
 import { bluffHintOf, MAX_LIE_LENGTH } from '@/features/game/lib/bluff/lies';
 import { MAX_TEXT_LENGTH } from '@/features/game/lib/limits';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { RoundView } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
-import { typeset, wordingOf } from '@/features/game/lib/wording';
+import { useIsPast } from '@/features/game/lib/use-is-past';
+import { joinsNext, typeset } from '@/features/game/lib/wording';
 import { cn } from '@/lib/utils';
 
 import { Countdown } from './countdown';
 import { DoubleBadge } from './last-question';
 import { NumberForm } from './number-form';
 import { Choices, type RoundWithChoices } from './question/choices';
-import { useIsPast } from './result/use-is-past';
 import { TextForm } from './text-form';
 
-const hintOf = ({ answer, isWaiting }: PlayerView, { type, step, isLast, isPaused }: RoundView) => {
+const hintOf = ({ answer, isWaiting }: PlayerView, round: RoundView) => {
+  const { type, step, isPaused } = round;
+
   if (isWaiting) {
-    return `Tu joues à la prochaine ${isLast ? 'partie' : 'question'}. Regarde la partie en attendant.`;
+    return `${joinsNext(round)} Regarde la partie en attendant.`;
   }
 
   if (isPaused) {
@@ -57,7 +60,6 @@ const LATE_REACTION_TAP = 500;
 const hasChoices = (round: RoundView): round is RoundWithChoices =>
   round.type === 'choice' || (round.type === 'bluff' && round.step === 'vote');
 
-/** A question on a player's own screen, where they answer it once, with a hint about what they can do. */
 export function Question({
   player,
   round,

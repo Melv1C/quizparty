@@ -54,7 +54,7 @@ export const lint = {
           {
             patterns: [
               {
-                group: ['**/engine/*', '@/server/*'],
+                group: ['**/engine/**', '@/server/**'],
                 message: 'The right answers stay on the server.',
               },
             ],

@@ -1,8 +1,8 @@
 import { Check } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { letterOf } from '@/features/game/lib/wording';
-import { CHOICE_PAINTS } from '@/lib/paint';
+import { letterOf } from '@/features/game/lib/answer-wording';
+import { choicePaint } from '@/lib/paint';
 import { cn } from '@/lib/utils';
 
 declare module 'react' {
@@ -36,7 +36,7 @@ export function Choice({
       variant="platform"
       disabled={isOwnLie}
       aria-pressed={isChosen}
-      style={{ '--paint': CHOICE_PAINTS[index % CHOICE_PAINTS.length] }}
+      style={{ '--paint': choicePaint(index) }}
       onClick={onChoose}
     >
       <span

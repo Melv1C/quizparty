@@ -7,14 +7,16 @@ import { PageLoading } from '@/components/layout/page-loading';
 import { Panel } from '@/components/panel';
 import { Button } from '@/components/ui/button';
 import { Mascot } from '@/features/character/components/mascot';
-import { isAnswering } from '@/features/game/lib/entered-step';
 import { MIN_PLAYERS } from '@/features/game/lib/limits';
 import type { ClientMessage, ServerMessage } from '@/features/game/lib/messages';
 import type { TvView } from '@/features/game/lib/screen-view';
-import { useGameSocket } from '@/features/game/lib/use-game-socket';
+import { useGameSocket } from '@/features/game/lib/socket/use-game-socket';
+import { WINNER_TOLD_AT } from '@/features/game/lib/steps/drops';
+import { isAnswering } from '@/features/game/lib/steps/steps';
+import { useIsPast } from '@/features/game/lib/use-is-past';
+import { WINNER_TEASER } from '@/features/game/lib/wording';
 import { GameSound } from '@/features/sound/components/game-sound';
 import { Stage } from '@/features/stage/components/stage';
-import { WINNER_TOLD_AT } from '@/features/stage/lib/podium';
 import { canDrawStage } from '@/features/stage/lib/stage-choice';
 import { SITE_NAME } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -24,7 +26,6 @@ import { Looks } from './looks';
 import { Ranking } from './ranking';
 import { Reacting } from './reacting';
 import { Reconnecting } from './reconnecting';
-import { useIsPast } from './result/use-is-past';
 import { StopGame } from './stop-game';
 import { TvRound } from './tv-round';
 
@@ -154,7 +155,7 @@ function TvStage({ world, players, round }: Pick<TvView, 'world' | 'players' | '
 
 function PodiumPanel({ players }: Pick<TvView, 'players'>) {
   if (!useIsPast(WINNER_TOLD_AT)) {
-    return <p className="text-center text-7xl font-display">Et le gagnant est…</p>;
+    return <p className="text-center text-7xl font-display">{WINNER_TEASER}</p>;
   }
 
   return (

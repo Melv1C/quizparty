@@ -1,15 +1,16 @@
 import { Button } from '@/components/ui/button';
+import type { CaptainView } from '@/features/game/lib/captain-view';
 import type { ClientMessage } from '@/features/game/lib/messages';
-import type { PlayerView } from '@/features/game/lib/screen-view';
 
-/** What the captain can still accept, if anything. */
 export function RefusedAnswers({
-  player: { refusedAnswers },
+  captain,
   onSend,
 }: {
-  player: PlayerView;
+  captain: CaptainView | null;
   onSend: (message: ClientMessage) => void;
 }) {
+  const refusedAnswers = captain?.refusedAnswers ?? [];
+
   if (refusedAnswers.length === 0) {
     return null;
   }

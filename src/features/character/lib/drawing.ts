@@ -62,3 +62,6 @@ export const FACES: Record<Face, { name: string; fill: string; line: string }> =
     line: 'M16 34l24 -10M84 34l-24 -10M20 46q10 10 22 0M58 46q12 10 22 0',
   },
 };
+
+/** A look as the screens draw it: a gesture has a face that players cannot pick. */
+export type ShownLook = Omit<Look, 'face'> & { face: Face };

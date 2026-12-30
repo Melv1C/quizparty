@@ -1,4 +1,4 @@
-import type { RoundView, TvPlayer } from './round-view';
+import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
 
 const ROUND = {
   step: 'reveal',

@@ -1,16 +1,14 @@
-import { useIsPast } from '@/features/game/components/result/use-is-past';
-import type { RoundView, TvPlayer } from '@/features/game/lib/round-view';
-import { letterOf } from '@/features/game/lib/wording';
+import { letterOf } from '@/features/game/lib/answer-wording';
+import { authorOf } from '@/features/game/lib/bluff/lies';
+import type { RoundOf, TvPlayer } from '@/features/game/lib/round-view';
+import { useIsPast } from '@/features/game/lib/use-is-past';
 import { lieOrder } from '@/features/stage/lib/fall/order';
-import { CHOICE_PAINTS } from '@/lib/paint';
-import { SITE_NAME } from '@/lib/site';
+import { choicePaint } from '@/lib/paint';
 import { cn } from '@/lib/utils';
 
-type Bluff = Extract<RoundView, { type: 'bluff' }>;
-
 /** What the players of a bluff voted for, beside the stage of a remote page, which is too small to read them. Each lie is signed as its block falls. */
-export function Proposals({ players, round }: { players: TvPlayer[]; round: Bluff }) {
-  const { step, choices, authors, rightAnswer } = round;
+export function Proposals({ players, round }: { players: TvPlayer[]; round: RoundOf<'bluff'> }) {
+  const { step, choices, rightAnswer } = round;
   const { falls } = lieOrder(players, round);
 
   return (
@@ -29,7 +27,7 @@ export function Proposals({ players, round }: { players: TvPlayer[]; round: Bluf
           >
             <span
               className="flex size-6 shrink-0 items-center justify-center rounded-md border-2 bg-(--paint) text-sm font-display text-card-foreground"
-              style={{ '--paint': CHOICE_PAINTS[index % CHOICE_PAINTS.length] }}
+              style={{ '--paint': choicePaint(index) }}
             >
               {letterOf(index)}
             </span>
@@ -37,7 +35,7 @@ export function Proposals({ players, round }: { players: TvPlayer[]; round: Bluf
               {choice}
               {!isTold && step !== 'run' && (
                 <Author
-                  name={authors[index] ?? SITE_NAME}
+                  name={authorOf(round, index)}
                   delay={index === rightAnswer ? null : fallsAt * 1000}
                 />
               )}

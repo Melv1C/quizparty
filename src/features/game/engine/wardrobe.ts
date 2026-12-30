@@ -4,11 +4,9 @@ import type { Game } from './game';
 
 const COLOURS = lookSchema.shape.colour.options;
 
-/** The colours of everyone except `secret`. */
 export const takenColours = ({ players }: Game, secret: string) =>
   players.filter(player => player.secret !== secret).map(({ look }) => look.colour);
 
-/** The colour itself, or the next one that nobody has. */
 export const freeColour = ({ players }: Game, colour: Look['colour']) => {
   const taken = new Set(players.map(({ look }) => look.colour));
   const start = COLOURS.indexOf(colour);
@@ -17,7 +15,6 @@ export const freeColour = ({ players }: Game, colour: Look['colour']) => {
   return wanted.find(other => !taken.has(other)) ?? colour;
 };
 
-/** Change what a player picked, before the game starts, unless someone else has the colour. */
 export function changeLook(game: Game, { secret, change }: { secret: string; change: PickedLook }) {
   const isTaken = takenColours(game, secret).some(colour => colour === change.colour);
 

@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vite-plus/test';
 
-import { RUN_TIME } from '@/features/game/lib/round-view';
+import { RUN_SECONDS } from '@/features/game/lib/steps/run';
+import type { Part } from '@/features/stage/lib/part';
+import { PLATFORM_FRONT } from '@/features/stage/lib/platforms';
 
-import { homeOf, PLATFORM } from './layout';
-import { poseOf, type Part } from './motion';
-import { RULER } from './ruler';
+import { homeOf } from './layout';
+import { poseOf } from './motion';
+import { RULER } from './ruler/ruler';
 
 const SURFACE = -5;
 
@@ -71,7 +73,6 @@ describe('someone who falls', () => {
   });
 });
 
-const FRONT = PLATFORM.z + PLATFORM.size[1] / 2;
 const START = { front: 0.9, side: 7 };
 
 const RUNS = [0, 5, 6, 11].flatMap(index =>
@@ -80,7 +81,7 @@ const RUNS = [0, 5, 6, 11].flatMap(index =>
       ({
         step: 'run',
         home: homeOf(index),
-        target: [x, FRONT - 0.5],
+        target: [x, PLATFORM_FRONT - 0.5],
         outcome: 'stays',
         surface: SURFACE,
       }) satisfies Part,
@@ -88,7 +89,7 @@ const RUNS = [0, 5, 6, 11].flatMap(index =>
 );
 
 const isOverVoid = ({ x, z }: { x: number; z: number }) =>
-  z > FRONT && (z < START.front || Math.abs(x) > START.side);
+  z > PLATFORM_FRONT && (z < START.front || Math.abs(x) > START.side);
 
 const MOMENTS = Array.from({ length: 120 }, (_, i) => i * 0.02);
 
@@ -104,7 +105,7 @@ describe('the run to the answers', () => {
 
   it('ends on the spot of each answer, before the platforms begin to shake', () => {
     for (const run of RUNS) {
-      const { x, y, z, squash } = poseOf(run, RUN_TIME / 1000);
+      const { x, y, z, squash } = poseOf(run, RUN_SECONDS);
 
       expect([x, y, z]).toStrictEqual([run.target[0], 0, run.target[1]]);
       expect(squash).toBeCloseTo(1);

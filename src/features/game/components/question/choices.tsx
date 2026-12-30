@@ -1,14 +1,13 @@
-import type { RoundView } from '@/features/game/lib/round-view';
+import type { RoundOf } from '@/features/game/lib/round-view';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { cn } from '@/lib/utils';
 
 import { Choice } from './choice';
 
-export type RoundWithChoices = Extract<RoundView, { type: 'choice' | 'bluff' }>;
+export type RoundWithChoices = RoundOf<'choice' | 'bluff'>;
 
 const MAX_LARGE_CHOICES = 4;
 
-/** What a player picks one answer from, once. */
 export function Choices({
   player: { answer, bluff },
   round: { choices, isPaused },

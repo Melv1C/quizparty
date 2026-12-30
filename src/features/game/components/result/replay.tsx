@@ -1,29 +1,32 @@
 import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { StartForm } from '@/features/game/components/start-form';
+import { StartForm } from '@/features/game/components/captain/start-form';
+import type { CaptainView } from '@/features/game/lib/captain-view';
 import type { ClientMessage } from '@/features/game/lib/messages';
 import type { PlayerView } from '@/features/game/lib/screen-view';
+import { showNearest } from '@/lib/scroll';
 
 const show = (form: HTMLElement | null) => {
-  form?.scrollIntoView({ block: 'nearest' });
+  showNearest(form);
 
   form?.focus({ preventScroll: true });
 };
 
-/** The way to the next game on the podium: its settings open in place of the button. */
 export function Replay({
   player,
+  captain,
   onSend,
 }: {
   player: PlayerView;
+  captain: CaptainView;
   onSend: (message: ClientMessage) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return isOpen ? (
     <div ref={show} tabIndex={-1} className="flex flex-col gap-4 outline-none">
-      <StartForm player={player} onSend={onSend} />
+      <StartForm player={player} captain={captain} onSend={onSend} />
     </div>
   ) : (
     <Button

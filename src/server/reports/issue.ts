@@ -1,8 +1,8 @@
 import type { Round } from '@/features/game/engine/game';
 import type { Question } from '@/features/game/engine/question';
 import type { AnswerValue } from '@/features/game/lib/answer';
+import { wordingOf } from '@/features/game/lib/answer-wording';
 import { REPORT_REASONS, type ReportReason } from '@/features/game/lib/report/reasons';
-import { wordingOf } from '@/features/game/lib/wording';
 import { version } from '~/package.json';
 
 export interface QuestionReport {
@@ -47,7 +47,6 @@ export const commentOf = ({ question, reason, answer }: QuestionReport) =>
       : `**Réponse du joueur** :\n\n${asCode(wordingOf(question, answer))}`,
   ].join('\n\n');
 
-/** The question, then its first report. */
 export const bodyOf = (report: QuestionReport) => {
   const { question } = report;
   const { text, theme, rightAnswer, funFact } = question;

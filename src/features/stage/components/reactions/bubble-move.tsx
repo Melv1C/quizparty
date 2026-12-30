@@ -2,8 +2,8 @@ import { useFrame } from '@react-three/fiber';
 import { useRef, type RefObject } from 'react';
 import { MathUtils, Vector3 } from 'three';
 
-import type { Frame } from '@/features/stage/lib/framing';
 import { mouthOf, placeBubbles, type speakersOf } from '@/features/stage/lib/reactions/bubbles';
+import type { Frame } from '@/features/stage/lib/sets/set';
 
 const GLIDE = 8;
 

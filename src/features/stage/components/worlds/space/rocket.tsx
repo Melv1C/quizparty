@@ -32,7 +32,6 @@ const FIN = new Shape()
 
 const FIN_DEPTH = { depth: 0.24, bevelSize: 0.08, bevelThickness: 0.08 };
 
-/** A rocket in flight, with its three fins and its flames. */
 export function Rocket({ position, tilt }: { position: Spot; tilt: Spot }) {
   return (
     <group position={position} rotation={tilt}>

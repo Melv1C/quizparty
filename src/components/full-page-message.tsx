@@ -18,7 +18,6 @@ export function FullPageMessage(props: MessageProps) {
   );
 }
 
-/** A message in a part of a page. */
 export function Message({ title, children, actions, picture }: MessageProps) {
   return (
     <div className="w-full max-w-md text-center">

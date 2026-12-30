@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vite-plus/test';
 
+import { answer, start, waitForSteps } from '@/features/game/engine/test/game';
+import { lobbyWith } from '@/features/game/engine/test/lobby';
+
 import type { Question } from './question';
-import { answer, start, waitForSteps } from './test-game';
-import { lobbyWith } from './test-lobby';
 import { playerView, remoteView, tvView } from './views';
 
 const QUESTION = { text: 'Question', theme: 'Culture générale', funFact: 'Une anecdote.' } as const;

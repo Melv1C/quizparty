@@ -49,7 +49,6 @@ const curtain = (width: number, height: number) => {
   return geometry;
 };
 
-/** Northern lights: a curtain of light that slides across the sky. */
 export function Aurora({ size: [width, height] }: { size: [width: number, height: number] }) {
   const materialRef = useRef<MeshBasicMaterial>(null);
   const texture = useDrawnTexture(TILE, drawCurtain);

@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/button';
 
-/** A bar of options of which one is always picked. */
 export function Segments<Option extends string>({
   names,
   options,

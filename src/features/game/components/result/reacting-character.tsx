@@ -1,5 +1,5 @@
 import { CharacterDrawing } from '@/features/character/components/drawings';
-import { lookAfter, lookDuring } from '@/features/character/lib/gesture-look';
+import { lookAfter, lookDuring } from '@/features/game/lib/gesture-look';
 import type { Gesture } from '@/features/game/lib/reactions';
 import type { PlayerView } from '@/features/game/lib/screen-view';
 import { cn } from '@/lib/utils';

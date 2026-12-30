@@ -141,7 +141,6 @@ function Cannon({ x }: { x: number }) {
   );
 }
 
-/** The side of a big pirate ship, with its cannons and its sails. */
 export function PirateShip() {
   return (
     <>

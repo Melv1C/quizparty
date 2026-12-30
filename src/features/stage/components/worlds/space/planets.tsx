@@ -43,7 +43,6 @@ const drawEarth = (context: CanvasRenderingContext2D) => {
   context.fillRect(0, TILE.height - 26, TILE.width, 26);
 };
 
-/** The Earth, which turns slowly. */
 export function Earth({ position, radius }: { position: Spot; radius: number }) {
   const earthRef = useRef<Mesh>(null);
   const map = useDrawnTexture(TILE, drawEarth);
@@ -60,7 +59,6 @@ export function Earth({ position, radius }: { position: Spot; radius: number }) 
   );
 }
 
-/** A planet with a ring around it. */
 export function RingedPlanet({ position, radius }: { position: Spot; radius: number }) {
   return (
     <group position={position} rotation={[0.35, 0, -0.35]}>

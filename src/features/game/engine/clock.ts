@@ -1,4 +1,4 @@
-import { isAnswering } from '@/features/game/lib/entered-step';
+import { isAnswering } from '@/features/game/lib/steps/steps';
 
 import type { Game, Round } from './game';
 
@@ -42,7 +42,6 @@ export const pauseGame = (game: Game, now: number) =>
     ? game
     : { ...game, round: { ...game.round, pausedAt: now } };
 
-/** Go on with the time that was left at the pause. */
 export const resumeGame = (game: Game, now: number) => {
   const { round } = game;
 

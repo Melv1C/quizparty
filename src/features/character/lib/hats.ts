@@ -12,7 +12,6 @@ export type HatPart = {
   | { shape: 'ball'; radius: number }
 );
 
-/** What tells a piece from the others of its hat. */
 export const keyOf = ({ shape, x = 0, y, z = 0 }: HatPart) => [shape, x, y, z].join(' ');
 
 const cone = (

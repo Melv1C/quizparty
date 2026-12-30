@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { Hub } from './hub';
-import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
+import { secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -44,7 +44,7 @@ describe(Hub, () => {
 
     captain.send({ type: 'start', length: 15 });
 
-    second.send({ type: 'answer', answer: answerOn(second.shows()) });
+    second.send({ type: 'answer', answer: 0 });
 
     expect(tv.shows()).toMatchObject({
       players: [{ hasAnswered: false }, { hasAnswered: true }],
@@ -170,12 +170,12 @@ describe(Hub, () => {
 
     captain.send({ type: 'start', length: 10 });
 
-    second.send({ type: 'answer', answer: answerOn(second.shows()) });
+    second.send({ type: 'answer', answer: 0 });
 
     captain.send({ type: 'leave' });
 
     expect(captain.shows()).toStrictEqual({ type: 'left' });
-    expect(second.shows()).toMatchObject({ isCaptain: true, round: { step: 'run' } });
+    expect(second.shows()).toMatchObject({ captain: {}, round: { step: 'run' } });
     expect(tv.shows()).toMatchObject({ players: [{ name: 'Tom' }] });
 
     const back = openPhone(tv.code, secret);
@@ -187,7 +187,7 @@ describe(Hub, () => {
     expect(back.shows()).toMatchObject({
       name: 'Léa',
       points: 0,
-      isCaptain: false,
+      captain: null,
       isWaiting: true,
     });
   });

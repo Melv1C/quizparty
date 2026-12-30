@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { answerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
+import { secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -17,7 +17,7 @@ const startAnsweredByCaptain = () => {
 
   captain.send({ type: 'start', length: 15 });
 
-  captain.send({ type: 'answer', answer: answerOn(captain.shows()) });
+  captain.send({ type: 'answer', answer: 0 });
 
   return { ...hub, tv, captain, second };
 };
@@ -68,7 +68,7 @@ describe('the connections of a Hub', () => {
 
     expect(tv.shows()).toMatchObject({ round: { step: 'question', position: 2 } });
 
-    captain.send({ type: 'answer', answer: answerOn(captain.shows()) });
+    captain.send({ type: 'answer', answer: 0 });
 
     expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
   });
@@ -87,7 +87,7 @@ describe('the connections of a Hub', () => {
 
     expect(tv.shows()).toMatchObject({ round: { step: 'question' } });
 
-    back.send({ type: 'answer', answer: answerOn(back.shows()) });
+    back.send({ type: 'answer', answer: 0 });
 
     expect(tv.shows()).toMatchObject({ round: { step: 'run' } });
   });
@@ -152,7 +152,7 @@ describe('the connections of a Hub', () => {
 
     captain.send({ type: 'start', length: 15 });
 
-    const answer = answerOn(second.shows());
+    const answer = 0;
 
     second.send({ type: 'answer', answer });
 
@@ -207,6 +207,6 @@ describe('the connections of a Hub', () => {
 
     wait(30_000);
 
-    expect(second.shows()).toMatchObject({ isCaptain: true, round: { isPaused: true } });
+    expect(second.shows()).toMatchObject({ captain: {}, round: { isPaused: true } });
   });
 });
