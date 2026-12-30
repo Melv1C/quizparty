@@ -2,8 +2,8 @@ import { Globe, Tv } from 'lucide-react';
 import { useState } from 'react';
 
 import { Panel } from '@/components/panel';
+import { StagePage } from '@/components/stage-page';
 import { Button } from '@/components/ui/button';
-import { BallPitPage } from '@/features/character/components/ball-pit-page';
 import { MAX_NAME_LENGTH, MAX_PLAYERS } from '@/features/game/lib/limits';
 import type { Refusal } from '@/features/game/lib/messages';
 import { sharedScreen } from '@/features/game/lib/shared-screen';
@@ -35,8 +35,8 @@ export function JoinForm({
   ];
 
   return (
-    <BallPitPage className="gap-6 lying:items-center lying:py-4">
-      <h1 className="text-center text-5xl font-display">Qui es-tu ?</h1>
+    <StagePage picture="cast" className="gap-4">
+      <h1 className="text-center text-5xl font-display lying:sr-only">Qui es-tu ?</h1>
       <Panel className="p-5">
         <TextForm
           label="Ton prénom"
@@ -70,6 +70,6 @@ export function JoinForm({
           </fieldset>
         </TextForm>
       </Panel>
-    </BallPitPage>
+    </StagePage>
   );
 }

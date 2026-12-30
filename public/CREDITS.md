@@ -38,4 +38,4 @@ All of them are in the public domain ([CC0 1.0](https://creativecommons.org/publ
 
 ## 3D models and textures
 
-The toy box, its toys, the characters and their textures are drawn by the code of this repository, in `src/features/stage/` and `src/features/character/`. No model or texture comes from elsewhere.
+The toy box, its toys, the characters and their textures are drawn by the code of this repository, in `src/features/stage/` and `src/features/character/`. No model or texture comes from elsewhere. The pictures in `public/pictures/` are screenshots of the toy box.

@@ -9,7 +9,7 @@ const inputVariants = cva(
     variants: {
       variant: {
         default: 'h-14 text-xl font-semibold',
-        code: 'h-18 indent-code text-5xl font-extrabold tracking-code tabular-nums',
+        code: 'h-18 flex-1 indent-code text-3xl font-extrabold tracking-code tabular-nums',
       },
     },
     defaultVariants: { variant: 'default' },
