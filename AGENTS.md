@@ -40,7 +40,7 @@ Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI 
 
 ## Branches
 
-Branch from `main` and open a PR, merged with a merge commit once Check and E2E pass. GitHub does not enforce it on this private repository, so you must. `main` deploys to staging. Only the Release and Rollback workflows move `production`.
+Branch from `main` and open a PR, merged with a merge commit. A GitHub ruleset refuses the merge until Check and E2E pass, and only the deploy key of the Release workflow pushes straight to `main`. `main` deploys to staging. Only the Release and Rollback workflows move `production`.
 
 ## Agent skills
 
