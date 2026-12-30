@@ -49,7 +49,12 @@ const test = base.extend<
 
       await tv.close();
 
-      await use({ phone, remote: await openPhone(browser, `/jouer/${code}`, drawSlowly) });
+      const remote = await openPhone(browser, `/jouer/${code}`, async page => {
+        // WARNING: the page gives up on the 3D after about 28 slow frames: at 2 a second, a busy machine takes too long
+        await drawSlowly(page, 250);
+      });
+
+      await use({ phone, remote });
     },
     { scope: 'worker' },
   ],
@@ -59,6 +64,11 @@ test.use({ launchOptions: {} });
 
 test.describe('the stage on the TV', () => {
   test.describe.configure({ mode: 'serial' });
+
+  // WARNING: left open, the TV keeps drawing in 3D and starves the tests of the slow device
+  test.afterAll(async ({ screens: { tv } }) => {
+    await tv.close();
+  });
 
   test('shows the lobby', async ({ screens: { tv, captain, second } }) => {
     await join(captain, 'Léa');
