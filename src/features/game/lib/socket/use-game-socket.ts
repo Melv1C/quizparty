@@ -34,5 +34,7 @@ export function useGameSocket(hello: () => ClientMessage) {
     connectionRef.current?.send(reply);
   }, []);
 
-  return { message, isLost, send };
+  const isTurnedAway = message?.type === 'turned-away';
+
+  return { message, isLost: isLost && !isTurnedAway, send };
 }

@@ -7,6 +7,8 @@ import { shuffle } from './shuffle';
 
 export interface Connection {
   id: string;
+  /** Whose fair share it counts for */
+  address: string;
   send: (message: ServerMessage) => void;
   close: () => void;
 }
@@ -16,6 +18,8 @@ export type Screen = Connection &
 
 export interface Room {
   game: Game;
+  /** The address that created it */
+  address: string;
   screens: Map<string, Screen>;
   removal?: NodeJS.Timeout;
   nextStep?: NodeJS.Timeout;

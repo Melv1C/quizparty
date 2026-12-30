@@ -22,6 +22,7 @@ import { joinsNext, typeset } from '@/features/game/lib/wording';
 import { JoinForm } from './join-form';
 import { LeaveGame } from './leave-game';
 import { Lobby } from './lobby/lobby';
+import { TurnedAway } from './lobby/turned-away';
 import { PhoneRound } from './phone-round';
 import { Reconnecting } from './reconnecting';
 import { RemotePage } from './remote/remote-page';
@@ -89,6 +90,10 @@ function PhoneScreen({
         }}
       />
     );
+  }
+
+  if (message?.type === 'turned-away') {
+    return <TurnedAway reason={message.reason} />;
   }
 
   if (message?.type !== 'player') {

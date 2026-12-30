@@ -22,6 +22,7 @@ import { SITE_NAME } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 import { Invite } from './lobby/invite';
+import { TurnedAway } from './lobby/turned-away';
 import { Looks } from './looks';
 import { Ranking } from './ranking';
 import { Reacting } from './reacting';
@@ -78,6 +79,10 @@ function TvScreen({
         Le serveur a redémarré ou la partie est restée vide trop longtemps.
       </FullPageMessage>
     );
+  }
+
+  if (message?.type === 'turned-away') {
+    return <TurnedAway reason={message.reason} />;
   }
 
   if (message?.type !== 'tv') {
