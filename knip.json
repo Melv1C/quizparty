@@ -3,7 +3,7 @@
   "entry": [
     "src/routes/**/*.{ts,tsx}",
     "src/server/{body-limit,ws}.ts",
-    "scripts/{preflight,worktree-setup}.ts"
+    "scripts/{image-versions,preflight,worktree-setup}.ts"
   ],
   "project": ["src/**/*.{ts,tsx,css}", "scripts/**/*.ts", "e2e/**/*.ts"],
   "ignore": ["src/components/ui/**"]
