@@ -37,7 +37,7 @@ const hintOf = ({ answer, isWaiting }: PlayerView, round: RoundView) => {
   }
 
   if (type === 'bluff') {
-    return bluffHintOf({ step });
+    return step === 'vote' ? bluffHintOf({ step }) : null;
   }
 
   return type === 'number'
@@ -215,24 +215,29 @@ function Typed({
     >
       {round.type === 'number' && <NumberForm unit={round.unit} onSend={onAnswer} />}
       {round.type === 'bluff' && (
-        <TextForm
-          label="Ton mensonge"
-          action="Valider"
-          maxLength={MAX_LIE_LENGTH}
-          hasCount
-          error={sentLie === bluff?.takenLie ? typeset('Déjà pris !') : error}
-          onSend={text => {
-            const lie = text.trim();
+        <>
+          <p className="mb-4 text-center text-lg/tight font-bold text-balance short:mb-2 short:text-base/tight">
+            {bluffHintOf(round)}
+          </p>
+          <TextForm
+            label="Ton mensonge"
+            action="Piéger les autres"
+            maxLength={MAX_LIE_LENGTH}
+            hasCount
+            error={sentLie === bluff?.takenLie ? typeset('Déjà pris !') : error}
+            onSend={text => {
+              const lie = text.trim();
 
-            setSentLie(lie);
+              setSentLie(lie);
 
-            if (lie === '') {
-              setError('Écris ton mensonge.');
-            } else {
-              onAnswer(lie);
-            }
-          }}
-        />
+              if (lie === '') {
+                setError('Écris ton mensonge.');
+              } else {
+                onAnswer(lie);
+              }
+            }}
+          />
+        </>
       )}
       {round.type === 'text' && (
         <TextForm

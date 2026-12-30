@@ -86,11 +86,13 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
   const { step, text, isLast } = round;
   const isVote = step === 'vote';
   const isSmall = isOver || isVote;
+  const isBluff = round.type === 'bluff';
 
   return (
     <div
       className={cn(
-        'relative flex max-w-7xl items-center gap-8 rounded-3xl border-4 bg-card px-10 shadow-block',
+        'relative flex max-w-7xl items-center gap-8 rounded-3xl border-4 px-10 shadow-block',
+        isBluff ? 'bg-night text-night-foreground' : 'bg-card',
         isSmall ? 'py-3' : 'py-6',
         isLast && 'mt-4 pl-32',
       )}
@@ -108,7 +110,8 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
       <div>
         <p
           className={cn(
-            'font-semibold text-muted-foreground',
+            'font-semibold',
+            isBluff ? 'text-night-foreground/80' : 'text-muted-foreground',
             isSmall ? 'text-2xl' : 'mb-2 text-3xl',
           )}
         >
@@ -124,7 +127,7 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
         >
           {typeset(text)}
         </h2>
-        {round.type === 'bluff' && !isOver && (
+        {isBluff && !isOver && (
           <p className={cn('font-medium', isVote ? 'text-2xl' : 'mt-2 text-4xl')}>
             {bluffHintOf(round)}
           </p>

@@ -19,7 +19,7 @@ export const floorOf = ({ round, isRight, isWaiting }: PlayerView) => {
   }
 
   if (!isRevealed(round) || isWaiting) {
-    return 'question';
+    return round.type === 'bluff' ? 'bluff' : 'question';
   }
 
   return isRight ? 'right' : 'wrong';
