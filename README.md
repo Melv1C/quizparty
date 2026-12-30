@@ -61,3 +61,7 @@ The server sends the reported questions to GitHub with two variables, set in Dok
 `PLAYED_QUESTIONS_FILE` is the file where the server keeps the list of the played questions, so that a restart does not bring them back too soon. The image sets it to `/data/played-questions.json`. Without it, as in development, the list stays in memory and a restart empties it. Each environment needs its own volume on `/data`, set in Dokploy as a volume mount, not a bind mount, which the server could not write to: without it, a deployment empties the list. To start the list again, delete the file and restart the server.
 
 To release, run the **Release** workflow on `main` (`gh workflow run release.yml -f bump=minor`). To go back to an earlier release, run **Rollback** with its tag (`gh workflow run rollback.yml -f tag=v0.1.0`).
+
+## Licence
+
+The code is public to read, but it has no licence: ask before you use, copy or change it. The fonts and the sounds keep their own licences, listed in `public/CREDITS.md`.
