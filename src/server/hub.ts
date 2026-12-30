@@ -12,6 +12,8 @@ import { reportOn, type QuestionReport } from './reports/issue';
 import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
 import { Rooms } from './rooms';
 
+type OnReport = (report: QuestionReport, address: string) => void;
+
 type EnterMessage = Extract<ClientMessage, { type: 'enter' }>;
 
 type JoinMessage = Extract<ClientMessage, { type: 'join' }>;
@@ -30,10 +32,10 @@ export class Hub {
   readonly #rooms: Rooms;
   readonly #roomOf = new Map<string, Room>();
   readonly #connections = new Connections();
-  readonly #onReport: (report: QuestionReport) => void;
+  readonly #onReport: OnReport;
   readonly #deck: Deck;
 
-  public constructor(onReport: (report: QuestionReport) => void, deck: Deck, codes?: string[]) {
+  public constructor(onReport: OnReport, deck: Deck, codes?: string[]) {
     this.#onReport = onReport;
     this.#deck = deck;
     this.#rooms = new Rooms(codes);
@@ -48,16 +50,20 @@ export class Hub {
   }
 
   public receive(connection: Connection, text: string) {
-    // WARNING: a refused or silent connection can still speak while it closes
+    // WARNING: a refused, silent or flooding connection can still speak while it closes
     if (!this.#connections.has(connection)) {
       return;
     }
 
-    this.#connections.hear(connection, () => {
+    const isHeard = this.#connections.hear(connection, () => {
       this.leave(connection.id);
 
       connection.close();
     });
+
+    if (!isHeard) {
+      return;
+    }
 
     const { data: message } = clientMessageSchema.safeParse(parseJson(text));
     const room = this.#roomOf.get(connection.id);
@@ -263,7 +269,7 @@ export class Hub {
     }
 
     if (message.type === 'report' && game.round !== null) {
-      this.#onReport(reportOn(game.round, phone.secret, message.reason));
+      this.#onReport(reportOn(game.round, phone.secret, message.reason), phone.address);
     }
 
     moveOnAndShow(room);

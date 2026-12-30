@@ -18,6 +18,8 @@ const QUESTION: Question = {
 
 const TITLE = 'Question signalée : Quelle est la capitale de la Belgique ?';
 
+const HOME = '192.0.2.1';
+
 const REPORT: QuestionReport = { question: QUESTION, reason: 'wrong-answer', answer: 0 };
 
 interface FakeIssue {
@@ -96,7 +98,7 @@ const startReporter = (settings: { token?: string; label?: string } = {}) => {
   const github = fakeGitHub();
   const logs: string[] = [];
 
-  const report = createReporter({
+  const send = createReporter({
     token: 'secret',
     label: 'question-report',
     ...settings,
@@ -105,6 +107,8 @@ const startReporter = (settings: { token?: string; label?: string } = {}) => {
       logs.push(line);
     },
   });
+
+  const report = async (content: QuestionReport, address = HOME) => send(content, address);
 
   return { ...github, logs, report };
 };
@@ -227,7 +231,7 @@ describe(createReporter, () => {
 
     await Promise.all(
       Array.from({ length: 31 }, async (_, i) =>
-        report({ ...REPORT, question: { ...QUESTION, text: `Question ${i}` } }),
+        report({ ...REPORT, question: { ...QUESTION, text: `Question ${i}` } }, `Visitor ${i}`),
       ),
     );
 
@@ -239,6 +243,34 @@ describe(createReporter, () => {
     await report(REPORT);
 
     expect(issues).toHaveLength(31);
+  });
+
+  it('only logs after 10 reports of one address in an hour, which leaves the others their share', async () => {
+    vi.useFakeTimers();
+
+    const { issues, logs, report } = startReporter();
+
+    const reportAll = async (count: number, address: string) =>
+      Promise.all(
+        Array.from({ length: count }, async (_, i) =>
+          report({ ...REPORT, question: { ...QUESTION, text: `${address}, ${i}` } }, address),
+        ),
+      );
+
+    await reportAll(40, 'Flooder');
+
+    expect(issues).toHaveLength(10);
+    expect(logs).toHaveLength(30);
+
+    await reportAll(10, 'Neighbour');
+
+    expect(issues).toHaveLength(20);
+
+    vi.advanceTimersByTime(HOUR);
+
+    await reportAll(1, 'Flooder');
+
+    expect(logs).toHaveLength(30);
   });
 
   it('logs a report that GitHub refuses, and sends the next one', async () => {

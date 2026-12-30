@@ -127,3 +127,59 @@ describe('the fair share of an address', () => {
     expect(openScreen().isClosed()).toBe(false);
   });
 });
+
+describe('the fair share of a connection', () => {
+  it('is 100 messages in 10 seconds, pings included: one more closes it, and the others play on', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone } = startHub();
+    const tv = openTv();
+    const [captain, flooder] = [openPhone(tv.code), openPhone(tv.code)];
+
+    captain.send({ type: 'join', name: 'Léa', look: {} });
+
+    flooder.send({ type: 'join', name: 'Tom', look: {} });
+
+    for (let pair = 0; pair < 49; pair += 1) {
+      flooder.send({ type: 'ping' });
+
+      flooder.send('nonsense');
+    }
+
+    expect(flooder.isClosed()).toBe(false);
+
+    flooder.send({ type: 'ping' });
+
+    captain.send({ type: 'start', length: 10 });
+
+    expect(flooder.isClosed()).toBe(true);
+    expect(captain.isClosed()).toBe(false);
+
+    expect(tv.shows()).toMatchObject({
+      players: [{ isConnected: true }, { isConnected: false }],
+      round: { step: 'question' },
+    });
+  });
+
+  it('leaves room for a player who taps 8 times a second for a minute', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone, wait } = startHub();
+    const player = openPhone(openTv().code);
+
+    player.send({ type: 'join', name: 'Léa', look: {} });
+
+    for (let second = 0; second < 60; second += 1) {
+      for (const hat of ['crown', 'chef', 'viking', 'cowboy']) {
+        player.send({ type: 'look', change: { hat } });
+
+        player.send({ type: 'gesture', gesture: 'dance' });
+      }
+
+      wait(1000);
+    }
+
+    expect(player.isClosed()).toBe(false);
+    expect(player.shows()).toMatchObject({ look: { hat: 'cowboy' } });
+  });
+});

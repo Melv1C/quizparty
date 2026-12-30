@@ -1,6 +1,8 @@
+import nodeAdapter, { fromNodeUpgradeHandler } from 'crossws/adapters/node';
 import { defineWebSocketHandler } from 'nitro';
 
 import { addressOf } from './address';
+import { MAX_SIZE } from './body-limit';
 import { openDeck } from './deck';
 import { Hub } from './hub';
 import { createReporter } from './reports/reporter';
@@ -15,8 +17,8 @@ const {
 
 const sendReport = createReporter({ token, label });
 
-const hub = new Hub(report => {
-  void sendReport(report);
+const hub = new Hub((report, address) => {
+  void sendReport(report, address);
 }, openDeck({ file }));
 
 interface Peer {
@@ -43,14 +45,27 @@ const connectionOf = (peer: Peer) => ({
   },
 });
 
-export default defineWebSocketHandler({
-  open(peer) {
-    hub.open(connectionOf(peer));
-  },
-  message(peer, message) {
-    hub.receive(connectionOf(peer), message.text());
-  },
-  close(peer) {
-    hub.leave(peer.id);
+// WARNING: Nitro gives no options to its own adapter, which reads messages of up to 100 MiB
+const adapter = nodeAdapter({
+  serverOptions: { maxPayload: MAX_SIZE },
+  hooks: {
+    open(peer) {
+      hub.open(connectionOf(peer));
+    },
+    message(peer, message) {
+      hub.receive(connectionOf(peer), message.text());
+    },
+    error(peer) {
+      peer.terminate();
+    },
+    close(peer) {
+      hub.leave(peer.id);
+    },
   },
 });
+
+export default defineWebSocketHandler(
+  fromNodeUpgradeHandler(async (request, socket, head) =>
+    adapter.handleUpgrade(request, socket, head),
+  ),
+);
