@@ -18,7 +18,7 @@
     "dev": "vpx scripts/preflight.ts dev && vp dev",
     "build": "vp build",
     "start": "node .output/server/index.mjs",
-    "check": "vpx scripts/preflight.ts check && vp check && vp test && knip && vp build",
+    "check": "vpx scripts/preflight.ts check && vpx scripts/image-versions.ts && vp check && vp test && knip && vp build",
     "fix": "vp check --fix",
     "test:e2e": "nice -n 19 playwright test",
     "worktree:setup": "vpx scripts/worktree-setup.ts",

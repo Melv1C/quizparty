@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 # Production image, built by Dokploy for staging and production.
-# Vite+ installs and builds; Node's own image runs. Keep its tag at package.json's devEngines.runtime.
+# Vite+ installs and builds; Node's own image runs. `vp run check` fails when a version differs from package.json.
 
-FROM ghcr.io/voidzero-dev/vite-plus:1.8.0 AS build
+FROM ghcr.io/voidzero-dev/vite-plus:1.12.0 AS build
 COPY --chown=vp:vp package.json bun.lock ./
 # No lifecycle scripts: `prepare` installs git hooks
 RUN vp install --frozen-lockfile --ignore-scripts
