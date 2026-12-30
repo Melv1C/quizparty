@@ -4,18 +4,51 @@ import { expect, test as base, type Browser, type Page } from '@playwright/test'
 
 export { expect } from '@playwright/test';
 
-/** Each test is a visitor with an address of its own, which the proxy tells the server in production. */
-export const test = base.extend({
+const VIOLATION = 'Content-Security-Policy violation:';
+
+const violations: string[] = [];
+
+/**
+ * Each test is a visitor with an address of its own, which the proxy tells the server in production.
+ * It fails when a page that `open` opened breaks the Content-Security-Policy.
+ */
+export const test = base.extend<{ policy: undefined }>({
   // WARNING: with a single address, the suite would soon hold more games than a visitor can
   extraHTTPHeaders: async ({ extraHTTPHeaders }, provide) => {
     const address = Array.from({ length: 3 }, () => randomInt(2 ** 8)).join('.');
 
     await provide({ ...extraHTTPHeaders, 'X-Forwarded-For': `10.${address}` });
   },
+  policy: [
+    // oxlint-disable-next-line eslint/no-empty-pattern -- Playwright requires a destructured first argument
+    async ({}, provide) => {
+      await provide(undefined);
+
+      expect(violations.splice(0)).toStrictEqual([]);
+    },
+    { auto: true },
+  ],
 });
+
+const watchPolicy = async (page: Page) => {
+  page.on('console', message => {
+    if (message.text().startsWith(VIOLATION)) {
+      violations.push(message.text());
+    }
+  });
+
+  // WARNING: the console says nothing of a refused `eval` that the page catches
+  await page.addInitScript(prefix => {
+    document.addEventListener('securitypolicyviolation', event => {
+      console.error(prefix, event.effectiveDirective, event.blockedURI, event.sourceFile);
+    });
+  }, VIOLATION);
+};
 
 /** Open `path` and wait until React has hydrated the page: input before it is lost. */
 export const open = async (page: Page, path: string) => {
+  await watchPolicy(page);
+
   await page.goto(path);
 
   await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
