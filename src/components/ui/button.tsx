@@ -31,6 +31,7 @@ const buttonVariants = cva(
         default: 'h-11 px-4 py-2 has-[>svg]:px-3',
         lg: "h-14 px-6 text-lg font-bold has-[>svg]:px-5 [&_svg:not([class*='size-'])]:size-5",
         tv: "h-16 px-6 text-2xl [&_svg:not([class*='size-'])]:size-8",
+        'beside-code': 'h-18 px-5 text-lg font-bold',
         corner: 'h-8 rounded-none rounded-tr-xl px-4 text-xl font-normal',
         icon: 'size-11',
         'tv-icon': "size-11 [&_svg:not([class*='size-'])]:size-7",
@@ -43,7 +44,7 @@ const buttonVariants = cva(
         start: 'h-auto min-h-14 w-full flex-col gap-0.5 px-6 py-2 text-lg/tight font-bold',
         place: 'h-auto min-h-20 flex-col gap-1.5 whitespace-normal px-2 py-3 text-base/tight',
         tab: 'h-11 flex-1 rounded-xl px-2',
-        path: "h-auto w-full justify-start gap-3 whitespace-normal rounded-3xl px-5 py-4 text-left shrink [&_svg:not([class*='size-'])]:size-8",
+        path: "h-auto min-h-18 w-full justify-start gap-3 whitespace-normal px-5 py-2 text-left shrink [&_svg:not([class*='size-'])]:size-8",
         choice:
           'h-auto min-h-platform w-full justify-start gap-4 whitespace-normal rounded-2xl px-4 py-1.5 text-left font-bold shrink',
         'choice-compact':
