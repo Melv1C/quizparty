@@ -23,7 +23,7 @@ export function StagePage({
         className={cn('relative bg-primary landscape:min-h-40 landscape:flex-1', SHAPES[picture])}
       >
         <source
-          media="(min-width: 64rem) and (orientation: landscape)"
+          media="(orientation: landscape) and (min-height: 30.01rem)"
           srcSet={`/pictures/${picture}-wide.webp`}
         />
         <img
