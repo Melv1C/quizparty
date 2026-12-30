@@ -26,18 +26,23 @@ const CHOICES = Array.from(
 const withLevel = (question: Question) =>
   ({ ...question, difficulty: 'medium' }) satisfies DeckQuestion;
 
-const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
+const HOME = '192.0.2.1';
+
+const openScreenOn = (hub: Hub, pinging: Map<string, () => void>, address: string) => {
   const id = randomUUID();
   const shown: ServerMessage[] = [];
   const close = vi.fn<() => void>();
 
   const connection = {
     id,
+    address,
     close,
     send: (message: ServerMessage) => {
       shown.push(message);
     },
   };
+
+  hub.open(connection);
 
   const send = (message: unknown) => {
     hub.receive(connection, JSON.stringify(message));
@@ -62,8 +67,8 @@ const openScreenOn = (hub: Hub, pinging: Map<string, () => void>) => {
   };
 };
 
-/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, enough of them for any length. `wait` lets the time pass while the open screens ping. */
-export const startHub = (questions: Question[] = CHOICES) => {
+/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, enough of them for any length, and take their code from `codes`. `wait` lets the time pass while the open screens ping. */
+export const startHub = (questions: Question[] = CHOICES, codes?: string[]) => {
   const reports: QuestionReport[] = [];
 
   const hub = new Hub(
@@ -71,10 +76,11 @@ export const startHub = (questions: Question[] = CHOICES) => {
       reports.push(report);
     },
     openDeck({ file: undefined, questions: questions.map(question => withLevel(question)) }),
+    codes,
   );
 
   const pinging = new Map<string, () => void>();
-  const openScreen = () => openScreenOn(hub, pinging);
+  const openScreen = (address = HOME) => openScreenOn(hub, pinging, address);
 
   const openTv = (secret: string | null = null) => {
     const tv = openScreen();

@@ -1,19 +1,16 @@
 import { randomInt, randomUUID } from 'node:crypto';
 
 import { stopGame } from '@/features/game/engine/ending';
-import { newGame } from '@/features/game/engine/game';
 import { joinGame } from '@/features/game/engine/join';
 import { play, type PlayMessage } from '@/features/game/engine/play';
-import { allCodes } from '@/features/game/lib/code';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
-import { MAX_SCREEN_SILENCE } from '@/features/game/lib/socket/heartbeat';
 
+import { Connections } from './connections';
 import type { Deck } from './deck';
 import { randomLook } from './random-look';
 import { reportOn, type QuestionReport } from './reports/issue';
 import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
-
-const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
+import { Rooms } from './rooms';
 
 type EnterMessage = Extract<ClientMessage, { type: 'enter' }>;
 
@@ -30,19 +27,37 @@ const parseJson = (text: string) => {
 };
 
 export class Hub {
-  readonly #rooms = new Map<string, Room>();
+  readonly #rooms: Rooms;
   readonly #roomOf = new Map<string, Room>();
-  readonly #silences = new Map<string, NodeJS.Timeout>();
+  readonly #connections = new Connections();
   readonly #onReport: (report: QuestionReport) => void;
   readonly #deck: Deck;
 
-  public constructor(onReport: (report: QuestionReport) => void, deck: Deck) {
+  public constructor(onReport: (report: QuestionReport) => void, deck: Deck, codes?: string[]) {
     this.#onReport = onReport;
     this.#deck = deck;
+    this.#rooms = new Rooms(codes);
+  }
+
+  public open(connection: Connection) {
+    if (!this.#connections.add(connection)) {
+      connection.send({ type: 'turned-away', reason: 'too-many-connections' });
+
+      connection.close();
+    }
   }
 
   public receive(connection: Connection, text: string) {
-    this.#closeWhenSilent(connection);
+    // WARNING: a refused or silent connection can still speak while it closes
+    if (!this.#connections.has(connection)) {
+      return;
+    }
+
+    this.#connections.hear(connection, () => {
+      this.leave(connection.id);
+
+      connection.close();
+    });
 
     const { data: message } = clientMessageSchema.safeParse(parseJson(text));
     const room = this.#roomOf.get(connection.id);
@@ -83,9 +98,7 @@ export class Hub {
   }
 
   public leave(connectionId: string) {
-    clearTimeout(this.#silences.get(connectionId));
-
-    this.#silences.delete(connectionId);
+    this.#connections.delete(connectionId);
 
     const room = this.#roomOf.get(connectionId);
 
@@ -98,31 +111,17 @@ export class Hub {
     room.screens.delete(connectionId);
 
     if (room.screens.size === 0) {
-      room.removal = setTimeout(() => {
-        this.#rooms.delete(room.game.code);
-      }, EMPTY_GAME_LIFETIME).unref();
+      this.#rooms.removeLater(room);
     }
 
     moveOnAndShow(room);
-  }
-
-  #closeWhenSilent(connection: Connection) {
-    clearTimeout(this.#silences.get(connection.id));
-
-    const silence = setTimeout(() => {
-      this.leave(connection.id);
-
-      connection.close();
-    }, MAX_SCREEN_SILENCE).unref();
-
-    this.#silences.set(connection.id, silence);
   }
 
   #host(connection: Connection, secret: string | null) {
     const tv: Screen = { ...connection, role: 'tv' };
 
     if (secret !== null) {
-      const known = [...this.#rooms.values()].find(({ game }) => game.tvSecret === secret);
+      const known = this.#rooms.ofTv(secret);
 
       if (known === undefined) {
         connection.send({ type: 'unknown-game' });
@@ -137,7 +136,7 @@ export class Hub {
       return;
     }
 
-    const room = this.#open({ hasTv: true });
+    const room = this.#open(connection, { hasTv: true });
 
     if (room === null) {
       return;
@@ -149,7 +148,7 @@ export class Hub {
   }
 
   #create(connection: Connection) {
-    const room = this.#open({ hasTv: false });
+    const room = this.#open(connection, { hasTv: false });
 
     if (room === null) {
       return;
@@ -160,22 +159,20 @@ export class Hub {
     connection.send({ type: 'created', code: room.game.code });
   }
 
-  #open({ hasTv }: { hasTv: boolean }) {
-    const code = this.#pickFreeCode();
+  #open({ address, send }: Connection, options: { hasTv: boolean }) {
+    const opened = this.#rooms.open({ address, ...options });
 
-    if (code === undefined) {
+    if (typeof opened === 'string') {
+      send({ type: 'turned-away', reason: opened });
+
       return null;
     }
 
-    const room: Room = { game: newGame(code, randomUUID(), hasTv), screens: new Map() };
-
-    this.#rooms.set(code, room);
-
-    return room;
+    return opened;
   }
 
   #enter(connection: Connection, { code, secret, isRemote }: EnterMessage) {
-    const room = this.#rooms.get(code);
+    const room = this.#rooms.withCode(code);
 
     if (room === undefined) {
       connection.send({ type: 'unknown-game' });
@@ -278,11 +275,5 @@ export class Hub {
     room.screens.set(screen.id, screen);
 
     this.#roomOf.set(screen.id, room);
-  }
-
-  #pickFreeCode() {
-    const free = allCodes().filter(code => !this.#rooms.has(code));
-
-    return free.length > 0 ? free[randomInt(free.length)] : undefined;
   }
 }

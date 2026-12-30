@@ -1,6 +1,18 @@
-import { expect, type Browser, type Page } from '@playwright/test';
+import { randomInt } from 'node:crypto';
 
-export { expect, test } from '@playwright/test';
+import { expect, test as base, type Browser, type Page } from '@playwright/test';
+
+export { expect } from '@playwright/test';
+
+/** Each test is a visitor with an address of its own, which the proxy tells the server in production. */
+export const test = base.extend({
+  // WARNING: with a single address, the suite would soon hold more games than a visitor can
+  extraHTTPHeaders: async ({ extraHTTPHeaders }, provide) => {
+    const address = Array.from({ length: 3 }, () => randomInt(2 ** 8)).join('.');
+
+    await provide({ ...extraHTTPHeaders, 'X-Forwarded-For': `10.${address}` });
+  },
+});
 
 /** Open `path` and wait until React has hydrated the page: input before it is lost. */
 export const open = async (page: Page, path: string) => {

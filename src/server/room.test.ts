@@ -32,6 +32,7 @@ describe('a room', () => {
 
     const phone: Screen = {
       id: 'phone',
+      address: '192.0.2.1',
       role: 'phone',
       secret: 'Léa',
       isRemote: false,
@@ -45,7 +46,7 @@ describe('a room', () => {
 
     vi.setSystemTime(opensAt - 1);
 
-    moveOnAndShow({ game, screens: new Map([['phone', phone]]) });
+    moveOnAndShow({ game, address: phone.address, screens: new Map([['phone', phone]]) });
 
     expect(shown.at(-1)).toMatchObject({ canReact: false });
 
