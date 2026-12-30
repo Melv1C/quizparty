@@ -24,6 +24,7 @@ export default defineConfig(({ mode }) => {
         preset: 'node-server',
         compressPublicAssets: true,
         features: { websocket: true },
+        plugins: ['./src/server/body-limit.ts'],
         handlers: [{ route: '/ws', handler: './src/server/ws.ts', ws: true }],
       }),
     ],

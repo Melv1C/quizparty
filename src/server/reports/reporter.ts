@@ -9,6 +9,7 @@ const PAGE = 100;
 
 const HOUR = 60 * 60 * 1000;
 const MAX_REPORTS_PER_HOUR = 30;
+const MAX_REPORTS_OF_ADDRESS = 10;
 
 const PATIENCE = 10_000;
 
@@ -99,7 +100,8 @@ const openTracker = ({ token, label, request }: Access) => {
 
 /**
  * Sends the reports to GitHub, one after the other: an issue for each question, then a comment for each new
- * report. Without a token and a label, past the hourly limit or when GitHub fails, a report only goes to the logs.
+ * report. Without a token and a label, past the hourly limit of everyone or of its address, or when GitHub fails, a
+ * report only goes to the logs.
  */
 export function createReporter({
   token,
@@ -113,7 +115,7 @@ export function createReporter({
   log?: (line: string) => void;
 }) {
   const send = token && label ? openTracker({ token, label, request }) : null;
-  let sentAt: number[] = [];
+  let sent: { address: string; time: number }[] = [];
   let last = Promise.resolve();
 
   const logReport = ({ question, reason, answer }: QuestionReport, why: string) => {
@@ -123,10 +125,10 @@ export function createReporter({
     log(`Question report not sent to GitHub (${why}): ${report}`);
   };
 
-  return async (report: QuestionReport) => {
+  return async (report: QuestionReport, address: string) => {
     const now = Date.now();
 
-    sentAt = sentAt.filter(time => time > now - HOUR);
+    sent = sent.filter(({ time }) => time > now - HOUR);
 
     if (send === null) {
       logReport(report, 'no token or label');
@@ -134,13 +136,19 @@ export function createReporter({
       return;
     }
 
-    if (sentAt.length >= MAX_REPORTS_PER_HOUR) {
+    if (sent.length >= MAX_REPORTS_PER_HOUR) {
       logReport(report, 'too many this hour');
 
       return;
     }
 
-    sentAt.push(now);
+    if (sent.filter(other => other.address === address).length >= MAX_REPORTS_OF_ADDRESS) {
+      logReport(report, 'too many from this address this hour');
+
+      return;
+    }
+
+    sent.push({ address, time: now });
 
     const sendNext = async (previous: Promise<void>) => {
       await previous;
