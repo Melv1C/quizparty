@@ -30,6 +30,8 @@
   --silver: #c9ced9;
   --bronze: #e0915a;
   --faded-ink: #4a4763;
+  --night: #35245e;
+  --night-foreground: #ffffff;
 
   --background: var(--sun);
   --foreground: var(--ink);
@@ -58,6 +60,13 @@
   --foreground: #ffffff;
   --muted-foreground: #e4e9ff;
   --ring: #ffffff;
+}
+
+:root:has([data-floor='bluff']) {
+  --background: var(--night);
+  --foreground: var(--night-foreground);
+  --muted-foreground: #d9d2f2;
+  --ring: var(--night-foreground);
 }
 
 :root:has([data-floor='right']) {
@@ -94,6 +103,8 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-sun: var(--sun);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
   --color-hurry: var(--hurry);
   --color-gold: var(--gold);
   --color-silver: var(--silver);

@@ -33,7 +33,7 @@ test('two players trap each other with a bluff, from the options to the points',
   const write = async (phone: typeof captain, lie: string) => {
     await phone.getByLabel('Ton mensonge').fill(lie);
 
-    await phone.getByRole('button', { name: 'Valider' }).click();
+    await phone.getByRole('button', { name: 'Piéger les autres' }).click();
   };
 
   await write(captain, 'Le Zébulon');
