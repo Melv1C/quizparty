@@ -13,7 +13,11 @@ export interface Size {
 export const fontOf = (weight: number, size: number) => `${weight} ${size}px ${FONT}, sans-serif`;
 
 export const loadFont = async () => {
-  await Promise.allSettled([document.fonts.load(`800 1em ${FONT}`)]);
+  try {
+    await document.fonts.load(`800 1em ${FONT}`);
+  } catch (error) {
+    console.warn(`Font ${FONT} did not load: ${String(error)}`);
+  }
 };
 
 export const writeLines = (

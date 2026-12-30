@@ -10,9 +10,17 @@ const FADE_SECONDS = 0.15;
 const REACTIONS: ReadonlySet<Cue> = new Set(REACTION_CUES);
 
 const load = async (context: AudioContext, sound: Sound) => {
-  const response = await fetch(`/sounds/${sound}.mp3`);
+  try {
+    const response = await fetch(`/sounds/${sound}.mp3`);
 
-  return context.decodeAudioData(await response.arrayBuffer());
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    return await context.decodeAudioData(await response.arrayBuffer());
+  } catch (error) {
+    console.warn(`Sound ${sound} did not load: ${String(error)}`);
+  }
 };
 
 const start = (
@@ -67,7 +75,7 @@ export function openPlayer(onChange: (isBlocked: boolean) => void) {
   const context = new AudioContext();
   const volume = new GainNode(context, { gain: 0 });
   const musicVolume = new GainNode(context);
-  const buffers = new Map<Sound, AudioBuffer>();
+  const buffers = new Map<Sound, AudioBuffer | undefined>();
   let music: Music | null = null;
   let playing: AudioBufferSourceNode | null = null;
 

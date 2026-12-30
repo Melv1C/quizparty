@@ -1,4 +1,4 @@
-import { expect, join, open, openPhone, openTv, test } from './fixtures';
+import { expect, join, open, openLobby, openPhone, openTv, test } from './fixtures';
 
 test('the TV asks for the sound, then keeps its volume after a reload', async ({ page: tv }) => {
   await openTv(tv);
@@ -48,4 +48,30 @@ test('a remote page starts low, then keeps its own volume after a reload', async
   await ask.click();
 
   await expect(volume).toHaveValue('0.4');
+});
+
+test('the console names each sound that does not load, and the game goes on', async ({
+  page: tv,
+  browser,
+}) => {
+  const warnings: string[] = [];
+
+  tv.on('console', message => {
+    if (message.type() === 'warning' && message.text().includes('did not load')) {
+      warnings.push(message.text());
+    }
+  });
+
+  await tv.route('/sounds/join.mp3', async route => route.fulfill({ status: 404 }));
+
+  await tv.route('/sounds/lobby.mp3', async route => route.fulfill({ body: 'not a sound' }));
+
+  await openLobby(tv, browser);
+
+  await expect
+    .poll(() => warnings.toSorted())
+    .toStrictEqual([
+      'Sound join did not load: Error: HTTP 404',
+      expect.stringContaining('Sound lobby did not load: EncodingError'),
+    ]);
 });
