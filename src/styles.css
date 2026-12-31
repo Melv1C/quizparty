@@ -32,6 +32,7 @@
   --faded-ink: #4a4763;
   --night: #35245e;
   --night-foreground: #ffffff;
+  --night-muted: #d9d2f2;
 
   --background: var(--sun);
   --foreground: var(--ink);
@@ -65,7 +66,7 @@
 :root:has([data-floor='bluff']) {
   --background: var(--night);
   --foreground: var(--night-foreground);
-  --muted-foreground: #d9d2f2;
+  --muted-foreground: var(--night-muted);
   --ring: var(--night-foreground);
 }
 
@@ -105,6 +106,7 @@
   --color-sun: var(--sun);
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
   --color-hurry: var(--hurry);
   --color-gold: var(--gold);
   --color-silver: var(--silver);

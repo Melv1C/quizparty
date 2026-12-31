@@ -111,7 +111,7 @@ function QuestionCard({ round, isOver }: { round: RoundView; isOver: boolean }) 
         <p
           className={cn(
             'font-semibold',
-            isBluff ? 'text-night-foreground/80' : 'text-muted-foreground',
+            isBluff ? 'text-night-muted' : 'text-muted-foreground',
             isSmall ? 'text-2xl' : 'mb-2 text-3xl',
           )}
         >
