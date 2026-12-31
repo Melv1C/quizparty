@@ -2,6 +2,7 @@ import type { Page } from '@playwright/test';
 
 import {
   answer,
+  drawNothing,
   drawSlowly,
   expect,
   join,
@@ -53,6 +54,8 @@ const test = base.extend<
       const remote = await openPhone(browser, `/jouer/${code}`, async page => {
         // WARNING: the page gives up on the 3D after about 28 slow frames: at 2 a second, a busy machine takes too long
         await drawSlowly(page, 250);
+
+        await drawNothing(page);
       });
 
       await use({ phone, remote });

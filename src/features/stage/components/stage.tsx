@@ -7,6 +7,7 @@ import { FIELD_OF_VIEW } from '@/features/stage/lib/camera';
 import { holeOf } from '@/features/stage/lib/fall/hole';
 import { MineContext } from '@/features/stage/lib/mine';
 import { speakersOf } from '@/features/stage/lib/reactions/bubbles';
+import { FULL_QUALITY, isLightest, lighterThan } from '@/features/stage/lib/render/smoothness';
 import { SetContext, stageStepOf } from '@/features/stage/lib/set-context';
 import { setOf } from '@/features/stage/lib/sets/set-of';
 import { loadFont } from '@/features/stage/lib/texture';
@@ -36,9 +37,6 @@ const DECORS = {
   pirates: Pirates,
   space: Space,
 } satisfies Record<World, unknown>;
-
-const MAX_DPR = 1.5;
-const MIN_DPR = 0.7;
 
 // WARNING: the scene draws its texts once, on textures: before the font is there, they keep another one
 const useFontReady = () => {
@@ -78,13 +76,13 @@ export function Stage({
   const ambience = AMBIENCES[world];
   const Decor = DECORS[world];
   const isFontReady = useFontReady();
-  const [hasShadows, setHasShadows] = useState(true);
-  const [maxDpr, setMaxDpr] = useState(MAX_DPR);
+  const [quality, setQuality] = useState(FULL_QUALITY);
   const bubblesRef = useRef<HTMLDivElement>(null);
   const suspenseRef = useRef(0);
   const speakers = speakersOf(players);
   const set = setOf(players, round);
   const { falls, isWide, focus, shotAt } = set;
+  const { hasShadows, maxDpr } = quality;
   const hole = ambience.tower === null ? holeOf(set) : null;
   const frame = set.frameOf({ float: ambience.float, hole, isUnderTexts });
   const step = stageStepOf(round);
@@ -104,14 +102,10 @@ export function Stage({
       >
         <KeepSmooth
           onSlow={() => {
-            if (hasShadows) {
-              setHasShadows(false);
-            } else {
-              setMaxDpr(Math.max(MIN_DPR, maxDpr * 0.8));
-            }
+            setQuality(lighterThan(quality));
           }}
         />
-        {maxDpr === MIN_DPR && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
+        {isLightest(quality) && onTooSlow !== undefined && <GiveUp onTooSlow={onTooSlow} />}
         <SetContext value={{ step, falls, isWide, hole }}>
           <SuspenseContext value={suspenseRef}>
             <AmbienceContext value={ambience}>
