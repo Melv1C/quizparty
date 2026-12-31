@@ -4,7 +4,7 @@ export const ANIMALS: ThemeQuestion[] = [
   {
     type: 'choice',
     text: 'Quel est le seul mammifère qui vole vraiment, en battant des ailes ?',
-    choices: ['L’écureuil volant', 'Le phalanger', 'La chauve-souris', 'Le galéopithèque'],
+    choices: ['L’écureuil volant', 'Le phalanger volant', 'La chauve-souris', 'Le galéopithèque'],
     rightAnswer: 2,
     difficulty: 'easy',
     explanation:
