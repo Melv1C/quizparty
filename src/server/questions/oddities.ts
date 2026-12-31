@@ -18,7 +18,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le litchi', 'Le ramboutan', 'La papaye'],
     otherThemes: ['Cuisine'],
     difficulty: 'medium',
-    explanation: 'À Singapour, il est même interdit dans le métro.',
+    explanation:
+      'Son odeur, qui rappelle l’oignon pourri ou les égouts, reste longtemps dans une chambre. Beaucoup de gens adorent son goût.',
   },
   {
     type: 'choice',
@@ -28,7 +29,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Animaux', 'Histoire'],
     difficulty: 'medium',
     explanation:
-      'Les soldats avaient des mitrailleuses, mais les oiseaux se dispersaient trop vite.',
+      'Environ 20 000 émeus ravageaient les champs de blé. Malgré les mitrailleuses, ils se dispersaient trop vite.',
   },
   {
     type: 'number',
@@ -37,7 +38,8 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 5,
     unit: 'fois',
     difficulty: 'medium',
-    explanation: 'Il a survécu chaque fois, entre 1942 et 1977.',
+    explanation:
+      'Roy Sullivan travaillait dehors, dans un parc de Virginie où il y a beaucoup d’orages. Il a survécu chaque fois.',
   },
   {
     type: 'text',
@@ -47,7 +49,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le pélican', 'La cigogne', 'Le héron'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    explanation: 'Ses petits naissent gris.',
+    explanation:
+      'Les crevettes et les algues qu’il mange contiennent des pigments cousins de ceux de la carotte. Ses petits naissent gris.',
   },
   {
     type: 'choice',
@@ -56,7 +59,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Il est fait de deux triangles posés l’un sur l’autre.',
+    explanation:
+      'Le sien est fait de deux triangles superposés, venus de deux anciens fanions. Ils rappellent aussi les sommets de l’Himalaya.',
   },
   {
     type: 'number',
@@ -66,7 +70,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'lettres',
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'En gallois, on en compte 51 : « ll » et « ch » n’y sont qu’une seule lettre.',
+    explanation:
+      'On a allongé ce nom au 19e siècle pour attirer les touristes. En gallois, il n’a que 51 lettres : « ll » n’en fait qu’une.',
   },
   {
     type: 'choice',
@@ -75,7 +80,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    explanation: '« Ça », le roman de Stephen King, n’a rien arrangé.',
+    explanation:
+      'Le maquillage cache leurs vraies émotions, ce qui inquiète. « Ça », le roman de Stephen King, n’a rien arrangé.',
   },
   {
     type: 'choice',
@@ -85,7 +91,8 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Les prix Ig Nobel', 'Les prix Ignobles', 'Les anti-Nobel'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'En 2000, un gagnant avait fait léviter une grenouille avec des aimants.',
+    explanation:
+      'Leur nom joue sur « Nobel » et « ignoble ». En 2000, un gagnant avait fait léviter une grenouille avec des aimants.',
   },
   {
     type: 'choice',
@@ -102,7 +109,8 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Cuisine'],
     difficulty: 'hard',
-    explanation: 'Le premier arrivé en bas gagne le fromage.',
+    explanation:
+      'C’est une roue de double gloucester, un fromage de la région. Le premier arrivé en bas la gagne.',
   },
   {
     type: 'number',
@@ -112,7 +120,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'heures',
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    explanation: 'John Isner a gagné le dernier set 70 jeux à 68, au bout de trois jours.',
+    explanation:
+      'Il n’y avait pas de jeu décisif au dernier set. John Isner l’a gagné 70 jeux à 68, au bout de trois jours.',
   },
   {
     type: 'choice',
@@ -122,7 +131,8 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Un manchot royal', 'Un manchot empereur', 'Un pingouin', 'Un pingouin royal'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    explanation: 'Il s’appelle Nils Olav, et il a été anobli en 2008.',
+    explanation:
+      'En 1972, des soldats norvégiens venus défiler à Édimbourg ont adopté un manchot du zoo. L’actuel, Nils Olav III, est général.',
   },
   {
     type: 'text',
@@ -132,7 +142,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Néron', 'Jules César', 'Commode'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Le cheval, Incitatus, aurait eu une écurie de marbre.',
+    explanation:
+      'Le cheval, Incitatus, aurait eu une écurie de marbre. L’empereur voulait peut-être se moquer des sénateurs.',
   },
   {
     type: 'choice',
@@ -151,7 +162,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'yeux',
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    explanation: 'Elle en a deux gros sur les côtés, et trois petits sur le dessus de la tête.',
+    explanation:
+      'Une abeille a deux gros yeux sur les côtés pour voir les formes, et trois petits sur la tête pour capter la lumière.',
   },
   {
     type: 'choice',
@@ -160,7 +172,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'medium',
-    explanation: 'Sur les armoiries du Royaume-Uni, elle est enchaînée.',
+    explanation:
+      'Symbole de force et de pureté, elle figure sur les armoiries des rois d’Écosse depuis la fin du Moyen Âge.',
   },
   {
     type: 'text',
@@ -169,7 +182,8 @@ export const ODDITIES: ThemeQuestion[] = [
     variants: ['Canard', 'Canard jaune', 'Canard de bain', 'Canard en caoutchouc'],
     nearMisses: ['Le bateau', 'Le Lego'],
     difficulty: 'easy',
-    explanation: 'Leur long voyage a aidé des scientifiques à étudier les courants marins.',
+    explanation:
+      'Des conteneurs sont tombés dans le Pacifique pendant une tempête. Le voyage des jouets a aidé à étudier les courants marins.',
   },
   {
     type: 'choice',
@@ -178,7 +192,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cuisine', 'Sciences'],
     difficulty: 'hard',
-    explanation: 'La fraise est un « faux fruit » : ses vrais fruits sont les petits grains.',
+    explanation:
+      'Une baie a ses graines dans sa chair. La fraise porte ses vrais fruits à l’extérieur : ce sont les petits grains.',
   },
   {
     type: 'number',
@@ -188,7 +203,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'doigts',
     otherThemes: ['Séries et télé'],
     difficulty: 'easy',
-    explanation: 'Presque tous les personnages de la série en ont quatre, mais Dieu en a cinq.',
+    explanation:
+      'Dans les dessins animés, on dessine souvent quatre doigts, car c’est plus simple. Dans la série, Dieu en a cinq.',
   },
   {
     type: 'choice',
@@ -197,7 +213,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'De si loin, on ne distingue aucune construction humaine.',
+    explanation:
+      'La muraille est très longue, mais large de quelques mètres. De si loin, on ne distingue aucune construction humaine.',
   },
   {
     type: 'choice',
@@ -205,7 +222,8 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['Des oranges', 'Des œufs', 'Des tomates', 'Des melons'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Le règlement demande d’écraser chaque tomate avant de la lancer.',
+    explanation:
+      'C’est la Tomatina. Elle serait née en 1945, quand des jeunes se sont battus avec les tomates d’un étal de légumes.',
   },
   {
     type: 'text',
@@ -215,7 +233,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Caramel', 'Nougat', 'Sucette'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Depuis 2004, les pharmacies peuvent en vendre, mais seulement pour la santé.',
+    explanation:
+      'Des gens en collaient partout, même sur les capteurs des portes du métro. L’interdiction date de 1992.',
   },
   {
     type: 'number',
@@ -225,7 +244,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'easy',
     explanation:
-      'Jeanne Calment disait avoir rencontré Van Gogh, et l’avoir trouvé très désagréable.',
+      'Jeanne Calment est née en 1875, avant la tour Eiffel. Aucune vie plus longue n’a été prouvée.',
   },
   {
     type: 'choice',
@@ -235,7 +254,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'easy',
     explanation:
-      'Des chercheurs ont même appris à des poissons rouges à conduire un aquarium à roulettes.',
+      'Un poisson rouge se souvient pendant des mois. Des chercheurs ont même appris à certains à conduire un aquarium à roulettes.',
   },
   {
     type: 'choice',
@@ -245,7 +264,8 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Ont dansé', 'Ils ont dansé', 'Danser sans arrêt'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'La ville a engagé des musiciens pour les aider, ce qui a aggravé les choses.',
+    explanation:
+      'C’était peut-être une crise collective due au stress et à la faim. La ville a engagé des musiciens, ce qui a aggravé les choses.',
   },
   {
     type: 'choice',
@@ -262,7 +282,8 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique', 'Animaux'],
     difficulty: 'medium',
-    explanation: 'Jusqu’en 1817, c’étaient de vrais chats, bien vivants.',
+    explanation:
+      'Jusqu’en 1817, on en jetait de vrais. Ces chats auraient servi à chasser les souris de la halle aux draps.',
   },
   {
     type: 'number',
@@ -272,7 +293,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'jours',
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    explanation: 'Randy Gardner a ensuite dormi plus de 14 heures.',
+    explanation:
+      'Randy Gardner, 17 ans, le faisait pour un concours de sciences. Il a tenu 264 heures, puis dormi plus de 14 heures.',
   },
   {
     type: 'choice',
@@ -289,7 +311,8 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'La vague avançait à environ 55 km/h et a fait 21 morts.',
+    explanation:
+      'Ce sirop de sucre servait à fabriquer de l’alcool. La vague avançait à environ 55 km/h et a fait 21 morts.',
   },
   {
     type: 'text',
@@ -299,7 +322,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Liberland', 'Molossia', 'Helgoland'],
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'Sealand vend des titres de lord et de lady sur internet.',
+    explanation:
+      'C’est un ancien fort de la Seconde Guerre mondiale. Un Anglais, Roy Bates, s’y est installé avec sa famille.',
   },
   {
     type: 'number',
@@ -310,7 +334,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     explanation:
-      'Son ancien commandant, devenu libraire, est venu lui en donner l’ordre dans la jungle.',
+      'Caché dans la jungle des Philippines, Onoda croyait que la guerre continuait. Son ancien chef est venu lui dire d’arrêter.',
   },
   {
     type: 'choice',
@@ -318,7 +342,8 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['Une casserole', 'Un oreiller', 'Un grille-pain', 'Un téléphone'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'Le même pays a un championnat où l’on court en portant sa femme sur le dos.',
+    explanation:
+      'La Finlande est le pays de Nokia. On y gagnait à la distance, ou au style dans l’épreuve libre.',
   },
   {
     type: 'choice',
@@ -326,7 +351,8 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['L’ouvre-boîte', 'La fourchette', 'Le tire-bouchon', 'La passoire'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Avant, les soldats ouvraient les boîtes au couteau, ou même à la baïonnette.',
+    explanation:
+      'La boîte date de 1810, et l’ouvre-boîte des années 1850. Avant, on se servait d’un couteau ou même d’une baïonnette.',
   },
   {
     type: 'choice',
@@ -336,7 +362,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Géographie', 'Cinéma'],
     difficulty: 'medium',
     explanation:
-      'En 2008, son maire voulait attaquer en justice le réalisateur de « The Dark Knight ».',
+      'La ville doit son nom à la rivière Batman, qui coule tout près. C’était un village, avant la découverte de pétrole.',
   },
   {
     type: 'choice',
@@ -345,7 +371,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
-    explanation: 'Ce fruit-là coûte très cher, et on ne le mange pas : il décore les vitrines.',
+    explanation:
+      'On l’enferme dans une boîte cubique pendant qu’elle grandit. Très chère, elle sert de décoration : on ne la mange pas.',
   },
   {
     type: 'text',
@@ -355,7 +382,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le castor', 'L’ours', 'L’écureuil'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    explanation: 'La plus célèbre, Phil, se trompe plus d’une fois sur deux.',
+    explanation:
+      'Selon la tradition, si elle voit son ombre en sortant du terrier, l’hiver dure six semaines de plus. Sinon, il se termine.',
   },
   {
     type: 'text',
@@ -374,7 +402,8 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 60,
     unit: 'cm',
     difficulty: 'easy',
-    explanation: 'À sa mort, à 22 ans, cet Américain grandissait encore.',
+    explanation:
+      'Une glande de son cerveau produisait trop d’hormone de croissance. À sa mort, à 22 ans, Robert Wadlow grandissait encore.',
   },
   {
     type: 'number',
@@ -384,7 +413,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'hot-dogs',
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
-    explanation: 'À ce concours, on trempe le pain dans l’eau pour l’avaler plus vite.',
+    explanation:
+      'Ça fait un hot-dog toutes les huit secondes. À ce concours, on trempe le pain dans l’eau pour l’avaler plus vite.',
   },
   {
     type: 'number',
@@ -394,7 +424,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    explanation: 'Son maître lui servait des œufs, du bacon et du café avec de la crème.',
+    explanation:
+      'Un chat vit en général une quinzaine d’années. Creme Puff est née en 1967 et morte en 2005, au Texas.',
   },
   {
     type: 'choice',
@@ -403,7 +434,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    explanation: 'À New York, l’Empire State Building la reçoit une vingtaine de fois par an.',
+    explanation:
+      'La foudre frappe souvent les points les plus hauts. L’Empire State Building la reçoit une vingtaine de fois par an.',
   },
   {
     type: 'choice',
@@ -413,7 +445,8 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Des chats', 'Un chat roux', 'Un chaton', 'Un matou'],
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'Ce maire, Stubbs, buvait son eau à l’herbe à chat dans un verre à vin.',
+    explanation:
+      'Il s’appelait Stubbs. Le village de Talkeetna n’a pas de vrai maire : c’était un titre pour rire, devenu une attraction.',
   },
   {
     type: 'choice',
@@ -430,7 +463,8 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    explanation: 'À la fin du concert, le public reçoit un bol de soupe.',
+    explanation:
+      'Une carotte devient une flûte, et une courge un tambour. À la fin du concert, le public reçoit un bol de soupe.',
   },
   {
     type: 'choice',
@@ -448,7 +482,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'Une éleveuse y a même loué des cochons d’Inde, pour tenir compagnie aux veufs.',
+    explanation:
+      'Cet animal vit en groupe et souffre d’être seul. Depuis 2008, la loi suisse oblige à lui donner un compagnon.',
   },
   {
     type: 'text',
@@ -457,7 +492,8 @@ export const ODDITIES: ThemeQuestion[] = [
     variants: ['Trombone rouge'],
     nearMisses: ['Un stylo', 'Une bille', 'Un bouton'],
     difficulty: 'medium',
-    explanation: 'Quatorze échanges ont suffi, dont un après-midi avec le chanteur Alice Cooper.',
+    explanation:
+      'Kyle MacDonald l’a d’abord échangé contre un stylo en forme de poisson. Quatorze trocs ont suffi, en un an.',
   },
   {
     type: 'text',
@@ -467,7 +503,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le cœur', 'Le foie', 'Le poumon'],
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    explanation: 'Le médecin l’a découpé en 240 morceaux et gardé chez lui, dans des bocaux.',
+    explanation:
+      'Le docteur Harvey espérait y trouver le secret de son intelligence. Il l’a coupé en 240 morceaux, gardés dans des bocaux.',
   },
   {
     type: 'number',
@@ -477,7 +514,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'mois',
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'Son propriétaire le nourrissait au compte-gouttes, directement dans la gorge.',
+    explanation:
+      'La hache avait laissé presque toute la base du cerveau, qui règle la respiration. On nourrissait Mike au compte-gouttes.',
   },
   {
     type: 'number',
@@ -487,7 +525,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'personnes',
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    explanation: 'Avec 70 personnes, on en est sûr à 99,9 %.',
+    explanation:
+      'Avec 23 personnes, on peut former 253 paires, et chacune a une petite chance d’être née le même jour.',
   },
   {
     type: 'number',
@@ -496,7 +535,8 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 4000,
     unit: 'euros',
     difficulty: 'medium',
-    explanation: 'On ramasse les pièces pour les donner à une association qui aide les pauvres.',
+    explanation:
+      'Ça fait près de 1,9 million d’euros sur l’année. On dit qu’une pièce jetée dans l’eau te fera revenir à Rome.',
   },
   {
     type: 'choice',
@@ -506,7 +546,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'L’escroc, Victor Lustig, a même essayé une deuxième fois, avec un autre ferrailleur.',
+      'En 1925, Victor Lustig s’est fait passer pour un fonctionnaire. Il disait que la tour coûtait trop cher et serait démolie.',
   },
   {
     type: 'choice',
@@ -516,7 +556,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Du sirop', 'Érable'],
     difficulty: 'hard',
     explanation:
-      'C’était au Québec. Pour cacher le vol, une partie des tonneaux avait été remplie d’eau.',
+      'Le Québec en garde une énorme réserve, car il fournit l’essentiel du sirop mondial. Les voleurs ont rempli des tonneaux d’eau.',
   },
   {
     type: 'choice',
@@ -526,7 +566,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'hard',
     explanation:
-      'Des chercheurs de Syrie ont été les premiers à en reprendre, en 2015, à cause de la guerre.',
+      'Si une plante cultivée disparaît, on pourra la replanter. Le sol gelé aide à les conserver, même sans électricité.',
   },
   {
     type: 'choice',
@@ -536,7 +576,8 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Un goéland', 'Un goéland argenté', 'Une mouette rieuse', 'Un oiseau de mer'],
     otherThemes: ['Belgique', 'Animaux'],
     difficulty: 'hard',
-    explanation: 'À La Panne, le jury note le cri sur 15 points, et le spectacle sur 5.',
+    explanation:
+      'Le concours a lieu à La Panne, à la côte. Le jury note le cri sur 15 points, et le spectacle sur 5.',
   },
   {
     type: 'choice',
@@ -556,7 +597,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Abraham Lincoln', 'Benjamin Franklin', 'Buffalo Bill'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Des commerçants acceptaient les billets que cet empereur faisait imprimer.',
+    explanation:
+      'Ruiné par un achat de riz, il a annoncé son titre dans un journal. Des habitants jouaient le jeu et acceptaient ses billets.',
   },
   {
     type: 'text',
@@ -566,7 +608,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['La rose', 'Le lys', 'Le tournesol'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Les fleurs rayées, les plus chères, devaient leurs couleurs à un virus.',
+    explanation:
+      'On achetait les bulbes pour les revendre plus cher. En février 1637, les acheteurs ont disparu, et les prix se sont écroulés.',
   },
   {
     type: 'text',
@@ -587,7 +630,8 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'cuillères',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'L’étude, très sérieuse, a paru dans une grande revue médicale britannique.',
+    explanation:
+      'Ça fait 80 % des cuillères, dans les cuisines d’un institut de Melbourne. La moitié avait disparu en 81 jours.',
   },
   {
     type: 'number',
@@ -596,7 +640,8 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 45,
     unit: 'ans',
     difficulty: 'hard',
-    explanation: 'Le hoquet a commencé en 1922, pendant que ce fermier pesait un cochon.',
+    explanation:
+      'Le hoquet a duré de 1922 à 1990. Un petit accident au cerveau avait peut-être abîmé la zone qui le bloque.',
   },
   {
     type: 'choice',
@@ -605,7 +650,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'hard',
     explanation:
-      'Cette loi n’existe pas, mais un sondage l’a élue la plus absurde du pays, en 2007.',
+      'Personne n’a jamais retrouvé cette loi. En 2007, un sondage l’a pourtant élue la plus absurde du pays.',
   },
   {
     type: 'choice',
@@ -620,7 +665,7 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     difficulty: 'hard',
     explanation:
-      'Son record du monde : 22,1 grammes en 26 ans. Un musée lui a acheté trois bocaux.',
+      'Il en récolte un peu chaque jour, dans son propre nombril. En 26 ans, il en a réuni 22,1 grammes, un record du monde.',
   },
   {
     type: 'choice',
@@ -630,7 +675,8 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Une grimace moche', 'Faire des grimaces', 'Des têtes bizarres'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    explanation: 'Au championnat du monde, ils passent la tête dans un collier de cheval.',
+    explanation:
+      'Le but est de se déformer le visage le plus possible. Au championnat du monde, ils passent la tête dans un collier de cheval.',
   },
   {
     type: 'choice',
@@ -647,6 +693,6 @@ export const ODDITIES: ThemeQuestion[] = [
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
     explanation:
-      'Tout part de deux rideaux de douche collés. On l’a ensuite essayé comme isolant de serre.',
+      'Ils avaient collé deux rideaux de douche, avec des bulles d’air entre les deux. L’idée de l’emballage est venue après.',
   },
 ];

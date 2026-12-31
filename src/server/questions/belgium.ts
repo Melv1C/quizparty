@@ -8,7 +8,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Elle a ce titre depuis 1986 et se trouve là où la Sambre rejoint la Meuse.',
+    explanation:
+      'Elle a ce titre depuis 1986 : le Parlement et le gouvernement wallons y siègent. Liège et Charleroi sont pourtant plus peuplées.',
   },
   {
     type: 'text',
@@ -18,7 +19,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Jeanneke-Pis', 'Zinneke-Pis'],
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'Sa garde-robe compte plus de mille costumes.',
+    explanation:
+      'En bruxellois, son nom veut dire « le petit homme qui pisse ». Le sculpteur Jérôme Duquesnoy a créé ce bronze vers 1619.',
   },
   {
     type: 'choice',
@@ -37,7 +39,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'On y a élevé une butte en 1923, pour atteindre les 700 mètres.',
+    explanation:
+      'Ce sommet est dans les Hautes Fagnes. Une butte de 6 mètres, élevée en 1923, permet d’atteindre les 700 mètres.',
   },
   {
     type: 'choice',
@@ -46,7 +49,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie', 'Insolite'],
     difficulty: 'hard',
-    explanation: 'Là-bas, c’est souvent la porte d’entrée qui décide du pays d’une maison.',
+    explanation:
+      'Au Moyen Âge, un duc et un seigneur se sont partagé ces terres. En traçant la frontière, en 1843, on a gardé ce puzzle.',
   },
   {
     type: 'text',
@@ -56,7 +60,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Ernest Solvay', 'Jean Stas', 'Alfred Nobel'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'C’est le premier plastique entièrement synthétique.',
+    explanation:
+      'La bakélite, qui porte son nom, est le premier plastique entièrement synthétique. On en a fait des radios et des téléphones.',
   },
   {
     type: 'choice',
@@ -65,7 +70,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    explanation: 'La butte du Lion, haute d’environ 40 mètres, a été élevée après la bataille.',
+    explanation:
+      'C’est là que Wellington et Blücher l’ont battu, le 18 juin. Deux jours plus tôt, Napoléon avait gagné à Ligny.',
   },
   {
     type: 'choice',
@@ -73,7 +79,8 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['Malmedy', 'Stavelot', 'Binche', 'Alost'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Les Gilles lancent des oranges à la foule, et il ne faut jamais les renvoyer.',
+    explanation:
+      'Le Mardi gras, les Gilles y dansent en sabots et lancent des oranges à la foule. L’Unesco a reconnu ce carnaval en 2003.',
   },
   {
     type: 'text',
@@ -83,7 +90,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Gand', 'Anvers', 'Bruxelles'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Son nom viendrait d’un mot scandinave qui veut dire « débarcadère ».',
+    explanation:
+      'Comme à Venise, des canaux traversent son centre ancien, et on les visite en bateau. Au Moyen Âge, c’était un grand port.',
   },
   {
     type: 'number',
@@ -93,7 +101,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'boules',
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'Il représente un cristal de fer, agrandi 165 milliards de fois.',
+    explanation:
+      'L’Atomium est un cristal de fer agrandi 165 milliards de fois : huit atomes aux coins d’un cube, et un au centre.',
   },
   {
     type: 'choice',
@@ -102,7 +111,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     explanation:
-      'La Communauté germanophone compte neuf communes, autour d’Eupen et de Saint-Vith.',
+      'On le parle autour d’Eupen et de Saint-Vith, que l’Allemagne a dû céder à la Belgique après la Première Guerre mondiale.',
   },
   {
     type: 'choice',
@@ -111,7 +120,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    explanation: 'Le tableau s’appelle « La Trahison des images ».',
+    explanation:
+      'Ce n’est que l’image d’une pipe : tu ne peux pas la fumer ! Il a peint ce tableau, « La Trahison des images », en 1929.',
   },
   {
     type: 'number',
@@ -121,7 +131,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'provinces',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'Il y en avait neuf jusqu’en 1995, quand le Brabant s’est coupé en deux.',
+    explanation:
+      'Il y en a cinq en Flandre et cinq en Wallonie. Bruxelles ne fait plus partie d’aucune depuis 1995.',
   },
   {
     type: 'text',
@@ -131,7 +142,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Matthias Schoenaerts', 'Benoît Poelvoorde', 'Bouli Lanners'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    explanation: 'Son vrai nom est Jean-Claude Van Varenberg.',
+    explanation:
+      'Né à Bruxelles, il a fait du karaté et de la musculation avant Hollywood. En anglais, « muscles » rime avec « Brussels ».',
   },
   {
     type: 'choice',
@@ -140,7 +152,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Un an plus tôt, 57 % des Belges avaient pourtant voté pour son retour.',
+    explanation:
+      'On lui reprochait son attitude pendant la guerre. Son retour, en 1950, a causé des émeutes : il a laissé le trône à Baudouin.',
   },
   {
     type: 'choice',
@@ -149,7 +162,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    explanation: 'Quatre de ses maisons bruxelloises sont au patrimoine mondial de l’Unesco.',
+    explanation:
+      'Avec cette maison, en 1893, il a lancé l’Art nouveau en architecture : du fer apparent et des courbes comme des plantes.',
   },
   {
     type: 'number',
@@ -159,7 +173,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     explanation:
-      'Trois locomotives ont inauguré la ligne : la Flèche, l’Éléphant et la Stephenson.',
+      'La Belgique n’avait que cinq ans. La célèbre ligne anglaise entre Liverpool et Manchester datait de 1830.',
   },
   {
     type: 'text',
@@ -169,7 +183,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Père Damien', 'Edwin Hubble', 'Galilée'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Il parlait d’un « atome primitif » : le mot « Big Bang » est venu plus tard.',
+    explanation:
+      'Dès 1927, il a compris que l’Univers grandit. Il en a déduit que tout était parti d’un « atome primitif ».',
   },
   {
     type: 'choice',
@@ -178,7 +193,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cuisine'],
     difficulty: 'hard',
-    explanation: 'Jean Neuhaus l’a créée en 1912, dans sa boutique de la galerie de la Reine.',
+    explanation:
+      'Jean Neuhaus a eu l’idée de fourrer une coque de chocolat en 1912, dans sa boutique de la galerie de la Reine.',
   },
   {
     type: 'choice',
@@ -188,7 +204,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'easy',
     explanation:
-      'Le surnom vient d’un roman du début du XXe siècle sur le sac de la ville, en 1468.',
+      'Le surnom vient d’un roman de 1905. Il raconte le sac de la ville par Charles le Téméraire, qui l’a fait brûler en 1468.',
   },
   {
     type: 'text',
@@ -208,7 +224,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'communes',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'La plus petite, Saint-Josse-ten-Noode, fait à peine plus d’un kilomètre carré.',
+    explanation:
+      'La commune de Bruxelles n’en est qu’une, à côté d’Ixelles, d’Uccle ou de Schaerbeek. Chacune a son bourgmestre.',
   },
   {
     type: 'choice',
@@ -218,7 +235,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Cuisine'],
     difficulty: 'medium',
     explanation:
-      'C’est une bière d’abbaye, mais elle est brassée à Louvain, par le géant AB InBev.',
+      'Elle est brassée à Louvain par le géant AB InBev. Une trappiste se fait dans une abbaye, sous le contrôle de moines.',
   },
   {
     type: 'number',
@@ -228,7 +245,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'km',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'Un tram la longe presque entièrement, de La Panne à Knokke.',
+    explanation:
+      'Le tram de la côte la longe de La Panne à Knokke. Il lui faut presque deux heures et demie, avec environ 70 arrêts.',
   },
   {
     type: 'choice',
@@ -238,7 +256,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'Baudouin refusait de signer la loi sur l’avortement : le gouvernement l’a fait sans lui.',
+      'Baudouin refusait de signer la loi sur l’avortement. On l’a déclaré incapable de régner, et le gouvernement a signé sans lui.',
   },
   {
     type: 'text',
@@ -248,7 +266,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Le ski', 'L’équitation', 'Le cyclisme'],
     otherThemes: ['Histoire', 'Sport'],
     difficulty: 'medium',
-    explanation: 'En 2016, des tests ADN ont confirmé que du sang trouvé sur place était le sien.',
+    explanation:
+      'Albert Ier grimpait seul sur les rochers de Marche-les-Dames, près de Namur. C’était pourtant un alpiniste expérimenté.',
   },
   {
     type: 'choice',
@@ -258,7 +277,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'hard',
     explanation:
-      'Elle a environ mille habitants. Durbuy, elle, se dit « la plus petite ville du monde ».',
+      'Elle a environ mille habitants. Durbuy, qui se dit « la plus petite ville du monde », en a dix fois plus avec ses villages.',
   },
   {
     type: 'choice',
@@ -267,7 +286,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire', 'Insolite'],
     difficulty: 'hard',
-    explanation: 'Il aurait pris le nom d’Amikejo : « lieu d’amitié ».',
+    explanation:
+      'Cette langue, inventée pour unir les peuples, allait bien à ce petit territoire coincé entre plusieurs pays, à La Calamine.',
   },
   {
     type: 'text',
@@ -277,7 +297,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Florence Nightingale', 'Gabrielle Petit', 'Mata Hari'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Édith Piaf, née deux mois plus tard, lui doit son prénom.',
+    explanation:
+      'Elle avait aidé environ 200 soldats alliés à fuir le pays. Édith Piaf, née deux mois plus tard, lui doit son prénom.',
   },
   {
     type: 'choice',
@@ -291,7 +312,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'La Constitution les cite dans l’ordre inverse : « le rouge, le jaune et le noir ».',
+      'Ce sont les couleurs du duché de Brabant : un lion jaune sur fond noir, avec les griffes et la langue rouges.',
   },
   {
     type: 'choice',
@@ -299,7 +320,8 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['Un lion', 'Un sanglier', 'Un cheval', 'Un coq'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'Le peintre Pierre Paulus l’a dessiné en 1913, la patte droite levée.',
+    explanation:
+      'Il rappelle le coq gaulois, choisi par les militants wallons. Le peintre Pierre Paulus a dessiné celui du drapeau en 1913.',
   },
   {
     type: 'text',
@@ -308,7 +330,8 @@ export const BELGIUM: ThemeQuestion[] = [
     variants: ['Walibi Belgium', 'Walibi Wavre', 'Walibi Belgique'],
     nearMisses: ['Bellewaerde', 'Plopsaland', 'Bobbejaanland'],
     difficulty: 'easy',
-    explanation: 'Son nom vient de trois communes voisines : Wavre, Limal et Bierges.',
+    explanation:
+      'Son nom mélange trois communes voisines : Wavre, Limal et Bierges. Il rappelle aussi le wallaby, un petit kangourou.',
   },
   {
     type: 'number',
@@ -318,7 +341,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'On ne l’avait construit que pour les six mois de l’Expo 58.',
+    explanation:
+      'L’Atomium atteint presque le tiers de la tour Eiffel. Construit pour l’Expo 58, il devait ensuite disparaître.',
   },
   {
     type: 'choice',
@@ -328,7 +352,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
     explanation:
-      'À New York, en 1964, c’est pourtant la gaufre de Bruxelles qui a conquis l’Amérique.',
+      'Dans sa pâte épaisse, le sucre fond et caramélise. La gaufre de Bruxelles est plus légère, et rectangulaire.',
   },
   {
     type: 'text',
@@ -337,7 +361,8 @@ export const BELGIUM: ThemeQuestion[] = [
     variants: ['Nicolas', 'St Nicolas', 'Sinterklaas', 'Grand saint Nicolas'],
     nearMisses: ['Père Noël', 'Saint Martin', 'Père Fouettard'],
     difficulty: 'easy',
-    explanation: 'Du côté d’Ypres et d’Alost, c’est plutôt saint Martin qui passe, en novembre.',
+    explanation:
+      'Cet évêque du IVe siècle est le patron des enfants, et le 6 décembre est le jour de sa fête. Il a aussi inspiré le Père Noël.',
   },
   {
     type: 'choice',
@@ -347,7 +372,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'easy',
     explanation:
-      'En 2021, on a découvert une borne déplacée de 2 mètres : la Belgique s’était agrandie.',
+      'La Belgique a quatre voisins : la France, les Pays-Bas, l’Allemagne et le Luxembourg. La France la sépare de la Suisse.',
   },
   {
     type: 'number',
@@ -358,7 +383,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'easy',
     explanation:
-      'La Suède en a moins, alors que son territoire est presque quinze fois plus grand.',
+      'La Flandre en compte presque 7 millions, la Wallonie 3,7 millions et Bruxelles environ 1,3 million.',
   },
   {
     type: 'choice',
@@ -367,7 +392,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cuisine', 'Insolite'],
     difficulty: 'easy',
-    explanation: 'Le premier a ouvert à Bruges en 2008, et Bruxelles a le sien depuis 2025.',
+    explanation:
+      'Celui de Bruges raconte l’histoire de la frite depuis 2008. Un autre a ouvert au centre de Bruxelles en 2025.',
   },
   {
     type: 'text',
@@ -387,7 +413,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'Avant son mariage, en 1960, elle écrivait des contes pour enfants et travaillait à l’hôpital.',
+      'Née à Madrid, elle a épousé Baudouin en 1960. Astrid était suédoise, Paola italienne et Élisabeth bavaroise.',
   },
   {
     type: 'choice',
@@ -397,7 +423,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'Les Allemands n’ont pas compris ce mot, qui veut dire « des noix » : il a fallu l’expliquer.',
+      'McAuliffe et ses hommes y étaient encerclés, en décembre 1944. « Nuts! » était sa façon d’envoyer l’ennemi au diable.',
   },
   {
     type: 'text',
@@ -407,7 +433,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Zolder', 'Chimay', 'Monza'],
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    explanation: 'Le virage porte le nom d’un ruisseau, que le fer de son eau colore en rouge.',
+    explanation:
+      'Ce virage porte le nom du ruisseau qu’il traverse, rougi par le fer. La Formule 1 y court depuis sa première saison, en 1950.',
   },
   {
     type: 'choice',
@@ -417,7 +444,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Mythes et légendes'],
     difficulty: 'medium',
     explanation:
-      'Le géant Antigon coupait celle des bateliers qui ne payaient pas : Brabo lui a rendu la pareille.',
+      'Brabo a coupé celle d’un géant qui mutilait les bateliers. « Antwerpen » viendrait de « hand werpen », « lancer la main ».',
   },
   {
     type: 'number',
@@ -428,7 +455,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
     explanation:
-      'Le carillonneur joue avec les poings et les pieds, sur de grosses touches en bois.',
+      'Chaque cloche ne donne qu’une note. Avec 47 notes, presque quatre octaves, on peut jouer de vrais morceaux.',
   },
   {
     type: 'number',
@@ -438,7 +465,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Le Congo lui appartenait en personne, mais il n’y a jamais mis les pieds.',
+    explanation:
+      'Léopold II a régné de 1865 à 1909, un record pour le pays. Le Congo a été sa propriété personnelle jusqu’en 1908.',
   },
   {
     type: 'choice',
@@ -446,7 +474,8 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['Des échasses', 'Des tonneaux', 'Des chevaux', 'Des barques'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'L’Unesco a classé ces joutes au patrimoine immatériel de l’humanité en 2021.',
+    explanation:
+      'À l’origine, les Mélans venaient de la vieille ville, et les Avresses des nouveaux quartiers. Ces joutes ont des siècles.',
   },
   {
     type: 'choice',
@@ -455,7 +484,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    explanation: 'Sa mère était une baronne néerlandaise, et sa maison natale est à Ixelles.',
+    explanation:
+      'Audrey Hepburn est née à Ixelles, en 1929, d’une baronne néerlandaise et d’un père britannique.',
   },
   {
     type: 'text',
@@ -466,7 +496,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'On a partagé la bibliothèque selon les cotes des livres : paires d’un côté, impaires de l’autre.',
+      'La crise linguistique de 1968 a forcé les francophones à quitter Louvain. On a bâti pour eux cette ville en Brabant wallon.',
   },
   {
     type: 'number',
@@ -475,7 +505,8 @@ export const BELGIUM: ThemeQuestion[] = [
     margin: 50,
     unit: 'm',
     difficulty: 'medium',
-    explanation: 'À son ouverture, en 2002, c’était le plus haut ascenseur à bateaux du monde.',
+    explanation:
+      'L’ascenseur remplace à lui seul quatre anciens ascenseurs et deux écluses, sur le canal du Centre, entre Meuse et Escaut.',
   },
   {
     type: 'choice',
@@ -484,7 +515,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Musique', 'Histoire'],
     difficulty: 'hard',
-    explanation: 'Cet acteur français est mort au combat près de Lierre, dès octobre 1830.',
+    explanation:
+      'Cet acteur français jouait à la Monnaie en 1830. Van Campenhout a écrit la musique, et Rogier les paroles de 1860.',
   },
   {
     type: 'choice',
@@ -493,7 +525,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'À Sainte-Adresse, il avait même son bureau de poste, avec des timbres belges.',
+    explanation:
+      'Presque toute la Belgique était occupée. Le gouvernement s’est installé juste à côté, à Sainte-Adresse, jusqu’en 1918.',
   },
   {
     type: 'number',
@@ -503,7 +536,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'députés',
     difficulty: 'hard',
     explanation:
-      'Un incendie a ravagé leur salle en 1883 : il a fallu trois ans pour la reconstruire.',
+      'La Constitution fixe ce nombre. Jusqu’aux élections de 1995, les députés étaient 212.',
   },
   {
     type: 'text',
@@ -514,7 +547,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Géographie', 'Sciences'],
     difficulty: 'hard',
     explanation:
-      'Le Groenland y paraît aussi grand que l’Afrique, qui est quatorze fois plus vaste.',
+      'Sa carte de 1569 aide les marins à garder un cap en ligne droite. Mais elle grossit beaucoup les pays proches des pôles.',
   },
   {
     type: 'choice',
@@ -524,7 +557,8 @@ export const BELGIUM: ThemeQuestion[] = [
     otherWordings: ['Un nœud coulant', 'Un nœud de pendu', 'Une corde de pendu', 'La corde au cou'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'En 1540, l’empereur a forcé des habitants à défiler ainsi, pour les humilier.',
+    explanation:
+      'En 1540, Charles Quint a forcé des Gantois à défiler la corde au cou, pour les humilier. La ville en a fait une fierté.',
   },
   {
     type: 'number',
@@ -535,7 +569,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
     explanation:
-      'Le lion n’est pas fait de canons français, comme on le raconte, mais de fonte de Seraing.',
+      'L’escalier monte sur une butte d’environ 40 mètres, élevée à l’endroit où le prince d’Orange aurait été blessé.',
   },
   {
     type: 'choice',
@@ -545,7 +579,8 @@ export const BELGIUM: ThemeQuestion[] = [
     otherWordings: ['Rollers', 'Patins'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Il roulait en jouant du violon, lors d’un bal masqué, et ne savait pas freiner.',
+    explanation:
+      'Merlin les aurait essayés dans un bal, en jouant du violon. Il ne savait ni freiner ni tourner.',
   },
   {
     type: 'choice',
@@ -571,7 +606,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     explanation:
-      'En 2005, les téléspectateurs flamands l’ont élu plus grand Belge de tous les temps.',
+      'Il a rejoint en 1873 les malades que l’on isolait sur cette île. Il a attrapé la lèpre à son tour, et en est mort en 1889.',
   },
   {
     type: 'number',
@@ -581,7 +616,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'km²',
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'Elle tiendrait environ dix-huit fois dans la France métropolitaine.',
+    explanation: 'La Belgique tiendrait environ dix-huit fois dans la France métropolitaine.',
   },
   {
     type: 'choice',
@@ -601,7 +636,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'En 2026, la ville a arrêté : on montre les poissons dans un bocal, puis on les relâche.',
+      'Il symbolisait le retour de la vie au printemps. En 2026, la ville a arrêté : on le montre dans un bocal, puis on le relâche.',
   },
   {
     type: 'choice',
@@ -612,7 +647,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'medium',
     explanation:
-      'D’après la tradition, leur habit rappelle les moines, privés de carnaval par leur abbé.',
+      'Gonflées comme des ballons, elles font plus de bruit que de mal. Les Blancs Moussis ont un habit de moine et un long nez rouge.',
   },
   {
     type: 'choice',
@@ -623,7 +658,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherThemes: ['Sport'],
     difficulty: 'hard',
     explanation:
-      'Chaque café a son tonneau devant la porte. En 2025, plus de 1 800 joueurs sont venus.',
+      'Ce jeu ressemble à du golf dans la rue : on frappe une boule de bois avec une crosse, de tonneau en tonneau.',
   },
   {
     type: 'choice',

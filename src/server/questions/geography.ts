@@ -18,7 +18,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['Porto', 'Madrid'],
     difficulty: 'easy',
     explanation:
-      'En 1755, un séisme, un raz-de-marée et des incendies l’ont détruite le même jour.',
+      'De ce port ouvert sur l’Atlantique, Vasco de Gama est parti vers l’Inde en 1497. Porto est la deuxième ville du pays.',
   },
   {
     type: 'choice',
@@ -26,7 +26,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Au Mexique', 'En Namibie', 'Au Chili', 'En Australie'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'La NASA y a testé des robots avant de les envoyer sur Mars.',
+    explanation:
+      'Ce désert longe le Pacifique, dans le nord du pays. Les Andes bloquent la pluie : certains coins n’en voient presque jamais.',
   },
   {
     type: 'number',
@@ -35,7 +36,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 5,
     unit: 'pays',
     difficulty: 'medium',
-    explanation: 'La plus courte de ces frontières, avec le Danemark, ne fait que 68 km.',
+    explanation:
+      'L’Allemagne touche le Danemark, la Pologne, la Tchéquie, l’Autriche, la Suisse, la France et les trois pays du Benelux.',
   },
   {
     type: 'choice',
@@ -43,7 +45,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Lesotho', 'Le Botswana', 'Le Zimbabwe', 'L’Eswatini'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'C’est le seul pays du monde situé tout entier à plus de 1000 mètres d’altitude.',
+    explanation:
+      'Ce royaume de montagnes était une colonie britannique à part, indépendante en 1966. L’Eswatini touche aussi le Mozambique.',
   },
   {
     type: 'text',
@@ -52,7 +55,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le Soudan', 'Le Congo', 'L’Égypte', 'Le Nigeria'],
     difficulty: 'hard',
-    explanation: 'Il l’est depuis 2011, quand le Soudan s’est coupé en deux.',
+    explanation:
+      'Elle fait 2,4 millions de km², dont une grande partie est le Sahara. Le Soudan était plus grand, avant de se diviser en 2011.',
   },
   {
     type: 'choice',
@@ -61,7 +65,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments', 'Histoire'],
     difficulty: 'easy',
-    explanation: 'Il pouvait accueillir au moins 50 000 spectateurs.',
+    explanation:
+      'L’empereur Vespasien l’a fait bâtir au cœur de sa capitale, vers 72. On y venait voir des combats de gladiateurs.',
   },
   {
     type: 'choice',
@@ -69,7 +74,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['L’Atlantique', 'L’océan Indien', 'Le Pacifique', 'L’Arctique'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Il est plus grand que toutes les terres du monde réunies.',
+    explanation:
+      'Il couvre presque un tiers de la planète : c’est plus que toutes les terres du monde réunies.',
   },
   {
     type: 'text',
@@ -78,7 +84,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La Grèce', 'L’Espagne', 'Le Chili'],
     difficulty: 'easy',
-    explanation: 'Il entoure entièrement deux autres pays.',
+    explanation:
+      'Son talon est dans les Pouilles, et sa pointe en Calabre. On dirait qu’elle donne un coup de pied dans la Sicile.',
   },
   {
     type: 'number',
@@ -87,7 +94,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 8,
     unit: 'étoiles',
     difficulty: 'easy',
-    explanation: 'Ce nombre n’a rien à voir avec celui des pays : il symbolise l’unité.',
+    explanation:
+      'Ce nombre n’a rien à voir avec celui des pays : c’est le cercle d’étoiles qui symbolise l’unité.',
   },
   {
     type: 'choice',
@@ -104,7 +112,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    explanation: 'Il est dessiné sur le drapeau du pays.',
+    explanation:
+      'Des rois khmers l’ont bâti au XIIe siècle à Angkor, leur capitale. On le voit sur le drapeau du pays.',
   },
   {
     type: 'number',
@@ -113,7 +122,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 8,
     unit: 'pays',
     difficulty: 'medium',
-    explanation: 'Il passe aussi par quatre capitales : Vienne, Bratislava, Budapest et Belgrade.',
+    explanation:
+      'Il va de l’Allemagne à la mer Noire, en Roumanie et en Ukraine. Aucun autre fleuve du monde ne touche autant de pays.',
   },
   {
     type: 'text',
@@ -122,7 +132,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Cité du Vatican', 'État du Vatican'],
     nearMisses: ['Monaco', 'Saint-Marin', 'Malte'],
     difficulty: 'medium',
-    explanation: 'Central Park, à New York, est presque huit fois plus grand.',
+    explanation:
+      'Avec 0,44 km², il tient tout entier dans Rome. Il est né en 1929, d’un accord entre le pape et l’Italie.',
   },
   {
     type: 'choice',
@@ -130,7 +141,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['La Russie', 'Les États-Unis', 'La France', 'Le Royaume-Uni'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'Avec l’outre-mer, elle en a douze, contre onze pour la Russie.',
+    explanation:
+      'Ses îles sont dispersées sur tout le globe, de Tahiti à La Réunion. Ça fait douze fuseaux, contre onze pour la Russie.',
   },
   {
     type: 'choice',
@@ -138,7 +150,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Tanganyika', 'Le Baïkal', 'Le lac Supérieur', 'Le Titicaca'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'Il contient environ un cinquième de l’eau douce liquide à la surface du globe.',
+    explanation:
+      'Il dépasse 1 600 mètres, car il remplit une faille où la croûte terrestre s’écarte. Le Tanganyika s’arrête vers 1 470.',
   },
   {
     type: 'number',
@@ -147,7 +160,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 100,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Encore plus tôt, la ville s’appelait Byzance.',
+    explanation:
+      'Les Turcs disaient Istanbul depuis longtemps. Cette année-là, leur pays a demandé au monde entier d’utiliser ce nom.',
   },
   {
     type: 'text',
@@ -156,7 +170,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Auckland', 'Christchurch', 'Canberra'],
     difficulty: 'hard',
-    explanation: 'Aucune capitale d’un pays indépendant n’est située plus au sud.',
+    explanation:
+      'Elle a remplacé Auckland en 1865, car elle est au milieu du pays, entre l’île du Nord et l’île du Sud.',
   },
   {
     type: 'choice',
@@ -164,7 +179,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Le Bosphore sépare sa rive européenne de sa rive asiatique.',
+    explanation:
+      'Le détroit du Bosphore coupe Istanbul en deux : l’Europe à l’ouest, l’Asie à l’est. On passe de l’une à l’autre en ferry.',
   },
   {
     type: 'choice',
@@ -173,7 +189,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'La Meuse naît en France et se jette dans la mer du Nord, 950 km plus loin.',
+    explanation:
+      'Elle vient de France, reçoit la Sambre à Namur et l’Ourthe à Liège. L’Escaut, lui, passe par Tournai, Gand et Anvers.',
   },
   {
     type: 'text',
@@ -183,7 +200,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['K2', 'Mont Blanc', 'Kilimandjaro'],
     difficulty: 'easy',
     explanation:
-      'George Everest, un géomètre, ne voulait pas que l’on donne son nom à la montagne.',
+      'Il culmine à 8 849 mètres. L’Inde pousse contre l’Asie depuis des millions d’années, et l’Himalaya monte encore.',
   },
   {
     type: 'number',
@@ -194,7 +211,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'easy',
     explanation:
-      'En Eurostar, on va plus vite de Bruxelles à Paris qu’en train de Bruxelles à Arlon.',
+      'En Eurostar, Bruxelles-Paris prend 1 h 22, avec des pointes à 300 km/h. Par la route, compte un peu plus de 300 km.',
   },
   {
     type: 'choice',
@@ -203,7 +220,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'medium',
     explanation:
-      'En 2012, ses habitants ont sauvé des milliers de manuscrits anciens, cachés dans des malles.',
+      'Aux portes du Sahara, cette ville s’est enrichie au Moyen Âge avec les caravanes de sel et d’or de l’empire du Mali.',
   },
   {
     type: 'text',
@@ -212,7 +229,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Suez'],
     nearMisses: ['Canal de Panama', 'Canal de Corinthe'],
     difficulty: 'medium',
-    explanation: 'Un porte-conteneurs coincé en travers l’a bouché pendant six jours, en 2021.',
+    explanation:
+      'Ouvert en 1869, en Égypte, il évite aux bateaux de faire le tour de l’Afrique entre l’Europe et l’Asie.',
   },
   {
     type: 'choice',
@@ -221,7 +239,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire', 'Art et monuments'],
     difficulty: 'medium',
-    explanation: 'Les rois de Koush en ont bâti plus de 200, plus petites et plus pointues.',
+    explanation:
+      'Au Soudan, les rois de Koush ont bâti plus de 200 pyramides, petites et pointues. L’Égypte en compte moins de 150.',
   },
   {
     type: 'choice',
@@ -230,7 +249,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'hard',
     explanation:
-      'Les anguilles de nos rivières naîtraient toutes là-bas, de l’autre côté de l’Atlantique.',
+      'Ce sont des courants de l’Atlantique qui la bordent, pas des terres. Son nom vient de ses algues, les sargasses.',
   },
   {
     type: 'choice',
@@ -239,7 +258,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Des plongeurs y ont trouvé des bijoux en or de l’âge du bronze.',
+    explanation:
+      'Son eau creuse le calcaire depuis des centaines de milliers d’années. Elle ressort de l’autre côté de la colline, à Han.',
   },
   {
     type: 'number',
@@ -248,7 +268,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 200_000,
     unit: 'îles',
     difficulty: 'hard',
-    explanation: 'Moins de mille de ces îles sont habitées.',
+    explanation:
+      'En Suède, les lacs et la côte rabotée par les glaciers sont pleins d’îlots, et on les compte tous. Moins de mille sont habités.',
   },
   {
     type: 'text',
@@ -258,7 +279,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['Bénin', 'Mali', 'Ghana'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: '« Burkina Faso » veut dire « pays des hommes intègres ».',
+    explanation:
+      'Le président Thomas Sankara a choisi ce nouveau nom, qui veut dire « pays des hommes intègres ».',
   },
   {
     type: 'choice',
@@ -267,7 +289,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'Ce drapeau ne date que de 1965. L’ancien portait encore l’Union Jack britannique.',
+      'L’érable pousse dans l’est du pays, qui en tire son fameux sirop. Avant 1965, le drapeau portait l’Union Jack britannique.',
   },
   {
     type: 'choice',
@@ -276,7 +298,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'La foudre frappe souvent la statue : en 2014, elle lui a abîmé un pouce.',
+    explanation:
+      'Depuis 1931, cette statue de 30 mètres ouvre les bras au-dessus de la baie, au sommet du mont Corcovado.',
   },
   {
     type: 'text',
@@ -285,7 +308,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['New York City', 'NYC', 'NY'],
     nearMisses: ['Los Angeles', 'Chicago', 'Boston'],
     difficulty: 'easy',
-    explanation: 'Le surnom vient du monde des courses de chevaux, dans les années 1920.',
+    explanation:
+      'Vers 1920, on appelait ainsi ses courses de chevaux, les mieux payées. Un journaliste sportif a rendu l’expression célèbre.',
   },
   {
     type: 'number',
@@ -294,7 +318,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 30,
     unit: 'étoiles',
     difficulty: 'easy',
-    explanation: 'En 1777, le premier drapeau n’en avait que treize, une par colonie.',
+    explanation:
+      'Il y a une étoile par État : les deux dernières sont l’Alaska et Hawaï. Les 13 bandes sont les colonies du début.',
   },
   {
     type: 'choice',
@@ -302,7 +327,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Canada', 'La Chine', 'La Russie', 'Les États-Unis'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Sa superficie est presque celle de la planète naine Pluton.',
+    explanation:
+      'Elle couvre 17 millions de km², de la Baltique au Pacifique. Le Canada, deuxième, en fait à peine 10.',
   },
   {
     type: 'text',
@@ -311,7 +337,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La Loire', 'Le Rhône', 'La Marne'],
     difficulty: 'easy',
-    explanation: 'Sa source, en Bourgogne, appartient à la Ville de Paris.',
+    explanation:
+      'Elle naît en Bourgogne et finit dans la Manche, au Havre. Paris a grandi autour d’une de ses îles, l’île de la Cité.',
   },
   {
     type: 'choice',
@@ -319,7 +346,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Vérone', 'Gênes', 'Milan', 'Venise'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'La ville repose sur des millions de pieux en bois, plantés dans la vase.',
+    explanation:
+      'Ses canaux servent de rues : la ville est bâtie sur plus de cent petites îles, et sur des millions de pieux en bois.',
   },
   {
     type: 'number',
@@ -328,7 +356,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 1500,
     unit: 'm',
     difficulty: 'easy',
-    explanation: 'Sa hauteur change d’une mesure à l’autre, selon l’épaisseur de la neige.',
+    explanation:
+      'Le rocher du mont Blanc s’arrête vers 4 792 mètres. Le reste est de la neige et de la glace, dont l’épaisseur change.',
   },
   {
     type: 'choice',
@@ -345,7 +374,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Mont Etna', 'Ethna'],
     nearMisses: ['Le Vésuve', 'Le Stromboli', 'Le Teide'],
     difficulty: 'easy',
-    explanation: 'Ce volcan souffle parfois de grands anneaux de fumée, comme un fumeur de pipe.',
+    explanation:
+      'Il dépasse 3 300 mètres et crache de la lave presque chaque année. Le Vésuve, près de Naples, n’en fait que 1 281.',
   },
   {
     type: 'choice',
@@ -353,7 +383,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Casablanca', 'Marrakech', 'Fès', 'Rabat'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Des cigognes nichent en pleine ville, sur les ruines antiques du Chellah.',
+    explanation:
+      'En 1912, les Français y ont installé le pouvoir, à la place de Fès. Casablanca est plus grande, mais n’est pas la capitale.',
   },
   {
     type: 'choice',
@@ -363,7 +394,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
     explanation:
-      'Sa façade sert d’entrée au temple du Graal dans « Indiana Jones et la Dernière Croisade ».',
+      'Les Nabatéens, un peuple de marchands du désert, ont taillé cette ville dans le grès rose il y a plus de 2 000 ans.',
   },
   {
     type: 'choice',
@@ -373,7 +404,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'medium',
     explanation:
-      'Des explorateurs les ont amenés au XIXe siècle, puis on les a relâchés dans le désert.',
+      'Au XIXe siècle, on a amené des dromadaires pour traverser le désert. Quand les camions sont arrivés, on les a relâchés.',
   },
   {
     type: 'number',
@@ -382,7 +413,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 3000,
     unit: 'km',
     difficulty: 'medium',
-    explanation: 'Le Nil et l’Amazone se disputent toujours le titre de plus long fleuve du monde.',
+    explanation:
+      'Du cœur de l’Afrique à la Méditerranée, le Nil fait 25 fois Bruxelles-Paris. L’Amazone lui dispute le record de longueur.',
   },
   {
     type: 'choice',
@@ -391,7 +423,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'medium',
     explanation:
-      'C’est le pays le plus plat du monde : son altitude moyenne est d’environ un mètre et demi.',
+      'Ces 1 200 petites îles de corail sont au sud-ouest de l’Inde, à un mètre et demi au-dessus de la mer en moyenne.',
   },
   {
     type: 'text',
@@ -400,7 +432,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Edinburgh'],
     nearMisses: ['Glasgow', 'Dublin', 'Cardiff'],
     difficulty: 'medium',
-    explanation: 'Presque chaque jour, un coup de canon y donne l’heure, à 13 heures précises.',
+    explanation:
+      'Les rois d’Écosse y avaient un château, perché sur un ancien volcan. Glasgow est plus peuplée, mais n’est pas la capitale.',
   },
   {
     type: 'number',
@@ -410,7 +443,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     unit: 'km',
     difficulty: 'medium',
     explanation:
-      'Les ouvriers français et anglais se sont serré la main sous la mer, en décembre 1990.',
+      'Environ 38 de ces kilomètres passent sous la mer : c’est un record. Le train met à peu près 35 minutes.',
   },
   {
     type: 'choice',
@@ -418,7 +451,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['La Grèce', 'La Turquie', 'L’Iran', 'L’Arménie'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'À Derinkuyu, une ville souterraine pouvait abriter jusqu’à 20 000 personnes.',
+    explanation:
+      'Elle est au centre du pays. La pluie et le vent ont sculpté ses « cheminées de fées » dans la cendre durcie de volcans.',
   },
   {
     type: 'text',
@@ -428,7 +462,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['La mer Rouge', 'La mer Noire', 'La mer Caspienne'],
     difficulty: 'medium',
     explanation:
-      'Ses rives sont le point le plus bas des continents, à plus de 430 mètres sous la mer.',
+      'Son eau est presque dix fois plus salée que l’océan. Elle est donc plus dense que ton corps, qui remonte tout seul.',
   },
   {
     type: 'number',
@@ -437,7 +471,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 12,
     unit: 'Länder',
     difficulty: 'medium',
-    explanation: 'Trois d’entre eux sont des villes-États : Berlin, Hambourg et Brême.',
+    explanation:
+      'À la réunification, en 1990, cinq Länder de l’Est ont rejoint les onze de l’Ouest. Berlin est à la fois une ville et un Land.',
   },
   {
     type: 'choice',
@@ -446,7 +481,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'hard',
     explanation:
-      'Entre 2019 et 2022, la ville portait le prénom de l’ancien président : Noursoultan.',
+      '« Astana » veut justement dire « capitale » en kazakh. Elle a remplacé Almaty, la plus grande ville du pays, en 1997.',
   },
   {
     type: 'choice',
@@ -454,7 +489,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Guyana', 'Le Suriname', 'Le Belize', 'Le Honduras'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'On y parle néerlandais, car c’est une ancienne colonie des Pays-Bas.',
+    explanation:
+      'Cette ancienne colonie des Pays-Bas est en Amérique du Sud. On y parle néerlandais, alors que le Guyana parle anglais.',
   },
   {
     type: 'text',
@@ -464,7 +500,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['Astana', 'Pékin', 'Bichkek'],
     difficulty: 'hard',
     explanation:
-      'C’est la capitale la plus froide du monde : la moyenne de l’année est autour de 0 °C.',
+      'Son nom veut dire « héros rouge » : le régime communiste l’a choisi en 1924. Presque la moitié des Mongols y vivent.',
   },
   {
     type: 'number',
@@ -473,7 +509,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 5000,
     unit: 'm',
     difficulty: 'hard',
-    explanation: 'En 2019, un explorateur a cru voir un sac en plastique tout au fond.',
+    explanation:
+      'L’Everest tiendrait dans la fosse, avec 2 km d’eau par-dessus. Une plaque de la croûte terrestre y plonge sous une autre.',
   },
   {
     type: 'choice',
@@ -481,7 +518,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Pérou et Bolivie', 'Chili et Pérou', 'Équateur et Pérou', 'Chili et Bolivie'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'La Bolivie n’a plus de côte, mais elle garde une marine, qui navigue sur ce lac.',
+    explanation:
+      'Il est dans les Andes, à 3 800 mètres d’altitude, et la frontière passe au milieu. La Bolivie y a même une marine.',
   },
   {
     type: 'choice',
@@ -500,7 +538,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     unit: 'km',
     otherThemes: ['Histoire', 'Art et monuments'],
     difficulty: 'hard',
-    explanation: 'Ce total compte les murs de toutes les dynasties, même ceux qui ont disparu.',
+    explanation:
+      'C’est plus que la moitié du tour de la Terre. On compte les murs de toutes les dynasties, même ceux qui ont disparu.',
   },
   {
     type: 'text',
@@ -510,7 +549,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['Cuba', 'Porto Rico', 'La Jamaïque'],
     difficulty: 'hard',
     explanation:
-      'La Santa María, l’un des navires de la première expédition de Colomb, s’y est échouée.',
+      'Christophe Colomb l’a appelée « l’île espagnole ». Plus tard, la France a pris l’ouest, qui est devenu Haïti.',
   },
   {
     type: 'choice',
@@ -518,7 +557,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Rome', 'New York', 'Madrid', 'Pékin'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'New York est à peu près à la hauteur de Naples, malgré ses hivers glacés.',
+    explanation:
+      'Rome est à 41,9 degrés de latitude nord, New York à 40,7, Madrid à 40,4 et Pékin à 39,9. La mer adoucit l’hiver romain.',
   },
   {
     type: 'number',
@@ -527,7 +567,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 25,
     unit: 'pays',
     difficulty: 'hard',
-    explanation: 'Le plus jeune, le Soudan du Sud, n’existe que depuis 2011.',
+    explanation:
+      'C’est plus d’un quart des 193 pays de l’ONU. Le plus jeune, le Soudan du Sud, n’existe que depuis 2011.',
   },
   {
     type: 'choice',
@@ -545,7 +586,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
       'Une baïonnette',
     ],
     difficulty: 'hard',
-    explanation: 'On y voit aussi un livre et une houe, pour l’éducation et l’agriculture.',
+    explanation:
+      'Elle rappelle la lutte pour l’indépendance, obtenue du Portugal en 1975. Le livre et la houe sont l’école et l’agriculture.',
   },
   {
     type: 'choice',
@@ -556,7 +598,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'Vers 1472, des marins portugais y ont baptisé un fleuve « rivière des crevettes ».',
+      'En portugais, « camarão » veut dire « crevette ». Vers 1472, des marins ont donné ce nom à un fleuve qui en était plein.',
   },
   {
     type: 'choice',
@@ -566,7 +608,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['Une mine de charbon', 'Une mine', 'Le charbon d’une mine'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Presque tout le monde est parti. En 2002, la poste a supprimé son code postal.',
+    explanation:
+      'Un feu de déchets a sans doute atteint la mine sous la ville. Impossible à éteindre, il a fait partir presque tout le monde.',
   },
   {
     type: 'choice',
@@ -575,7 +618,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Des jambes', '3 jambes', 'Trois jambes en armure', 'Un triskèle', 'Des pieds'],
     difficulty: 'medium',
-    explanation: '« Où qu’on le jette, il restera debout », dit la devise de l’île sur ce symbole.',
+    explanation:
+      'La devise de l’île explique ce symbole : « Où qu’on le jette, il restera debout. » Avec trois jambes, c’est plus facile !',
   },
   {
     type: 'choice',
@@ -585,7 +629,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['Fleur nouvelle', 'Fleur', 'Jeune fleur'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    explanation: 'L’impératrice Taytu avait choisi l’endroit pour ses sources chaudes.',
+    explanation:
+      'En amharique, « addis » veut dire « nouveau », et « abeba », « fleur ». L’impératrice Taytu a choisi ce nom vers 1886.',
   },
   {
     type: 'choice',
@@ -602,7 +647,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'L’une d’elles a coulé en mer. Tout le monde a accepté qu’elle garde sa valeur.',
+    explanation:
+      'On la taillait aux îles Palaos, à plus de 400 km, et on la ramenait en pirogue. Cet effort lui donnait sa valeur.',
   },
   {
     type: 'choice',
@@ -612,6 +658,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['Un costume de zèbre', 'Une tenue de zèbre', 'En zèbre'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'En 2001, au début, il fallait deux personnes par costume.',
+    explanation:
+      'En espagnol, un passage pour piétons s’appelle « paso de cebra ». Depuis 2001, ces zèbres calment les voitures avec humour.',
   },
 ];

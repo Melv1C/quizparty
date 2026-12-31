@@ -16,7 +16,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: ['Basilique'],
     nearMisses: ['Le persil', 'La menthe', 'La coriandre'],
     difficulty: 'easy',
-    explanation: 'Pesto vient de l’italien « pestare », qui veut dire « piler ».',
+    explanation:
+      'On le pile avec de l’ail, des pignons, du fromage et de l’huile. En italien, « pestare » veut dire « piler ».',
   },
   {
     type: 'choice',
@@ -24,7 +25,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le curcuma', 'Le paprika', 'La cardamome', 'Le safran'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Il faut environ 150 000 fleurs pour en obtenir un kilo.',
+    explanation:
+      'L’épice, ce sont les trois petits filaments rouges de la fleur, cueillis à la main. Il faut environ 150 000 fleurs pour un kilo.',
   },
   {
     type: 'number',
@@ -33,7 +35,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 40,
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    explanation: 'Avant lui, Ferrero vendait déjà une pâte à tartiner nommée Supercrema.',
+    explanation:
+      'Le premier pot est sorti le 20 avril, en Italie. Il remplaçait la Supercrema, une autre pâte de Ferrero, lancée en 1951.',
   },
   {
     type: 'choice',
@@ -41,7 +44,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Un palmier', 'Un cactus', 'Une orchidée', 'Une fougère'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'Edmond Albius, un esclave de 12 ans, a trouvé comment la polliniser en 1841.',
+    explanation:
+      'La gousse est le fruit de cette orchidée, venue du Mexique. Presque partout, on doit polliniser ses fleurs à la main.',
   },
   {
     type: 'number',
@@ -50,7 +54,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 50,
     otherThemes: ['Culture pop'],
     difficulty: 'hard',
-    explanation: 'Son nom vient de la feuille de coca et de la noix de kola.',
+    explanation:
+      'Un pharmacien d’Atlanta a inventé le Coca-Cola comme tonique. Son nom vient de la feuille de coca et de la noix de kola.',
   },
   {
     type: 'choice',
@@ -66,7 +71,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le mascarpone', 'La ricotta', 'La mozzarella', 'Le gorgonzola'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'En italien, son nom veut dire « remonte-moi le moral ».',
+    explanation:
+      'Ce fromage italien, doux et très crémeux, se mélange à des œufs et du sucre. La ricotta, elle, est plus granuleuse.',
   },
   {
     type: 'text',
@@ -75,7 +81,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: ['Mayo'],
     nearMisses: ['La béarnaise', 'La vinaigrette'],
     difficulty: 'easy',
-    explanation: 'Une légende la fait venir de Port-Mahon, une ville de Minorque.',
+    explanation:
+      'Le jaune d’œuf garde l’huile en gouttes minuscules : c’est une émulsion. La béarnaise, elle, se fait au beurre et se sert tiède.',
   },
   {
     type: 'text',
@@ -92,7 +99,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le thon', 'Le saumon', 'Le hareng', 'La morue'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Frais, le même poisson s’appelle le cabillaud.',
+    explanation:
+      'La morue, c’est du cabillaud salé et séché, qui se garde longtemps. À Nîmes, on l’écrase avec de l’huile d’olive et du lait.',
   },
   {
     type: 'choice',
@@ -101,7 +109,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'medium',
     explanation:
-      'Avant l’arrivée du maïs en Europe, on la faisait avec d’autres céréales, comme le millet.',
+      'La polenta est de la semoule de maïs cuite dans l’eau. Avant que le maïs arrive d’Amérique, on la faisait avec du millet.',
   },
   {
     type: 'number',
@@ -110,7 +118,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 20,
     unit: '%',
     difficulty: 'medium',
-    explanation: 'C’est encore plus que dans une pastèque.',
+    explanation:
+      'Un concombre de 300 grammes contient donc 285 grammes d’eau. La pastèque, pourtant très juteuse, n’en a que 91 %.',
   },
   {
     type: 'text',
@@ -119,7 +128,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La noisette', 'La noix', 'La pistache'],
     difficulty: 'medium',
-    explanation: 'À Tallinn, en Estonie, il a même son musée.',
+    explanation:
+      'Moulue et mélangée à du sucre, elle donne une pâte facile à modeler, par exemple en petits fruits ou en cochons.',
   },
   {
     type: 'choice',
@@ -127,7 +137,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['L’agave', 'Le cactus', 'La canne à sucre', 'Le palmier'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'Malgré ses épines, c’est une cousine de l’asperge, pas un cactus.',
+    explanation:
+      'On cuit son cœur, plein de sucre, puis on le fait fermenter. Ce n’est pas un cactus, mais une cousine de l’asperge.',
   },
   {
     type: 'choice',
@@ -140,7 +151,8 @@ export const FOOD: ThemeQuestion[] = [
     ],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Le poivron est à zéro, et la capsaïcine pure à 16 millions.',
+    explanation:
+      'Le pharmacien Wilbur Scoville l’a créée en 1912. Un poivron est à 0, et un piment habanero dépasse 100 000.',
   },
   {
     type: 'number',
@@ -157,7 +169,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1900,
     margin: 40,
     difficulty: 'hard',
-    explanation: 'Il était offert aux automobilistes : les étoiles ne sont arrivées qu’en 1926.',
+    explanation:
+      'Michelin l’offrait aux automobilistes, pour les faire rouler et user leurs pneus. Les étoiles ne sont arrivées qu’en 1926.',
   },
   {
     type: 'choice',
@@ -165,7 +178,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'Du cacao, il ne garde que le beurre : c’est pour cela qu’il n’est pas brun.',
+    explanation:
+      'Du cacao, le chocolat blanc ne garde que le beurre : c’est pour cela qu’il n’est pas brun.',
   },
   {
     type: 'choice',
@@ -174,7 +188,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Une tranche de pain tartinée de moutarde épaissit la sauce à la bière.',
+    explanation:
+      'Il devient tendre en mijotant deux ou trois heures dans la bière. Une tartine de moutarde épaissit la sauce.',
   },
   {
     type: 'text',
@@ -185,7 +200,7 @@ export const FOOD: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'easy',
     explanation:
-      'Les choux de Bruxelles sont moins amers depuis les années 1990, grâce à de nouvelles variétés.',
+      'Les maraîchers autour de Bruxelles l’aimaient, dit-on, car il prend peu de place : il pousse le long d’une haute tige.',
   },
   {
     type: 'number',
@@ -194,7 +209,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 6,
     unit: 'minutes',
     difficulty: 'easy',
-    explanation: 'Pour le reconnaître, fais-le tourner : un œuf dur file, un œuf cru vacille.',
+    explanation:
+      'Compte 3 minutes pour un œuf à la coque et 6 pour un œuf mollet : la chaleur met du temps à durcir le jaune, au centre.',
   },
   {
     type: 'choice',
@@ -203,7 +219,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Le président islandais a dit en 2017, pour rire, qu’il aimerait l’interdire.',
+    explanation:
+      'Sam Panopoulos, venu de Grèce, l’a créée en 1962 dans son restaurant de l’Ontario. Son ananas était de marque « Hawaiian ».',
   },
   {
     type: 'text',
@@ -213,7 +230,8 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Maredsous', 'Passendale', 'Orval'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Les Liégeois le mangent volontiers avec du sirop.',
+    explanation:
+      'On lave sa croûte à l’eau salée : des bactéries la rendent orange et très odorante. L’AOP protège son nom depuis 1996.',
   },
   {
     type: 'choice',
@@ -222,7 +240,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    explanation: 'Les flammes n’en retirent qu’un quart environ.',
+    explanation:
+      'Les flammes s’éteignent quand les vapeurs d’alcool deviennent trop faibles : environ trois quarts restent dans le plat.',
   },
   {
     type: 'choice',
@@ -243,7 +262,7 @@ export const FOOD: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     explanation:
-      'À Pompéi, un riche marchand avait décoré sa maison de mosaïques de flacons de garum.',
+      'On laissait fermenter au soleil du poisson et ses entrailles, avec beaucoup de sel. Ça ressemblait au nuoc-mâm.',
   },
   {
     type: 'choice',
@@ -253,7 +272,7 @@ export const FOOD: ThemeQuestion[] = [
     otherWordings: ['Racine de raifort', 'Cran de Bretagne', 'Radis de cheval'],
     difficulty: 'hard',
     explanation:
-      'Le vrai wasabi se râpe à la dernière minute : son goût s’en va en un quart d’heure.',
+      'Il pique grâce à la même molécule que le wasabi, mais coûte bien moins cher. Un colorant vert fait le reste.',
   },
   {
     type: 'number',
@@ -262,7 +281,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 450,
     unit: 'litres',
     difficulty: 'hard',
-    explanation: 'Une banque italienne accepte des meules en garantie de ses prêts.',
+    explanation:
+      'Une meule pèse environ 40 kilos, et chaque kilo de parmesan demande à peu près 14 litres de lait.',
   },
   {
     type: 'number',
@@ -272,7 +292,8 @@ export const FOOD: ThemeQuestion[] = [
     unit: 'œufs',
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    explanation: 'Un œuf d’autruche met environ une heure et demie à devenir dur.',
+    explanation:
+      'Un œuf d’autruche pèse presque 1,5 kilo, contre environ 60 grammes pour un œuf de poule.',
   },
   {
     type: 'choice',
@@ -280,7 +301,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le sel', 'L’huile', 'L’eau', 'La levure'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'Ces champignons microscopiques mangent du sucre et rejettent du gaz.',
+    explanation:
+      'Ces champignons microscopiques mangent les sucres de la farine et rejettent du gaz, qui forme des bulles dans la pâte.',
   },
   {
     type: 'choice',
@@ -289,7 +311,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'easy',
     explanation:
-      'On raconte que les marins du corsaire Drake en buvaient l’ancêtre, comme médicament.',
+      'C’est l’alcool de la canne à sucre, la grande culture de Cuba, où le mojito est né. On y ajoute de la menthe et du citron vert.',
   },
   {
     type: 'choice',
@@ -297,7 +319,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le croissant', 'La brioche', 'La couque', 'Le cramique'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Son ancêtre, le kipferl, vient d’Autriche.',
+    explanation:
+      '« Croissant » désigne d’abord la Lune qui grandit : le mot vient de « croître ». Son ancêtre, le kipferl, est autrichien.',
   },
   {
     type: 'choice',
@@ -305,7 +328,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La noisette', 'La pistache', 'L’amande', 'La noix'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'Son enveloppe verte, le brou, sert à teindre le bois.',
+    explanation:
+      'Sous la coquille, elle a deux moitiés toutes plissées, séparées par une cloison, comme les deux côtés du cerveau.',
   },
   {
     type: 'text',
@@ -315,7 +339,8 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Le cookie', 'Le petit-beurre', 'La galette'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Les Américains l’adorent en pâte à tartiner, sous le nom de « cookie butter ».',
+    explanation:
+      'Il doit son goût de caramel à la cassonade. Pour le 6 décembre, on en fait de grands, en forme de saint Nicolas.',
   },
   {
     type: 'text',
@@ -324,7 +349,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La mayonnaise', 'Le curry', 'Le raifort'],
     difficulty: 'easy',
-    explanation: 'Une bonne partie de ses graines vient pourtant du Canada.',
+    explanation:
+      'On broie ses graines avec du vinaigre ou du jus de raisin vert, que les vignes de Bourgogne donnaient en quantité.',
   },
   {
     type: 'number',
@@ -333,7 +359,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 70,
     unit: 'calories',
     difficulty: 'easy',
-    explanation: 'Les bananes sont un tout petit peu radioactives, à cause de leur potassium.',
+    explanation:
+      'Une banane contient environ 25 grammes de sucres et d’amidon, à 4 calories le gramme. Le reste est surtout de l’eau.',
   },
   {
     type: 'number',
@@ -342,7 +369,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 6,
     unit: 'morceaux',
     difficulty: 'easy',
-    explanation: 'L’acidité de la boisson cache une partie du goût sucré.',
+    explanation:
+      'Une canette de 33 cl contient environ 35 grammes de sucre. L’acidité de la boisson cache une partie du goût sucré.',
   },
   {
     type: 'number',
@@ -351,7 +379,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 40,
     unit: 'g',
     difficulty: 'easy',
-    explanation: 'La couleur de la coquille dépend de la race de la poule, pas de sa nourriture.',
+    explanation: 'Le blanc pèse à peu près 36 grammes, le jaune 18 et la coquille 6.',
   },
   {
     type: 'choice',
@@ -369,7 +397,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     explanation:
-      'Depuis 2002, les autres pays de l’Union européenne ne peuvent plus utiliser ce nom.',
+      'La feta se fait avec du lait de brebis, et parfois de chèvre. Depuis 2002, l’Union européenne réserve ce nom à la Grèce.',
   },
   {
     type: 'choice',
@@ -377,7 +405,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['L’esturgeon', 'Le saumon', 'Le brochet', 'Le thon'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Vers 1900, des bars américains en offraient aux clients, car le sel donne soif.',
+    explanation:
+      'Le caviar, ce sont ses œufs, salés. Il est cher, car une femelle met souvent près de dix ans avant d’en porter.',
   },
   {
     type: 'choice',
@@ -386,7 +415,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Certaines personnes ne sentent rien : cela dépend de leurs gènes.',
+    explanation:
+      'Ton corps transforme un de ses acides en molécules soufrées. Certaines personnes ne sentent rien, à cause de leurs gènes.',
   },
   {
     type: 'choice',
@@ -396,7 +426,7 @@ export const FOOD: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     explanation:
-      'Son cœur coulant se cristallise en quelques semaines : on en trouve donc peu à l’étranger.',
+      'Ce cône mauve à la framboise a une croûte de sucre et un cœur coulant. À Gand, on l’appelle « petit nez ».',
   },
   {
     type: 'text',
@@ -405,7 +435,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le minestrone', 'Le bortsch', 'La paella'],
     difficulty: 'medium',
-    explanation: 'La recette d’origine se faisait sans tomates : elles sont venues d’Amérique.',
+    explanation:
+      'Il vient d’Andalousie, où les étés sont brûlants : on mixe des légumes crus avec de l’huile d’olive et du vinaigre.',
   },
   {
     type: 'text',
@@ -415,7 +446,7 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Le gorgonzola', 'Le camembert', 'Le comté'],
     difficulty: 'medium',
     explanation:
-      'Une légende raconte qu’un berger amoureux y avait oublié son pain et son fromage.',
+      'Il mûrit à Roquefort-sur-Soulzon, dans des caves fraîches et humides. Une moisissure y dessine ses veines bleues.',
   },
   {
     type: 'number',
@@ -424,7 +455,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 40,
     unit: 'grains',
     difficulty: 'medium',
-    explanation: 'Le compositeur Beethoven en comptait soixante pour chacune de ses tasses.',
+    explanation:
+      'Un expresso demande environ 7 grammes de café, et un grain torréfié pèse à peu près 0,13 gramme.',
   },
   {
     type: 'choice',
@@ -432,7 +464,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Les farfalle', 'Les penne', 'Les fusilli', 'Les orecchiette'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Les orecchiette, elles, sont des « petites oreilles » en italien.',
+    explanation:
+      '« Farfalla » veut dire « papillon » en italien. Les penne sont des « plumes », et les orecchiette de « petites oreilles ».',
   },
   {
     type: 'choice',
@@ -448,7 +481,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Les lentilles en contiennent davantage, malgré les muscles de Popeye.',
+    explanation:
+      'Le boudin noir contient bien plus de fer, et ton corps absorbe mal celui de l’épinard, malgré les muscles de Popeye.',
   },
   {
     type: 'choice',
@@ -456,7 +490,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La muscade', 'La cardamome', 'Le cumin', 'La cannelle'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Le Grec Hérodote croyait que des oiseaux géants en faisaient leurs nids.',
+    explanation:
+      'On décolle l’écorce intérieure du cannelier : en séchant, elle s’enroule en bâton. Le cumin, lui, est une graine.',
   },
   {
     type: 'choice',
@@ -466,7 +501,7 @@ export const FOOD: ThemeQuestion[] = [
     otherWordings: ['Glande thymus', 'Une glande', 'Une glande du cou'],
     difficulty: 'hard',
     explanation:
-      'Cette glande rétrécit quand l’animal grandit : on ne la mange que chez les jeunes.',
+      'Cette glande du cou rétrécit quand l’animal grandit : on ne la mange donc que chez les jeunes, comme le veau et l’agneau.',
   },
   {
     type: 'choice',
@@ -474,7 +509,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le riz', 'Le sorgho', 'Le soja', 'Le manioc'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Cette racine contient de quoi libérer du cyanure : il faut bien la préparer.',
+    explanation:
+      'On extrait l’amidon de sa racine, et on en fait de petites perles. Ce sont elles qui flottent dans le « bubble tea ».',
   },
   {
     type: 'text',
@@ -484,7 +520,7 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Le goulash', 'Le gaspacho', 'Le minestrone'],
     difficulty: 'hard',
     explanation:
-      'L’Unesco l’a inscrite en 2022 sur sa liste du patrimoine à sauvegarder d’urgence.',
+      'Sa couleur rouge vient de la betterave. En 2022, l’Unesco a mis sa version ukrainienne au patrimoine à sauver d’urgence.',
   },
   {
     type: 'text',
@@ -493,7 +529,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le saltimbocca', 'Le carpaccio', 'Le risotto'],
     difficulty: 'hard',
-    explanation: 'Le meilleur morceau est la moelle, que l’on mange avec une petite cuillère.',
+    explanation:
+      'En italien, « osso » veut dire « os », et « buco », « trou ». Ce trou est plein de moelle, qui fond à la cuisson.',
   },
   {
     type: 'text',
@@ -502,7 +539,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La mandarine', 'Le kumquat', 'Le pamplemousse'],
     difficulty: 'hard',
-    explanation: 'Ce frère s’occupait des arbres d’un orphelinat, près d’Oran, en Algérie.',
+    explanation:
+      'Ce frère l’a découverte vers 1900 dans un orphelinat, près d’Oran, en Algérie. C’est une cousine de la mandarine.',
   },
   {
     type: 'number',
@@ -511,7 +549,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 3000,
     unit: 'variétés',
     difficulty: 'hard',
-    explanation: 'Les Incas les séchaient déjà, en les laissant geler la nuit et fondre au soleil.',
+    explanation:
+      'La pomme de terre vient de là : on l’y cultive depuis des milliers d’années, avec des variétés pour chaque altitude.',
   },
   {
     type: 'number',
@@ -520,7 +559,8 @@ export const FOOD: ThemeQuestion[] = [
     margin: 70,
     unit: '°C',
     difficulty: 'hard',
-    explanation: 'Un chocolatier de Quiberon a rendu célèbre le caramel au beurre salé, vers 1980.',
+    explanation:
+      'Dès 160 °C environ, le sucre fond, brunit et prend son goût de caramel. Vers 190 °C, il devient amer.',
   },
   {
     type: 'number',
@@ -530,7 +570,8 @@ export const FOOD: ThemeQuestion[] = [
     unit: 'bulles',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Un physicien de Reims a consacré une grande partie de sa carrière à ces bulles.',
+    explanation:
+      'Le gaz naît d’une seconde fermentation, dans la bouteille. Un physicien de Reims a calculé ce nombre pour une flûte.',
   },
   {
     type: 'choice',
@@ -539,7 +580,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    explanation: 'Les oiseaux en mangent sans souffrir, et sèment ses graines plus loin.',
+    explanation:
+      'Les oiseaux ne sentent presque pas la capsaïcine, la molécule qui nous brûle. Ils mangent le piment et sèment ses graines.',
   },
   {
     type: 'choice',
@@ -556,7 +598,7 @@ export const FOOD: ThemeQuestion[] = [
     ],
     difficulty: 'hard',
     explanation:
-      'En 1770, un Anglais aurait pris du caoutchouc au lieu du pain, par erreur : ça effaçait mieux.',
+      'Molle et un peu collante, elle décroche le graphite du papier. En 1770, un Anglais a vu que le caoutchouc effaçait mieux.',
   },
   {
     type: 'choice',
@@ -567,7 +609,7 @@ export const FOOD: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'medium',
     explanation:
-      'Un médecin lui prêtait le pouvoir de guérir la diarrhée. On en a même fait des pilules.',
+      'Un médecin de l’Ohio prétendait que la tomate soignait la diarrhée et l’indigestion. On en a même vendu des pilules.',
   },
   {
     type: 'choice',
@@ -577,7 +619,8 @@ export const FOOD: ThemeQuestion[] = [
     otherWordings: ['Des vers', 'Des larves', 'Des larves de mouche', 'Des mouches'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Ces larves sautent jusqu’à 15 centimètres : il vaut mieux protéger ses yeux.',
+    explanation:
+      'Une mouche pond dans le fromage, et ses larves le rendent très crémeux. « Casu marzu » veut dire « fromage pourri ».',
   },
   {
     type: 'choice',
@@ -588,7 +631,7 @@ export const FOOD: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'medium',
     explanation:
-      'Frais, ce poisson est toxique. Il fermente des semaines, puis sèche pendant des mois.',
+      'Frais, ce requin est toxique. On le laisse fermenter des semaines, puis sécher des mois, et il devient mangeable.',
   },
   {
     type: 'choice',
@@ -605,6 +648,6 @@ export const FOOD: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     explanation:
-      'Avec les jaunes qui restaient, on faisait des gâteaux, comme les pastéis de nata.',
+      'Le blanc d’œuf raidissait les habits des religieuses. Avec les jaunes, on faisait des gâteaux, comme les pastéis de nata.',
   },
 ];

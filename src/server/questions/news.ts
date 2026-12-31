@@ -9,7 +9,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Le Sacré-Cœur', 'La Sainte-Chapelle', 'La tour Eiffel'],
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'Sa flèche a été refaite en chêne, comme celle qui avait brûlé.',
+    explanation:
+      'Le 15 avril 2019, le feu avait détruit son toit et sa flèche. Environ 2 000 personnes ont travaillé à la restaurer.',
   },
   {
     type: 'choice',
@@ -18,7 +19,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Musique'],
     difficulty: 'medium',
-    explanation: 'Nemo chantait « The Code » en équilibre sur un grand disque qui bougeait.',
+    explanation:
+      'Elle avait déjà gagné en 1956, puis en 1988 avec Céline Dion. Nemo chantait « The Code », à Malmö, en Suède.',
   },
   {
     type: 'number',
@@ -28,7 +30,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'médailles',
     otherThemes: ['Sport', 'Belgique'],
     difficulty: 'hard',
-    explanation: 'Remco Evenepoel en a gagné deux, et Nafissatou Thiam une.',
+    explanation:
+      'Remco Evenepoel en a gagné deux, en cyclisme, et Nafissatou Thiam une, à l’heptathlon.',
   },
   {
     type: 'choice',
@@ -36,7 +39,8 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['Léon XIV', 'François II', 'Pie XIII', 'Jean-Paul III'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Né à Chicago, c’est le premier pape venu des États-Unis.',
+    explanation:
+      'Né à Chicago, Robert Prevost a choisi ce nom en hommage à Léon XIII, un pape qui a défendu les ouvriers en 1891.',
   },
   {
     type: 'text',
@@ -46,7 +50,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Le musée d’Orsay', 'Le château de Versailles'],
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    explanation: 'Les voleurs sont entrés par une fenêtre, grâce à un monte-meuble.',
+    explanation:
+      'Huit bijoux de la Couronne de France ont été pris en quelques minutes. Les voleurs sont entrés par une fenêtre du premier étage.',
   },
   {
     type: 'choice',
@@ -55,7 +60,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Avant cela, il était bourgmestre d’Anvers depuis plus de dix ans.',
+    explanation:
+      'Son parti, la N-VA, était arrivé en tête des élections de juin 2024. Il était bourgmestre d’Anvers depuis 2013.',
   },
   {
     type: 'number',
@@ -65,7 +71,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Elle a régné 70 ans, un record pour la monarchie britannique.',
+    explanation:
+      'Née en 1926, Élisabeth II est devenue reine à 25 ans. Elle a régné 70 ans, un record pour la monarchie britannique.',
   },
   {
     type: 'text',
@@ -75,7 +82,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Gemini', 'Claude', 'Copilot'],
     otherThemes: ['Sciences', 'Culture pop'],
     difficulty: 'easy',
-    explanation: 'Il a dépassé le million d’utilisateurs en cinq jours.',
+    explanation:
+      'En anglais, « chat » veut dire « discuter ». Ce robot écrit sa réponse mot après mot, en devinant la suite la plus probable.',
   },
   {
     type: 'choice',
@@ -84,7 +92,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    explanation: 'En finale, à Sydney, elle a battu l’Angleterre 1 à 0.',
+    explanation:
+      'En finale, à Sydney, elle a battu l’Angleterre 1 à 0. C’était son tout premier titre mondial chez les femmes.',
   },
   {
     type: 'choice',
@@ -93,7 +102,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Aucun humain ne s’était approché de la Lune depuis 1972.',
+    explanation:
+      'L’équipage a contourné la Lune sans s’y poser, en dix jours. Personne ne s’en était approché depuis Apollo 17, en 1972.',
   },
   {
     type: 'number',
@@ -103,7 +113,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'équipes',
     otherThemes: ['Sport'],
     difficulty: 'easy',
-    explanation: 'En finale, l’Espagne a battu l’Argentine 1 à 0, après prolongation.',
+    explanation:
+      'Il y en avait 32 depuis 1998 : la Fifa en a ajouté 16. L’Espagne a gagné la finale contre l’Argentine, 1 à 0.',
   },
   {
     type: 'choice',
@@ -112,7 +123,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'Son oiseau bleu s’appelait Larry, comme le basketteur Larry Bird.',
+    explanation:
+      'Elon Musk l’a racheté en 2022, puis rebaptisé. Il aime la lettre X : sa société de fusées s’appelle déjà SpaceX.',
   },
   {
     type: 'text',
@@ -128,7 +140,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Une éclipse de Lune', 'Une éclipse lunaire', 'Une aurore boréale'],
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    explanation: 'La dernière éclipse totale en Belgique date de 1999.',
+    explanation:
+      'La Lune est passée juste devant le Soleil pendant moins de deux minutes. En Belgique, elle en a caché environ 90 %.',
   },
   {
     type: 'choice',
@@ -137,7 +150,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'Son créateur, né à Hong Kong, a grandi aux Pays-Bas.',
+    explanation:
+      'Ce petit monstre vient des livres de Kasing Lung, né à Hong Kong. Lisa, du groupe Blackpink, l’a rendu célèbre.',
   },
   {
     type: 'choice',
@@ -146,7 +160,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    explanation: 'Elle a emporté une marguerite, car sa fille s’appelle Daisy.',
+    explanation:
+      'Elle a volé une dizaine de minutes avec cinq autres femmes, dans une fusée de Blue Origin, la société de Jeff Bezos.',
   },
   {
     type: 'number',
@@ -156,7 +171,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'milliards',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Elle en comptait deux fois moins en 1974.',
+    explanation:
+      'La Terre comptait 4 milliards d’habitants en 1974. Plus d’un humain sur trois vit aujourd’hui en Inde ou en Chine.',
   },
   {
     type: 'text',
@@ -166,7 +182,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Une orange', 'Une pomme', 'Un ananas'],
     otherThemes: ['Art et monuments', 'Insolite'],
     difficulty: 'easy',
-    explanation: 'Quelques jours plus tard, son acheteur l’a mangée devant des journalistes.',
+    explanation:
+      'C’est une œuvre de l’artiste Maurizio Cattelan. L’acheteur a surtout payé l’idée et un certificat : il a mangé la banane.',
   },
   {
     type: 'choice',
@@ -175,7 +192,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    explanation: 'Son trône, vieux de 700 ans, porte des graffitis d’écoliers et de visiteurs.',
+    explanation:
+      'Il a succédé à sa mère, Élisabeth II, morte en septembre 2022. Il était l’héritier du trône depuis l’âge de 3 ans.',
   },
   {
     type: 'choice',
@@ -184,7 +202,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'Quatre mois plus tard, il a gagné l’Eurovision pour la première fois.',
+    explanation:
+      'Elle a abandonné le lev et rejoint les 20 autres pays de l’euro. Roumanie, Pologne et Hongrie gardent leur monnaie.',
   },
   {
     type: 'choice',
@@ -193,7 +212,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     explanation:
-      'L’interdiction s’applique depuis décembre 2025. Ce sont les plateformes qui risquent une amende.',
+      'Depuis décembre 2025, TikTok, Instagram ou YouTube doivent y fermer les comptes de ces jeunes, sous peine d’amende.',
   },
   {
     type: 'choice',
@@ -202,7 +221,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'Son nom est celui d’un plat : il veut dire « porc rebondissant ».',
+    explanation:
+      'C’est une femelle hippopotame pygmée, une espèce rare et bien plus petite que le grand hippopotame. Elle est née en 2024.',
   },
   {
     type: 'choice',
@@ -212,7 +232,7 @@ export const NEWS: ThemeQuestion[] = [
     otherThemes: ['Sport'],
     difficulty: 'medium',
     explanation:
-      'À Paris, l’Australienne Raygun a imité un kangourou et n’a pas marqué un seul point.',
+      'Chaque ville choisit quelques sports en plus. Los Angeles a pris baseball, cricket, flag football, crosse et squash.',
   },
   {
     type: 'number',
@@ -222,7 +242,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    explanation: 'Il a reçu sa première cible, magnétique, à 18 mois.',
+    explanation:
+      'Luke Littler est le plus jeune champion de l’histoire. Avant lui, le record était à Michael van Gerwen, sacré à 24 ans.',
   },
   {
     type: 'choice',
@@ -231,7 +252,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    explanation: 'Le Kényan Sabastian Sawe l’a fini en 1 h 59 min 30 s, en avril 2026.',
+    explanation:
+      'En avril 2026, Sabastian Sawe y a mis 1 h 59 min 30 s. Kipchoge l’avait fait à Vienne en 2019, mais hors course officielle.',
   },
   {
     type: 'choice',
@@ -241,7 +263,8 @@ export const NEWS: ThemeQuestion[] = [
     otherWordings: ['Le ski de randonnée', 'Le ski de rando', 'La randonnée à ski', 'Le skimo'],
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    explanation: 'On monte la pente skis aux pieds, avec des peaux collées sous les semelles.',
+    explanation:
+      'On monte la pente skis aux pieds, avec des peaux collées sous les semelles, puis on la redescend le plus vite possible.',
   },
   {
     type: 'choice',
@@ -250,7 +273,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Il a choisi Sainte-Marie-Majeure, une autre basilique de Rome.',
+    explanation:
+      'Le pape François a choisi Sainte-Marie-Majeure, une autre basilique de Rome, où il allait souvent prier.',
   },
   {
     type: 'number',
@@ -260,7 +284,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'jours',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Leur capsule Starliner avait des fuites : elle est rentrée sans eux.',
+    explanation:
+      'Leur capsule Starliner avait des fuites et est rentrée vide. Ils ont attendu un autre vaisseau, jusqu’en mars 2025.',
   },
   {
     type: 'number',
@@ -270,7 +295,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'jours',
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'C’est plus que les 541 jours d’attente du gouvernement fédéral en 2010 et 2011.',
+    explanation:
+      'On a voté le 9 juin 2024, et le gouvernement de Boris Dilliès a prêté serment le 14 février 2026.',
   },
   {
     type: 'text',
@@ -280,7 +306,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['La Chine', 'La Russie', 'Le Japon'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Quatre jours plus tôt, une sonde russe s’était écrasée sur la Lune.',
+    explanation:
+      'Sa sonde Chandrayaan-3 a réussi là où une sonde russe s’était écrasée quatre jours plus tôt. Cette région cache de la glace.',
   },
   {
     type: 'text',
@@ -290,7 +317,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Qwen', 'Kimi', 'ChatGPT'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Nvidia a perdu près de 600 milliards de dollars en un seul jour.',
+    explanation:
+      'Elle rivalisait avec ChatGPT, mais aurait coûté bien moins cher. Nvidia, qui vend les puces de l’IA, a plongé en Bourse.',
   },
   {
     type: 'choice',
@@ -299,7 +327,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Sport'],
     difficulty: 'easy',
-    explanation: 'Cette ville les a déjà accueillis en 1932 et en 1984.',
+    explanation:
+      'Cette ville les a déjà accueillis en 1932 et en 1984. Tokyo les a eus en 2021, et Brisbane les aura en 2032.',
   },
   {
     type: 'choice',
@@ -308,7 +337,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    explanation: 'JJ chante aussi à l’Opéra de Vienne : il est contre-ténor.',
+    explanation:
+      'JJ, un contre-ténor, a gagné à Bâle avec « Wasted Love ». L’Autriche l’avait déjà emporté en 2014, avec Conchita Wurst.',
   },
   {
     type: 'text',
@@ -318,7 +348,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Beyoncé', 'Dua Lipa', 'Billie Eilish'],
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    explanation: 'Cette tournée a rapporté environ deux milliards de dollars, une première.',
+    explanation:
+      '« Era » veut dire « époque » : chaque partie du concert reprenait un de ses albums. Il y a eu 149 dates, de 2023 à 2024.',
   },
   {
     type: 'text',
@@ -327,7 +358,8 @@ export const NEWS: ThemeQuestion[] = [
     variants: ['Sarkozy', 'Sarko'],
     nearMisses: ['François Hollande', 'Jacques Chirac', 'Emmanuel Macron'],
     difficulty: 'easy',
-    explanation: 'Sorti au bout de vingt jours, il en a fait un livre.',
+    explanation:
+      'Il venait d’être condamné pour association de malfaiteurs, dans l’affaire libyenne. Il est sorti au bout de vingt jours.',
   },
   {
     type: 'number',
@@ -336,7 +368,8 @@ export const NEWS: ThemeQuestion[] = [
     margin: 30,
     unit: 'ans',
     difficulty: 'easy',
-    explanation: 'Cet ancien cultivateur de cacahuètes a encore voté deux mois avant sa mort.',
+    explanation:
+      'Né en 1924, Jimmy Carter a dirigé le pays de 1977 à 1981. Aucun autre président américain n’a vécu aussi longtemps.',
   },
   {
     type: 'number',
@@ -346,7 +379,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'jours',
     difficulty: 'easy',
     explanation:
-      'Un journal l’avait mise au défi de durer plus longtemps qu’une laitue : la laitue a gagné.',
+      'Liz Truss a promis de grosses baisses d’impôts, et la livre a plongé. Personne n’avait gardé ce poste aussi peu de temps.',
   },
   {
     type: 'choice',
@@ -354,7 +387,8 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Le président Truman l’avait déjà proposé au Danemark, en 1946.',
+    explanation:
+      'Donald Trump le veut depuis 2019, pour ses minerais et sa place dans l’Arctique. Le Danemark a toujours refusé de vendre.',
   },
   {
     type: 'choice',
@@ -362,7 +396,8 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['Silvia', 'Máxima', 'Sonja', 'Margrethe'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Cette reine a illustré une édition danoise du « Seigneur des anneaux ».',
+    explanation:
+      'Elle régnait sur le Danemark depuis 1972. Silvia est reine en Suède et Sonja en Norvège. Máxima l’est aux Pays-Bas.',
   },
   {
     type: 'choice',
@@ -370,7 +405,8 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['L’Autriche', 'La Suède', 'L’Irlande', 'L’Ukraine'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Ce pays n’avait plus fait la guerre depuis 1814.',
+    explanation:
+      'Après l’invasion de l’Ukraine par la Russie, en 2022, elle a renoncé à rester neutre. La Finlande était entrée en 2023.',
   },
   {
     type: 'choice',
@@ -389,7 +425,8 @@ export const NEWS: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux', 'Sciences'],
     difficulty: 'medium',
-    explanation: 'Ses louveteaux sont en fait des loups gris, avec quelques gènes modifiés.',
+    explanation:
+      'Ses louveteaux sont des loups gris aux gènes un peu modifiés. Cette société, Colossal, travaille aussi sur le mammouth et le dodo.',
   },
   {
     type: 'choice',
@@ -398,7 +435,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique', 'Sport'],
     difficulty: 'medium',
-    explanation: 'Son stade a une façade Art déco classée, au bord d’un parc de Forest.',
+    explanation:
+      'Elle avait gagné son onzième titre en 1935. Elle a ensuite quitté la première division pendant 48 ans, jusqu’en 2021.',
   },
   {
     type: 'text',
@@ -409,7 +447,7 @@ export const NEWS: ThemeQuestion[] = [
     otherThemes: ['Musique'],
     difficulty: 'medium',
     explanation:
-      'Les deux frères s’étaient séparés en 2009, après une bagarre avant un concert à Paris.',
+      'Liam et Noel s’étaient séparés en 2009, après une bagarre à Paris. On leur doit « Wonderwall », sorti en 1995.',
   },
   {
     type: 'number',
@@ -419,7 +457,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    explanation: 'Enfant, ce perchiste s’entraînait déjà dans le jardin de ses parents.',
+    explanation:
+      'Armand Duplantis avait déjà l’or, et a battu son propre record du monde d’un centimètre. C’est la hauteur de deux étages.',
   },
   {
     type: 'number',
@@ -427,7 +466,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2020,
     margin: 6,
     difficulty: 'medium',
-    explanation: 'Le Groenland avait déjà quitté le club, en 1985.',
+    explanation:
+      'Les Britanniques avaient voté pour le départ en 2016, à 52 %. Il a fallu plus de trois ans pour en négocier les règles.',
   },
   {
     type: 'choice',
@@ -436,7 +476,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    explanation: 'Les équipes ont défilé en bateau, sur le fleuve, sous une pluie battante.',
+    explanation:
+      'Les équipes ont défilé en bateau sur la Seine, sous la pluie. C’était la première ouverture de Jeux d’été hors d’un stade.',
   },
   {
     type: 'choice',
@@ -445,7 +486,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'On peut y boire un café, tout en haut d’un pylône.',
+    explanation:
+      'C’est le pont le plus haut du monde, dans la province du Guizhou. Il remplace deux heures de route par deux minutes.',
   },
   {
     type: 'text',
@@ -455,7 +497,8 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Annie Ernaux', 'Yoko Ogawa', 'Olga Tokarczuk'],
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    explanation: 'Son roman « La Végétarienne » suit une femme qui veut devenir une plante.',
+    explanation:
+      'C’est la première femme d’Asie à recevoir ce prix. Dans « La Végétarienne », une femme cesse de manger de la viande.',
   },
   {
     type: 'text',
@@ -464,7 +507,8 @@ export const NEWS: ThemeQuestion[] = [
     variants: ['Assad', 'Bachar', 'El-Assad'],
     nearMisses: ['Saddam Hussein', 'Mouammar Kadhafi', 'Hassan Rohani'],
     difficulty: 'hard',
-    explanation: 'Avant de prendre le pouvoir, il se formait à Londres pour devenir ophtalmologue.',
+    explanation:
+      'Des rebelles venaient de prendre Damas, après treize ans de guerre civile. Sa famille dirigeait le pays depuis 1971.',
   },
   {
     type: 'number',
@@ -474,7 +518,8 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'g',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Deux vis bloquées ont empêché d’ouvrir la boîte pendant des mois.',
+    explanation:
+      'La Nasa en espérait 60 : c’est deux fois plus. Ces poussières de l’astéroïde Bénou ont environ 4,5 milliards d’années.',
   },
   {
     type: 'choice',
@@ -483,7 +528,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'L’Inde l’a dépassée en 2023, quand la population chinoise commençait à baisser.',
+    explanation:
+      'L’Inde l’a dépassée en 2023. La population chinoise baisse depuis 2022, car il y naît moins de gens qu’il n’en meurt.',
   },
   {
     type: 'choice',
@@ -494,7 +540,7 @@ export const NEWS: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'medium',
     explanation:
-      'Pour la voir, il faut un laser dans l’œil. Ils n’étaient que cinq dans la première étude.',
+      'Un laser excite un seul type de cellules de l’œil, ce que la lumière normale ne fait jamais. On voit un bleu-vert très vif.',
   },
   {
     type: 'choice',
@@ -513,7 +559,8 @@ export const NEWS: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux', 'Insolite'],
     difficulty: 'medium',
-    explanation: 'C’était aux États-Unis. Une fois sobre, l’animal a été relâché dans la nature.',
+    explanation:
+      'C’était en Virginie, aux États-Unis. Entré par le plafond, il avait cassé des bouteilles et bu ce qui coulait.',
   },
   {
     type: 'choice',
@@ -523,6 +570,7 @@ export const NEWS: ThemeQuestion[] = [
     otherWordings: ['Appât à rage', 'Appât à colère'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    explanation: 'C’est un contenu fait exprès pour énerver, afin de récolter des clics.',
+    explanation:
+      '« Rage » veut dire « colère », et « bait », « appât ». C’est un contenu fait pour énerver, afin de récolter des clics.',
   },
 ];

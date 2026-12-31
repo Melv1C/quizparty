@@ -7,7 +7,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Mufasa', 'Scar', 'Rafiki', 'Zazu'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Le film a gagné deux Oscars, tous les deux pour sa musique.',
+    explanation:
+      'Scar, le frère de Mufasa, le tue pour prendre son trône. Rafiki est le singe, et Zazu l’oiseau.',
   },
   {
     type: 'text',
@@ -16,7 +17,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Sparrow', 'Capitaine Sparrow', 'Capitaine Jack Sparrow'],
     nearMisses: ['Will Turner', 'Barbossa', 'Davy Jones'],
     difficulty: 'easy',
-    explanation: 'Depp s’est inspiré de Keith Richards, qui joue ensuite le père du pirate.',
+    explanation:
+      '« Sparrow » veut dire « moineau » en anglais. Ce pirate veut récupérer son navire, le Black Pearl, que Barbossa lui a pris.',
   },
   {
     type: 'choice',
@@ -24,7 +26,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Martin Scorsese', 'Quentin Tarantino', 'David Fincher', 'Les frères Coen'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Le film a gagné la Palme d’or au Festival de Cannes en 1994.',
+    explanation:
+      'C’est son deuxième film, après « Reservoir Dogs ». Il a gagné la Palme d’or au Festival de Cannes en 1994.',
   },
   {
     type: 'text',
@@ -33,7 +36,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Dujardin'],
     nearMisses: ['Omar Sy', 'Vincent Cassel', 'Gérard Depardieu'],
     difficulty: 'medium',
-    explanation: 'C’est le premier Français à recevoir l’Oscar du meilleur acteur.',
+    explanation:
+      'Il y joue une star du muet dépassée par le cinéma parlant. C’est le premier Français à gagner l’Oscar du meilleur acteur.',
   },
   {
     type: 'choice',
@@ -42,7 +46,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Les deux frères ont gagné une deuxième Palme d’or en 2005, avec « L’Enfant ».',
+    explanation:
+      'Émilie Dequenne y joue une jeune fille prête à tout pour un travail. « L’Enfant » a aussi eu la Palme d’or, mais en 2005.',
   },
   {
     type: 'number',
@@ -51,7 +56,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 8,
     unit: 'Oscars',
     difficulty: 'hard',
-    explanation: 'Il a gagné dans toutes les catégories où il était nommé.',
+    explanation:
+      'Le film a gagné dans toutes les catégories où il était nommé. Il a égalé le record de « Ben-Hur » et de « Titanic ».',
   },
   {
     type: 'choice',
@@ -59,7 +65,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Brad Pitt', 'Leonardo DiCaprio', 'Matt Damon', 'Keanu Reeves'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Quand il dessine Rose, les mains à l’écran sont celles du réalisateur.',
+    explanation:
+      'Il joue un dessinateur sans le sou, qui gagne son billet au poker et rencontre Rose, jouée par Kate Winslet.',
   },
   {
     type: 'choice',
@@ -67,7 +74,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Sven', 'Kristoff', 'Olaf', 'Hans'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Il rêve de voir l’été, sans savoir ce qui l’attend.',
+    explanation:
+      'C’est la magie d’Elsa qui lui donne vie. Sven est un renne, Kristoff est son maître, et Hans est un prince.',
   },
   {
     type: 'text',
@@ -76,7 +84,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Fiona', 'Hulk', 'Yoda'],
     difficulty: 'easy',
-    explanation: 'Son film a reçu le tout premier Oscar du meilleur film d’animation.',
+    explanation:
+      'Des personnages de contes envahissent son marais. Pour le récupérer, il part chercher la princesse Fiona avec l’Âne.',
   },
   {
     type: 'text',
@@ -85,7 +94,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Bond'],
     nearMisses: ['Jason Bourne', 'Ethan Hunt', 'OSS 117'],
     difficulty: 'easy',
-    explanation: 'Son créateur, Ian Fleming, a pris le nom d’un spécialiste des oiseaux.',
+    explanation:
+      'Le double zéro veut dire qu’il a le droit de tuer. Il travaille pour le MI6, les services secrets britanniques.',
   },
   {
     type: 'choice',
@@ -102,7 +112,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Fernandel', 'Jean Gabin', 'Yves Montand', 'Bourvil'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Le film a attiré plus de 17 millions de spectateurs en France.',
+    explanation:
+      'Il joue un peintre en bâtiment, et de Funès un chef d’orchestre. Pendant la guerre, ils aident des aviateurs anglais à fuir.',
   },
   {
     type: 'number',
@@ -111,7 +122,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 15,
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    explanation: 'En anglais, Dark Vador s’appelle Darth Vader, et Z-6PO s’appelle C-3PO.',
+    explanation:
+      'Ce premier film raconte l’épisode IV. Les épisodes I à III, qui se passent avant, ne sont sortis qu’à partir de 1999.',
   },
   {
     type: 'text',
@@ -120,7 +132,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Blanche-Neige', 'Blanche-Neige et les 7 nains'],
     nearMisses: ['Cendrillon', 'Pinocchio', 'Bambi'],
     difficulty: 'medium',
-    explanation: 'Walt Disney a reçu pour lui un Oscar d’honneur et sept petites statuettes.',
+    explanation:
+      'Avant lui, Disney ne faisait que des dessins animés courts. « Pinocchio » a suivi en 1940, et « Cendrillon » en 1950.',
   },
   {
     type: 'choice',
@@ -128,7 +141,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Park Chan-wook', 'Wong Kar-wai', 'Bong Joon-ho', 'Hirokazu Kore-eda'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'C’est le premier film non anglophone à gagner l’Oscar du meilleur film.',
+    explanation:
+      'Ce Sud-Coréen y raconte comment une famille pauvre s’installe chez des riches. Le film a aussi eu l’Oscar du meilleur film.',
   },
   {
     type: 'choice',
@@ -137,7 +151,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Des étudiants ont tourné ce film en noir et blanc, avec presque pas d’argent.',
+    explanation:
+      'Une équipe de tournage y suit un tueur bavard. Poelvoorde a réalisé ce film de 1992 avec Rémy Belvaux et André Bonzel.',
   },
   {
     type: 'number',
@@ -145,7 +160,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1895,
     margin: 30,
     difficulty: 'hard',
-    explanation: 'Ce jour-là, à Paris, il n’y avait que 33 spectateurs payants.',
+    explanation:
+      'C’était le 28 décembre, à Paris. Les 33 spectateurs payants ont vu dix petits films, dont « La Sortie de l’usine Lumière ».',
   },
   {
     type: 'number',
@@ -153,7 +169,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1982,
     margin: 15,
     difficulty: 'hard',
-    explanation: 'Les M&M’s ont refusé d’y apparaître : E.T. mange donc des Reese’s Pieces.',
+    explanation:
+      'Steven Spielberg l’a tourné juste après le premier « Indiana Jones », sorti en 1981, et bien avant « Jurassic Park », en 1993.',
   },
   {
     type: 'choice',
@@ -162,7 +179,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Culture pop'],
     difficulty: 'hard',
-    explanation: 'Il dit : « Non, je suis ton père. » Presque tout le monde s’en souvient mal.',
+    explanation:
+      'Luke croit que Vador a tué son père. Vador lui répond : « Non, je suis ton père. » Il ne dit pas « Luke » !',
   },
   {
     type: 'choice',
@@ -171,7 +189,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    explanation: 'Dans la nature, quand la mère meurt, c’est le père qui devient une femelle.',
+    explanation:
+      'Nemo en a les rayures orange et blanches. Comme tous les siens, il vit dans une anémone de mer, sans craindre ses piqûres.',
   },
   {
     type: 'choice',
@@ -179,7 +198,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Robin Williams', 'Kevin Costner', 'Tom Hanks', 'Bill Murray'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Son frère Jim a couru à sa place dans plusieurs scènes.',
+    explanation:
+      'Ce rôle lui a valu l’Oscar du meilleur acteur en 1995, un an après celui qu’il avait reçu pour « Philadelphia ».',
   },
   {
     type: 'number',
@@ -189,7 +209,8 @@ export const CINEMA: ThemeQuestion[] = [
     unit: 'tickets',
     otherThemes: ['Livres et BD'],
     difficulty: 'easy',
-    explanation: 'Pour le film de 2005, on a dressé 40 écureuils à casser des noix.',
+    explanation:
+      'Il y en a un par enfant : Charlie, Augustus, Veruca, Violette et Mike. Chacun gagne une visite de l’usine de Willy Wonka.',
   },
   {
     type: 'choice',
@@ -207,7 +228,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 20,
     unit: 'images',
     difficulty: 'medium',
-    explanation: 'Les films muets en avaient souvent moins : on tournait la caméra à la main.',
+    explanation:
+      'C’est la norme depuis le cinéma parlant : il fallait une vitesse fixe, et assez rapide pour que le son soit bon.',
   },
   {
     type: 'text',
@@ -216,7 +238,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Miyazaki'],
     nearMisses: ['Isao Takahata', 'Makoto Shinkai', 'Akira Kurosawa'],
     difficulty: 'medium',
-    explanation: 'Totoro apparaît sur le logo de son studio, Ghibli.',
+    explanation:
+      'Il a sorti ce film en 1988, avec le studio Ghibli, qu’il avait cofondé trois ans plus tôt. Totoro en est devenu le logo.',
   },
   {
     type: 'choice',
@@ -225,7 +248,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Une employée qui travaillait chez elle, après une naissance, en avait une copie.',
+    explanation:
+      'Une commande a effacé les fichiers, et la sauvegarde ne marchait pas. Par chance, une employée avait une copie chez elle.',
   },
   {
     type: 'choice',
@@ -250,7 +274,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 250_000,
     unit: 'figurants',
     difficulty: 'hard',
-    explanation: 'La scène dure à peine plus de deux minutes dans le film.',
+    explanation:
+      'On a tourné la scène à Delhi le 31 janvier 1981, 33 ans jour pour jour après les vraies funérailles : la foule est venue.',
   },
   {
     type: 'text',
@@ -261,7 +286,7 @@ export const CINEMA: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'En 2022, des critiques du monde entier l’ont élu meilleur film de tous les temps.',
+      'Son film montre trois jours d’une veuve, chez elle, à Bruxelles. En 2022, des critiques l’ont élu meilleur film de l’histoire.',
   },
   {
     type: 'choice',
@@ -271,7 +296,7 @@ export const CINEMA: ThemeQuestion[] = [
     otherThemes: ['Animaux', 'Cuisine'],
     difficulty: 'easy',
     explanation:
-      'Les animateurs de Pixar gardaient de vrais rats au studio, pour observer leurs mouvements.',
+      'Un rat fait fuir tout le monde d’une cuisine : c’est toute l’idée du film. Et le mot « ratatouille » commence par « rat ».',
   },
   {
     type: 'choice',
@@ -280,7 +305,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'Dans une première version du scénario, la machine était un réfrigérateur.',
+    explanation:
+      'Ses portes papillon lui donnent un air de vaisseau spatial : en 1955, des fermiers la prennent pour un engin extraterrestre.',
   },
   {
     type: 'text',
@@ -299,7 +325,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 90,
     unit: 'minutes',
     difficulty: 'easy',
-    explanation: 'Le film a coûté plus cher que le paquebot, même en comptant l’inflation.',
+    explanation:
+      'Ça fait 3 heures et 14 minutes. Le vrai paquebot, lui, a coulé en 2 heures et 40 minutes environ.',
   },
   {
     type: 'choice',
@@ -308,7 +335,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'En Espagne, dans la version doublée, il dit « Sayonara, baby ».',
+    explanation:
+      'Dans « Terminator 2 », le jeune John Connor lui apprend cette phrase. En espagnol, elle veut dire « à la prochaine ».',
   },
   {
     type: 'text',
@@ -317,7 +345,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Indiana', 'Indy', 'Docteur Jones', 'Dr Jones'],
     nearMisses: ['Lara Croft', 'Benjamin Gates', 'Alan Grant'],
     difficulty: 'easy',
-    explanation: 'Son prénom vient du chien de George Lucas, un malamute.',
+    explanation:
+      'Adolescent, il est tombé dans une caisse pleine de serpents : on le voit au début de « La Dernière Croisade ».',
   },
   {
     type: 'number',
@@ -326,7 +355,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 25,
     unit: 'mois',
     difficulty: 'easy',
-    explanation: 'Sa course s’arrête à Monument Valley, où les fans refont la photo sur la route.',
+    explanation:
+      'Forrest s’arrête après 3 ans, 2 mois, 14 jours et 16 heures : ça fait un peu plus de 38 mois.',
   },
   {
     type: 'text',
@@ -335,7 +365,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Buzz', 'Buzz Lightyear'],
     nearMisses: ['Woody', 'Rex', 'Zurg'],
     difficulty: 'easy',
-    explanation: 'Son nom rend hommage à Buzz Aldrin, le deuxième homme à marcher sur la Lune.',
+    explanation:
+      'Il se prend pour un vrai ranger de l’espace. Son nom rend hommage à Buzz Aldrin, le deuxième homme sur la Lune.',
   },
   {
     type: 'choice',
@@ -345,7 +376,7 @@ export const CINEMA: ThemeQuestion[] = [
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
     explanation:
-      'D’après son créateur, le code vert à l’écran vient de recettes de sushis japonaises.',
+      'La rouge lui montre la vérité sur la Matrice. La bleue lui aurait fait tout oublier et reprendre sa vie d’avant.',
   },
   {
     type: 'number',
@@ -355,7 +386,7 @@ export const CINEMA: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'easy',
     explanation:
-      'Le vieux film de gangsters que regarde Kevin n’existe pas : on l’a tourné exprès.',
+      'Kevin est le petit dernier de cinq enfants. Macaulay Culkin, qui le joue, avait 9 ans pendant le tournage.',
   },
   {
     type: 'choice',
@@ -363,7 +394,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Heath Ledger', 'Joaquin Phoenix', 'Jack Nicholson', 'Jared Leto'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'L’acteur a gagné l’Oscar en 2009, un an après sa mort.',
+    explanation:
+      'Il a gagné l’Oscar en 2009, un an après sa mort. Jack Nicholson a joué le Joker en 1989, et Joaquin Phoenix en 2019.',
   },
   {
     type: 'choice',
@@ -371,7 +403,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Venise', 'Locarno', 'Berlin', 'Cannes'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'À Venise, le grand prix est un lion, et à Locarno, un léopard.',
+    explanation:
+      'L’ours est l’emblème de Berlin. À Venise, le grand prix est un lion, à Locarno un léopard, et à Cannes une palme.',
   },
   {
     type: 'number',
@@ -381,7 +414,7 @@ export const CINEMA: ThemeQuestion[] = [
     unit: 'acteurs',
     difficulty: 'medium',
     explanation:
-      'George Lazenby ne l’a joué qu’une fois : c’était un mannequin, presque sans expérience.',
+      'Dans l’ordre : Sean Connery, George Lazenby, Roger Moore, Timothy Dalton, Pierce Brosnan et Daniel Craig.',
   },
   {
     type: 'text',
@@ -391,7 +424,8 @@ export const CINEMA: ThemeQuestion[] = [
     nearMisses: ['Zamunda', 'Le Rwanda', 'L’Ouganda'],
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    explanation: 'La langue que l’on y parle existe : c’est le xhosa, d’Afrique du Sud.',
+    explanation:
+      'Son roi, T’Challa, porte le costume de Black Panther. Un métal rare, le vibranium, a rendu ce pays très avancé.',
   },
   {
     type: 'choice',
@@ -400,7 +434,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     explanation:
-      'Le cri du tyrannosaure mélange ceux d’un éléphanteau, d’un tigre et d’un alligator.',
+      'Il avait piqué un dinosaure, puis était resté pris dans la résine d’un arbre, qui est devenue de l’ambre.',
   },
   {
     type: 'text',
@@ -409,7 +443,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Tautou'],
     nearMisses: ['Marion Cotillard', 'Audrey Hepburn', 'Mélanie Laurent'],
     difficulty: 'medium',
-    explanation: 'Le rôle était d’abord écrit pour une Anglaise, Emily Watson.',
+    explanation:
+      'Amélie est une serveuse de Montmartre qui aide les gens en secret. Le film de Jean-Pierre Jeunet est sorti en 2001.',
   },
   {
     type: 'choice',
@@ -418,7 +453,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'medium',
     explanation:
-      'Pour la bagarre sans pesanteur, on a construit un vrai couloir d’hôtel qui tourne.',
+      'Dans ce film de 2010, des voleurs entrent dans les rêves des gens. Nolan a aussi réalisé « The Dark Knight » et « Interstellar ».',
   },
   {
     type: 'number',
@@ -428,7 +463,7 @@ export const CINEMA: ThemeQuestion[] = [
     unit: 'millions',
     difficulty: 'medium',
     explanation:
-      'Les Italiens en ont tourné leur version : « Benvenuti al Sud », « Bienvenue dans le Sud ».',
+      'C’est le film français le plus vu en France, juste devant « Intouchables ». Seul « Titanic », un film américain, a fait mieux.',
   },
   {
     type: 'text',
@@ -437,7 +472,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['The Tramp'],
     nearMisses: ['Buster Keaton', 'Laurel', 'Hardy'],
     difficulty: 'medium',
-    explanation: 'En 1978, des voleurs ont enlevé le cercueil de Chaplin pour demander une rançon.',
+    explanation:
+      'En anglais, il s’appelle « The Tramp », « le vagabond ». Chaplin l’a joué de 1914 aux « Temps modernes », en 1936.',
   },
   {
     type: 'choice',
@@ -446,7 +482,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'On n’entendait pas rugir le premier, Slats : c’était l’époque du cinéma muet.',
+    explanation:
+      'Slats a ouvert les films muets dès 1924, Jackie a rugi à partir de 1928, et Leo a pris sa place en 1957.',
   },
   {
     type: 'choice',
@@ -455,7 +492,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Daniel Auteuil et Pascal Duquenne ont partagé le prix d’interprétation à Cannes.',
+    explanation:
+      'Il avait déjà tourné « Toto le héros ». Ce film de 1996 a valu un prix à Cannes à Daniel Auteuil et Pascal Duquenne.',
   },
   {
     type: 'choice',
@@ -463,7 +501,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Sofia Coppola', 'Jane Campion', 'Julia Ducournau', 'Agnès Varda'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'C’était en 1993, pour « La Leçon de piano ». La deuxième a dû attendre 2021.',
+    explanation:
+      'C’était en 1993, pour « La Leçon de piano ». Julia Ducournau a été la deuxième, en 2021, avec « Titane ».',
   },
   {
     type: 'number',
@@ -471,7 +510,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1929,
     margin: 25,
     difficulty: 'hard',
-    explanation: 'La remise des prix n’a duré qu’un quart d’heure.',
+    explanation:
+      'La cérémonie récompensait des films de 1927 et 1928. L’Académie qui remet les Oscars n’existait que depuis deux ans.',
   },
   {
     type: 'text',
@@ -480,7 +520,8 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Méliès'],
     nearMisses: ['Louis Lumière', 'Charles Pathé', 'Jean Cocteau'],
     difficulty: 'hard',
-    explanation: 'Ruiné, ce cinéaste a fini par vendre des jouets à la gare Montparnasse.',
+    explanation:
+      'C’est l’image la plus célèbre de son film « Le Voyage dans la Lune ». Cet ancien magicien a inventé beaucoup de trucages.',
   },
   {
     type: 'choice',
@@ -488,7 +529,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Un cheval', 'Un bateau', 'Une poupée', 'Une luge'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Steven Spielberg a acheté l’un des exemplaires du film aux enchères, en 1982.',
+    explanation:
+      '« Rosebud » est le dernier mot de Kane. C’est le nom peint sur la luge de son enfance, quand il était encore heureux.',
   },
   {
     type: 'choice',
@@ -497,7 +539,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'hard',
     explanation:
-      'Nommé cinq fois, il n’a reçu qu’un prix d’honneur, et son discours a tenu en quelques mots.',
+      'Hitchcock a été nommé cinq fois, sans jamais gagner. En 1968, il a seulement reçu un prix d’honneur pour sa carrière.',
   },
   {
     type: 'choice',
@@ -515,7 +557,8 @@ export const CINEMA: ThemeQuestion[] = [
       'Un effet sonore',
     ],
     difficulty: 'hard',
-    explanation: 'Ce son date de 1951, et le bruiteur de « Star Wars » l’a rendu célèbre.',
+    explanation:
+      'On l’a enregistré en 1951, puis réutilisé partout. Wilhelm est un soldat de western, qui le pousse en recevant une flèche.',
   },
   {
     type: 'number',
@@ -525,7 +568,7 @@ export const CINEMA: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'hard',
     explanation:
-      'L’équipe se retrouvait quelques jours par an, et l’on voit le jeune acteur grandir.',
+      'Le film suit un garçon de 6 à 18 ans, avec le même acteur : l’équipe se retrouvait quelques jours par an.',
   },
   {
     type: 'text',
@@ -535,7 +578,8 @@ export const CINEMA: ThemeQuestion[] = [
     nearMisses: ['Greta Garbo', 'Marlene Dietrich', 'Ava Gardner'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    explanation: 'Cette actrice voulait guider des torpilles sans que l’ennemi brouille le signal.',
+    explanation:
+      'Elle voulait guider des torpilles sans brouillage : le signal saute d’une fréquence à l’autre, comme celui du Bluetooth.',
   },
   {
     type: 'choice',
@@ -544,7 +588,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'hard',
     explanation:
-      'Dans le livre, les souliers rubis sont en argent : le rouge rendait mieux à l’écran.',
+      'Ce film date de 1939. Dès 1935, « Becky Sharp » était déjà tourné en entier avec le même procédé, le Technicolor.',
   },
   {
     type: 'choice',
@@ -555,7 +599,7 @@ export const CINEMA: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'Leurs ébats peuvent durer des heures : l’ingénieur du son a eu le temps d’enregistrer.',
+      'Ses cris servent d’aboiements aux raptors. Et l’accouplement peut durer longtemps : facile à enregistrer !',
   },
   {
     type: 'choice',
@@ -572,7 +616,7 @@ export const CINEMA: ThemeQuestion[] = [
     ],
     difficulty: 'hard',
     explanation:
-      'Pour ses autres bruits, on a mis un micro dans un préservatif, puis dans de la farine mouillée.',
+      'Quand elle sort lentement de la boîte, elle fait un bruit de succion, parfait pour un robot en métal liquide.',
   },
   {
     type: 'choice',
@@ -582,7 +626,8 @@ export const CINEMA: ThemeQuestion[] = [
     otherWordings: ['Kirk', 'James Kirk', 'James T. Kirk', 'William Shatner'],
     otherThemes: ['Séries et télé'],
     difficulty: 'hard',
-    explanation: 'Il aurait coûté 1,98 dollar. On l’a peint en blanc et on a agrandi les yeux.',
+    explanation:
+      'L’équipe a acheté un masque bon marché du héros de « Star Trek », puis l’a peint en blanc et a agrandi les yeux.',
   },
   {
     type: 'choice',
@@ -591,7 +636,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: ['Une branche de céleri', 'Le céleri en branche'],
     difficulty: 'medium',
-    explanation: 'Pour les pas dans la neige, on écrase souvent de la fécule de maïs dans un sac.',
+    explanation:
+      'Ses tiges sont pleines d’eau et de fibres : quand on les casse d’un coup, elles craquent un peu comme des os.',
   },
   {
     type: 'choice',
@@ -601,6 +647,6 @@ export const CINEMA: ThemeQuestion[] = [
     otherWordings: ['De la viande', 'Un steak', 'Du bœuf', 'Un morceau de viande', 'Viande'],
     difficulty: 'medium',
     explanation:
-      'On a testé plusieurs sortes de melons, et ajouté le bruit d’un gros morceau de bœuf.',
+      'Hitchcock a écouté plusieurs melons, les yeux fermés. Il a choisi un casaba, au son bien sourd, et on y a ajouté du bœuf.',
   },
 ];

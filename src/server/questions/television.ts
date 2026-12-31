@@ -8,7 +8,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'À la fin, chacun des six acteurs touchait un million de dollars par épisode.',
+    explanation:
+      'Son nom joue avec Central Park, le grand parc de New York, où se passe la série. Le MacLaren’s est dans « How I Met Your Mother ».',
   },
   {
     type: 'text',
@@ -18,7 +19,8 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['Shelbyville', 'Quahog', 'South Park'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'Homer, Marge, Lisa et Maggie portent les prénoms de la famille de leur créateur.',
+    explanation:
+      'Des dizaines de villes américaines s’appellent ainsi. Le créateur voulait que chacun puisse croire que c’est la sienne.',
   },
   {
     type: 'choice',
@@ -26,7 +28,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Liverpool', 'Londres', 'Birmingham', 'Manchester'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'Un vrai gang de la ville portait ce nom à la fin du XIXe siècle.',
+    explanation:
+      'Un vrai gang de Birmingham portait ce nom vers 1900. La série commence en 1919, et invente la famille Shelby.',
   },
   {
     type: 'text',
@@ -36,7 +39,7 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['Jesse Pinkman', 'Saul Goodman', 'Gus Fring'],
     difficulty: 'medium',
     explanation:
-      'Son pseudonyme, Heisenberg, est le nom d’un physicien allemand, prix Nobel en 1932.',
+      'Atteint d’un cancer, il fabrique de la drogue pour laisser de l’argent à sa famille. Son nom de trafiquant est Heisenberg.',
   },
   {
     type: 'number',
@@ -45,7 +48,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 15,
     otherThemes: ['Belgique', 'Insolite'],
     difficulty: 'medium',
-    explanation: 'Il annonçait la fin de la Belgique, et beaucoup de téléspectateurs y ont cru.',
+    explanation:
+      'Le 13 décembre, un faux journal télévisé a annoncé l’indépendance de la Flandre. Beaucoup de téléspectateurs y ont cru.',
   },
   {
     type: 'choice',
@@ -53,7 +57,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Des couleurs', 'Des planètes', 'Des villes', 'Des animaux'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Ils cachent leur visage derrière un masque de Salvador Dalí.',
+    explanation:
+      'Tokyo, Berlin, Nairobi : chacun cache son vrai nom aux autres, pour que personne ne puisse dénoncer la bande.',
   },
   {
     type: 'choice',
@@ -61,7 +66,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Aux États-Unis', 'En Espagne', 'En Suède', 'Aux Pays-Bas'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Son nom vient du roman « 1984 », de George Orwell.',
+    explanation:
+      'Le Néerlandais John de Mol a créé l’émission en 1999. « Big Brother » est le chef qui surveille tout dans le roman « 1984 ».',
   },
   {
     type: 'text',
@@ -72,7 +78,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
     explanation:
-      'Son créateur l’a imaginée dès 2009, mais aucun producteur n’en a voulu pendant dix ans.',
+      'Son titre vient d’un vrai jeu d’enfants coréens : on dessine une sorte de calmar par terre, et on s’y bouscule.',
   },
   {
     type: 'number',
@@ -81,7 +87,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 5,
     unit: 'saisons',
     difficulty: 'easy',
-    explanation: 'Elle a gagné 59 Emmy Awards.',
+    explanation:
+      'La série a duré de 2011 à 2019, avec 73 épisodes. Elle a rattrapé les livres qu’elle adapte, puis inventé sa propre fin.',
   },
   {
     type: 'choice',
@@ -89,7 +96,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Le sang', 'Les balles', 'Les empreintes', 'L’écriture'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Il ne tue que des meurtriers, selon un code appris de son père adoptif.',
+    explanation:
+      'La forme des taches montre comment un crime a eu lieu. Dexter s’y connaît : il est lui-même un tueur, qui vise les meurtriers.',
   },
   {
     type: 'number',
@@ -97,7 +105,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1988,
     margin: 20,
     difficulty: 'medium',
-    explanation: 'Julien Lepers l’a présentée pendant 27 ans.',
+    explanation:
+      'FR3, devenue France 3, a adapté un jeu anglais, « Going for Gold ». Julien Lepers a présenté l’émission pendant 27 ans.',
   },
   {
     type: 'choice',
@@ -106,7 +115,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'L’émission est passée sur France 3 à partir de 1992.',
+    explanation:
+      'Son titre dit l’idée : mettre la vie des gens à nu. Jean Libon et Marco Lamensch ont créé ce magazine.',
   },
   {
     type: 'text',
@@ -115,7 +125,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Derry', 'Riverdale', 'Twin Peaks'],
     difficulty: 'hard',
-    explanation: 'Cette ville de l’Indiana est inventée : la série a été tournée près d’Atlanta.',
+    explanation:
+      'Cette petite ville de l’Indiana est inventée. Un laboratoire secret y a ouvert un passage vers un monde parallèle.',
   },
   {
     type: 'number',
@@ -124,7 +135,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 3,
     unit: 'Télétubbies',
     difficulty: 'easy',
-    explanation: 'Le bébé dans le soleil était une vraie petite fille, Jess Smith.',
+    explanation:
+      'Du plus grand au plus petit : Tinky Winky le violet, Dipsy le vert, Laa-Laa la jaune et Po la rouge.',
   },
   {
     type: 'choice',
@@ -132,7 +144,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Le 13', 'Le 101', 'Le 2', 'Le 6'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: '« Je ne suis pas un numéro, je suis un homme libre ! », répète-t-il.',
+    explanation:
+      'Dans le Village, un numéro remplace le nom de chacun. Le Numéro 2 dirige, et veut savoir pourquoi le 6 a démissionné.',
   },
   {
     type: 'choice',
@@ -140,7 +153,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Peter Falk', 'Raymond Burr', 'Tom Selleck', 'Telly Savalas'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Il avait un œil de verre depuis l’âge de trois ans.',
+    explanation:
+      'Il a joué Columbo de 1968 à 2003. Telly Savalas jouait Kojak, Raymond Burr « L’Homme de fer », et Tom Selleck, Magnum.',
   },
   {
     type: 'text',
@@ -149,7 +163,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['House', 'Gregory House', 'Docteur House'],
     nearMisses: ['Dr Ross', 'Dr Mamour', 'Dr Watson'],
     difficulty: 'medium',
-    explanation: 'L’acteur, Hugh Laurie, est anglais, mais il joue avec un accent américain.',
+    explanation:
+      'Un caillot de sang lui a abîmé la cuisse : d’où la canne et les antidouleurs. Hugh Laurie joue ce génie de mauvaise humeur.',
   },
   {
     type: 'choice',
@@ -158,7 +173,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'Tout commence par un corps posé au milieu du pont, juste sur la frontière.',
+    explanation:
+      'C’est le pont de l’Øresund, entre Copenhague et Malmö. On trouve un corps pile sur la frontière : les deux polices enquêtent.',
   },
   {
     type: 'number',
@@ -168,7 +184,8 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'épisodes',
     otherThemes: ['Mythes et légendes'],
     difficulty: 'hard',
-    explanation: 'Alexandre Astier l’a créée, et il y joue le roi Arthur.',
+    explanation:
+      'La série a duré six saisons, de 2005 à 2009. Au début, les épisodes sont très courts : moins de quatre minutes.',
   },
   {
     type: 'choice',
@@ -186,7 +203,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'easy',
     explanation:
-      'Le créateur de la série, Stephen Hillenburg, était professeur de biologie marine.',
+      'En anglais, il s’appelle Patrick Star, et « star » veut dire « étoile ». Le crabe, c’est Krabs, le patron de Bob.',
   },
   {
     type: 'text',
@@ -196,7 +213,8 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['La famille Munster', 'Les Simpson', 'Les Tudor'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'Jenna Ortega a inventé elle-même la danse de Mercredi dans la série de Netflix.',
+    explanation:
+      'Charles Addams l’a dessinée dès 1938. Mercredi doit son nom à une comptine, où l’enfant du mercredi est plein de chagrin.',
   },
   {
     type: 'number',
@@ -206,7 +224,7 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'jours',
     difficulty: 'easy',
     explanation:
-      'L’émission porte le nom d’une île de Thaïlande, mais la saison 1 a été tournée juste à côté.',
+      'L’émission élimine un candidat tous les deux ou trois jours : il faut presque six semaines pour trouver le gagnant.',
   },
   {
     type: 'choice',
@@ -226,7 +244,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
     explanation:
-      'Dans leur sketch, un café met du jambon Spam dans presque tous ses plats, et des Vikings le chantent.',
+      'Dans leur sketch, le jambon Spam est dans tous les plats et couvre les conversations, comme ces e-mails que personne ne veut.',
   },
   {
     type: 'number',
@@ -236,7 +254,7 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'joueurs',
     difficulty: 'medium',
     explanation:
-      'Netflix en a tiré une vraie compétition : 456 candidats, 4,56 millions de dollars à gagner.',
+      'Chaque joueur vaut 100 millions de wons, soit 45,6 milliards en tout. Le héros, Gi-hun, porte le dernier numéro : le 456.',
   },
   {
     type: 'choice',
@@ -244,7 +262,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Mr Bean a failli s’appeler Mr Cauliflower : « Monsieur Chou-fleur ».',
+    explanation:
+      'Après des études à Newcastle, Rowan Atkinson a obtenu à Oxford un master en génie électrique, et y a joué des sketchs.',
   },
   {
     type: 'choice',
@@ -254,7 +273,8 @@ export const TELEVISION: ThemeQuestion[] = [
     otherWordings: ['Beau-frère', 'Le mari de leur sœur', 'Le mari d’une sœur', 'Leur beauf'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'L’Irlandaise Sharon Horgan en a tiré la série « Bad Sisters ».',
+    explanation:
+      'Il rend leur cinquième sœur malheureuse, et elles ratent leur coup plusieurs fois. La série « Bad Sisters » reprend l’histoire.',
   },
   {
     type: 'text',
@@ -263,7 +283,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['La famille Roy', 'Logan Roy'],
     nearMisses: ['Murdoch', 'Carrington', 'Ewing'],
     difficulty: 'hard',
-    explanation: 'Brian Cox, qui joue le père, a aussi été le premier Hannibal Lecter du cinéma.',
+    explanation:
+      'Ce nom fait penser au mot « roi ». Logan Roy dirige l’empire, et ses enfants se disputent sa place.',
   },
   {
     type: 'number',
@@ -272,7 +293,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 200,
     unit: 'épisodes',
     difficulty: 'hard',
-    explanation: 'La série s’est vendue dans une centaine de pays.',
+    explanation:
+      'La série a duré de 1974 à 1998, toujours avec Horst Tappert dans le rôle de Derrick : environ un épisode par mois.',
   },
   {
     type: 'choice',
@@ -280,7 +302,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Un hôpital', 'Un lycée', 'Un tribunal', 'Une prison'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Son titre joue sur celui d’un vieux livre de médecine, « Gray’s Anatomy ».',
+    explanation:
+      'Meredith Grey y est chirurgienne, à Seattle. Le titre joue sur celui d’un vieux livre de médecine, « Gray’s Anatomy ».',
   },
   {
     type: 'choice',
@@ -288,7 +311,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Le lion', 'Le loup', 'Le cerf', 'Le dragon'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'L’actrice qui joue Sansa a adopté le chien qui jouait sa louve.',
+    explanation:
+      'Les enfants Stark en adoptent chacun un. Le lion est aux Lannister, le cerf aux Baratheon, et le dragon aux Targaryen.',
   },
   {
     type: 'choice',
@@ -297,7 +321,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    explanation: 'Son nom viendrait d’une chanson de Frank Sinatra : « doo-be-doo-be-doo ».',
+    explanation:
+      'Une éleveuse a décrit le dogue parfait à son dessinateur. Il a fait l’inverse : jambes arquées, dos bossu et gros menton.',
   },
   {
     type: 'choice',
@@ -306,7 +331,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'easy',
     explanation:
-      'Pour une pub, l’acteur a collé l’affiche dans le métro parisien, sans être reconnu.',
+      'Il joue Assane Diop, un voleur qui prend pour modèle Arsène Lupin, le héros des romans de Maurice Leblanc.',
   },
   {
     type: 'text',
@@ -315,7 +340,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Bart'],
     nearMisses: ['Homer Simpson', 'Milhouse', 'Nelson'],
     difficulty: 'easy',
-    explanation: 'Ses lettres, mélangées, forment « brat », « sale gosse » en anglais.',
+    explanation:
+      'C’est un cri de surprise, en espagnol. Avec les lettres de « Bart », on écrit aussi « brat », « sale gosse » en anglais.',
   },
   {
     type: 'text',
@@ -324,7 +350,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Dora'],
     nearMisses: ['Heidi', 'Peppa Pig', 'Fifi Brindacier'],
     difficulty: 'easy',
-    explanation: 'Son cousin Diego, qui sauve des animaux, a eu sa propre série.',
+    explanation:
+      'Son sac lui donne des objets utiles. Et son prénom se cache dans « exploradora », « exploratrice » en espagnol.',
   },
   {
     type: 'number',
@@ -333,7 +360,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 6,
     unit: 'saisons',
     difficulty: 'easy',
-    explanation: 'Le fameux canapé orange traînait dans un sous-sol des studios Warner.',
+    explanation:
+      'La série a duré de 1994 à 2004, avec une saison par an. Chaque saison compte environ 24 épisodes.',
   },
   {
     type: 'number',
@@ -343,7 +371,7 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'Rangers',
     difficulty: 'easy',
     explanation:
-      'Les combats venaient d’une série japonaise : on y ajoutait des acteurs américains.',
+      'Il y en avait un par couleur : rouge, rose, noir, bleu et jaune. Tommy, le Ranger vert, est arrivé un peu plus tard.',
   },
   {
     type: 'number',
@@ -353,7 +381,7 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'épisodes',
     difficulty: 'easy',
     explanation:
-      'L’élément chimique numéro 62, le samarium, sert à soulager la douleur de certains cancers.',
+      'Il y a 7 épisodes dans la première saison, 13 dans chacune des trois suivantes, et 16 dans la dernière.',
   },
   {
     type: 'choice',
@@ -362,7 +390,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'easy',
     explanation:
-      'L’acteur a tiré son salut de la main d’une bénédiction juive, vue enfant à la synagogue.',
+      'Sa mère, Amanda, est humaine, et son père, Sarek, est vulcain. Spock est donc partagé entre émotions et logique.',
   },
   {
     type: 'choice',
@@ -371,7 +399,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'medium',
     explanation:
-      'Le vrai château, Highclere, appartenait au lord qui a payé les fouilles d’Howard Carter.',
+      'La série suit une famille noble et ses domestiques, à partir de 1912, dans un château du Yorkshire, au nord du pays.',
   },
   {
     type: 'choice',
@@ -379,7 +407,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Médecin', 'Banquier', 'Avocat', 'Policier'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'Son nom se lit « It’s all good, man » : « tout va bien, mec ».',
+    explanation:
+      'Il défend surtout des escrocs. Son nom d’avocat se lit « It’s all good, man » : « tout va bien, mec ».',
   },
   {
     type: 'choice',
@@ -389,7 +418,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     explanation:
-      'Le village de la série, Heiderfeld, est inventé : inutile de le chercher sur une carte.',
+      'Un jeune footballeur y est retrouvé mort dans la Semois. Le village de l’histoire, Heiderfeld, est inventé.',
   },
   {
     type: 'choice',
@@ -398,7 +427,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'medium',
     explanation:
-      'Un cascadeur la conduisait caché dans un faux siège, pour qu’elle semble rouler seule.',
+      'KITT est une Pontiac Firebird Trans Am noire, un modèle sorti en 1982, la même année que la série.',
   },
   {
     type: 'text',
@@ -407,7 +436,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Thomas Magnum', 'Magnum P.I.'],
     nearMisses: ['Columbo', 'MacGyver', 'Kojak'],
     difficulty: 'medium',
-    explanation: 'À cause de cette série, l’acteur Tom Selleck a raté le rôle d’Indiana Jones.',
+    explanation:
+      'La Ferrari n’est pas à lui : elle est à Robin Masters, un riche écrivain. Magnum loge chez lui et veille sur sa maison.',
   },
   {
     type: 'text',
@@ -416,7 +446,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Angus MacGyver', 'McGuyver', 'McGiver', 'MacGuiver'],
     nearMisses: ['Magnum', 'Columbo', 'Michael Knight'],
     difficulty: 'medium',
-    explanation: 'Son nom est devenu un verbe anglais : « to MacGyver » veut dire « bricoler ».',
+    explanation:
+      'Il déteste les armes à feu, et préfère la science et le bricolage. « To MacGyver » est même devenu un verbe anglais.',
   },
   {
     type: 'text',
@@ -426,7 +457,7 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['Dr House', 'Star Trek', 'Sherlock'],
     difficulty: 'medium',
     explanation:
-      'Quand un acteur s’en va, le héros se « régénère » et change de visage : très pratique.',
+      'Son héros se fait appeler le Docteur, et personne ne connaît son vrai nom. Sa cabine est plus grande à l’intérieur.',
   },
   {
     type: 'number',
@@ -436,7 +467,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Belgique', 'Histoire'],
     difficulty: 'medium',
     explanation:
-      'La même année, le couronnement d’Élisabeth II a fait vendre beaucoup de téléviseurs.',
+      'C’était le 31 octobre, avec un programme en français et un en néerlandais. L’INR est devenu plus tard la RTBF et la VRT.',
   },
   {
     type: 'number',
@@ -447,7 +478,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
     explanation:
-      'Napoléon voulait ce fort pour protéger l’arsenal de Rochefort. Il a été fini bien trop tard.',
+      'C’est presque la longueur d’un Boeing 747. Le fort, tout en ovale, fait environ 31 mètres de large et 20 de haut.',
   },
   {
     type: 'choice',
@@ -456,7 +487,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Livres et BD'],
     difficulty: 'medium',
-    explanation: 'La vraie Laura Ingalls a publié son premier livre à 65 ans.',
+    explanation:
+      'Laura Ingalls a vraiment existé : elle a raconté dans ses livres son enfance chez les pionniers, dans les années 1870.',
   },
   {
     type: 'choice',
@@ -466,7 +498,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherWordings: ['Planète Melmac'],
     difficulty: 'hard',
     explanation:
-      '« Melmac » était aussi le nom d’une vaisselle en plastique très connue aux États-Unis.',
+      'Alf a fui Melmac avant son explosion. Vulcain est la planète de Spock, Krypton celle de Superman, et Tatooine celle de Luke.',
   },
   {
     type: 'choice',
@@ -475,7 +507,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'hard',
     explanation:
-      '« Borgen », « le château », est le surnom du palais où siège le parlement danois.',
+      '« Borgen », « le château », est le surnom du palais où travaillent le Premier ministre et le parlement danois.',
   },
   {
     type: 'choice',
@@ -484,7 +516,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Cerises', 'Tarte aux cerises', 'Tarte à la cerise', 'À la cerise'],
     difficulty: 'hard',
-    explanation: 'Le vrai café de la série, près de Seattle, en vend toujours.',
+    explanation:
+      'Cooper en mange au Double R, le café de la ville, avec un café bien noir. Le vrai café du tournage en sert toujours.',
   },
   {
     type: 'text',
@@ -493,7 +526,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Suits', 'The Office', 'Succession'],
     difficulty: 'hard',
-    explanation: 'Les acteurs y fumaient des cigarettes aux herbes, sans tabac.',
+    explanation:
+      'Le titre joue sur Madison Avenue, l’avenue des agences de publicité, et sur « mad », « fou » en anglais.',
   },
   {
     type: 'text',
@@ -502,7 +536,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Soprano', 'Les Soprano', 'The Sopranos'],
     nearMisses: ['Al Capone', 'Tony Montana', 'Vito Corleone'],
     difficulty: 'hard',
-    explanation: 'La série finit sur un écran noir : des téléspectateurs ont cru à une panne.',
+    explanation:
+      'La pression lui donne des crises de panique. Il en parle au docteur Melfi, en cachette de sa bande.',
   },
   {
     type: 'text',
@@ -511,7 +546,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Engrenages', 'Homeland', 'Dix pour cent'],
     difficulty: 'hard',
-    explanation: 'Dans le jargon des espions, une « légende » est une fausse vie inventée.',
+    explanation:
+      'Dans le jargon des espions, une « légende » est une fausse vie inventée. Ce bureau s’occupe des agents qui en ont une.',
   },
   {
     type: 'number',
@@ -520,7 +556,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 45,
     unit: 'épisodes',
     difficulty: 'hard',
-    explanation: 'Le lieutenant parle sans cesse de sa femme, mais on ne la voit jamais.',
+    explanation:
+      'Il y en a eu 45 de 1968 à 1978, puis 24 de 1989 à 2003. Chacun est presque un film : il dure plus d’une heure.',
   },
   {
     type: 'number',
@@ -528,7 +565,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1989,
     margin: 12,
     difficulty: 'hard',
-    explanation: 'Leur peau est jaune pour attirer l’œil de ceux qui changent de chaîne.',
+    explanation:
+      'Les Simpson sont nés en 1987, dans de petits sketchs d’une émission américaine, le « Tracey Ullman Show ».',
   },
   {
     type: 'choice',
@@ -536,7 +574,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Anthony Edwards', 'George Clooney', 'Noah Wyle', 'Eriq La Salle'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'Cet acteur était aussi Goose, le copilote de Tom Cruise dans « Top Gun ».',
+    explanation:
+      'Il l’a joué de 1994 à 2002. George Clooney était le pédiatre Doug Ross, Noah Wyle John Carter, et Eriq La Salle Peter Benton.',
   },
   {
     type: 'choice',
@@ -545,7 +584,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux', 'Cinéma'],
     difficulty: 'hard',
-    explanation: 'Des mâles jouaient le rôle : en été, ils gardent un plus beau poil.',
+    explanation:
+      'Des mâles jouaient le rôle : en été, ils gardent un plus beau poil que les femelles.',
   },
   {
     type: 'choice',
@@ -577,7 +617,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Insomnia', 'Insomnie'],
     difficulty: 'hard',
-    explanation: 'Elle s’est aussi appelée « Six of One » et « Friends Like Us » avant sa sortie.',
+    explanation:
+      'Ce titre rappelle le café où les amis se retrouvent. La série s’est aussi appelée « Six of One » et « Friends Like Us ».',
   },
   {
     type: 'choice',
@@ -593,7 +634,7 @@ export const TELEVISION: ThemeQuestion[] = [
     ],
     difficulty: 'medium',
     explanation:
-      'Une confiserie d’Albuquerque en préparait au début. Elle en a ensuite vendu aux fans.',
+      'Il a l’air de vrais cristaux, et les acteurs pouvaient en manger. Une confiserie d’Albuquerque l’a préparé au début.',
   },
   {
     type: 'choice',
@@ -604,6 +645,6 @@ export const TELEVISION: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'medium',
     explanation:
-      'Peter Falk ne voulait pas de chien dans la série, puis il a vu ce basset fatigué.',
+      'Columbo n’a jamais réussi à lui trouver un vrai nom. Ce basset fatigué apparaît dans la série en 1972.',
   },
 ];

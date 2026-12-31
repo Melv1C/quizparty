@@ -7,7 +7,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Hadès', 'Zeus', 'Apollon', 'Poséidon'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Pour séduire, il s’est changé en taureau, en cygne et même en pluie d’or.',
+    explanation:
+      'Après avoir vaincu les Titans, trois frères ont tiré le monde au sort : à lui le ciel, à Poséidon la mer, à Hadès les Enfers.',
   },
   {
     type: 'text',
@@ -16,7 +17,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Gorgone'],
     nearMisses: ['Médée', 'L’Hydre', 'La Chimère'],
     difficulty: 'easy',
-    explanation: 'Quiconque croise son regard se change en pierre.',
+    explanation:
+      'C’est l’une des trois Gorgones : son regard change en pierre. Persée la tue en ne regardant que son reflet dans un bouclier.',
   },
   {
     type: 'choice',
@@ -24,7 +26,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Persée', 'Dédale', 'Icare', 'Phaéton'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'La chaleur a fait fondre la cire qui tenait ses ailes.',
+    explanation:
+      'La chaleur a fait fondre la cire de ses ailes. Son père, Dédale, les avait fabriquées pour s’enfuir de Crète.',
   },
   {
     type: 'number',
@@ -33,7 +36,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 8,
     unit: 'travaux',
     difficulty: 'easy',
-    explanation: 'Pour l’un d’eux, il a nettoyé d’immenses écuries en un seul jour.',
+    explanation:
+      'Hercule devait se racheter d’un crime en dix travaux. Mais le roi Eurysthée en a refusé deux, et il a fallu les remplacer.',
   },
   {
     type: 'text',
@@ -43,7 +47,8 @@ export const MYTHS: ThemeQuestion[] = [
     nearMisses: ['Odin', 'Loki', 'Tyr'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'En anglais, jeudi se dit « Thursday » : c’est le jour de Thor.',
+    explanation:
+      'Son marteau, Mjöllnir, revient toujours dans sa main. En anglais, jeudi est le jour de ce dieu : « Thursday ».',
   },
   {
     type: 'choice',
@@ -52,7 +57,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite', 'Géographie'],
     difficulty: 'easy',
-    explanation: 'Sa photo la plus célèbre, en 1934, montrait en fait un sous-marin jouet.',
+    explanation:
+      '« Loch » veut dire « lac » en gaélique écossais. La plus célèbre photo du monstre, en 1934, montrait un sous-marin jouet.',
   },
   {
     type: 'choice',
@@ -61,7 +67,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'À Dinant, un rocher porte son nom : il l’aurait fendu d’un coup de sabot.',
+    explanation:
+      'Ce cheval-fée s’allongeait pour porter les quatre frères. À Dinant, un rocher qu’il aurait fendu d’un coup de sabot a son nom.',
   },
   {
     type: 'number',
@@ -70,7 +77,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 6,
     unit: 'muses',
     difficulty: 'medium',
-    explanation: 'Le mot « musée » vient d’elles.',
+    explanation:
+      'Zeus et Mnémosyne, la Mémoire, ont eu ces neuf filles en neuf nuits. Chacune inspire un art ou un savoir, comme l’histoire.',
   },
   {
     type: 'choice',
@@ -78,7 +86,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le Cyclope', 'Le Minotaure', 'Le Satyre', 'Le Centaure'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Après l’avoir tuée, Thésée est ressorti grâce au fil d’Ariane.',
+    explanation:
+      'Né d’une reine de Crète et d’un taureau, il dévorait de jeunes Athéniens. Le centaure, lui, est mi-homme, mi-cheval.',
   },
   {
     type: 'text',
@@ -87,7 +96,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Durandal', 'Joyeuse'],
     difficulty: 'medium',
-    explanation: 'À la mort du roi, elle est jetée dans un lac, où une main la saisit.',
+    explanation:
+      'Dans certains récits, Arthur la retire d’un rocher et prouve qu’il est roi. Dans d’autres, la Dame du lac la lui donne.',
   },
   {
     type: 'choice',
@@ -96,7 +106,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Attraper un crin de la queue du dragon porterait bonheur pour un an.',
+    explanation:
+      'D’après sa légende, ce saint a tué un dragon pour sauver une princesse. À Mons, leur combat s’appelle le Lumeçon.',
   },
   {
     type: 'number',
@@ -105,7 +116,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 3,
     unit: 'têtes',
     difficulty: 'easy',
-    explanation: 'Orphée a réussi à l’endormir avec sa musique.',
+    explanation:
+      'Avec ses trois têtes, Cerbère surveille l’entrée des Enfers : les morts ne peuvent plus en sortir.',
   },
   {
     type: 'text',
@@ -114,7 +126,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Horus', 'Osiris', 'Seth'],
     difficulty: 'hard',
-    explanation: 'Au jugement des morts, le cœur devait être aussi léger qu’une plume.',
+    explanation:
+      'Les chacals rôdaient autour des tombes : les Égyptiens en ont fait un gardien des morts. Il veille aussi sur les momies.',
   },
   {
     type: 'choice',
@@ -123,7 +136,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    explanation: 'À l’origine, la boîte était une jarre : c’est une erreur de traduction.',
+    explanation:
+      'Pandore a ouvert la boîte par curiosité, et tous les malheurs en sont sortis. Elle l’a refermée juste à temps pour la garder.',
   },
   {
     type: 'number',
@@ -133,7 +147,8 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Livres et BD'],
     difficulty: 'medium',
-    explanation: 'À son arrivée, son vieux chien Argos le reconnaît, puis meurt.',
+    explanation:
+      'Ulysse a crevé l’œil du cyclope, un fils de Poséidon : le dieu de la mer se venge. La nymphe Calypso le retient aussi sept ans.',
   },
   {
     type: 'choice',
@@ -142,7 +157,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'Romulus a ensuite tué son frère et donné son nom à Rome.',
+    explanation:
+      'Les jumeaux avaient été abandonnés au bord du Tibre. Elle les a allaités, et Romulus a plus tard fondé Rome.',
   },
   {
     type: 'text',
@@ -152,7 +168,8 @@ export const MYTHS: ThemeQuestion[] = [
     nearMisses: ['Le genou', 'La cheville'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    explanation: 'Sa mère l’avait tenu par là pour le plonger dans le Styx.',
+    explanation:
+      'Sa mère l’a tenu par là en le plongeant dans le Styx, un fleuve des Enfers. Le reste de son corps est devenu invulnérable.',
   },
   {
     type: 'choice',
@@ -160,7 +177,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['De bois', 'D’argile', 'De fer', 'De pierre'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'Dans une version, on efface une lettre sur son front pour l’arrêter.',
+    explanation:
+      'Comme Adam dans la Bible, il est modelé dans la terre. Un rabbin de Prague aurait créé le plus célèbre au XVIe siècle.',
   },
   {
     type: 'number',
@@ -169,7 +187,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 4,
     unit: 'pattes',
     difficulty: 'hard',
-    explanation: 'Sa mère est le dieu Loki, qui s’était changé en jument.',
+    explanation:
+      'Avec huit pattes, Sleipnir est le plus rapide des chevaux : il galope même dans le ciel. Sa mère est le dieu Loki !',
   },
   {
     type: 'choice',
@@ -177,7 +196,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'C’étaient des femmes-oiseaux : la queue de poisson date du Moyen Âge.',
+    explanation:
+      'Les sirènes que rencontre Ulysse étaient vues comme des femmes-oiseaux. La queue de poisson date du Moyen Âge.',
   },
   {
     type: 'choice',
@@ -185,7 +205,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['De ses plumes', 'De ses larmes', 'De son œuf', 'De ses cendres'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'L’historien grec Hérodote en parlait déjà, mais il ne l’avait vu qu’en peinture.',
+    explanation:
+      'Quand il se sent vieux, cet oiseau se laisse brûler dans son nid. Un jeune phénix en sort, et tout recommence.',
   },
   {
     type: 'text',
@@ -194,7 +215,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Éros', 'Amour'],
     nearMisses: ['Apollon', 'Vénus', 'Adonis'],
     difficulty: 'easy',
-    explanation: 'Chez Ovide, il a aussi des flèches de plomb, qui font fuir l’amour.',
+    explanation:
+      'C’est le fils de Vénus, la déesse de l’amour. « Cupido » veut dire « désir » en latin. Les Grecs l’appelaient Éros.',
   },
   {
     type: 'number',
@@ -205,7 +227,7 @@ export const MYTHS: ThemeQuestion[] = [
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
     explanation:
-      'Rodolphe est né en 1939, dans un livre offert aux clients d’une chaîne de magasins américaine.',
+      'Un poème de 1823 en citait huit, dont Comète et Cupidon. Rodolphe s’est ajouté en 1939, dans un livre pour enfants.',
   },
   {
     type: 'choice',
@@ -213,7 +235,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Un char', 'Un rocher', 'Un tonneau', 'Une charrue'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Sisyphe avait enchaîné la Mort : plus personne ne mourait.',
+    explanation:
+      'Sisyphe avait trompé les dieux et la Mort. Pour le punir, le rocher redescend toujours juste avant le sommet.',
   },
   {
     type: 'text',
@@ -222,7 +245,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Le roi Midas'],
     nearMisses: ['Crésus', 'Minos', 'Salomon'],
     difficulty: 'medium',
-    explanation: 'Apollon lui a aussi fait pousser des oreilles d’âne.',
+    explanation:
+      'Le dieu Dionysos lui avait accordé ce vœu. Mais même son pain devenait de l’or : il a supplié le dieu de tout annuler.',
   },
   {
     type: 'number',
@@ -232,7 +256,8 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'queues',
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    explanation: 'Ces renards, les kitsune, aiment se changer en belles jeunes femmes.',
+    explanation:
+      'Plus ce renard, le kitsune, vieillit et gagne en pouvoir, plus il a de queues. Avec neuf, il aurait au moins mille ans.',
   },
   {
     type: 'choice',
@@ -241,7 +266,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'Le rocher de la Lorelei existe vraiment : il est haut de 132 mètres.',
+    explanation:
+      'Le rocher de la Lorelei, haut de 132 mètres, domine en Allemagne un virage étroit du fleuve, longtemps dangereux.',
   },
   {
     type: 'choice',
@@ -261,7 +287,7 @@ export const MYTHS: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'On leur laissait de la nourriture et des souliers usés : le matin, tout était réparé.',
+      'Plusieurs grottes s’appellent « trou des Nutons ». Ces lutins y réparaient les souliers en échange de nourriture.',
   },
   {
     type: 'choice',
@@ -278,7 +304,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 50,
     margin: 40,
     difficulty: 'hard',
-    explanation: 'Toutes sauf une avaient tué leur mari pendant leur nuit de noces.',
+    explanation:
+      '« Danaïdes » veut dire « filles de Danaos », et ce roi en avait cinquante. Presque toutes ont tué leur mari, d’où la punition.',
   },
   {
     type: 'choice',
@@ -286,7 +313,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Poséidon', 'Arès', 'Apollon', 'Hermès'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Les Grecs accusaient aussi ce dieu de provoquer les tremblements de terre.',
+    explanation:
+      'Zeus, Hadès et lui ont tiré le monde au sort : il a eu la mer. Les Romains l’appelaient Neptune.',
   },
   {
     type: 'choice',
@@ -295,7 +323,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'En 1725, en Serbie, on a déterré un mort accusé d’être un vampire, pour le brûler.',
+      'Son odeur forte devait chasser les maladies et les mauvais esprits. Le roman « Dracula », en 1897, a rendu l’idée célèbre.',
   },
   {
     type: 'choice',
@@ -304,7 +332,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'Ce lutin, le leprechaun, est cordonnier : il ne fabrique jamais qu’un seul soulier.',
+      'Ce lutin, le leprechaun, y cache son trésor. Personne ne peut l’atteindre : l’arc-en-ciel recule quand tu avances.',
   },
   {
     type: 'choice',
@@ -313,7 +341,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'easy',
     explanation:
-      'Des crânes d’éléphants nains, avec un grand trou au milieu, ont peut-être inspiré ce géant.',
+      'Son nom veut dire « œil rond » en grec. Le plus célèbre, Polyphème, enferme Ulysse, qui lui crève son œil pour s’enfuir.',
   },
   {
     type: 'text',
@@ -322,7 +350,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Robin Hood'],
     nearMisses: ['Zorro', 'Arsène Lupin', 'Guillaume Tell'],
     difficulty: 'easy',
-    explanation: 'Dans les plus vieux récits, ce hors-la-loi ne donne presque rien aux pauvres.',
+    explanation:
+      'Cet archer anglais se bat contre le shérif de Nottingham. On le chante depuis le Moyen Âge, sans preuve qu’il ait existé.',
   },
   {
     type: 'text',
@@ -331,7 +360,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Merlin l’Enchanteur'],
     nearMisses: ['Gandalf', 'Lancelot', 'Perceval'],
     difficulty: 'easy',
-    explanation: 'Une fée, dont ce magicien était amoureux, l’aurait enfermé pour toujours.',
+    explanation:
+      'Il aide Arthur à devenir roi, puis le guide par ses prophéties. Une fée qu’il aimait l’aurait enfermé pour toujours.',
   },
   {
     type: 'number',
@@ -350,7 +380,7 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'jours',
     difficulty: 'easy',
     explanation:
-      'Un récit de Mésopotamie, plus ancien, parlait déjà d’un déluge et d’un bateau plein d’animaux.',
+      'Dans la Bible, le nombre 40 marque souvent une épreuve : 40 ans dans le désert, ou 40 jours de jeûne pour Jésus.',
   },
   {
     type: 'number',
@@ -359,7 +389,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 12,
     difficulty: 'easy',
     explanation:
-      'À Bugarach, en France, on a fermé la montagne : des gens comptaient s’y réfugier.',
+      'Un cycle de plus de 5 000 ans de ce calendrier finissait en décembre. Pour les Mayas, un autre devait simplement commencer.',
   },
   {
     type: 'choice',
@@ -369,7 +399,7 @@ export const MYTHS: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'easy',
     explanation:
-      'En 2017, on a analysé l’ADN de « restes de yéti » : presque tous venaient d’ours.',
+      'Les récits de yéti viennent du Népal et du Tibet. En 2017, on a analysé l’ADN de ses « restes » : presque tous venaient d’ours.',
   },
   {
     type: 'choice',
@@ -378,7 +408,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'medium',
     explanation:
-      'À Chypre, on montre aux touristes le rocher où cette déesse serait sortie de l’eau.',
+      '« Aphros » veut dire « écume » en grec : les Grecs expliquaient ainsi son nom. Les Romains l’appelaient Vénus.',
   },
   {
     type: 'choice',
@@ -387,7 +417,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'medium',
     explanation:
-      'Dans le Caucase, on a longtemps filtré l’or des rivières avec des peaux de mouton.',
+      'C’est la peau d’un bélier ailé. Jason devait la ramener de Colchide, au bord de la mer Noire, pour récupérer son trône.',
   },
   {
     type: 'choice',
@@ -396,7 +426,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'medium',
     explanation:
-      'Les guerriers s’y battent toute la journée, et leurs blessures guérissent pour le dîner.',
+      'Les Valkyries y mènent des guerriers morts au combat. Ils s’y entraînent pour le Ragnarök, la bataille de la fin du monde.',
   },
   {
     type: 'choice',
@@ -404,7 +434,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['En pierre', 'En sel', 'En arbre', 'En colombe'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'En Israël, une colonne de sel du mont Sodome porte encore son nom.',
+    explanation:
+      'Elle s’est retournée pour voir brûler Sodome, malgré l’interdiction. Près de la mer Morte, une colonne de sel porte son nom.',
   },
   {
     type: 'choice',
@@ -412,7 +443,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Deux corbeaux', 'Deux loups', 'Deux aigles', 'Deux chats'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Ces deux corbeaux s’appellent « Pensée » et « Mémoire », en vieux norrois.',
+    explanation:
+      '« Pensée » et « Mémoire » survolent le monde chaque jour, puis lui parlent à l’oreille. Ses deux loups, eux, restent près de lui.',
   },
   {
     type: 'text',
@@ -421,7 +453,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Atlas', 'Cronos', 'Épiméthée'],
     difficulty: 'medium',
-    explanation: 'Un aigle venait chaque jour manger son foie, qui repoussait la nuit.',
+    explanation:
+      'Il avait pitié des hommes, privés de feu. Zeus l’a enchaîné : chaque jour, un aigle mangeait son foie, qui repoussait.',
   },
   {
     type: 'text',
@@ -430,7 +463,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Shiva', 'Vishnou', 'Krishna'],
     difficulty: 'medium',
-    explanation: 'Ce dieu se déplace souvent sur le dos d’une souris ou d’un rat.',
+    explanation:
+      'Son père, Shiva, lui avait coupé la tête sans le reconnaître. Il l’a remplacée par celle d’un éléphant.',
   },
   {
     type: 'number',
@@ -439,7 +473,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 6,
     unit: 'plaies',
     difficulty: 'medium',
-    explanation: 'Lors de la deuxième, des grenouilles envahissent même les lits et les fours.',
+    explanation:
+      'Le pharaon refusait de libérer les Hébreux. Il n’a cédé qu’après la dixième : la mort des premiers-nés.',
   },
   {
     type: 'number',
@@ -448,7 +483,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 70,
     unit: 'yeux',
     difficulty: 'medium',
-    explanation: 'À sa mort, la déesse Héra aurait posé ses yeux sur les plumes du paon.',
+    explanation:
+      'Quand Argus dort, une partie de ses cent yeux reste ouverte. À sa mort, Héra les aurait posés sur les plumes du paon.',
   },
   {
     type: 'choice',
@@ -457,7 +493,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    explanation: 'Mardi vient de Mars, mercredi de Mercure et samedi du sabbat.',
+    explanation:
+      'Vendredi vient du latin « Veneris dies », le « jour de Vénus ». Mardi est celui de Mars, et mercredi celui de Mercure.',
   },
   {
     type: 'choice',
@@ -466,7 +503,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'hard',
     explanation:
-      'Un écureuil y court de haut en bas, pour porter les insultes d’un aigle à un dragon.',
+      'C’est un frêne immense, qui porte tous les mondes. Bifröst est un pont, Fenrir un loup et Mjöllnir le marteau de Thor.',
   },
   {
     type: 'choice',
@@ -482,7 +519,7 @@ export const MYTHS: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'À Vielsalm, les macralles ont leur sabbat, chaque été, à la veille de la fête des myrtilles.',
+      'C’est leur nom en wallon. À Vielsalm, en Ardenne, elles tiennent un sabbat chaque été, à la veille de la fête des myrtilles.',
   },
   {
     type: 'choice',
@@ -491,7 +528,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'hard',
     explanation:
-      'À Saint Augustine, en Floride, des touristes boivent encore l’eau de « sa » source.',
+      'Son eau rendrait la jeunesse. Cet Espagnol a exploré la Floride en 1513, mais il ne parle jamais de cette source.',
   },
   {
     type: 'text',
@@ -500,7 +537,8 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Fée Mélusine'],
     nearMisses: ['Morgane', 'Viviane', 'Carabosse'],
     difficulty: 'hard',
-    explanation: 'Son mari avait promis de ne jamais la voir le samedi, le jour de son bain.',
+    explanation:
+      'Son mari avait promis de ne jamais la voir le samedi. Il l’a surprise au bain, avec sa queue, et elle s’est enfuie.',
   },
   {
     type: 'text',
@@ -527,7 +565,8 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 500,
     unit: 'ans',
     difficulty: 'hard',
-    explanation: 'Mathusalem a donné son nom à une bouteille de champagne de six litres.',
+    explanation:
+      'Aucun personnage de la Bible ne vit plus longtemps : Adam s’arrête à 930 ans. Mathusalem serait mort l’année du Déluge.',
   },
   {
     type: 'number',
@@ -537,7 +576,8 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'voyages',
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    explanation: 'Au premier, l’île où il débarque est en fait le dos d’un poisson géant.',
+    explanation:
+      'Dans « Les Mille et Une Nuits », Sinbad raconte un voyage par jour à un pauvre porteur, pendant sept jours.',
   },
   {
     type: 'choice',
@@ -556,7 +596,7 @@ export const MYTHS: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'Le calmar géant peut dépasser dix mètres. On l’a filmé vivant dans les profondeurs en 2012.',
+      'Le kraken ressemble au calmar géant, qui peut dépasser dix mètres. On a filmé cet animal dans les profondeurs en 2012.',
   },
   {
     type: 'choice',
@@ -575,7 +615,7 @@ export const MYTHS: ThemeQuestion[] = [
     ],
     difficulty: 'hard',
     explanation:
-      'Le géant attendait la déesse Freyja. Loki accompagnait Thor, déguisé en servante.',
+      'Le géant avait volé le marteau de Thor, et exigeait d’épouser la déesse Freyja. Thor est allé au mariage à sa place.',
   },
   {
     type: 'choice',
@@ -584,7 +624,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: ['Un mortier géant', 'Un grand mortier', 'Dans un mortier'],
     difficulty: 'hard',
-    explanation: 'Sa maison est posée sur des pattes de poule.',
+    explanation:
+      'C’est un grand bol où l’on pile le grain. La sorcière le conduit avec le pilon, et efface ses traces avec un balai.',
   },
   {
     type: 'choice',
@@ -599,7 +640,7 @@ export const MYTHS: ThemeQuestion[] = [
     ],
     difficulty: 'hard',
     explanation:
-      'C’est celle de sa grand-mère. Il en a aussi fait un hameçon, pour pêcher une île.',
+      'C’est celle de sa grand-mère, un os magique. Maui trouvait les journées trop courtes : le Soleil a dû aller moins vite.',
   },
   {
     type: 'choice',
@@ -617,7 +658,7 @@ export const MYTHS: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'medium',
     explanation:
-      'La chanson lui ordonne de faire caca. Avant, on la nourrit et on lui met une couverture.',
+      'C’est le « tió ». On le nourrit avant Noël, puis on le frappe en chantant, pour qu’il fasse caca des cadeaux.',
   },
   {
     type: 'choice',
@@ -626,6 +667,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Eau', 'Un peu d’eau', 'L’eau de sa rivière'],
     difficulty: 'hard',
-    explanation: 'Pour le vaincre, salue-le : très poli, il s’incline aussi, et renverse tout.',
+    explanation:
+      'Cette eau fait sa force. Pour le vaincre, salue-le : très poli, il s’incline aussi, et renverse tout.',
   },
 ];
