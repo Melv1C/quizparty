@@ -104,7 +104,12 @@ export function TitleBlocks({ colours }: { colours: string[] }) {
         ))}
       </Still>
       <mesh geometry={FACES}>
-        <meshLambertMaterial map={texture} />
+        <meshLambertMaterial
+          map={texture}
+          polygonOffset
+          polygonOffsetFactor={-1}
+          polygonOffsetUnits={-4}
+        />
       </mesh>
     </>
   );
