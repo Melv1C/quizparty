@@ -20,6 +20,10 @@ const MESSAGES: Record<Reason, { title: string; text: string }> = {
     title: 'Trop d’écrans ouverts',
     text: `Ta connexion internet a déjà ${MAX_CONNECTIONS} écrans ouverts. Ferme des pages du jeu : celle-ci reprend toute seule.`,
   },
+  'too-many-attempts': {
+    title: 'Trop de connexions',
+    text: 'Ta connexion internet vient d’ouvrir trop d’écrans. Attends une minute : celui-ci reprend tout seul.',
+  },
   'too-many-codes': {
     title: 'Trop de codes essayés',
     text: 'Ta connexion internet a essayé trop de codes sans partie. Réessaie dans quelques minutes.',

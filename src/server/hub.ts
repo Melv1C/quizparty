@@ -45,11 +45,7 @@ export class Hub {
   }
 
   public open(connection: Connection) {
-    if (!this.#connections.add(connection)) {
-      connection.send({ type: 'turned-away', reason: 'too-many-connections' });
-
-      connection.close();
-    }
+    this.#connections.add(connection);
   }
 
   public receive(connection: Connection, text: string) {

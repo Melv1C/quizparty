@@ -92,3 +92,40 @@ test('a visitor with 50 screens reads why no other connects, until one closes', 
 
   await expect(refusal).toBeHidden();
 });
+
+test('a visitor who makes 1,000 requests in 10 seconds gets no more, and the others do', async ({
+  request,
+  playwright,
+  baseURL,
+}) => {
+  const statuses: number[] = [];
+
+  for (let batch = 0; batch < 20; batch += 1) {
+    const answers = await Promise.all(
+      Array.from({ length: 50 }, async () => request.get('/icon.svg')),
+    );
+
+    statuses.push(...answers.map(answer => answer.status()));
+  }
+
+  expect(new Set(statuses)).toStrictEqual(new Set([200]));
+
+  for (const path of ['/icon.svg', '/', '/api/version']) {
+    const refused = await request.get(path);
+
+    expect(refused.status()).toBe(429);
+
+    expect(refused.headers()['retry-after']).toBe('10');
+  }
+
+  const neighbour = await playwright.request.newContext({
+    baseURL,
+    extraHTTPHeaders: { 'X-Forwarded-For': '198.51.100.7' },
+  });
+
+  const answer = await neighbour.get('/');
+
+  expect(answer.status()).toBe(200);
+
+  await neighbour.dispose();
+});

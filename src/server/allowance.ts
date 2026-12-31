@@ -6,6 +6,15 @@ export const JOINS = { max: 60, period: TRIES_PERIOD };
 /** The codes without a game that an address tries. */
 export const UNKNOWN_CODES = { max: 30, period: TRIES_PERIOD };
 
+/** The connections that an address opens. */
+export const NEW_CONNECTIONS = { max: 100, period: 60 * 1000 };
+
+/** The messages that an address sends, all its connections together. */
+export const MESSAGES = { max: 1000, period: 10 * 1000 };
+
+/** The HTTP requests that an address makes, static files included. */
+export const REQUESTS = { max: 1000, period: 10 * 1000 };
+
 /** How often each address may do something: `max` times in any `period` milliseconds. */
 export class Allowance {
   readonly #used = new Map<string, number>();
