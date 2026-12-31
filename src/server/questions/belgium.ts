@@ -592,4 +592,43 @@ export const BELGIUM: ThemeQuestion[] = [
     funFact:
       'En 2026, la ville a arrêté : on montre les poissons dans un bocal, puis on les relâche.',
   },
+  {
+    type: 'choice',
+    text: 'Au carnaval de Stavelot, avec quoi les Blancs Moussis frappent-ils les gens ?',
+    choices: ['Des poireaux', 'Des vessies de porc', 'Des oreillers', 'Des chaussettes'],
+    rightAnswer: 1,
+    otherWordings: ['Des vessies', 'Des vessies gonflées', 'Une vessie', 'Des vessies de cochon'],
+    otherThemes: ['Insolite'],
+    difficulty: 'medium',
+    funFact:
+      'D’après la tradition, leur habit rappelle les moines, privés de carnaval par leur abbé.',
+  },
+  {
+    type: 'choice',
+    text: 'Au crossage de Chièvres, que doit toucher la balle, le mercredi des Cendres ?',
+    choices: ['Une porte d’église', 'Une cloche', 'Un réverbère', 'Un tonneau de bière'],
+    rightAnswer: 3,
+    otherWordings: ['Un tonneau', 'Un fût', 'Un fût de bière', 'Un baril'],
+    otherThemes: ['Sport'],
+    difficulty: 'hard',
+    funFact:
+      'Chaque café a son tonneau devant la porte. En 2025, plus de 1 800 joueurs sont venus.',
+  },
+  {
+    type: 'choice',
+    text: 'En 2020, qu’a-t-on retrouvé dans une fontaine de Verviers, pendant des travaux ?',
+    choices: ['Un obus', 'Un cœur humain', 'Un dentier', 'Une couronne'],
+    rightAnswer: 1,
+    otherWordings: [
+      'Un cœur',
+      'Le cœur d’un bourgmestre',
+      'Le cœur du bourgmestre',
+      'Le cœur d’un maire',
+      'Un cœur de bourgmestre',
+    ],
+    otherThemes: ['Insolite'],
+    difficulty: 'hard',
+    funFact:
+      'C’est celui de Pierre David, un bourgmestre. Il y était depuis 1883, dans une boîte en zinc.',
+  },
 ];

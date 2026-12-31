@@ -553,4 +553,42 @@ export const POP_CULTURE: ThemeQuestion[] = [
     difficulty: 'hard',
     funFact: 'L’acheteur l’a payé 14,83 dollars, en sachant qu’il était cassé.',
   },
+  {
+    type: 'choice',
+    text: 'Que nettoyait-on avec la pâte à modeler Play-Doh, avant d’en faire un jouet ?',
+    choices: ['L’argenterie', 'Le papier peint', 'Les tapis', 'Les chaussures'],
+    rightAnswer: 1,
+    otherWordings: ['Les murs', 'La suie', 'La tapisserie', 'Un mur'],
+    difficulty: 'medium',
+    funFact:
+      'Elle enlevait la suie du charbon. Avec le chauffage au gaz, elle ne servait plus à rien.',
+  },
+  {
+    type: 'choice',
+    text: 'Comment Walt Disney voulait-il d’abord appeler Mickey, d’après la légende ?',
+    choices: ['Mortimer', 'Maxwell', 'Milton', 'Barnaby'],
+    rightAnswer: 0,
+    otherWordings: ['Mortimer Mouse', 'Mortimer la souris'],
+    otherThemes: ['Cinéma'],
+    difficulty: 'medium',
+    funFact:
+      'Sa femme, Lillian, préférait Mickey. Mortimer est devenu un rival, dans un film de 1936.',
+  },
+  {
+    type: 'choice',
+    text: 'À quoi le frisbee doit-il son nom ?',
+    choices: ['Un chien', 'Une marque de tartes', 'Une île', 'Un insecte'],
+    rightAnswer: 1,
+    otherWordings: [
+      'Un moule à tarte',
+      'Une tarte',
+      'Une pâtisserie',
+      'Une boulangerie',
+      'Un pâtissier',
+      'Un plat à tarte',
+    ],
+    otherThemes: ['Mots et expressions', 'Sport'],
+    difficulty: 'hard',
+    funFact: 'Des étudiants se lançaient, dit-on, les moules vides de la Frisbie Pie Company.',
+  },
 ];
