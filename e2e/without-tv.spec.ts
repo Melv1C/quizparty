@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { answer, expect, join, openPhone, scoresOn, test as base } from './fixtures';
+import { answer, expect, join, openPhone, scoresOn, test as base, turnOffBluff } from './fixtures';
 
 const expectNoTv = async (...pages: Page[]) => {
   for (const page of pages) {
@@ -56,6 +56,8 @@ test.describe('a group without a TV', () => {
   test('plays, stops and restarts the game', async ({ screens: { captain, second } }) => {
     const start = captain.getByRole('button', { name: 'Lancer la partie' });
     const timer = second.getByRole('timer');
+
+    await turnOffBluff(captain);
 
     await start.click();
 

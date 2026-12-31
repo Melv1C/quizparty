@@ -21,4 +21,4 @@ export type Settings = z.infer<typeof settingsSchema>;
 
 export type SettingsChange = z.infer<typeof settingsChangeSchema>;
 
-export const DEFAULT_SETTINGS: Settings = { pace: 'normal', difficulty: 'mixed', off: ['bluff'] };
+export const DEFAULT_SETTINGS: Settings = { pace: 'normal', difficulty: 'mixed', off: [] };

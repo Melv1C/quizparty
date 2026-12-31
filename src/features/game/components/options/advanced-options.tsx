@@ -84,15 +84,12 @@ const themesHintOf = (lengths: readonly Length[]) => {
 const changesOf = ({ pace, difficulty, off }: Settings) => {
   const themesLeft = leftOf(THEMES, off);
 
-  const typesOff = TYPES.filter(type => type !== 'bluff' && off.includes(type)).map(
-    type => TYPE_NAMES[type],
-  );
+  const typesOff = TYPES.filter(type => off.includes(type)).map(type => TYPE_NAMES[type]);
 
   const changes = {
     difficulty: [difficulty !== DEFAULT_SETTINGS.difficulty && DIFFICULTY_NAMES[difficulty]],
     pace: [pace !== DEFAULT_SETTINGS.pace && PACE_NAMES[pace]],
     off: [
-      !off.includes('bluff') && `avec ${TYPE_NAMES.bluff}`,
       typesOff.length > 0 && `sans ${typesOff.join(' ni ')}`,
       themesLeft < THEMES.length &&
         `${themesLeft || 'aucun'}\u{A0}${themesLeft > 1 ? 'thèmes' : 'thème'}`,

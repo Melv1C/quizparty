@@ -1,8 +1,10 @@
-import { answer, expect, openLobby, skip, test } from './fixtures';
+import { answer, expect, openLobby, skip, test, turnOffBluff } from './fixtures';
 import { readQuestion } from './questions';
 
 test('a player reports the question once they know its answer', async ({ page: tv, browser }) => {
   const { captain, second } = await openLobby(tv, browser);
+
+  await turnOffBluff(captain);
 
   await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 

@@ -9,6 +9,7 @@ import {
   pathByTv,
   scoresOn,
   test as base,
+  turnOffBluff,
 } from './fixtures';
 
 const test = base.extend<object, { screens: { tv: Page; phone: Page; remote: Page } }>({
@@ -41,6 +42,8 @@ test('a player switches place in the middle of a question, and keeps their answe
   const remote = await openPhone(browser, `/jouer/${code}`);
 
   await join(remote, 'Tom');
+
+  await turnOffBluff(phone);
 
   await phone.getByRole('button', { name: 'Lancer la partie' }).click();
 
@@ -82,6 +85,8 @@ test.describe('a remote player, with a TV and a phone in front of it', () => {
     await expect(remote.getByRole('heading', { name: 'Bienvenue, Tom !' })).toBeVisible();
 
     await expect(remote.getByRole('button', { name: 'Active le son' })).toBeVisible();
+
+    await turnOffBluff(phone);
 
     await phone.getByRole('button', { name: 'Lancer la partie' }).click();
 

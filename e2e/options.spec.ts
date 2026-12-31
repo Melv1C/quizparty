@@ -89,6 +89,8 @@ test('the captain only starts a game that the themes and the types can fill', as
 
   await turn('Texte');
 
+  await turn('Bluff');
+
   await expect(captain.getByRole('button', { name: 'Nombre', exact: true })).toBeDisabled();
 
   await expect(captain.getByRole('button', { name: '25', exact: true })).toBeDisabled();
@@ -97,7 +99,7 @@ test('the captain only starts a game that the themes and the types can fill', as
 
   await options.click();
 
-  await expect(options).toHaveText('Options avancées sans Choix ni Texte · 1 thème');
+  await expect(options).toHaveText('Options avancées sans Choix ni Texte ni Bluff · 1 thème');
 
   await start.click();
 
