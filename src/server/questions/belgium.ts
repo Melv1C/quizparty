@@ -8,7 +8,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Elle a ce titre depuis 1986 et se trouve là où la Sambre rejoint la Meuse.',
+    explanation: 'Elle a ce titre depuis 1986 et se trouve là où la Sambre rejoint la Meuse.',
   },
   {
     type: 'text',
@@ -18,7 +18,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Jeanneke-Pis', 'Zinneke-Pis'],
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'Sa garde-robe compte plus de mille costumes.',
+    explanation: 'Sa garde-robe compte plus de mille costumes.',
   },
   {
     type: 'choice',
@@ -27,7 +27,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Il a prêté serment le 21 juillet 1831 : c’est devenu la fête nationale.',
+    explanation: 'Il a prêté serment le 21 juillet 1831 : c’est devenu la fête nationale.',
   },
   {
     type: 'number',
@@ -37,7 +37,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'On y a élevé une butte en 1923, pour atteindre les 700 mètres.',
+    explanation: 'On y a élevé une butte en 1923, pour atteindre les 700 mètres.',
   },
   {
     type: 'choice',
@@ -46,7 +46,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie', 'Insolite'],
     difficulty: 'hard',
-    funFact: 'Là-bas, c’est souvent la porte d’entrée qui décide du pays d’une maison.',
+    explanation: 'Là-bas, c’est souvent la porte d’entrée qui décide du pays d’une maison.',
   },
   {
     type: 'text',
@@ -56,7 +56,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Ernest Solvay', 'Jean Stas', 'Alfred Nobel'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'C’est le premier plastique entièrement synthétique.',
+    explanation: 'C’est le premier plastique entièrement synthétique.',
   },
   {
     type: 'choice',
@@ -65,7 +65,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    funFact: 'La butte du Lion, haute d’environ 40 mètres, a été élevée après la bataille.',
+    explanation: 'La butte du Lion, haute d’environ 40 mètres, a été élevée après la bataille.',
   },
   {
     type: 'choice',
@@ -73,7 +73,7 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['Malmedy', 'Stavelot', 'Binche', 'Alost'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Les Gilles lancent des oranges à la foule, et il ne faut jamais les renvoyer.',
+    explanation: 'Les Gilles lancent des oranges à la foule, et il ne faut jamais les renvoyer.',
   },
   {
     type: 'text',
@@ -83,7 +83,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Gand', 'Anvers', 'Bruxelles'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Son nom viendrait d’un mot scandinave qui veut dire « débarcadère ».',
+    explanation: 'Son nom viendrait d’un mot scandinave qui veut dire « débarcadère ».',
   },
   {
     type: 'number',
@@ -93,7 +93,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'boules',
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'Il représente un cristal de fer, agrandi 165 milliards de fois.',
+    explanation: 'Il représente un cristal de fer, agrandi 165 milliards de fois.',
   },
   {
     type: 'choice',
@@ -101,7 +101,8 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['L’allemand', 'L’anglais', 'Le picard', 'Le wallon'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'La Communauté germanophone compte neuf communes, autour d’Eupen et de Saint-Vith.',
+    explanation:
+      'La Communauté germanophone compte neuf communes, autour d’Eupen et de Saint-Vith.',
   },
   {
     type: 'choice',
@@ -110,7 +111,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Le tableau s’appelle « La Trahison des images ».',
+    explanation: 'Le tableau s’appelle « La Trahison des images ».',
   },
   {
     type: 'number',
@@ -120,7 +121,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'provinces',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'Il y en avait neuf jusqu’en 1995, quand le Brabant s’est coupé en deux.',
+    explanation: 'Il y en avait neuf jusqu’en 1995, quand le Brabant s’est coupé en deux.',
   },
   {
     type: 'text',
@@ -130,7 +131,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Matthias Schoenaerts', 'Benoît Poelvoorde', 'Bouli Lanners'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Son vrai nom est Jean-Claude Van Varenberg.',
+    explanation: 'Son vrai nom est Jean-Claude Van Varenberg.',
   },
   {
     type: 'choice',
@@ -139,7 +140,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Un an plus tôt, 57 % des Belges avaient pourtant voté pour son retour.',
+    explanation: 'Un an plus tôt, 57 % des Belges avaient pourtant voté pour son retour.',
   },
   {
     type: 'choice',
@@ -148,7 +149,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    funFact: 'Quatre de ses maisons bruxelloises sont au patrimoine mondial de l’Unesco.',
+    explanation: 'Quatre de ses maisons bruxelloises sont au patrimoine mondial de l’Unesco.',
   },
   {
     type: 'number',
@@ -157,7 +158,8 @@ export const BELGIUM: ThemeQuestion[] = [
     margin: 50,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Trois locomotives ont inauguré la ligne : la Flèche, l’Éléphant et la Stephenson.',
+    explanation:
+      'Trois locomotives ont inauguré la ligne : la Flèche, l’Éléphant et la Stephenson.',
   },
   {
     type: 'text',
@@ -167,7 +169,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Père Damien', 'Edwin Hubble', 'Galilée'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Il parlait d’un « atome primitif » : le mot « Big Bang » est venu plus tard.',
+    explanation: 'Il parlait d’un « atome primitif » : le mot « Big Bang » est venu plus tard.',
   },
   {
     type: 'choice',
@@ -176,7 +178,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cuisine'],
     difficulty: 'hard',
-    funFact: 'Jean Neuhaus l’a créée en 1912, dans sa boutique de la galerie de la Reine.',
+    explanation: 'Jean Neuhaus l’a créée en 1912, dans sa boutique de la galerie de la Reine.',
   },
   {
     type: 'choice',
@@ -185,7 +187,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Le surnom vient d’un roman du début du XXe siècle sur le sac de la ville, en 1468.',
+    explanation:
+      'Le surnom vient d’un roman du début du XXe siècle sur le sac de la ville, en 1468.',
   },
   {
     type: 'text',
@@ -195,7 +198,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Le poireau', 'Le chou de Bruxelles', 'Le chou-fleur'],
     otherThemes: ['Cuisine', 'Mots et expressions'],
     difficulty: 'easy',
-    funFact: '« Witloof » veut dire « feuille blanche » : il pousse à l’abri de la lumière.',
+    explanation: '« Witloof » veut dire « feuille blanche » : il pousse à l’abri de la lumière.',
   },
   {
     type: 'number',
@@ -205,7 +208,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'communes',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'La plus petite, Saint-Josse-ten-Noode, fait à peine plus d’un kilomètre carré.',
+    explanation: 'La plus petite, Saint-Josse-ten-Noode, fait à peine plus d’un kilomètre carré.',
   },
   {
     type: 'choice',
@@ -214,7 +217,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Cuisine'],
     difficulty: 'medium',
-    funFact: 'C’est une bière d’abbaye, mais elle est brassée à Louvain, par le géant AB InBev.',
+    explanation:
+      'C’est une bière d’abbaye, mais elle est brassée à Louvain, par le géant AB InBev.',
   },
   {
     type: 'number',
@@ -224,7 +228,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'km',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'Un tram la longe presque entièrement, de La Panne à Knokke.',
+    explanation: 'Un tram la longe presque entièrement, de La Panne à Knokke.',
   },
   {
     type: 'choice',
@@ -233,7 +237,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Baudouin refusait de signer la loi sur l’avortement : le gouvernement l’a fait sans lui.',
   },
   {
@@ -244,7 +248,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Le ski', 'L’équitation', 'Le cyclisme'],
     otherThemes: ['Histoire', 'Sport'],
     difficulty: 'medium',
-    funFact: 'En 2016, des tests ADN ont confirmé que du sang trouvé sur place était le sien.',
+    explanation: 'En 2016, des tests ADN ont confirmé que du sang trouvé sur place était le sien.',
   },
   {
     type: 'choice',
@@ -253,7 +257,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Elle a environ mille habitants. Durbuy, elle, se dit « la plus petite ville du monde ».',
   },
   {
@@ -263,7 +267,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire', 'Insolite'],
     difficulty: 'hard',
-    funFact: 'Il aurait pris le nom d’Amikejo : « lieu d’amitié ».',
+    explanation: 'Il aurait pris le nom d’Amikejo : « lieu d’amitié ».',
   },
   {
     type: 'text',
@@ -273,7 +277,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Florence Nightingale', 'Gabrielle Petit', 'Mata Hari'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Édith Piaf, née deux mois plus tard, lui doit son prénom.',
+    explanation: 'Édith Piaf, née deux mois plus tard, lui doit son prénom.',
   },
   {
     type: 'choice',
@@ -286,7 +290,8 @@ export const BELGIUM: ThemeQuestion[] = [
     ],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'La Constitution les cite dans l’ordre inverse : « le rouge, le jaune et le noir ».',
+    explanation:
+      'La Constitution les cite dans l’ordre inverse : « le rouge, le jaune et le noir ».',
   },
   {
     type: 'choice',
@@ -294,7 +299,7 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['Un lion', 'Un sanglier', 'Un cheval', 'Un coq'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Le peintre Pierre Paulus l’a dessiné en 1913, la patte droite levée.',
+    explanation: 'Le peintre Pierre Paulus l’a dessiné en 1913, la patte droite levée.',
   },
   {
     type: 'text',
@@ -303,7 +308,7 @@ export const BELGIUM: ThemeQuestion[] = [
     variants: ['Walibi Belgium', 'Walibi Wavre', 'Walibi Belgique'],
     nearMisses: ['Bellewaerde', 'Plopsaland', 'Bobbejaanland'],
     difficulty: 'easy',
-    funFact: 'Son nom vient de trois communes voisines : Wavre, Limal et Bierges.',
+    explanation: 'Son nom vient de trois communes voisines : Wavre, Limal et Bierges.',
   },
   {
     type: 'number',
@@ -313,7 +318,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'On ne l’avait construit que pour les six mois de l’Expo 58.',
+    explanation: 'On ne l’avait construit que pour les six mois de l’Expo 58.',
   },
   {
     type: 'choice',
@@ -322,7 +327,8 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
-    funFact: 'À New York, en 1964, c’est pourtant la gaufre de Bruxelles qui a conquis l’Amérique.',
+    explanation:
+      'À New York, en 1964, c’est pourtant la gaufre de Bruxelles qui a conquis l’Amérique.',
   },
   {
     type: 'text',
@@ -331,7 +337,7 @@ export const BELGIUM: ThemeQuestion[] = [
     variants: ['Nicolas', 'St Nicolas', 'Sinterklaas', 'Grand saint Nicolas'],
     nearMisses: ['Père Noël', 'Saint Martin', 'Père Fouettard'],
     difficulty: 'easy',
-    funFact: 'Du côté d’Ypres et d’Alost, c’est plutôt saint Martin qui passe, en novembre.',
+    explanation: 'Du côté d’Ypres et d’Alost, c’est plutôt saint Martin qui passe, en novembre.',
   },
   {
     type: 'choice',
@@ -340,7 +346,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'En 2021, on a découvert une borne déplacée de 2 mètres : la Belgique s’était agrandie.',
   },
   {
@@ -351,7 +357,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'millions',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'La Suède en a moins, alors que son territoire est presque quinze fois plus grand.',
+    explanation:
+      'La Suède en a moins, alors que son territoire est presque quinze fois plus grand.',
   },
   {
     type: 'choice',
@@ -360,7 +367,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cuisine', 'Insolite'],
     difficulty: 'easy',
-    funFact: 'Le premier a ouvert à Bruges en 2008, et Bruxelles a le sien depuis 2025.',
+    explanation: 'Le premier a ouvert à Bruges en 2008, et Bruxelles a le sien depuis 2025.',
   },
   {
     type: 'text',
@@ -369,7 +376,7 @@ export const BELGIUM: ThemeQuestion[] = [
     variants: ['Brussels', 'Brussel', 'Bxl', 'Evere', 'Haren'],
     nearMisses: ['Mons', 'Anvers', 'Liège'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'L’OTAN a quitté Paris en 1967, après le retrait de la France de son commandement militaire.',
   },
   {
@@ -379,7 +386,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Avant son mariage, en 1960, elle écrivait des contes pour enfants et travaillait à l’hôpital.',
   },
   {
@@ -389,7 +396,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Les Allemands n’ont pas compris ce mot, qui veut dire « des noix » : il a fallu l’expliquer.',
   },
   {
@@ -400,7 +407,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Zolder', 'Chimay', 'Monza'],
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    funFact: 'Le virage porte le nom d’un ruisseau, que le fer de son eau colore en rouge.',
+    explanation: 'Le virage porte le nom d’un ruisseau, que le fer de son eau colore en rouge.',
   },
   {
     type: 'choice',
@@ -409,7 +416,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Le géant Antigon coupait celle des bateliers qui ne payaient pas : Brabo lui a rendu la pareille.',
   },
   {
@@ -420,7 +427,8 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'cloches',
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Le carillonneur joue avec les poings et les pieds, sur de grosses touches en bois.',
+    explanation:
+      'Le carillonneur joue avec les poings et les pieds, sur de grosses touches en bois.',
   },
   {
     type: 'number',
@@ -430,7 +438,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Le Congo lui appartenait en personne, mais il n’y a jamais mis les pieds.',
+    explanation: 'Le Congo lui appartenait en personne, mais il n’y a jamais mis les pieds.',
   },
   {
     type: 'choice',
@@ -438,7 +446,7 @@ export const BELGIUM: ThemeQuestion[] = [
     choices: ['Des échasses', 'Des tonneaux', 'Des chevaux', 'Des barques'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'L’Unesco a classé ces joutes au patrimoine immatériel de l’humanité en 2021.',
+    explanation: 'L’Unesco a classé ces joutes au patrimoine immatériel de l’humanité en 2021.',
   },
   {
     type: 'choice',
@@ -447,7 +455,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Sa mère était une baronne néerlandaise, et sa maison natale est à Ixelles.',
+    explanation: 'Sa mère était une baronne néerlandaise, et sa maison natale est à Ixelles.',
   },
   {
     type: 'text',
@@ -457,7 +465,7 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Louvain', 'Wavre', 'Leuven'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'On a partagé la bibliothèque selon les cotes des livres : paires d’un côté, impaires de l’autre.',
   },
   {
@@ -467,7 +475,7 @@ export const BELGIUM: ThemeQuestion[] = [
     margin: 50,
     unit: 'm',
     difficulty: 'medium',
-    funFact: 'À son ouverture, en 2002, c’était le plus haut ascenseur à bateaux du monde.',
+    explanation: 'À son ouverture, en 2002, c’était le plus haut ascenseur à bateaux du monde.',
   },
   {
     type: 'choice',
@@ -476,7 +484,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Musique', 'Histoire'],
     difficulty: 'hard',
-    funFact: 'Cet acteur français est mort au combat près de Lierre, dès octobre 1830.',
+    explanation: 'Cet acteur français est mort au combat près de Lierre, dès octobre 1830.',
   },
   {
     type: 'choice',
@@ -485,7 +493,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'À Sainte-Adresse, il avait même son bureau de poste, avec des timbres belges.',
+    explanation: 'À Sainte-Adresse, il avait même son bureau de poste, avec des timbres belges.',
   },
   {
     type: 'number',
@@ -494,7 +502,8 @@ export const BELGIUM: ThemeQuestion[] = [
     margin: 100,
     unit: 'députés',
     difficulty: 'hard',
-    funFact: 'Un incendie a ravagé leur salle en 1883 : il a fallu trois ans pour la reconstruire.',
+    explanation:
+      'Un incendie a ravagé leur salle en 1883 : il a fallu trois ans pour la reconstruire.',
   },
   {
     type: 'text',
@@ -504,7 +513,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Abraham Ortelius', 'Christophe Plantin', 'André Vésale'],
     otherThemes: ['Géographie', 'Sciences'],
     difficulty: 'hard',
-    funFact: 'Le Groenland y paraît aussi grand que l’Afrique, qui est quatorze fois plus vaste.',
+    explanation:
+      'Le Groenland y paraît aussi grand que l’Afrique, qui est quatorze fois plus vaste.',
   },
   {
     type: 'choice',
@@ -514,7 +524,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherWordings: ['Un nœud coulant', 'Un nœud de pendu', 'Une corde de pendu', 'La corde au cou'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'En 1540, l’empereur a forcé des habitants à défiler ainsi, pour les humilier.',
+    explanation: 'En 1540, l’empereur a forcé des habitants à défiler ainsi, pour les humilier.',
   },
   {
     type: 'number',
@@ -524,7 +534,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'marches',
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Le lion n’est pas fait de canons français, comme on le raconte, mais de fonte de Seraing.',
   },
   {
@@ -535,7 +545,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherWordings: ['Rollers', 'Patins'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Il roulait en jouant du violon, lors d’un bal masqué, et ne savait pas freiner.',
+    explanation: 'Il roulait en jouant du violon, lors d’un bal masqué, et ne savait pas freiner.',
   },
   {
     type: 'choice',
@@ -544,7 +554,7 @@ export const BELGIUM: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'La Bulgarie a la même, et Haïti l’écrit sur son drapeau.',
+    explanation: 'La Bulgarie a la même, et Haïti l’écrit sur son drapeau.',
   },
   {
     type: 'text',
@@ -560,7 +570,8 @@ export const BELGIUM: ThemeQuestion[] = [
     nearMisses: ['Père Pire', 'Abbé Pierre', 'Albert Schweitzer'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'En 2005, les téléspectateurs flamands l’ont élu plus grand Belge de tous les temps.',
+    explanation:
+      'En 2005, les téléspectateurs flamands l’ont élu plus grand Belge de tous les temps.',
   },
   {
     type: 'number',
@@ -570,7 +581,7 @@ export const BELGIUM: ThemeQuestion[] = [
     unit: 'km²',
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'Elle tiendrait environ dix-huit fois dans la France métropolitaine.',
+    explanation: 'Elle tiendrait environ dix-huit fois dans la France métropolitaine.',
   },
   {
     type: 'choice',
@@ -589,7 +600,7 @@ export const BELGIUM: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'En 2026, la ville a arrêté : on montre les poissons dans un bocal, puis on les relâche.',
   },
   {
@@ -600,7 +611,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherWordings: ['Des vessies', 'Des vessies gonflées', 'Une vessie', 'Des vessies de cochon'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'D’après la tradition, leur habit rappelle les moines, privés de carnaval par leur abbé.',
   },
   {
@@ -611,7 +622,7 @@ export const BELGIUM: ThemeQuestion[] = [
     otherWordings: ['Un tonneau', 'Un fût', 'Un fût de bière', 'Un baril'],
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Chaque café a son tonneau devant la porte. En 2025, plus de 1 800 joueurs sont venus.',
   },
   {
@@ -628,7 +639,7 @@ export const BELGIUM: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’est celui de Pierre David, un bourgmestre. Il y était depuis 1883, dans une boîte en zinc.',
   },
 ];

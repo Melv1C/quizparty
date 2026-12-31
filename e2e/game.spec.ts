@@ -123,7 +123,7 @@ test.describe('a full game', () => {
 
     await expect(second.getByText(`La bonne réponse : ${question.rightWording}`)).toBeVisible();
 
-    await expect(tv.getByText(typeset(question.funFact))).toBeVisible();
+    await expect(tv.getByText(typeset(question.explanation))).toBeVisible();
 
     await expect(scoresOn(tv)).toHaveText([question.rightScore, question.wrongScore]);
 

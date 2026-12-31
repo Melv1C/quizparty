@@ -15,7 +15,7 @@ const CITY: Question = {
   rightAnswer: 'New York',
   variants: ['NYC'],
   theme: 'Géographie',
-  funFact: 'Un journaliste sportif a popularisé ce surnom dans les années 1920.',
+  explanation: 'Un journaliste sportif a popularisé ce surnom dans les années 1920.',
 };
 
 const ask = (count = 2) =>
@@ -126,7 +126,7 @@ describe('a free-text question', () => {
   it('gives the captain more time when an answer was refused', () => {
     const allRight = answer(ask(), ['Tom', 'NYC']);
 
-    expect(revealTimeOf(answeredByAll())).toBe(11_500);
-    expect(revealTimeOf(allRight)).toBe(8500);
+    expect(revealTimeOf(answeredByAll())).toBe(13_000);
+    expect(revealTimeOf(allRight)).toBe(10_000);
   });
 });

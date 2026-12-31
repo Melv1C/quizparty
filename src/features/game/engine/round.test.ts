@@ -23,7 +23,7 @@ const QUESTION: Question = {
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
   rightAnswer: 2,
   theme: 'Géographie',
-  funFact: 'La ville de Bruxelles n’est qu’une des 19 communes de sa région.',
+  explanation: 'La ville de Bruxelles n’est qu’une des 19 communes de sa région.',
 };
 
 const gameWith = (...names: string[]) => lobbyWith(names);
@@ -183,7 +183,7 @@ describe('an answer', () => {
       fullTime: 20 * SECOND,
       isPaused: false,
       rightAnswer: null,
-      funFact: null,
+      explanation: null,
       position: 1,
       total: 2,
       isLast: false,
@@ -303,7 +303,7 @@ describe(moveOn, () => {
         { points: 0, gain: 0 },
         { points: 0, gain: 0 },
       ],
-      round: { step: 'fall', rightAnswer: 2, funFact: null },
+      round: { step: 'fall', rightAnswer: 2, explanation: null },
     });
 
     const revealed = waitForSteps(falling);
@@ -314,7 +314,7 @@ describe(moveOn, () => {
         { points: 0, gain: 0 },
         { points: 0, gain: 0 },
       ],
-      round: { step: 'reveal', rightAnswer: 2, funFact: QUESTION.funFact },
+      round: { step: 'reveal', rightAnswer: 2, explanation: QUESTION.explanation },
     });
 
     expect(playerView(revealed, 'Léa', START)).toMatchObject({ gain: 150, points: 150 });

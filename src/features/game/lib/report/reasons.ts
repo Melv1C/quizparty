@@ -19,5 +19,5 @@ export const REPORT_REASONS: Record<ReportReason, string> = {
   'several-answers': 'Plusieurs réponses possibles',
   'bad-wording': 'Mal formulée',
   outdated: 'Plus à jour',
-  'wrong-fact': 'Anecdote fausse',
+  'wrong-fact': 'Explication fausse',
 };

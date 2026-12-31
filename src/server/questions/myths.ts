@@ -7,7 +7,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Hadès', 'Zeus', 'Apollon', 'Poséidon'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Pour séduire, il s’est changé en taureau, en cygne et même en pluie d’or.',
+    explanation: 'Pour séduire, il s’est changé en taureau, en cygne et même en pluie d’or.',
   },
   {
     type: 'text',
@@ -16,7 +16,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Gorgone'],
     nearMisses: ['Médée', 'L’Hydre', 'La Chimère'],
     difficulty: 'easy',
-    funFact: 'Quiconque croise son regard se change en pierre.',
+    explanation: 'Quiconque croise son regard se change en pierre.',
   },
   {
     type: 'choice',
@@ -24,7 +24,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Persée', 'Dédale', 'Icare', 'Phaéton'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'La chaleur a fait fondre la cire qui tenait ses ailes.',
+    explanation: 'La chaleur a fait fondre la cire qui tenait ses ailes.',
   },
   {
     type: 'number',
@@ -33,7 +33,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 8,
     unit: 'travaux',
     difficulty: 'easy',
-    funFact: 'Pour l’un d’eux, il a nettoyé d’immenses écuries en un seul jour.',
+    explanation: 'Pour l’un d’eux, il a nettoyé d’immenses écuries en un seul jour.',
   },
   {
     type: 'text',
@@ -43,7 +43,7 @@ export const MYTHS: ThemeQuestion[] = [
     nearMisses: ['Odin', 'Loki', 'Tyr'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'En anglais, jeudi se dit « Thursday » : c’est le jour de Thor.',
+    explanation: 'En anglais, jeudi se dit « Thursday » : c’est le jour de Thor.',
   },
   {
     type: 'choice',
@@ -52,7 +52,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite', 'Géographie'],
     difficulty: 'easy',
-    funFact: 'Sa photo la plus célèbre, en 1934, montrait en fait un sous-marin jouet.',
+    explanation: 'Sa photo la plus célèbre, en 1934, montrait en fait un sous-marin jouet.',
   },
   {
     type: 'choice',
@@ -61,7 +61,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'À Dinant, un rocher porte son nom : il l’aurait fendu d’un coup de sabot.',
+    explanation: 'À Dinant, un rocher porte son nom : il l’aurait fendu d’un coup de sabot.',
   },
   {
     type: 'number',
@@ -70,7 +70,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 6,
     unit: 'muses',
     difficulty: 'medium',
-    funFact: 'Le mot « musée » vient d’elles.',
+    explanation: 'Le mot « musée » vient d’elles.',
   },
   {
     type: 'choice',
@@ -78,7 +78,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le Cyclope', 'Le Minotaure', 'Le Satyre', 'Le Centaure'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Après l’avoir tuée, Thésée est ressorti grâce au fil d’Ariane.',
+    explanation: 'Après l’avoir tuée, Thésée est ressorti grâce au fil d’Ariane.',
   },
   {
     type: 'text',
@@ -87,7 +87,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Durandal', 'Joyeuse'],
     difficulty: 'medium',
-    funFact: 'À la mort du roi, elle est jetée dans un lac, où une main la saisit.',
+    explanation: 'À la mort du roi, elle est jetée dans un lac, où une main la saisit.',
   },
   {
     type: 'choice',
@@ -96,7 +96,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Attraper un crin de la queue du dragon porterait bonheur pour un an.',
+    explanation: 'Attraper un crin de la queue du dragon porterait bonheur pour un an.',
   },
   {
     type: 'number',
@@ -105,7 +105,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 3,
     unit: 'têtes',
     difficulty: 'easy',
-    funFact: 'Orphée a réussi à l’endormir avec sa musique.',
+    explanation: 'Orphée a réussi à l’endormir avec sa musique.',
   },
   {
     type: 'text',
@@ -114,7 +114,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Horus', 'Osiris', 'Seth'],
     difficulty: 'hard',
-    funFact: 'Au jugement des morts, le cœur devait être aussi léger qu’une plume.',
+    explanation: 'Au jugement des morts, le cœur devait être aussi léger qu’une plume.',
   },
   {
     type: 'choice',
@@ -123,7 +123,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact: 'À l’origine, la boîte était une jarre : c’est une erreur de traduction.',
+    explanation: 'À l’origine, la boîte était une jarre : c’est une erreur de traduction.',
   },
   {
     type: 'number',
@@ -133,7 +133,7 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Livres et BD'],
     difficulty: 'medium',
-    funFact: 'À son arrivée, son vieux chien Argos le reconnaît, puis meurt.',
+    explanation: 'À son arrivée, son vieux chien Argos le reconnaît, puis meurt.',
   },
   {
     type: 'choice',
@@ -142,7 +142,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Romulus a ensuite tué son frère et donné son nom à Rome.',
+    explanation: 'Romulus a ensuite tué son frère et donné son nom à Rome.',
   },
   {
     type: 'text',
@@ -152,7 +152,7 @@ export const MYTHS: ThemeQuestion[] = [
     nearMisses: ['Le genou', 'La cheville'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    funFact: 'Sa mère l’avait tenu par là pour le plonger dans le Styx.',
+    explanation: 'Sa mère l’avait tenu par là pour le plonger dans le Styx.',
   },
   {
     type: 'choice',
@@ -160,7 +160,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['De bois', 'D’argile', 'De fer', 'De pierre'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Dans une version, on efface une lettre sur son front pour l’arrêter.',
+    explanation: 'Dans une version, on efface une lettre sur son front pour l’arrêter.',
   },
   {
     type: 'number',
@@ -169,7 +169,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 4,
     unit: 'pattes',
     difficulty: 'hard',
-    funFact: 'Sa mère est le dieu Loki, qui s’était changé en jument.',
+    explanation: 'Sa mère est le dieu Loki, qui s’était changé en jument.',
   },
   {
     type: 'choice',
@@ -177,7 +177,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'C’étaient des femmes-oiseaux : la queue de poisson date du Moyen Âge.',
+    explanation: 'C’étaient des femmes-oiseaux : la queue de poisson date du Moyen Âge.',
   },
   {
     type: 'choice',
@@ -185,7 +185,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['De ses plumes', 'De ses larmes', 'De son œuf', 'De ses cendres'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'L’historien grec Hérodote en parlait déjà, mais il ne l’avait vu qu’en peinture.',
+    explanation: 'L’historien grec Hérodote en parlait déjà, mais il ne l’avait vu qu’en peinture.',
   },
   {
     type: 'text',
@@ -194,7 +194,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Éros', 'Amour'],
     nearMisses: ['Apollon', 'Vénus', 'Adonis'],
     difficulty: 'easy',
-    funFact: 'Chez Ovide, il a aussi des flèches de plomb, qui font fuir l’amour.',
+    explanation: 'Chez Ovide, il a aussi des flèches de plomb, qui font fuir l’amour.',
   },
   {
     type: 'number',
@@ -204,7 +204,7 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'rennes',
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Rodolphe est né en 1939, dans un livre offert aux clients d’une chaîne de magasins américaine.',
   },
   {
@@ -213,7 +213,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Un char', 'Un rocher', 'Un tonneau', 'Une charrue'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Sisyphe avait enchaîné la Mort : plus personne ne mourait.',
+    explanation: 'Sisyphe avait enchaîné la Mort : plus personne ne mourait.',
   },
   {
     type: 'text',
@@ -222,7 +222,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Le roi Midas'],
     nearMisses: ['Crésus', 'Minos', 'Salomon'],
     difficulty: 'medium',
-    funFact: 'Apollon lui a aussi fait pousser des oreilles d’âne.',
+    explanation: 'Apollon lui a aussi fait pousser des oreilles d’âne.',
   },
   {
     type: 'number',
@@ -232,7 +232,7 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'queues',
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Ces renards, les kitsune, aiment se changer en belles jeunes femmes.',
+    explanation: 'Ces renards, les kitsune, aiment se changer en belles jeunes femmes.',
   },
   {
     type: 'choice',
@@ -241,7 +241,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'Le rocher de la Lorelei existe vraiment : il est haut de 132 mètres.',
+    explanation: 'Le rocher de la Lorelei existe vraiment : il est haut de 132 mètres.',
   },
   {
     type: 'choice',
@@ -260,7 +260,7 @@ export const MYTHS: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'On leur laissait de la nourriture et des souliers usés : le matin, tout était réparé.',
   },
   {
@@ -269,7 +269,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’est Platon, environ 360 ans avant J.-C. : l’île y disparaît en un jour et une nuit.',
   },
   {
@@ -278,7 +278,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 50,
     margin: 40,
     difficulty: 'hard',
-    funFact: 'Toutes sauf une avaient tué leur mari pendant leur nuit de noces.',
+    explanation: 'Toutes sauf une avaient tué leur mari pendant leur nuit de noces.',
   },
   {
     type: 'choice',
@@ -286,7 +286,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Poséidon', 'Arès', 'Apollon', 'Hermès'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Les Grecs accusaient aussi ce dieu de provoquer les tremblements de terre.',
+    explanation: 'Les Grecs accusaient aussi ce dieu de provoquer les tremblements de terre.',
   },
   {
     type: 'choice',
@@ -294,7 +294,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le poivre', 'Le miel', 'Le citron', 'L’ail'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'En 1725, en Serbie, on a déterré un mort accusé d’être un vampire, pour le brûler.',
+    explanation:
+      'En 1725, en Serbie, on a déterré un mort accusé d’être un vampire, pour le brûler.',
   },
   {
     type: 'choice',
@@ -302,7 +303,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Une potion', 'Une harpe', 'Un dragon', 'Un chaudron d’or'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Ce lutin, le leprechaun, est cordonnier : il ne fabrique jamais qu’un seul soulier.',
+    explanation:
+      'Ce lutin, le leprechaun, est cordonnier : il ne fabrique jamais qu’un seul soulier.',
   },
   {
     type: 'choice',
@@ -310,7 +312,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le troll', 'Le cyclope', 'L’ogre', 'Le titan'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Des crânes d’éléphants nains, avec un grand trou au milieu, ont peut-être inspiré ce géant.',
   },
   {
@@ -320,7 +322,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Robin Hood'],
     nearMisses: ['Zorro', 'Arsène Lupin', 'Guillaume Tell'],
     difficulty: 'easy',
-    funFact: 'Dans les plus vieux récits, ce hors-la-loi ne donne presque rien aux pauvres.',
+    explanation: 'Dans les plus vieux récits, ce hors-la-loi ne donne presque rien aux pauvres.',
   },
   {
     type: 'text',
@@ -329,7 +331,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Merlin l’Enchanteur'],
     nearMisses: ['Gandalf', 'Lancelot', 'Perceval'],
     difficulty: 'easy',
-    funFact: 'Une fée, dont ce magicien était amoureux, l’aurait enfermé pour toujours.',
+    explanation: 'Une fée, dont ce magicien était amoureux, l’aurait enfermé pour toujours.',
   },
   {
     type: 'number',
@@ -338,7 +340,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 5,
     unit: 'ans',
     difficulty: 'easy',
-    funFact: 'On raconte que les Romains croyaient la vie renouvelée tous les sept ans.',
+    explanation: 'On raconte que les Romains croyaient la vie renouvelée tous les sept ans.',
   },
   {
     type: 'number',
@@ -347,7 +349,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 25,
     unit: 'jours',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Un récit de Mésopotamie, plus ancien, parlait déjà d’un déluge et d’un bateau plein d’animaux.',
   },
   {
@@ -356,7 +358,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2012,
     margin: 12,
     difficulty: 'easy',
-    funFact: 'À Bugarach, en France, on a fermé la montagne : des gens comptaient s’y réfugier.',
+    explanation:
+      'À Bugarach, en France, on a fermé la montagne : des gens comptaient s’y réfugier.',
   },
   {
     type: 'choice',
@@ -365,7 +368,8 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'En 2017, on a analysé l’ADN de « restes de yéti » : presque tous venaient d’ours.',
+    explanation:
+      'En 2017, on a analysé l’ADN de « restes de yéti » : presque tous venaient d’ours.',
   },
   {
     type: 'choice',
@@ -373,7 +377,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Artémis', 'Héra', 'Aphrodite', 'Déméter'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'À Chypre, on montre aux touristes le rocher où cette déesse serait sortie de l’eau.',
+    explanation:
+      'À Chypre, on montre aux touristes le rocher où cette déesse serait sortie de l’eau.',
   },
   {
     type: 'choice',
@@ -381,7 +386,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le Graal', 'Le feu sacré', 'Un casque ailé', 'La Toison d’or'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Dans le Caucase, on a longtemps filtré l’or des rivières avec des peaux de mouton.',
+    explanation:
+      'Dans le Caucase, on a longtemps filtré l’or des rivières avec des peaux de mouton.',
   },
   {
     type: 'choice',
@@ -389,7 +395,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le Ragnarök', 'Le Valhalla', 'Avalon', 'Midgard'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Les guerriers s’y battent toute la journée, et leurs blessures guérissent pour le dîner.',
   },
   {
@@ -398,7 +404,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['En pierre', 'En sel', 'En arbre', 'En colombe'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'En Israël, une colonne de sel du mont Sodome porte encore son nom.',
+    explanation: 'En Israël, une colonne de sel du mont Sodome porte encore son nom.',
   },
   {
     type: 'choice',
@@ -406,7 +412,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Deux corbeaux', 'Deux loups', 'Deux aigles', 'Deux chats'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Ces deux corbeaux s’appellent « Pensée » et « Mémoire », en vieux norrois.',
+    explanation: 'Ces deux corbeaux s’appellent « Pensée » et « Mémoire », en vieux norrois.',
   },
   {
     type: 'text',
@@ -415,7 +421,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Atlas', 'Cronos', 'Épiméthée'],
     difficulty: 'medium',
-    funFact: 'Un aigle venait chaque jour manger son foie, qui repoussait la nuit.',
+    explanation: 'Un aigle venait chaque jour manger son foie, qui repoussait la nuit.',
   },
   {
     type: 'text',
@@ -424,7 +430,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Shiva', 'Vishnou', 'Krishna'],
     difficulty: 'medium',
-    funFact: 'Ce dieu se déplace souvent sur le dos d’une souris ou d’un rat.',
+    explanation: 'Ce dieu se déplace souvent sur le dos d’une souris ou d’un rat.',
   },
   {
     type: 'number',
@@ -433,7 +439,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 6,
     unit: 'plaies',
     difficulty: 'medium',
-    funFact: 'Lors de la deuxième, des grenouilles envahissent même les lits et les fours.',
+    explanation: 'Lors de la deuxième, des grenouilles envahissent même les lits et les fours.',
   },
   {
     type: 'number',
@@ -442,7 +448,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 70,
     unit: 'yeux',
     difficulty: 'medium',
-    funFact: 'À sa mort, la déesse Héra aurait posé ses yeux sur les plumes du paon.',
+    explanation: 'À sa mort, la déesse Héra aurait posé ses yeux sur les plumes du paon.',
   },
   {
     type: 'choice',
@@ -451,7 +457,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    funFact: 'Mardi vient de Mars, mercredi de Mercure et samedi du sabbat.',
+    explanation: 'Mardi vient de Mars, mercredi de Mercure et samedi du sabbat.',
   },
   {
     type: 'choice',
@@ -459,7 +465,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Yggdrasil', 'Bifröst', 'Fenrir', 'Mjöllnir'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Un écureuil y court de haut en bas, pour porter les insultes d’un aigle à un dragon.',
+    explanation:
+      'Un écureuil y court de haut en bas, pour porter les insultes d’un aigle à un dragon.',
   },
   {
     type: 'choice',
@@ -474,7 +481,7 @@ export const MYTHS: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'À Vielsalm, les macralles ont leur sabbat, chaque été, à la veille de la fête des myrtilles.',
   },
   {
@@ -483,7 +490,8 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Le Graal', 'L’Atlantide', 'La fontaine de Jouvence', 'L’Arche perdue'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'À Saint Augustine, en Floride, des touristes boivent encore l’eau de « sa » source.',
+    explanation:
+      'À Saint Augustine, en Floride, des touristes boivent encore l’eau de « sa » source.',
   },
   {
     type: 'text',
@@ -492,7 +500,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: ['Fée Mélusine'],
     nearMisses: ['Morgane', 'Viviane', 'Carabosse'],
     difficulty: 'hard',
-    funFact: 'Son mari avait promis de ne jamais la voir le samedi, le jour de son bain.',
+    explanation: 'Son mari avait promis de ne jamais la voir le samedi, le jour de son bain.',
   },
   {
     type: 'text',
@@ -501,7 +509,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Hélène', 'Pénélope', 'Hécube'],
     difficulty: 'hard',
-    funFact: 'Apollon l’avait punie ainsi, parce qu’elle avait repoussé ses avances.',
+    explanation: 'Apollon l’avait punie ainsi, parce qu’elle avait repoussé ses avances.',
   },
   {
     type: 'text',
@@ -510,7 +518,7 @@ export const MYTHS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le Pérou', 'L’Atlantide', 'La Bolivie'],
     difficulty: 'hard',
-    funFact: 'Le nom, « le Doré », désignait d’abord un chef qui se couvrait de poudre d’or.',
+    explanation: 'Le nom, « le Doré », désignait d’abord un chef qui se couvrait de poudre d’or.',
   },
   {
     type: 'number',
@@ -519,7 +527,7 @@ export const MYTHS: ThemeQuestion[] = [
     margin: 500,
     unit: 'ans',
     difficulty: 'hard',
-    funFact: 'Mathusalem a donné son nom à une bouteille de champagne de six litres.',
+    explanation: 'Mathusalem a donné son nom à une bouteille de champagne de six litres.',
   },
   {
     type: 'number',
@@ -529,7 +537,7 @@ export const MYTHS: ThemeQuestion[] = [
     unit: 'voyages',
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    funFact: 'Au premier, l’île où il débarque est en fait le dos d’un poisson géant.',
+    explanation: 'Au premier, l’île où il débarque est en fait le dos d’un poisson géant.',
   },
   {
     type: 'choice',
@@ -537,7 +545,7 @@ export const MYTHS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'La Genèse dit juste « fruit ». Mais en latin, « malum » veut dire « mal » et « pomme », au choix.',
   },
   {
@@ -547,7 +555,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Le calmar géant peut dépasser dix mètres. On l’a filmé vivant dans les profondeurs en 2012.',
   },
   {
@@ -566,7 +574,8 @@ export const MYTHS: ThemeQuestion[] = [
       'Freyja',
     ],
     difficulty: 'hard',
-    funFact: 'Le géant attendait la déesse Freyja. Loki accompagnait Thor, déguisé en servante.',
+    explanation:
+      'Le géant attendait la déesse Freyja. Loki accompagnait Thor, déguisé en servante.',
   },
   {
     type: 'choice',
@@ -575,7 +584,7 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: ['Un mortier géant', 'Un grand mortier', 'Dans un mortier'],
     difficulty: 'hard',
-    funFact: 'Sa maison est posée sur des pattes de poule.',
+    explanation: 'Sa maison est posée sur des pattes de poule.',
   },
   {
     type: 'choice',
@@ -589,7 +598,8 @@ export const MYTHS: ThemeQuestion[] = [
       'La mâchoire d’un ancêtre',
     ],
     difficulty: 'hard',
-    funFact: 'C’est celle de sa grand-mère. Il en a aussi fait un hameçon, pour pêcher une île.',
+    explanation:
+      'C’est celle de sa grand-mère. Il en a aussi fait un hameçon, pour pêcher une île.',
   },
   {
     type: 'choice',
@@ -606,7 +616,7 @@ export const MYTHS: ThemeQuestion[] = [
     ],
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'La chanson lui ordonne de faire caca. Avant, on la nourrit et on lui met une couverture.',
   },
   {
@@ -616,6 +626,6 @@ export const MYTHS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Eau', 'Un peu d’eau', 'L’eau de sa rivière'],
     difficulty: 'hard',
-    funFact: 'Pour le vaincre, salue-le : très poli, il s’incline aussi, et renverse tout.',
+    explanation: 'Pour le vaincre, salue-le : très poli, il s’incline aussi, et renverse tout.',
   },
 ];

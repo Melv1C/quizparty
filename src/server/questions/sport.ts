@@ -7,7 +7,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le squash', 'Le padel', 'Le tennis de table', 'Le badminton'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Un volant traditionnel est fait de 16 plumes, le plus souvent d’oie.',
+    explanation: 'Un volant traditionnel est fait de 16 plumes, le plus souvent d’oie.',
   },
   {
     type: 'text',
@@ -17,7 +17,7 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Le badminton', 'Le tennis de table', 'Le padel'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Henin a battu Clijsters dans trois finales de Grand Chelem.',
+    explanation: 'Henin a battu Clijsters dans trois finales de Grand Chelem.',
   },
   {
     type: 'choice',
@@ -25,7 +25,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Vert', 'À pois rouges', 'Blanc', 'Jaune'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Le classement existe depuis 1975, mais son maillot a disparu de 1989 à 1999.',
+    explanation: 'Le classement existe depuis 1975, mais son maillot a disparu de 1989 à 1999.',
   },
   {
     type: 'number',
@@ -34,7 +34,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 1,
     unit: 'm',
     difficulty: 'medium',
-    funFact: 'Les premiers étaient des caisses de pêches : il fallait aller y rechercher la balle.',
+    explanation:
+      'Les premiers étaient des caisses de pêches : il fallait aller y rechercher la balle.',
   },
   {
     type: 'choice',
@@ -43,7 +44,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique', 'Histoire'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’est là que le drapeau aux cinq anneaux a flotté sur les Jeux pour la première fois.',
   },
   {
@@ -53,7 +54,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le jiu-jitsu', 'La samba', 'Le krav-maga'],
     difficulty: 'hard',
-    funFact: 'On raconte que des esclaves déguisaient ainsi leurs combats en danse.',
+    explanation: 'On raconte que des esclaves déguisaient ainsi leurs combats en danse.',
   },
   {
     type: 'choice',
@@ -61,7 +62,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['La Croatie', 'La France', 'L’Allemagne', 'Le Brésil'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'En demi-finale, elle a battu la Belgique 1 à 0.',
+    explanation: 'En demi-finale, elle a battu la Belgique 1 à 0.',
   },
   {
     type: 'choice',
@@ -69,7 +70,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le billard', 'Le curling', 'Le bowling', 'Le golf'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Une partie parfaite vaut 300 points : 12 strikes de suite.',
+    explanation: 'Une partie parfaite vaut 300 points : 12 strikes de suite.',
   },
   {
     type: 'text',
@@ -79,7 +80,7 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Axel Merckx', 'Rik Van Looy', 'Bernard Hinault'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'C’est la fille d’un de ses rivaux, âgée de 12 ans, qui a trouvé ce surnom.',
+    explanation: 'C’est la fille d’un de ses rivaux, âgée de 12 ans, qui a trouvé ce surnom.',
   },
   {
     type: 'number',
@@ -88,7 +89,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 10,
     unit: 'km',
     difficulty: 'easy',
-    funFact: 'Aux Jeux de Londres, en 1908, le départ était au château de Windsor.',
+    explanation: 'Aux Jeux de Londres, en 1908, le départ était au château de Windsor.',
   },
   {
     type: 'choice',
@@ -96,7 +97,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['En Écosse', 'Au Canada', 'En Norvège', 'En Suisse'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Le granit des pierres olympiques vient d’une petite île déserte, Ailsa Craig.',
+    explanation: 'Le granit des pierres olympiques vient d’une petite île déserte, Ailsa Craig.',
   },
   {
     type: 'choice',
@@ -104,7 +105,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['La bleue', 'La violette', 'La rouge', 'La marron'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Les plus grands maîtres, eux, portent une ceinture rouge.',
+    explanation: 'Les plus grands maîtres, eux, portent une ceinture rouge.',
   },
   {
     type: 'number',
@@ -113,7 +114,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 8,
     unit: 'fois',
     difficulty: 'medium',
-    funFact: 'Il n’y a perdu que 4 matchs sur 116.',
+    explanation: 'Il n’y a perdu que 4 matchs sur 116.',
   },
   {
     type: 'text',
@@ -122,7 +123,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Muhammad Ali', 'Ali'],
     nearMisses: ['Mike Tyson', 'George Foreman', 'Joe Frazier'],
     difficulty: 'medium',
-    funFact: 'En 1967, il a perdu son titre pour avoir refusé d’aller au Vietnam.',
+    explanation: 'En 1967, il a perdu son titre pour avoir refusé d’aller au Vietnam.',
   },
   {
     type: 'choice',
@@ -130,7 +131,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['L’aïkido', 'Le kendo', 'Le sumo', 'Le karaté'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Avant le combat, les lutteurs y jettent du sel pour le purifier.',
+    explanation: 'Avant le combat, les lutteurs y jettent du sel pour le purifier.',
   },
   {
     type: 'choice',
@@ -139,7 +140,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Il a été le premier à recevoir ce trophée au nom de Lev Yachine.',
+    explanation: 'Il a été le premier à recevoir ce trophée au nom de Lev Yachine.',
   },
   {
     type: 'number',
@@ -147,7 +148,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1903,
     margin: 40,
     difficulty: 'hard',
-    funFact: 'Son vainqueur, Maurice Garin, a été disqualifié l’année suivante.',
+    explanation: 'Son vainqueur, Maurice Garin, a été disqualifié l’année suivante.',
   },
   {
     type: 'text',
@@ -156,7 +157,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Hauteur'],
     nearMisses: ['Le saut en longueur', 'Le saut à la perche', 'Le triple saut'],
     difficulty: 'hard',
-    funFact: 'Avec ce saut, il a gagné l’or olympique à Mexico en 1968.',
+    explanation: 'Avec ce saut, il a gagné l’or olympique à Mexico en 1968.',
   },
   {
     type: 'choice',
@@ -165,7 +166,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'C’était de 1900 à 1920, et la Belgique y a gagné une médaille de bronze.',
+    explanation: 'C’était de 1900 à 1920, et la Belgique y a gagné une médaille de bronze.',
   },
   {
     type: 'choice',
@@ -173,7 +174,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Les Wallabies', 'Les Springboks', 'Les All Blacks', 'Les Pumas'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Le plus connu, « Ka Mate », raconte l’histoire d’un chef caché dans une fosse.',
+    explanation: 'Le plus connu, « Ka Mate », raconte l’histoire d’un chef caché dans une fosse.',
   },
   {
     type: 'choice',
@@ -181,7 +182,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le cochonnet', 'Le carreau', 'Le pointeur', 'Le tireur'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: '« Pétanque » vient du provençal et veut dire « pieds ancrés » au sol.',
+    explanation: '« Pétanque » vient du provençal et veut dire « pieds ancrés » au sol.',
   },
   {
     type: 'number',
@@ -190,7 +191,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 9,
     unit: 'trous',
     difficulty: 'easy',
-    funFact: 'En 1971, l’astronaute Alan Shepard a frappé deux balles de golf sur la Lune.',
+    explanation: 'En 1971, l’astronaute Alan Shepard a frappé deux balles de golf sur la Lune.',
   },
   {
     type: 'text',
@@ -200,7 +201,7 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Les barres parallèles', 'La barre fixe', 'La poutre'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'C’était la première médaille d’or olympique de la gymnastique belge.',
+    explanation: 'C’était la première médaille d’or olympique de la gymnastique belge.',
   },
   {
     type: 'number',
@@ -209,7 +210,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 6,
     unit: 'm',
     difficulty: 'medium',
-    funFact: 'En 1976, Panenka a donné l’Euro à son pays avec un tir tout doux, au milieu.',
+    explanation: 'En 1976, Panenka a donné l’Euro à son pays avec un tir tout doux, au milieu.',
   },
   {
     type: 'choice',
@@ -218,7 +219,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Au programme : sept épreuves en deux jours, du 100 m haies au 800 m.',
+    explanation: 'Au programme : sept épreuves en deux jours, du 100 m haies au 800 m.',
   },
   {
     type: 'choice',
@@ -227,7 +228,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'L’idée vient d’une bande dessinée d’Enki Bilal, « Froid Équateur ».',
+    explanation: 'L’idée vient d’une bande dessinée d’Enki Bilal, « Froid Équateur ».',
   },
   {
     type: 'choice',
@@ -236,7 +237,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Quatre ans plus tard, à Tokyo, il a gagné de nouveau, mais avec des chaussures.',
+    explanation: 'Quatre ans plus tard, à Tokyo, il a gagné de nouveau, mais avec des chaussures.',
   },
   {
     type: 'number',
@@ -245,7 +246,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 15,
     unit: 'médailles',
     difficulty: 'hard',
-    funFact: 'Il en a gagné huit rien qu’aux Jeux de Pékin, en 2008.',
+    explanation: 'Il en a gagné huit rien qu’aux Jeux de Pékin, en 2008.',
   },
   {
     type: 'text',
@@ -255,7 +256,7 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Le Paraguay', 'Le Brésil', 'L’Argentine'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'En finale, chaque équipe voulait son ballon : on a changé à la mi-temps.',
+    explanation: 'En finale, chaque équipe voulait son ballon : on a changé à la mi-temps.',
   },
   {
     type: 'choice',
@@ -263,7 +264,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le rugby', 'Le handball', 'Le hockey', 'Le water-polo'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Au début, un essai ne valait rien : il donnait seulement le droit d’essayer de tirer au but.',
   },
   {
@@ -272,7 +273,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Lyon', 'Paris', 'Nice', 'Monte-Carlo'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Roland Garros était un aviateur, le premier à traverser la Méditerranée sans escale.',
+    explanation:
+      'Roland Garros était un aviateur, le premier à traverser la Méditerranée sans escale.',
   },
   {
     type: 'choice',
@@ -280,7 +282,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le baseball', 'Le basket', 'Le hockey sur glace', 'Le football américain'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Pendant le match, une pub de trente secondes coûte plusieurs millions de dollars.',
+    explanation:
+      'Pendant le match, une pub de trente secondes coûte plusieurs millions de dollars.',
   },
   {
     type: 'choice',
@@ -288,7 +291,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Björn Borg', 'Pete Sampras', 'Roger Federer', 'Andre Agassi'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Enfant, ce champion était ramasseur de balles au tournoi de Bâle, sa ville.',
+    explanation: 'Enfant, ce champion était ramasseur de balles au tournoi de Bâle, sa ville.',
   },
   {
     type: 'choice',
@@ -296,7 +299,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le vert', 'Le rose', 'Le jaune', 'À pois rouges'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'En 1975, une marque de chocolat payait ce classement, et voulait se faire remarquer.',
+    explanation:
+      'En 1975, une marque de chocolat payait ce classement, et voulait se faire remarquer.',
   },
   {
     type: 'text',
@@ -305,7 +309,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Messi', 'Leo Messi'],
     nearMisses: ['Diego Maradona', 'Cristiano Ronaldo', 'Neymar'],
     difficulty: 'easy',
-    funFact: 'Son premier accord avec Barcelone a été signé sur une serviette en papier.',
+    explanation: 'Son premier accord avec Barcelone a été signé sur une serviette en papier.',
   },
   {
     type: 'text',
@@ -314,7 +318,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Bolt'],
     nearMisses: ['Carl Lewis', 'Tyson Gay', 'Yohan Blake'],
     difficulty: 'easy',
-    funFact: 'Aux Jeux de Pékin, ce sprinteur s’est surtout nourri de nuggets de poulet.',
+    explanation: 'Aux Jeux de Pékin, ce sprinteur s’est surtout nourri de nuggets de poulet.',
   },
   {
     type: 'number',
@@ -323,7 +327,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 25,
     unit: 'minutes',
     difficulty: 'easy',
-    funFact: 'Avec les pauses et les pubs, il faut compter plus de deux heures.',
+    explanation: 'Avec les pauses et les pubs, il faut compter plus de deux heures.',
   },
   {
     type: 'number',
@@ -332,7 +336,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 30,
     unit: 'm',
     difficulty: 'easy',
-    funFact: 'En compétition, l’eau doit rester entre 25 et 28 °C.',
+    explanation: 'En compétition, l’eau doit rester entre 25 et 28 °C.',
   },
   {
     type: 'choice',
@@ -340,7 +344,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Le Brésilien Rogério Ceni tirait les coups francs et les penaltys de São Paulo.',
+    explanation: 'Le Brésilien Rogério Ceni tirait les coups francs et les penaltys de São Paulo.',
   },
   {
     type: 'choice',
@@ -348,7 +352,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le judo', 'La lutte', 'Le karaté', 'L’escrime'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Ce Français a gagné 154 combats de suite, entre 2010 et 2020.',
+    explanation: 'Ce Français a gagné 154 combats de suite, entre 2010 et 2020.',
   },
   {
     type: 'choice',
@@ -356,7 +360,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Milan-Sanremo', 'Tour des Flandres', 'Paris-Roubaix', 'Flèche wallonne'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Le vainqueur reçoit un vrai pavé comme trophée.',
+    explanation: 'Le vainqueur reçoit un vrai pavé comme trophée.',
   },
   {
     type: 'choice',
@@ -364,7 +368,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['L’Angleterre', 'La Chine', 'Le Japon', 'La Suède'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Après le dîner, on y jouait sur la table, parfois avec un bouchon comme balle.',
+    explanation: 'Après le dîner, on y jouait sur la table, parfois avec un bouchon comme balle.',
   },
   {
     type: 'choice',
@@ -372,7 +376,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['La voile', 'L’équitation', 'Le cricket', 'Le golf'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Depuis 1979, toute l’Europe y défie les États-Unis.',
+    explanation: 'Depuis 1979, toute l’Europe y défie les États-Unis.',
   },
   {
     type: 'text',
@@ -382,7 +386,7 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Simon Mignolet', 'Koen Casteels', 'Hugo Lloris'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Sa sœur Valérie a joué dans l’équipe belge de volley.',
+    explanation: 'Sa sœur Valérie a joué dans l’équipe belge de volley.',
   },
   {
     type: 'text',
@@ -391,7 +395,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Biles'],
     nearMisses: ['Gabby Douglas', 'Aly Raisman', 'Nastia Liukin'],
     difficulty: 'medium',
-    funFact: 'Cinq figures de gymnastique portent son nom.',
+    explanation: 'Cinq figures de gymnastique portent son nom.',
   },
   {
     type: 'number',
@@ -400,7 +404,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 25,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Les vainqueurs recevaient une médaille d’argent : l’or n’est arrivé qu’en 1904.',
+    explanation: 'Les vainqueurs recevaient une médaille d’argent : l’or n’est arrivé qu’en 1904.',
   },
   {
     type: 'number',
@@ -410,7 +414,8 @@ export const SPORT: ThemeQuestion[] = [
     unit: 'tours',
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'En 2021, sous la pluie, les pilotes n’ont roulé que derrière la voiture de sécurité.',
+    explanation:
+      'En 2021, sous la pluie, les pilotes n’ont roulé que derrière la voiture de sécurité.',
   },
   {
     type: 'number',
@@ -419,7 +424,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 2,
     unit: 'g',
     difficulty: 'medium',
-    funFact: 'Les balles étaient en celluloïd, qui prend feu très facilement, jusqu’en 2014.',
+    explanation: 'Les balles étaient en celluloïd, qui prend feu très facilement, jusqu’en 2014.',
   },
   {
     type: 'choice',
@@ -427,7 +432,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Cette médaille est surtout en argent, avec environ six grammes d’or autour.',
+    explanation: 'Cette médaille est surtout en argent, avec environ six grammes d’or autour.',
   },
   {
     type: 'choice',
@@ -435,7 +440,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le handball', 'Le volley', 'Le water-polo', 'Le hockey'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Ce spécialiste de la défense n’a pas le droit de smasher au-dessus du filet.',
+    explanation: 'Ce spécialiste de la défense n’a pas le droit de smasher au-dessus du filet.',
   },
   {
     type: 'choice',
@@ -443,7 +448,7 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Don Budge', 'Roy Emerson', 'Rod Laver', 'John McEnroe'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Le court central de l’Open d’Australie porte son nom.',
+    explanation: 'Le court central de l’Open d’Australie porte son nom.',
   },
   {
     type: 'choice',
@@ -452,7 +457,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'La Belgique y a gagné une médaille de bronze, en bobsleigh.',
+    explanation: 'La Belgique y a gagné une médaille de bronze, en bobsleigh.',
   },
   {
     type: 'text',
@@ -462,7 +467,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Carl Lewis', 'Bob Beamon', 'Tommie Smith'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Adi Dassler, le futur fondateur d’Adidas, lui avait fourni des chaussures à pointes.',
+    explanation:
+      'Adi Dassler, le futur fondateur d’Adidas, lui avait fourni des chaussures à pointes.',
   },
   {
     type: 'text',
@@ -472,7 +478,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Thierry Boutsen', 'Thierry Neuville', 'Stoffel Vandoorne'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'En 1969, ce pilote a rejoint sa voiture en marchant, pour protester, et il a gagné.',
+    explanation:
+      'En 1969, ce pilote a rejoint sa voiture en marchant, pour protester, et il a gagné.',
   },
   {
     type: 'text',
@@ -481,7 +488,7 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Comăneci', 'Nadia'],
     nearMisses: ['Olga Korbut', 'Larissa Latynina', 'Nina Derwael'],
     difficulty: 'hard',
-    funFact: 'Le tableau a affiché 1,00 : personne ne l’avait prévu pour un 10.',
+    explanation: 'Le tableau a affiché 1,00 : personne ne l’avait prévu pour un 10.',
   },
   {
     type: 'number',
@@ -490,7 +497,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 220,
     unit: 'alvéoles',
     difficulty: 'hard',
-    funFact: 'Sans ces petits creux, la balle irait environ deux fois moins loin.',
+    explanation: 'Sans ces petits creux, la balle irait environ deux fois moins loin.',
   },
   {
     type: 'number',
@@ -499,7 +506,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 80,
     unit: 'km/h',
     difficulty: 'hard',
-    funFact: 'Cet Australien a quand même perdu le match.',
+    explanation: 'Cet Australien a quand même perdu le match.',
   },
   {
     type: 'number',
@@ -508,7 +515,7 @@ export const SPORT: ThemeQuestion[] = [
     margin: 1500,
     unit: 'km',
     difficulty: 'hard',
-    funFact: 'Les étapes étaient si longues que l’on roulait aussi la nuit.',
+    explanation: 'Les étapes étaient si longues que l’on roulait aussi la nuit.',
   },
   {
     type: 'choice',
@@ -517,7 +524,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    funFact: 'De 1912 à 1948, on a récompensé des peintres, des poètes et des architectes.',
+    explanation: 'De 1912 à 1948, on a récompensé des peintres, des poètes et des architectes.',
   },
   {
     type: 'choice',
@@ -527,7 +534,7 @@ export const SPORT: ThemeQuestion[] = [
     otherWordings: ['Une vache laitière', 'Une vache suisse', 'Une génisse', 'Un veau', 'Un bovin'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Elle s’appelait Juliette. Dix ans plus tard, il en a reçu une deuxième, Désirée.',
+    explanation: 'Elle s’appelait Juliette. Dix ans plus tard, il en a reçu une deuxième, Désirée.',
   },
   {
     type: 'choice',
@@ -536,7 +543,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Du lait frais', 'Un verre de lait', 'Une bouteille de lait'],
     difficulty: 'hard',
-    funFact: 'En 1993, Emerson Fittipaldi a préféré du jus d’orange : le public l’a hué.',
+    explanation: 'En 1993, Emerson Fittipaldi a préféré du jus d’orange : le public l’a hué.',
   },
   {
     type: 'choice',
@@ -546,7 +553,8 @@ export const SPORT: ThemeQuestion[] = [
     otherWordings: ['Une pieuvre'],
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'En 1952, ses huit bras valaient les huit victoires à obtenir pour gagner la coupe.',
+    explanation:
+      'En 1952, ses huit bras valaient les huit victoires à obtenir pour gagner la coupe.',
   },
   {
     type: 'choice',
@@ -562,7 +570,7 @@ export const SPORT: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Ottorino Barassi, un dirigeant du football, l’avait glissée sous son lit.',
+    explanation: 'Ottorino Barassi, un dirigeant du football, l’avait glissée sous son lit.',
   },
   {
     type: 'choice',
@@ -571,7 +579,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Un trident doré', 'Une fourche', 'Le trident de Neptune'],
     difficulty: 'hard',
-    funFact: 'La course va d’une mer à l’autre : c’est l’arme de Neptune, le dieu de la mer.',
+    explanation: 'La course va d’une mer à l’autre : c’est l’arme de Neptune, le dieu de la mer.',
   },
   {
     type: 'choice',
@@ -593,7 +601,7 @@ export const SPORT: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Un peu de strychnine, du brandy et du blanc d’œuf : on croyait que ça le stimulerait.',
   },
 ];

@@ -49,7 +49,7 @@ export const commentOf = ({ question, reason, answer }: QuestionReport) =>
 
 export const bodyOf = (report: QuestionReport) => {
   const { question } = report;
-  const { text, theme, rightAnswer, funFact } = question;
+  const { text, theme, rightAnswer, explanation } = question;
 
   const choices =
     question.type === 'choice' || question.type === 'bluff'
@@ -60,7 +60,7 @@ export const bodyOf = (report: QuestionReport) => {
     `**Question** : ${text}`,
     ...choices,
     `**Bonne réponse** : ${wordingOf(question, rightAnswer)}`,
-    `**Anecdote** : ${funFact}`,
+    `**Explication** : ${explanation}`,
     `**Thème** : ${theme}`,
     '---',
     commentOf(report),

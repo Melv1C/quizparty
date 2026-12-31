@@ -18,7 +18,7 @@ declare module 'react' {
 }
 
 export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundView }) {
-  const { step, rightAnswer, funFact } = round;
+  const { step, rightAnswer, explanation } = round;
 
   const isOver = !isAnswering(round);
 
@@ -68,7 +68,7 @@ export function TvRound({ players, round }: { players: TvPlayer[]; round: RoundV
           <div className="max-w-5xl rounded-3xl border-4 bg-success px-10 py-4 text-success-foreground shadow-block">
             <p className="text-5xl font-display">{wordingOf(round, rightAnswer)}</p>
             <p className="mt-2 text-4xl font-medium text-balance">
-              {funFact === null ? null : typeset(funFact)}
+              {explanation === null ? null : typeset(explanation)}
             </p>
           </div>
         )}

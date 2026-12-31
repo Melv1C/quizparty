@@ -16,7 +16,7 @@ const STEPS: Question = {
   margin: 50,
   unit: 'marches',
   theme: 'Géographie',
-  funFact: 'Le lion pèse 28 tonnes.',
+  explanation: 'Le lion pèse 28 tonnes.',
 };
 
 const ask = ({ count = 2, rightAnswer = 226 } = {}) =>
@@ -91,7 +91,7 @@ describe('a closest-number question', () => {
 
     expect(tvView(running, 0)).toMatchObject({
       players: [{ answer: 200.5 }, { answer: null }, {}, {}, {}],
-      round: { step: 'run', type: 'number', unit: 'marches', rightAnswer: null, funFact: null },
+      round: { step: 'run', type: 'number', unit: 'marches', rightAnswer: null, explanation: null },
     });
 
     expect(playerView(asked, 'Léa', 0)).toMatchObject({ answer: 200.5 });

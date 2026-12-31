@@ -6,7 +6,7 @@ const ROUND = {
   timeLeft: 0,
   fullTime: 20_000,
   isPaused: false,
-  funFact: null,
+  explanation: null,
   position: 1,
   total: 10,
   isLast: false,

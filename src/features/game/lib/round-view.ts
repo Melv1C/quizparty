@@ -11,7 +11,7 @@ const anyRoundSchema = z.object({
   timeLeft: z.number(),
   fullTime: z.number(),
   isPaused: z.boolean(),
-  funFact: z.string().nullable(),
+  explanation: z.string().nullable(),
   position: z.int(),
   total: z.int(),
   isLast: z.boolean(),

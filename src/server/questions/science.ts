@@ -7,7 +7,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vénus', 'Mercure', 'Mars', 'Jupiter'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Une année n’y dure que 88 de nos jours.',
+    explanation:
+      'Elle tourne à 58 millions de km du Soleil, contre 108 millions pour Vénus et 150 pour la Terre.',
   },
   {
     type: 'text',
@@ -16,7 +17,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Einstein'],
     nearMisses: ['Isaac Newton', 'Stephen Hawking', 'Niels Bohr'],
     difficulty: 'easy',
-    funFact: 'Son prix Nobel récompense l’effet photoélectrique, pas la relativité.',
+    explanation:
+      'En 1905, il a montré que la masse est de l’énergie : E vaut la masse m fois la vitesse de la lumière c au carré.',
   },
   {
     type: 'choice',
@@ -24,7 +26,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['L’oxygène', 'L’argon', 'Le gaz carbonique', 'L’azote'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'L’air en contient 78 %, contre 21 % d’oxygène.',
+    explanation:
+      'L’air en contient 78 %, contre 21 % d’oxygène. L’argon et le gaz carbonique font moins de 1 % à eux deux.',
   },
   {
     type: 'number',
@@ -33,7 +36,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 100,
     unit: 'os',
     difficulty: 'medium',
-    funFact: 'À la naissance, tu en avais environ 270.',
+    explanation:
+      'Un bébé en a environ 270, mais plusieurs se soudent pendant la croissance, comme ceux du crâne.',
   },
   {
     type: 'choice',
@@ -41,7 +45,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Le marteau', 'Le coccyx', 'L’étrier', 'L’enclume'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Il se cache dans ton oreille et mesure environ 3 millimètres.',
+    explanation:
+      'Cet os de l’oreille mesure environ 3 millimètres. Il transmet les vibrations du son à l’oreille interne.',
   },
   {
     type: 'number',
@@ -49,7 +54,7 @@ export const SCIENCE: ThemeQuestion[] = [
     rightAnswer: 79,
     margin: 40,
     difficulty: 'hard',
-    funFact: 'Son symbole, Au, vient de son nom latin : aurum.',
+    explanation: 'Ce numéro compte les protons : chaque atome d’or en a 79 dans son noyau.',
   },
   {
     type: 'choice',
@@ -57,7 +62,7 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vénus', 'Jupiter', 'Mars', 'Saturne'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Elle doit sa couleur à la rouille de son sol.',
+    explanation: 'Son sol est couvert d’une poussière riche en oxyde de fer : de la rouille.',
   },
   {
     type: 'choice',
@@ -66,7 +71,8 @@ export const SCIENCE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Son nom veut dire « face à trois cornes » en grec.',
+    explanation:
+      'Il en avait deux au-dessus des yeux et une sur le nez. En grec, son nom veut dire « face à trois cornes ».',
   },
   {
     type: 'text',
@@ -75,7 +81,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['L’hydrogène', 'L’oxygène', 'L’azote'],
     difficulty: 'easy',
-    funFact: 'On l’a repéré dans la lumière du Soleil avant de le trouver sur Terre.',
+    explanation:
+      'Il est environ sept fois plus léger que l’air. Et il ne brûle pas, contrairement à l’hydrogène.',
   },
   {
     type: 'number',
@@ -84,7 +91,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 10,
     unit: 'dents',
     difficulty: 'easy',
-    funFact: 'Un petit enfant n’en a que vingt.',
+    explanation:
+      'Chaque demi-mâchoire en a huit : deux incisives, une canine, deux prémolaires et trois molaires.',
   },
   {
     type: 'choice',
@@ -92,7 +100,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Louis Pasteur', 'Marie Curie', 'Robert Koch', 'Alexander Fleming'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'En rentrant de vacances, il a trouvé de la moisissure dans ses boîtes de culture.',
+    explanation:
+      'En 1928, une moisissure tombée dans une de ses boîtes de culture avait tué les bactéries autour d’elle.',
   },
   {
     type: 'choice',
@@ -100,7 +109,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Mercure', 'Vénus', 'Mars', 'Jupiter'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Il y fait plus de 460 °C, à cause d’un énorme effet de serre.',
+    explanation:
+      'Mercure est plus près du Soleil, mais l’épaisse atmosphère de Vénus piège la chaleur : il y fait environ 460 °C.',
   },
   {
     type: 'number',
@@ -109,7 +119,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 40,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Le voyage aller d’Apollo 11 a duré environ quatre jours.',
+    explanation:
+      'Neil Armstrong y a posé le pied le 21 juillet, à l’heure belge, pendant la mission Apollo 11.',
   },
   {
     type: 'text',
@@ -118,7 +129,7 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Vif-argent'],
     nearMisses: ['Le plomb', 'L’étain', 'L’argent'],
     difficulty: 'medium',
-    funFact: 'Les chapeliers s’en servaient autrefois, et il les empoisonnait.',
+    explanation: 'Ses atomes s’attirent si peu entre eux qu’il ne devient solide qu’à −39 °C.',
   },
   {
     type: 'choice',
@@ -126,7 +137,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['L’aluminium', 'Le fer', 'Le cuivre', 'Le titane'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Napoléon III avait des couverts dans ce métal, alors rare et cher.',
+    explanation:
+      'Il forme environ 8 % de la croûte, contre 5 % pour le fer, qui a surtout coulé vers le centre de la Terre.',
   },
   {
     type: 'choice',
@@ -134,7 +146,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Le foie', 'La rate', 'Le rein', 'Le pancréas'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Le premier diabétique soigné avec de l’insuline, en 1922, avait 14 ans.',
+    explanation:
+      'Quand le sucre monte dans le sang, le pancréas libère de l’insuline, qui le fait redescendre.',
   },
   {
     type: 'number',
@@ -143,7 +156,7 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 30,
     unit: 'chromosomes',
     difficulty: 'hard',
-    funFact: 'Une pomme de terre en a 48, et une poule 78.',
+    explanation: 'Ils vont par paires : 23 viennent de ta mère, et 23 de ton père.',
   },
   {
     type: 'text',
@@ -152,7 +165,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Triton', 'Encelade', 'Ganymède'],
     difficulty: 'hard',
-    funFact: 'La sonde Huygens s’y est posée en 2005.',
+    explanation:
+      'Avec 5 150 km de diamètre, cette lune est plus grande que Mercure. Seul Ganymède, une lune de Jupiter, la dépasse.',
   },
   {
     type: 'choice',
@@ -160,7 +174,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'L’astronaute David Scott l’a montré sur la Lune, en 1971.',
+    explanation:
+      'C’est l’air qui freine la plume. Un astronaute l’a montré sur la Lune, en 1971 : les deux se posent ensemble.',
   },
   {
     type: 'choice',
@@ -168,7 +183,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['La vitamine A', 'La vitamine B12', 'La vitamine C', 'La vitamine D'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'En hiver, le soleil belge est trop bas pour que ta peau en fabrique assez.',
+    explanation:
+      'Les rayons UVB du soleil transforment dans ta peau une molécule proche du cholestérol en vitamine D.',
   },
   {
     type: 'text',
@@ -188,7 +204,8 @@ export const SCIENCE: ThemeQuestion[] = [
     ],
     nearMisses: ['Magnétisme', 'Force centrifuge'],
     difficulty: 'easy',
-    funFact: 'Newton a raconté lui-même avoir vu tomber une pomme, mais pas sur sa tête.',
+    explanation:
+      'La Terre attire tout ce qui a une masse. Newton a compris que la même force retient la Lune autour de nous.',
   },
   {
     type: 'number',
@@ -197,7 +214,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 4,
     unit: 'litres',
     difficulty: 'easy',
-    funFact: 'Le cœur fait tourner tout ce sang en une minute environ, même au repos.',
+    explanation:
+      'Le sang fait environ 7 % du poids du corps : à peu près 5 litres pour une personne de 70 kilos.',
   },
   {
     type: 'choice',
@@ -205,7 +223,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Le cerveau pèse 2 % du corps, mais il dépense environ 20 % de son énergie.',
+    explanation:
+      'L’imagerie montre que presque toutes les zones du cerveau servent, même pendant le sommeil.',
   },
   {
     type: 'choice',
@@ -213,7 +232,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Le rouge', 'Le violet', 'Le bleu', 'Le jaune'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Quand un deuxième arc apparaît, plus pâle, ses couleurs sont dans l’ordre inverse.',
+    explanation:
+      'Les gouttes de pluie renvoient le rouge sous un angle plus grand que le violet : 42 degrés, contre 40.',
   },
   {
     type: 'text',
@@ -223,7 +243,8 @@ export const SCIENCE: ThemeQuestion[] = [
     nearMisses: ['Pierre Curie', 'Irène Joliot-Curie'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Ses carnets sont encore radioactifs : on a scellé les pages les plus contaminées.',
+    explanation:
+      'Elle a reçu le premier en 1903, pour la radioactivité, et le second en 1911, pour le radium et le polonium.',
   },
   {
     type: 'number',
@@ -232,7 +253,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 7,
     unit: 'minutes',
     difficulty: 'medium',
-    funFact: 'Depuis l’étoile suivante, Proxima du Centaure, il lui faut plus de quatre ans.',
+    explanation:
+      'Le Soleil est à 150 millions de km, et la lumière parcourt 300 000 km par seconde : ça fait 500 secondes.',
   },
   {
     type: 'choice',
@@ -240,7 +262,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Le K', 'Le J', 'Le Z', 'Le X'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Le Q manque aussi : aucun élément n’en a besoin.',
+    explanation:
+      'Aucun élément n’en a besoin. Le K est le potassium, et on trouve le Z dans le zinc, Zn, et le X dans le xénon, Xe.',
   },
   {
     type: 'choice',
@@ -249,8 +272,8 @@ export const SCIENCE: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
-      'Robert Brout, son collègue de l’ULB, est mort deux ans trop tôt pour partager le prix.',
+    explanation:
+      'Avec Robert Brout, Englert a expliqué dès 1964 d’où vient la masse des particules. On a observé ce boson en 2012.',
   },
   {
     type: 'number',
@@ -259,7 +282,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 120,
     unit: 'ans',
     difficulty: 'hard',
-    funFact: 'Neptune n’a fait qu’un seul tour complet depuis sa découverte, en 1846.',
+    explanation:
+      'Neptune est 30 fois plus loin du Soleil que la Terre : son orbite est plus longue, et elle avance plus lentement.',
   },
   {
     type: 'choice',
@@ -267,7 +291,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Le foie', 'Le cœur', 'Le cerveau', 'La peau'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Celle d’un adulte couvre presque deux mètres carrés.',
+    explanation:
+      'Celle d’un adulte couvre presque deux mètres carrés et pèse plusieurs kilos. Le foie, lui, pèse environ 1,5 kilo.',
   },
   {
     type: 'choice',
@@ -275,7 +300,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['La Lune', 'Le Soleil', 'Vénus', 'Jupiter'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'La Lune s’éloigne de la Terre de presque quatre centimètres par an.',
+    explanation:
+      'Son attraction soulève les océans. Le Soleil le fait aussi, mais deux fois moins, car il est bien plus loin.',
   },
   {
     type: 'text',
@@ -284,8 +310,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Milky Way'],
     nearMisses: ['Andromède', 'Le Système solaire'],
     difficulty: 'easy',
-    funFact:
-      'Pour les Grecs, cette traînée blanche était du lait échappé du sein de la déesse Héra.',
+    explanation:
+      'Le Soleil est une de ses étoiles, parmi plus de 100 milliards. La nuit, on la voit comme une traînée blanche.',
   },
   {
     type: 'number',
@@ -294,8 +320,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 90_000,
     unit: 'fois',
     difficulty: 'easy',
-    funFact:
-      'Le cœur d’une baleine bleue en plongée peut ralentir jusqu’à deux battements par minute.',
+    explanation:
+      'À environ 70 battements par minute, ça fait 4 200 battements par heure, et 100 800 par jour.',
   },
   {
     type: 'choice',
@@ -303,7 +329,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['De quartz', 'De calcium', 'De carbone', 'De sel'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'La mine d’un crayon aussi : seule change la façon dont les atomes sont rangés.',
+    explanation:
+      'C’est le même carbone que dans la mine d’un crayon, mais une énorme pression a rangé ses atomes en cristal très dur.',
   },
   {
     type: 'text',
@@ -312,7 +339,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Os de la cuisse'],
     nearMisses: ['Le tibia', 'L’humérus', 'Le péroné'],
     difficulty: 'easy',
-    funFact: 'Cet os mesure environ le quart de ta taille.',
+    explanation:
+      'C’est l’os de la cuisse. Il mesure environ le quart de ta taille : 45 cm pour une personne de 1,75 m.',
   },
   {
     type: 'choice',
@@ -320,8 +348,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Les séismes', 'Le vent', 'La pression', 'Les marées'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact:
-      'Les missions Apollo en ont posé sur la Lune, où ils ont détecté des « tremblements de Lune ».',
+    explanation:
+      'L’appareil enregistre les vibrations du sol, même très faibles. « Seismos » veut dire « secousse » en grec.',
   },
   {
     type: 'text',
@@ -330,7 +358,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Gaz carbonique', 'Dioxyde de carbone'],
     nearMisses: ['L’oxygène', 'L’azote', 'Monoxyde de carbone'],
     difficulty: 'easy',
-    funFact: 'L’oxygène que les plantes rejettent ne vient pas de ce gaz, mais de l’eau.',
+    explanation:
+      'Avec de l’eau et la lumière du soleil, les plantes en font du sucre pour grandir, et rejettent de l’oxygène.',
   },
   {
     type: 'choice',
@@ -338,7 +367,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Le son a besoin d’air ou d’une autre matière pour voyager : au cinéma, on triche.',
+    explanation:
+      'Le son a besoin d’air ou d’une autre matière pour voyager : au cinéma, on triche.',
   },
   {
     type: 'number',
@@ -347,8 +377,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 14,
     unit: 'côtes',
     difficulty: 'easy',
-    funFact:
-      'Les deux dernières paires ne rejoignent pas le sternum : on les appelle « côtes flottantes ».',
+    explanation:
+      'Il y en a 12 de chaque côté, attachées aux vertèbres du dos. Les hommes et les femmes en ont autant.',
   },
   {
     type: 'choice',
@@ -356,7 +386,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['L’oxygène', 'L’hydrogène', 'L’hélium', 'Le carbone'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Presque tout cet hydrogène date des premières minutes de l’Univers.',
+    explanation:
+      'C’est l’atome le plus simple : un proton et un électron. Le Big Bang en a produit bien plus que tout le reste.',
   },
   {
     type: 'choice',
@@ -364,7 +395,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['AB positif', 'A négatif', 'O négatif', 'B positif'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Karl Landsteiner a découvert les groupes en mélangeant le sang de ses collègues.',
+    explanation:
+      'Les globules rouges O négatif n’ont ni antigène A, ni B, ni rhésus D : le corps qui les reçoit n’a presque rien à attaquer.',
   },
   {
     type: 'choice',
@@ -372,7 +404,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'C’est la peau qui se dessèche et se rétracte : ils ont seulement l’air plus longs.',
+    explanation:
+      'C’est la peau qui se dessèche et se rétracte : ils ont seulement l’air plus longs.',
   },
   {
     type: 'choice',
@@ -380,7 +413,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Uranus', 'Neptune', 'Saturne', 'Mars'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Chacun de ses pôles vit 42 ans de jour, puis 42 ans de nuit.',
+    explanation:
+      'Son axe est penché de 98 degrés, sans doute à cause d’un choc géant dans sa jeunesse.',
   },
   {
     type: 'number',
@@ -389,7 +423,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 900,
     unit: 'km/h',
     difficulty: 'medium',
-    funFact: 'Entre l’éclair et le tonnerre, trois secondes font environ un kilomètre.',
+    explanation:
+      'Ça fait 343 mètres par seconde : le tonnerre d’un éclair tombé à un kilomètre met environ trois secondes à arriver.',
   },
   {
     type: 'text',
@@ -399,7 +434,8 @@ export const SCIENCE: ThemeQuestion[] = [
     nearMisses: ['Pythagore', 'Euclide', 'Aristote'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'On raconte qu’il est ensuite sorti tout nu dans les rues de Syracuse.',
+    explanation:
+      'D’après la légende, il venait de comprendre qu’un corps plongé dans l’eau en déplace un volume égal au sien.',
   },
   {
     type: 'choice',
@@ -408,7 +444,8 @@ export const SCIENCE: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Napoléon a tellement aimé sa démonstration qu’il l’a ensuite nommé comte.',
+    explanation:
+      'Volta a empilé des disques de zinc et de cuivre, séparés par du carton mouillé d’eau salée. D’où le nom de « pile ».',
   },
   {
     type: 'choice',
@@ -416,7 +453,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'C’est l’inclinaison de la Terre qui fait les saisons, pas sa distance au Soleil.',
+    explanation:
+      'Son orbite est un peu ovale : la Terre est 5 millions de km plus près en janvier. Les saisons viennent de son axe penché.',
   },
   {
     type: 'choice',
@@ -425,7 +463,8 @@ export const SCIENCE: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Le mot « vaccin » vient de la vache, dont Jenner a utilisé une maladie.',
+    explanation:
+      'Jenner a montré que la vaccine, une maladie bénigne des vaches, protégeait de la variole. D’où le mot « vaccin ».',
   },
   {
     type: 'number',
@@ -434,8 +473,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 300_000,
     unit: 'km',
     difficulty: 'medium',
-    funFact:
-      'Les astronautes y ont laissé des miroirs, qui servent encore à mesurer la distance au laser.',
+    explanation:
+      'C’est environ 30 fois le diamètre de la Terre. La distance varie, car l’orbite de la Lune est un peu ovale.',
   },
   {
     type: 'choice',
@@ -443,7 +482,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Le titane', 'Le vanadium', 'Le tungstène', 'Le zinc'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Le W vient de « wolfram ». Ce métal fond au-delà de 3 400 °C, le record des métaux.',
+    explanation:
+      'Le W vient de « wolfram », l’autre nom du tungstène, que les Allemands utilisent encore.',
   },
   {
     type: 'text',
@@ -453,7 +493,8 @@ export const SCIENCE: ThemeQuestion[] = [
     nearMisses: ['Ambroise Paré', 'Paracelse', 'Galien'],
     otherThemes: ['Belgique', 'Histoire'],
     difficulty: 'hard',
-    funFact: 'Ses dissections ont corrigé des erreurs que l’on répétait depuis 1 300 ans.',
+    explanation:
+      'Il a disséqué lui-même des corps humains, et corrigé des erreurs de Galien que l’on répétait depuis 1 300 ans.',
   },
   {
     type: 'number',
@@ -462,7 +503,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 60,
     unit: 'éléments',
     difficulty: 'hard',
-    funFact: 'Du dernier, l’oganesson, on n’a jamais produit que quelques atomes.',
+    explanation:
+      'On trouve les 94 premiers dans la nature, parfois à l’état de traces. Les 24 autres ont été créés en laboratoire.',
   },
   {
     type: 'choice',
@@ -480,7 +522,8 @@ export const SCIENCE: ThemeQuestion[] = [
       'Sous le menton',
     ],
     difficulty: 'hard',
-    funFact: 'Cet os ne touche aucun autre os : des muscles et des ligaments le tiennent.',
+    explanation:
+      'Cet os est au-dessus du larynx et soutient la langue. Il ne touche aucun autre os : des muscles et des ligaments le tiennent.',
   },
   {
     type: 'text',
@@ -489,8 +532,8 @@ export const SCIENCE: ThemeQuestion[] = [
     variants: ['Mendel'],
     nearMisses: ['Charles Darwin', 'Dmitri Mendeleïev', 'Lamarck'],
     difficulty: 'hard',
-    funFact:
-      'Ce moine a cultivé environ 28 000 plants, mais presque personne ne l’a lu de son vivant.',
+    explanation:
+      'En croisant des milliers de plants, il a vu que la couleur et la forme des pois se transmettent selon des règles fixes.',
   },
   {
     type: 'choice',
@@ -498,7 +541,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Saturne', 'Uranus', 'Jupiter', 'Neptune'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Sa glace cacherait un océan qui contient deux fois plus d’eau que les nôtres.',
+    explanation:
+      'Galilée a découvert Europe en 1610, avec trois autres grandes lunes de Jupiter : Io, Ganymède et Callisto.',
   },
   {
     type: 'number',
@@ -507,8 +551,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 400,
     unit: 'jours',
     difficulty: 'hard',
-    funFact:
-      'Une journée martienne ressemble à la nôtre : elle dure environ 24 heures et 40 minutes.',
+    explanation:
+      'Mars est 1,5 fois plus loin du Soleil que la Terre : son orbite est plus longue, et elle avance plus lentement.',
   },
   {
     type: 'choice',
@@ -516,8 +560,8 @@ export const SCIENCE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact:
-      'Cette géante est surtout faite d’hydrogène et d’hélium, les deux éléments les plus légers.',
+    explanation:
+      'Saturne est surtout faite d’hydrogène et d’hélium, très légers : un litre pèse environ 700 grammes en moyenne.',
   },
   {
     type: 'text',
@@ -527,7 +571,8 @@ export const SCIENCE: ThemeQuestion[] = [
     nearMisses: ['Mary Shelley', 'Grace Hopper'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Son programme était écrit pour une machine que l’on n’a jamais fini de construire.',
+    explanation:
+      'Son programme devait calculer une suite de nombres sur la machine de Charles Babbage, qui n’a jamais été construite en entier.',
   },
   {
     type: 'number',
@@ -536,7 +581,8 @@ export const SCIENCE: ThemeQuestion[] = [
     margin: 8,
     unit: 'milliards d’années',
     difficulty: 'hard',
-    funFact: 'Ceux qui ont capté sa plus vieille lumière ont d’abord accusé des crottes de pigeon.',
+    explanation:
+      'On calcule cet âge avec la plus vieille lumière de l’Univers, et la vitesse à laquelle il grandit.',
   },
   {
     type: 'choice',
@@ -552,7 +598,8 @@ export const SCIENCE: ThemeQuestion[] = [
       'De la pisse',
     ],
     difficulty: 'hard',
-    funFact: 'Il en avait fait bouillir des milliers de litres, dans l’espoir d’en tirer de l’or.',
+    explanation:
+      'L’alchimiste cherchait de l’or dans ce liquide jaune. L’urine contient des phosphates, qui ont donné du phosphore en chauffant.',
   },
   {
     type: 'choice',
@@ -562,8 +609,8 @@ export const SCIENCE: ThemeQuestion[] = [
     otherWordings: ['Une aiguille', 'Un poinçon', 'Une épingle'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
-      'En appuyant, il voyait des cercles de couleur. Il a dessiné l’expérience dans son carnet.',
+    explanation:
+      'Newton voulait savoir si une pression sur l’œil crée des couleurs : en appuyant, il a vu des cercles colorés.',
   },
   {
     type: 'choice',
@@ -579,7 +626,8 @@ export const SCIENCE: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Il devait écouter le cœur d’une jeune femme, sans coller l’oreille à sa poitrine.',
+    explanation:
+      'Laennec n’osait pas coller l’oreille à la poitrine d’une patiente. Avec ce rouleau, il a même mieux entendu son cœur.',
   },
   {
     type: 'choice',
@@ -593,8 +641,8 @@ export const SCIENCE: ThemeQuestion[] = [
       'Une culture de bactéries',
     ],
     difficulty: 'medium',
-    funFact:
-      'Il est vite tombé malade, et n’avait pas prévenu sa femme. Il a eu le prix Nobel en 2005.',
+    explanation:
+      'Marshall voulait prouver qu’une bactérie, et pas le stress, cause la plupart des ulcères. Son estomac s’est vite enflammé.',
   },
   {
     type: 'choice',
@@ -610,7 +658,7 @@ export const SCIENCE: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
-      'La dispute portait, dit-on, sur les maths. Il a ensuite porté un faux nez, sans doute en laiton.',
+    explanation:
+      'Tycho Brahe s’est battu à l’épée contre un cousin éloigné. Il a ensuite porté un faux nez, sans doute en laiton.',
   },
 ];

@@ -13,7 +13,7 @@ const QUESTION: Question = {
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
   rightAnswer: 2,
   theme: 'Géographie',
-  funFact: 'Bruxelles a 19 communes.',
+  explanation: 'Bruxelles a 19 communes.',
 };
 
 const REPORT: PlayMessage = { type: 'report', reason: 'wrong-answer' };

@@ -8,7 +8,7 @@ export const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   rightAnswer: 10,
   margin: 10,
   theme: 'Géographie',
-  funFact: 'Dix.',
+  explanation: 'Dix.',
 }));
 
 export const lobby = () => lobbyWith(['Léa', 'Tom', 'Zoé']);

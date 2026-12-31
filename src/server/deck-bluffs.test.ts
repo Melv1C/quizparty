@@ -17,7 +17,7 @@ const questionsOf = (kind: 'Choix' | 'Bluff', count: number) =>
         ...(kind === 'Bluff' && { otherWordings: [] }),
         theme: 'Insolite',
         difficulty: LEVELS[i % 3] ?? 'medium',
-        funFact: '',
+        explanation: '',
       }) satisfies DeckQuestion,
   );
 

@@ -15,7 +15,7 @@ const QUESTION: Question = {
   rightAnswer: 'Namur',
   variants: [],
   theme: 'Géographie',
-  funFact: 'Le Parlement wallon y siège.',
+  explanation: 'Le Parlement wallon y siège.',
 };
 
 const lobby = lobbyWith(['Léa', 'Tom']);

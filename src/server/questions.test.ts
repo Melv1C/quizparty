@@ -37,9 +37,12 @@ describe('the questions', () => {
     expect(new Set([theme, ...otherThemes]).size).toBe(otherThemes.length + 1);
   });
 
-  it.each(QUESTIONS)('has a fun fact on one line: $text', ({ funFact }) => {
-    expect(funFact).toMatch(/^\S.{10,110}[.!]$/u);
-  });
+  it.each(QUESTIONS)(
+    'explain the answer in 130 characters at most, 3 lines on the TV: $text',
+    ({ explanation }) => {
+      expect(explanation).toMatch(/^\S.{10,128}[.!]$/u);
+    },
+  );
 });
 
 describe('the multiple-choice questions', () => {

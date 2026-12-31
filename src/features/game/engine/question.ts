@@ -1,8 +1,8 @@
 interface AnyQuestion {
   text: string;
   theme: string;
-  /** One line, shown with the right answer */
-  funFact: string;
+  /** Why the answer is right, or what places it: shown with it, in a few lines */
+  explanation: string;
 }
 
 export interface ChoiceQuestion extends AnyQuestion {

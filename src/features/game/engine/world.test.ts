@@ -15,7 +15,7 @@ const QUESTIONS: Question[] = [
     rightAnswer: 10,
     margin: 10,
     theme: 'Géographie',
-    funFact: 'Dix.',
+    explanation: 'Dix.',
   },
 ];
 

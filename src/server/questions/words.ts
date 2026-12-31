@@ -9,7 +9,7 @@ export const WORDS: ThemeQuestion[] = [
     nearMisses: ['Le lièvre', 'Le chat', 'Le canard'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Au XIXe siècle, « poser un lapin » voulait dire partir sans payer.',
+    explanation: 'Au XIXe siècle, « poser un lapin » voulait dire partir sans payer.',
   },
   {
     type: 'choice',
@@ -18,7 +18,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Les Français le « sèchent », et les Québécois le « foxent ».',
+    explanation: 'Les Français le « sèchent », et les Québécois le « foxent ».',
   },
   {
     type: 'choice',
@@ -27,7 +27,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'La « drache nationale », c’est celle qui tombe le 21 juillet.',
+    explanation: 'La « drache nationale », c’est celle qui tombe le 21 juillet.',
   },
   {
     type: 'number',
@@ -36,7 +36,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 12,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Les Suisses disent aussi septante et nonante, et parfois même huitante.',
+    explanation: 'Les Suisses disent aussi septante et nonante, et parfois même huitante.',
   },
   {
     type: 'text',
@@ -46,7 +46,7 @@ export const WORDS: ThemeQuestion[] = [
     nearMisses: ['La grenouille', 'Le crapaud', 'Le chien'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'En anglais, c’est une grenouille.',
+    explanation: 'En anglais, c’est une grenouille.',
   },
   {
     type: 'choice',
@@ -55,7 +55,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Les Français disent plutôt « poignée de porte ».',
+    explanation: 'Les Français disent plutôt « poignée de porte ».',
   },
   {
     type: 'number',
@@ -64,7 +64,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 12,
     unit: 'lettres',
     difficulty: 'hard',
-    funFact: '« Intergouvernementalisations » en a deux de plus.',
+    explanation: '« Intergouvernementalisations » en a deux de plus.',
   },
   {
     type: 'choice',
@@ -73,7 +73,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Une pièce de Karel Čapek l’a lancé en 1920 : « robota » veut dire « corvée ».',
+    explanation: 'Une pièce de Karel Čapek l’a lancé en 1920 : « robota » veut dire « corvée ».',
   },
   {
     type: 'text',
@@ -82,7 +82,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Une anagramme', 'Un pangramme', 'Un homonyme'],
     difficulty: 'medium',
-    funFact: '« Ressasser » en est un aussi, avec neuf lettres.',
+    explanation: '« Ressasser » en est un aussi, avec neuf lettres.',
   },
   {
     type: 'choice',
@@ -90,7 +90,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['On se trompe', 'On s’évanouit', 'On s’endort', 'On s’enrichit'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'George Sand écrivait plutôt « être dans les pommes cuites », pour dire épuisé.',
+    explanation: 'George Sand écrivait plutôt « être dans les pommes cuites », pour dire épuisé.',
   },
   {
     type: 'number',
@@ -99,7 +99,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 6,
     unit: 'points',
     difficulty: 'medium',
-    funFact: 'Le W, le X, le Y et le Z en valent autant.',
+    explanation: 'Le W, le X, le Y et le Z en valent autant.',
   },
   {
     type: 'choice',
@@ -108,7 +108,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: '« Al-jabr » désignait aussi la remise en place d’un os cassé.',
+    explanation: '« Al-jabr » désignait aussi la remise en place d’un os cassé.',
   },
   {
     type: 'text',
@@ -118,7 +118,7 @@ export const WORDS: ThemeQuestion[] = [
     nearMisses: ['Le singe', 'Le lion', 'Le zèbre'],
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'En 1827, la première girafe de France a marché de Marseille à Paris.',
+    explanation: 'En 1827, la première girafe de France a marché de Marseille à Paris.',
   },
   {
     type: 'choice',
@@ -126,7 +126,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Pétale', 'Horloge', 'Tentacule', 'Orgue'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: '« Amour » et « délice » font la même chose.',
+    explanation: '« Amour » et « délice » font la même chose.',
   },
   {
     type: 'number',
@@ -135,7 +135,8 @@ export const WORDS: ThemeQuestion[] = [
     margin: 50,
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    funFact: 'Sa devise, « Je sème à tout vent », accompagne une semeuse qui souffle un pissenlit.',
+    explanation:
+      'Sa devise, « Je sème à tout vent », accompagne une semeuse qui souffle un pissenlit.',
   },
   {
     type: 'choice',
@@ -143,7 +144,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['En allemand', 'En italien', 'En portugais', 'En polonais'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'En anglais, le même mot veut dire « cadeau ».',
+    explanation: 'En anglais, le même mot veut dire « cadeau ».',
   },
   {
     type: 'text',
@@ -152,7 +153,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: ['Casse-langue'],
     nearMisses: ['Une contrepèterie', 'Un palindrome', 'Un lapsus'],
     difficulty: 'hard',
-    funFact: 'Le mot est calqué sur l’anglais « tongue twister ».',
+    explanation: 'Le mot est calqué sur l’anglais « tongue twister ».',
   },
   {
     type: 'choice',
@@ -161,7 +162,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'En 1880, en Irlande, plus personne ne voulait travailler pour Charles Boycott.',
+    explanation: 'En 1880, en Irlande, plus personne ne voulait travailler pour Charles Boycott.',
   },
   {
     type: 'number',
@@ -170,7 +171,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 4,
     unit: 'heures',
     difficulty: 'easy',
-    funFact: 'L’expression existe depuis plus de quatre siècles.',
+    explanation: 'L’expression existe depuis plus de quatre siècles.',
   },
   {
     type: 'choice',
@@ -178,7 +179,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Les rectifications de l’orthographe de 1990 le permettent, comme « nénufar ».',
+    explanation: 'Les rectifications de l’orthographe de 1990 le permettent, comme « nénufar ».',
   },
   {
     type: 'choice',
@@ -187,7 +188,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Au Congo, l’art de se débrouiller a un nom : « l’article 15 ».',
+    explanation: 'Au Congo, l’art de se débrouiller a un nom : « l’article 15 ».',
   },
   {
     type: 'text',
@@ -197,7 +198,7 @@ export const WORDS: ThemeQuestion[] = [
     nearMisses: ['Loup', 'Renard', 'Lion'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'L’ours de La Fontaine renifle un chasseur qui fait le mort, puis s’en va.',
+    explanation: 'L’ours de La Fontaine renifle un chasseur qui fait le mort, puis s’en va.',
   },
   {
     type: 'choice',
@@ -205,7 +206,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Un traîneau', 'Un tracteur', 'Une voiture', 'Un vélo'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Là-bas, ta « blonde » est ta petite amie, même si elle est brune.',
+    explanation: 'Là-bas, ta « blonde » est ta petite amie, même si elle est brune.',
   },
   {
     type: 'choice',
@@ -213,7 +214,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['De l’allemand', 'Du néerlandais', 'Du breton', 'De l’anglais'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'En néerlandais, « kerk » veut dire « église », et « mis » veut dire « messe ».',
+    explanation: 'En néerlandais, « kerk » veut dire « église », et « mis » veut dire « messe ».',
   },
   {
     type: 'number',
@@ -222,7 +223,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 20,
     unit: 'chandelles',
     difficulty: 'medium',
-    funFact: 'Les anglophones, eux, voient des étoiles.',
+    explanation: 'Les anglophones, eux, voient des étoiles.',
   },
   {
     type: 'number',
@@ -231,7 +232,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 20,
     unit: 'lettres',
     difficulty: 'medium',
-    funFact: 'Deux d’entre elles n’ont pas de son à elles : le signe dur et le signe mou.',
+    explanation: 'Deux d’entre elles n’ont pas de son à elles : le signe dur et le signe mou.',
   },
   {
     type: 'choice',
@@ -240,7 +241,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Eugène Poubelle imposait déjà le tri, en 1883, avec un bac pour les coquilles d’huîtres.',
   },
   {
@@ -250,7 +251,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: ['Perluète', 'Et commercial', 'Et américain', 'Ampersand'],
     nearMisses: ['Arobase', 'Dièse', 'Astérisque'],
     difficulty: 'hard',
-    funFact: 'Le signe vient des lettres « e » et « t », écrites attachées.',
+    explanation: 'Le signe vient des lettres « e » et « t », écrites attachées.',
   },
   {
     type: 'text',
@@ -260,7 +261,8 @@ export const WORDS: ThemeQuestion[] = [
     nearMisses: ['Anagramme', 'Palindrome'],
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    funFact: 'Après ce roman sans « e », Georges Perec en a écrit un sans aucune autre voyelle.',
+    explanation:
+      'Après ce roman sans « e », Georges Perec en a écrit un sans aucune autre voyelle.',
   },
   {
     type: 'choice',
@@ -269,7 +271,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: '« Quatorze » est presque aussi seul : essaie de lui trouver une rime !',
+    explanation: '« Quatorze » est presque aussi seul : essaie de lui trouver une rime !',
   },
   {
     type: 'choice',
@@ -277,7 +279,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Un navet', 'Un poireau', 'Un radis', 'Un chou'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Un « navet », lui, est un film raté.',
+    explanation: 'Un « navet », lui, est un film raté.',
   },
   {
     type: 'choice',
@@ -285,7 +287,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Un GSM', 'Un Natel', 'Un cellulaire', 'Un mobilo'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Les Suisses disent « Natel », et les Québécois « cellulaire ».',
+    explanation: 'Les Suisses disent « Natel », et les Québécois « cellulaire ».',
   },
   {
     type: 'choice',
@@ -293,7 +295,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Noir', 'Jaune', 'Bleu', 'Rouge'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'En allemand, être « bleu » veut dire être ivre.',
+    explanation: 'En allemand, être « bleu » veut dire être ivre.',
   },
   {
     type: 'choice',
@@ -302,7 +304,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Ses cousins, les caïmans et les alligators, pleurent vraiment en mangeant.',
+    explanation: 'Ses cousins, les caïmans et les alligators, pleurent vraiment en mangeant.',
   },
   {
     type: 'choice',
@@ -311,7 +313,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'En néerlandais, « kot » peut aussi vouloir dire « cabane » ou « niche ».',
+    explanation: 'En néerlandais, « kot » peut aussi vouloir dire « cabane » ou « niche ».',
   },
   {
     type: 'text',
@@ -320,7 +322,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le coucou', 'Le merle', 'Le rossignol'],
     difficulty: 'easy',
-    funFact: 'Aristote l’écrivait déjà, il y a plus de 2 300 ans.',
+    explanation: 'Aristote l’écrivait déjà, il y a plus de 2 300 ans.',
   },
   {
     type: 'text',
@@ -330,7 +332,8 @@ export const WORDS: ThemeQuestion[] = [
     nearMisses: ['Un torchon', 'Une loque', 'Un drap'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'En France, le mot est presque toujours collé à un autre : essuie-tout, essuie-glace.',
+    explanation:
+      'En France, le mot est presque toujours collé à un autre : essuie-tout, essuie-glace.',
   },
   {
     type: 'number',
@@ -339,7 +342,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 4500,
     unit: 'langues',
     difficulty: 'easy',
-    funFact: 'Plus de quatre langues sur dix risquent de disparaître.',
+    explanation: 'Plus de quatre langues sur dix risquent de disparaître.',
   },
   {
     type: 'number',
@@ -348,7 +351,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 15,
     unit: 'langues',
     difficulty: 'easy',
-    funFact: 'L’irlandais en fait partie, mais pas le catalan, parlé par bien plus de gens.',
+    explanation: 'L’irlandais en fait partie, mais pas le catalan, parlé par bien plus de gens.',
   },
   {
     type: 'choice',
@@ -356,7 +359,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: '« Créée » et « agréée », par exemple.',
+    explanation: '« Créée » et « agréée », par exemple.',
   },
   {
     type: 'choice',
@@ -364,7 +367,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Du suédois', 'Du russe', 'Du norvégien', 'Du finnois'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'La Finlande a environ un sauna pour deux habitants.',
+    explanation: 'La Finlande a environ un sauna pour deux habitants.',
   },
   {
     type: 'choice',
@@ -372,7 +375,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Les Incas', 'Les Apaches', 'Les Vikings', 'Les Aztèques'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Leur langue, le nahuatl, est encore parlée par plus d’un million de Mexicains.',
+    explanation: 'Leur langue, le nahuatl, est encore parlée par plus d’un million de Mexicains.',
   },
   {
     type: 'choice',
@@ -380,7 +383,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Un froid glacial', 'Une pluie fine', 'Un silence assourdissant', 'Un grand géant'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Le mot en est un lui-même : en grec, il réunit « fin » et « stupide ».',
+    explanation: 'Le mot en est un lui-même : en grec, il réunit « fin » et « stupide ».',
   },
   {
     type: 'choice',
@@ -389,7 +392,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Un bonnet d’hiver', 'Un bonnet de laine', 'Un chapeau', 'Un couvre-chef'],
     difficulty: 'medium',
-    funFact: 'Là-bas, tes « bas » sont tes chaussettes, et tes « mitaines » tes moufles.',
+    explanation: 'Là-bas, tes « bas » sont tes chaussettes, et tes « mitaines » tes moufles.',
   },
   {
     type: 'text',
@@ -398,7 +401,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Un palindrome', 'Un synonyme', 'Un acronyme'],
     difficulty: 'medium',
-    funFact: 'Boris Vian signait parfois « Bison Ravi » : ce sont les lettres de son nom.',
+    explanation: 'Boris Vian signait parfois « Bison Ravi » : ce sont les lettres de son nom.',
   },
   {
     type: 'text',
@@ -407,7 +410,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le tilde', 'Le tréma', 'L’apostrophe'],
     difficulty: 'medium',
-    funFact: 'Le mot veut dire « petit z » en espagnol : on écrivait un z sous le c.',
+    explanation: 'Le mot veut dire « petit z » en espagnol : on écrivait un z sous le c.',
   },
   {
     type: 'number',
@@ -416,7 +419,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 35_000,
     unit: 'mots',
     difficulty: 'medium',
-    funFact: 'Chaque année, environ 150 mots nouveaux y entrent.',
+    explanation: 'Chaque année, environ 150 mots nouveaux y entrent.',
   },
   {
     type: 'number',
@@ -425,7 +428,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 2000,
     unit: 'caractères',
     difficulty: 'medium',
-    funFact: 'Les plus gros dictionnaires en contiennent plus de 50 000.',
+    explanation: 'Les plus gros dictionnaires en contiennent plus de 50 000.',
   },
   {
     type: 'choice',
@@ -433,7 +436,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact:
+    explanation:
       '« Was ist das ? » veut dire « qu’est-ce que c’est ? » : on le demandait par la petite fenêtre.',
   },
   {
@@ -453,7 +456,7 @@ export const WORDS: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Il n’est resté que huit mois aux Finances de Louis XV.',
+    explanation: 'Il n’est resté que huit mois aux Finances de Louis XV.',
   },
   {
     type: 'choice',
@@ -461,7 +464,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Nîmes', 'Milan', 'Denver', 'Édimbourg'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Le mot « jean », lui, viendrait de Gênes, en Italie.',
+    explanation: 'Le mot « jean », lui, viendrait de Gênes, en Italie.',
   },
   {
     type: 'choice',
@@ -470,7 +473,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['No mobile phobie'],
     difficulty: 'hard',
-    funFact: 'Le mot vient d’une étude britannique de 2008 : « no mobile phobia ».',
+    explanation: 'Le mot vient d’une étude britannique de 2008 : « no mobile phobia ».',
   },
   {
     type: 'choice',
@@ -478,7 +481,7 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Le hongrois', 'Le basque', 'Le breton', 'Le maltais'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'On la parlait sans doute bien avant l’arrivée du latin.',
+    explanation: 'On la parlait sans doute bien avant l’arrivée du latin.',
   },
   {
     type: 'text',
@@ -487,7 +490,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: ['Afrikaner'],
     nearMisses: ['Le flamand', 'Le zoulou', 'Le swahili'],
     difficulty: 'hard',
-    funFact: 'Un Flamand comprend une bonne partie de ce qu’il lit dans cette langue.',
+    explanation: 'Un Flamand comprend une bonne partie de ce qu’il lit dans cette langue.',
   },
   {
     type: 'text',
@@ -496,7 +499,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: ['Shadenfroide'],
     nearMisses: ['Zeitgeist', 'Weltschmerz', 'Leitmotiv'],
     difficulty: 'hard',
-    funFact: 'D’après un proverbe allemand, c’est la plus belle des joies.',
+    explanation: 'D’après un proverbe allemand, c’est la plus belle des joies.',
   },
   {
     type: 'text',
@@ -505,7 +508,7 @@ export const WORDS: ThemeQuestion[] = [
     variants: ['Contrepet'],
     nearMisses: ['Un calembour', 'Un pléonasme', 'Un acrostiche'],
     difficulty: 'hard',
-    funFact: '« Le Canard enchaîné » en publie chaque semaine, sous un titre très chic.',
+    explanation: '« Le Canard enchaîné » en publie chaque semaine, sous un titre très chic.',
   },
   {
     type: 'number',
@@ -514,7 +517,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 100,
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    funFact: 'La neuvième édition a pris presque quarante ans : elle a été finie en 2024.',
+    explanation: 'La neuvième édition a pris presque quarante ans : elle a été finie en 2024.',
   },
   {
     type: 'number',
@@ -524,7 +527,7 @@ export const WORDS: ThemeQuestion[] = [
     unit: 'langues',
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'La dernière, ajoutée en 2023, est une langue des signes.',
+    explanation: 'La dernière, ajoutée en 2023, est une langue des signes.',
   },
   {
     type: 'number',
@@ -533,7 +536,7 @@ export const WORDS: ThemeQuestion[] = [
     margin: 15,
     unit: 'lettres',
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Les 26 lettres de l’alphabet y sont : la phrase sert à montrer les polices d’écriture.',
   },
   {
@@ -542,7 +545,8 @@ export const WORDS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Un médecin l’a inventé en 1887, et des enfants l’ont même comme langue maternelle.',
+    explanation:
+      'Un médecin l’a inventé en 1887, et des enfants l’ont même comme langue maternelle.',
   },
   {
     type: 'choice',
@@ -551,7 +555,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Souris', 'Souriceau', 'Petit rat', 'Rat', 'Mulot'],
     difficulty: 'hard',
-    funFact: 'Un muscle qui roule sous la peau rappelait une souris qui court.',
+    explanation: 'Un muscle qui roule sous la peau rappelait une souris qui court.',
   },
   {
     type: 'choice',
@@ -568,7 +572,7 @@ export const WORDS: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Le mot vient du grec « alektôr », qui veut dire « coq ».',
+    explanation: 'Le mot vient du grec « alektôr », qui veut dire « coq ».',
   },
   {
     type: 'choice',
@@ -584,7 +588,7 @@ export const WORDS: ThemeQuestion[] = [
       'Rester allongé',
     ],
     difficulty: 'hard',
-    funFact: 'Le mot vient du grec « klinê », le lit, comme « clinique ».',
+    explanation: 'Le mot vient du grec « klinê », le lit, comme « clinique ».',
   },
   {
     type: 'choice',
@@ -593,7 +597,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Des sandales', 'Des claquettes', 'Des sandales de plage'],
     difficulty: 'medium',
-    funFact: 'En Nouvelle-Zélande, on dit « jandals », pour « sandales japonaises ».',
+    explanation: 'En Nouvelle-Zélande, on dit « jandals », pour « sandales japonaises ».',
   },
   {
     type: 'choice',
@@ -613,7 +617,7 @@ export const WORDS: ThemeQuestion[] = [
     ],
     otherThemes: ['Cuisine'],
     difficulty: 'hard',
-    funFact: 'Le mot colle trois racines grecques : « fromage », « signe » et « ami ».',
+    explanation: 'Le mot colle trois racines grecques : « fromage », « signe » et « ami ».',
   },
   {
     type: 'choice',
@@ -622,7 +626,7 @@ export const WORDS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Le derrière', 'Le postérieur', 'Le cul', 'Le popotin'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'À Naples, une statue antique de Vénus porte ce nom : elle regarde son propre derrière.',
   },
 ];

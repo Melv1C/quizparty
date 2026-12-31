@@ -59,7 +59,7 @@ describe('a remote player of a Hub', () => {
 
     expect(remote.shows()).toMatchObject({
       answer: null,
-      round: { step: 'question', rightAnswer: null, funFact: null },
+      round: { step: 'question', rightAnswer: null, explanation: null },
       stage: {
         players: [
           { hasAnswered: true, answer: null, gain: 0 },

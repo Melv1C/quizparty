@@ -9,7 +9,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Le Sacré-Cœur', 'La Sainte-Chapelle', 'La tour Eiffel'],
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'Sa flèche a été refaite en chêne, comme celle qui avait brûlé.',
+    explanation: 'Sa flèche a été refaite en chêne, comme celle qui avait brûlé.',
   },
   {
     type: 'choice',
@@ -18,7 +18,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Musique'],
     difficulty: 'medium',
-    funFact: 'Nemo chantait « The Code » en équilibre sur un grand disque qui bougeait.',
+    explanation: 'Nemo chantait « The Code » en équilibre sur un grand disque qui bougeait.',
   },
   {
     type: 'number',
@@ -28,7 +28,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'médailles',
     otherThemes: ['Sport', 'Belgique'],
     difficulty: 'hard',
-    funFact: 'Remco Evenepoel en a gagné deux, et Nafissatou Thiam une.',
+    explanation: 'Remco Evenepoel en a gagné deux, et Nafissatou Thiam une.',
   },
   {
     type: 'choice',
@@ -36,7 +36,7 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['Léon XIV', 'François II', 'Pie XIII', 'Jean-Paul III'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Né à Chicago, c’est le premier pape venu des États-Unis.',
+    explanation: 'Né à Chicago, c’est le premier pape venu des États-Unis.',
   },
   {
     type: 'text',
@@ -46,7 +46,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Le musée d’Orsay', 'Le château de Versailles'],
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'Les voleurs sont entrés par une fenêtre, grâce à un monte-meuble.',
+    explanation: 'Les voleurs sont entrés par une fenêtre, grâce à un monte-meuble.',
   },
   {
     type: 'choice',
@@ -55,7 +55,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Avant cela, il était bourgmestre d’Anvers depuis plus de dix ans.',
+    explanation: 'Avant cela, il était bourgmestre d’Anvers depuis plus de dix ans.',
   },
   {
     type: 'number',
@@ -65,7 +65,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Elle a régné 70 ans, un record pour la monarchie britannique.',
+    explanation: 'Elle a régné 70 ans, un record pour la monarchie britannique.',
   },
   {
     type: 'text',
@@ -75,7 +75,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Gemini', 'Claude', 'Copilot'],
     otherThemes: ['Sciences', 'Culture pop'],
     difficulty: 'easy',
-    funFact: 'Il a dépassé le million d’utilisateurs en cinq jours.',
+    explanation: 'Il a dépassé le million d’utilisateurs en cinq jours.',
   },
   {
     type: 'choice',
@@ -84,7 +84,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    funFact: 'En finale, à Sydney, elle a battu l’Angleterre 1 à 0.',
+    explanation: 'En finale, à Sydney, elle a battu l’Angleterre 1 à 0.',
   },
   {
     type: 'choice',
@@ -93,7 +93,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Aucun humain ne s’était approché de la Lune depuis 1972.',
+    explanation: 'Aucun humain ne s’était approché de la Lune depuis 1972.',
   },
   {
     type: 'number',
@@ -103,7 +103,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'équipes',
     otherThemes: ['Sport'],
     difficulty: 'easy',
-    funFact: 'En finale, l’Espagne a battu l’Argentine 1 à 0, après prolongation.',
+    explanation: 'En finale, l’Espagne a battu l’Argentine 1 à 0, après prolongation.',
   },
   {
     type: 'choice',
@@ -112,7 +112,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'Son oiseau bleu s’appelait Larry, comme le basketteur Larry Bird.',
+    explanation: 'Son oiseau bleu s’appelait Larry, comme le basketteur Larry Bird.',
   },
   {
     type: 'text',
@@ -128,7 +128,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Une éclipse de Lune', 'Une éclipse lunaire', 'Une aurore boréale'],
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    funFact: 'La dernière éclipse totale en Belgique date de 1999.',
+    explanation: 'La dernière éclipse totale en Belgique date de 1999.',
   },
   {
     type: 'choice',
@@ -137,7 +137,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'Son créateur, né à Hong Kong, a grandi aux Pays-Bas.',
+    explanation: 'Son créateur, né à Hong Kong, a grandi aux Pays-Bas.',
   },
   {
     type: 'choice',
@@ -146,7 +146,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    funFact: 'Elle a emporté une marguerite, car sa fille s’appelle Daisy.',
+    explanation: 'Elle a emporté une marguerite, car sa fille s’appelle Daisy.',
   },
   {
     type: 'number',
@@ -156,7 +156,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'milliards',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Elle en comptait deux fois moins en 1974.',
+    explanation: 'Elle en comptait deux fois moins en 1974.',
   },
   {
     type: 'text',
@@ -166,7 +166,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Une orange', 'Une pomme', 'Un ananas'],
     otherThemes: ['Art et monuments', 'Insolite'],
     difficulty: 'easy',
-    funFact: 'Quelques jours plus tard, son acheteur l’a mangée devant des journalistes.',
+    explanation: 'Quelques jours plus tard, son acheteur l’a mangée devant des journalistes.',
   },
   {
     type: 'choice',
@@ -175,7 +175,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    funFact: 'Son trône, vieux de 700 ans, porte des graffitis d’écoliers et de visiteurs.',
+    explanation: 'Son trône, vieux de 700 ans, porte des graffitis d’écoliers et de visiteurs.',
   },
   {
     type: 'choice',
@@ -184,7 +184,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'Quatre mois plus tard, il a gagné l’Eurovision pour la première fois.',
+    explanation: 'Quatre mois plus tard, il a gagné l’Eurovision pour la première fois.',
   },
   {
     type: 'choice',
@@ -192,7 +192,7 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['L’Australie', 'Le Danemark', 'Le Canada', 'La Norvège'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'L’interdiction s’applique depuis décembre 2025. Ce sont les plateformes qui risquent une amende.',
   },
   {
@@ -202,7 +202,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Son nom est celui d’un plat : il veut dire « porc rebondissant ».',
+    explanation: 'Son nom est celui d’un plat : il veut dire « porc rebondissant ».',
   },
   {
     type: 'choice',
@@ -211,7 +211,8 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    funFact: 'À Paris, l’Australienne Raygun a imité un kangourou et n’a pas marqué un seul point.',
+    explanation:
+      'À Paris, l’Australienne Raygun a imité un kangourou et n’a pas marqué un seul point.',
   },
   {
     type: 'number',
@@ -221,7 +222,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    funFact: 'Il a reçu sa première cible, magnétique, à 18 mois.',
+    explanation: 'Il a reçu sa première cible, magnétique, à 18 mois.',
   },
   {
     type: 'choice',
@@ -230,7 +231,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    funFact: 'Le Kényan Sabastian Sawe l’a fini en 1 h 59 min 30 s, en avril 2026.',
+    explanation: 'Le Kényan Sabastian Sawe l’a fini en 1 h 59 min 30 s, en avril 2026.',
   },
   {
     type: 'choice',
@@ -240,7 +241,7 @@ export const NEWS: ThemeQuestion[] = [
     otherWordings: ['Le ski de randonnée', 'Le ski de rando', 'La randonnée à ski', 'Le skimo'],
     otherThemes: ['Sport'],
     difficulty: 'hard',
-    funFact: 'On monte la pente skis aux pieds, avec des peaux collées sous les semelles.',
+    explanation: 'On monte la pente skis aux pieds, avec des peaux collées sous les semelles.',
   },
   {
     type: 'choice',
@@ -249,7 +250,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Il a choisi Sainte-Marie-Majeure, une autre basilique de Rome.',
+    explanation: 'Il a choisi Sainte-Marie-Majeure, une autre basilique de Rome.',
   },
   {
     type: 'number',
@@ -259,7 +260,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'jours',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Leur capsule Starliner avait des fuites : elle est rentrée sans eux.',
+    explanation: 'Leur capsule Starliner avait des fuites : elle est rentrée sans eux.',
   },
   {
     type: 'number',
@@ -269,7 +270,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'jours',
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'C’est plus que les 541 jours d’attente du gouvernement fédéral en 2010 et 2011.',
+    explanation: 'C’est plus que les 541 jours d’attente du gouvernement fédéral en 2010 et 2011.',
   },
   {
     type: 'text',
@@ -279,7 +280,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['La Chine', 'La Russie', 'Le Japon'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Quatre jours plus tôt, une sonde russe s’était écrasée sur la Lune.',
+    explanation: 'Quatre jours plus tôt, une sonde russe s’était écrasée sur la Lune.',
   },
   {
     type: 'text',
@@ -289,7 +290,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Qwen', 'Kimi', 'ChatGPT'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Nvidia a perdu près de 600 milliards de dollars en un seul jour.',
+    explanation: 'Nvidia a perdu près de 600 milliards de dollars en un seul jour.',
   },
   {
     type: 'choice',
@@ -298,7 +299,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Sport'],
     difficulty: 'easy',
-    funFact: 'Cette ville les a déjà accueillis en 1932 et en 1984.',
+    explanation: 'Cette ville les a déjà accueillis en 1932 et en 1984.',
   },
   {
     type: 'choice',
@@ -307,7 +308,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    funFact: 'JJ chante aussi à l’Opéra de Vienne : il est contre-ténor.',
+    explanation: 'JJ chante aussi à l’Opéra de Vienne : il est contre-ténor.',
   },
   {
     type: 'text',
@@ -317,7 +318,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Beyoncé', 'Dua Lipa', 'Billie Eilish'],
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    funFact: 'Cette tournée a rapporté environ deux milliards de dollars, une première.',
+    explanation: 'Cette tournée a rapporté environ deux milliards de dollars, une première.',
   },
   {
     type: 'text',
@@ -326,7 +327,7 @@ export const NEWS: ThemeQuestion[] = [
     variants: ['Sarkozy', 'Sarko'],
     nearMisses: ['François Hollande', 'Jacques Chirac', 'Emmanuel Macron'],
     difficulty: 'easy',
-    funFact: 'Sorti au bout de vingt jours, il en a fait un livre.',
+    explanation: 'Sorti au bout de vingt jours, il en a fait un livre.',
   },
   {
     type: 'number',
@@ -335,7 +336,7 @@ export const NEWS: ThemeQuestion[] = [
     margin: 30,
     unit: 'ans',
     difficulty: 'easy',
-    funFact: 'Cet ancien cultivateur de cacahuètes a encore voté deux mois avant sa mort.',
+    explanation: 'Cet ancien cultivateur de cacahuètes a encore voté deux mois avant sa mort.',
   },
   {
     type: 'number',
@@ -344,7 +345,7 @@ export const NEWS: ThemeQuestion[] = [
     margin: 40,
     unit: 'jours',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Un journal l’avait mise au défi de durer plus longtemps qu’une laitue : la laitue a gagné.',
   },
   {
@@ -353,7 +354,7 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Le président Truman l’avait déjà proposé au Danemark, en 1946.',
+    explanation: 'Le président Truman l’avait déjà proposé au Danemark, en 1946.',
   },
   {
     type: 'choice',
@@ -361,7 +362,7 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['Silvia', 'Máxima', 'Sonja', 'Margrethe'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Cette reine a illustré une édition danoise du « Seigneur des anneaux ».',
+    explanation: 'Cette reine a illustré une édition danoise du « Seigneur des anneaux ».',
   },
   {
     type: 'choice',
@@ -369,7 +370,7 @@ export const NEWS: ThemeQuestion[] = [
     choices: ['L’Autriche', 'La Suède', 'L’Irlande', 'L’Ukraine'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Ce pays n’avait plus fait la guerre depuis 1814.',
+    explanation: 'Ce pays n’avait plus fait la guerre depuis 1814.',
   },
   {
     type: 'choice',
@@ -388,7 +389,7 @@ export const NEWS: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux', 'Sciences'],
     difficulty: 'medium',
-    funFact: 'Ses louveteaux sont en fait des loups gris, avec quelques gènes modifiés.',
+    explanation: 'Ses louveteaux sont en fait des loups gris, avec quelques gènes modifiés.',
   },
   {
     type: 'choice',
@@ -397,7 +398,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique', 'Sport'],
     difficulty: 'medium',
-    funFact: 'Son stade a une façade Art déco classée, au bord d’un parc de Forest.',
+    explanation: 'Son stade a une façade Art déco classée, au bord d’un parc de Forest.',
   },
   {
     type: 'text',
@@ -407,7 +408,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Blur', 'Coldplay', 'Radiohead'],
     otherThemes: ['Musique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Les deux frères s’étaient séparés en 2009, après une bagarre avant un concert à Paris.',
   },
   {
@@ -418,7 +419,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    funFact: 'Enfant, ce perchiste s’entraînait déjà dans le jardin de ses parents.',
+    explanation: 'Enfant, ce perchiste s’entraînait déjà dans le jardin de ses parents.',
   },
   {
     type: 'number',
@@ -426,7 +427,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 2020,
     margin: 6,
     difficulty: 'medium',
-    funFact: 'Le Groenland avait déjà quitté le club, en 1985.',
+    explanation: 'Le Groenland avait déjà quitté le club, en 1985.',
   },
   {
     type: 'choice',
@@ -435,7 +436,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    funFact: 'Les équipes ont défilé en bateau, sur le fleuve, sous une pluie battante.',
+    explanation: 'Les équipes ont défilé en bateau, sur le fleuve, sous une pluie battante.',
   },
   {
     type: 'choice',
@@ -444,7 +445,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'On peut y boire un café, tout en haut d’un pylône.',
+    explanation: 'On peut y boire un café, tout en haut d’un pylône.',
   },
   {
     type: 'text',
@@ -454,7 +455,7 @@ export const NEWS: ThemeQuestion[] = [
     nearMisses: ['Annie Ernaux', 'Yoko Ogawa', 'Olga Tokarczuk'],
     otherThemes: ['Livres et BD'],
     difficulty: 'hard',
-    funFact: 'Son roman « La Végétarienne » suit une femme qui veut devenir une plante.',
+    explanation: 'Son roman « La Végétarienne » suit une femme qui veut devenir une plante.',
   },
   {
     type: 'text',
@@ -463,7 +464,7 @@ export const NEWS: ThemeQuestion[] = [
     variants: ['Assad', 'Bachar', 'El-Assad'],
     nearMisses: ['Saddam Hussein', 'Mouammar Kadhafi', 'Hassan Rohani'],
     difficulty: 'hard',
-    funFact: 'Avant de prendre le pouvoir, il se formait à Londres pour devenir ophtalmologue.',
+    explanation: 'Avant de prendre le pouvoir, il se formait à Londres pour devenir ophtalmologue.',
   },
   {
     type: 'number',
@@ -473,7 +474,7 @@ export const NEWS: ThemeQuestion[] = [
     unit: 'g',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Deux vis bloquées ont empêché d’ouvrir la boîte pendant des mois.',
+    explanation: 'Deux vis bloquées ont empêché d’ouvrir la boîte pendant des mois.',
   },
   {
     type: 'choice',
@@ -482,7 +483,7 @@ export const NEWS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'L’Inde l’a dépassée en 2023, quand la population chinoise commençait à baisser.',
+    explanation: 'L’Inde l’a dépassée en 2023, quand la population chinoise commençait à baisser.',
   },
   {
     type: 'choice',
@@ -492,7 +493,7 @@ export const NEWS: ThemeQuestion[] = [
     otherWordings: ['Une nouvelle couleur', 'Une teinte', 'Un bleu-vert', 'Une couleur inconnue'],
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Pour la voir, il faut un laser dans l’œil. Ils n’étaient que cinq dans la première étude.',
   },
   {
@@ -512,7 +513,7 @@ export const NEWS: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux', 'Insolite'],
     difficulty: 'medium',
-    funFact: 'C’était aux États-Unis. Une fois sobre, l’animal a été relâché dans la nature.',
+    explanation: 'C’était aux États-Unis. Une fois sobre, l’animal a été relâché dans la nature.',
   },
   {
     type: 'choice',
@@ -522,6 +523,6 @@ export const NEWS: ThemeQuestion[] = [
     otherWordings: ['Appât à rage', 'Appât à colère'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact: 'C’est un contenu fait exprès pour énerver, afin de récolter des clics.',
+    explanation: 'C’est un contenu fait exprès pour énerver, afin de récolter des clics.',
   },
 ];

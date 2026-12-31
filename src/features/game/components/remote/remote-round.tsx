@@ -135,7 +135,7 @@ function OnceToldWinner({ children }: { children: ReactNode }) {
 }
 
 function RightAnswer({ round, answer }: { round: RoundView; answer: AnswerValue | null }) {
-  const { text, rightAnswer, funFact } = round;
+  const { text, rightAnswer, explanation } = round;
 
   return (
     rightAnswer !== null && (
@@ -151,7 +151,7 @@ function RightAnswer({ round, answer }: { round: RoundView; answer: AnswerValue 
           </p>
         )}
         <p className="mt-1 font-medium text-balance">
-          {funFact === null ? null : typeset(funFact)}
+          {explanation === null ? null : typeset(explanation)}
         </p>
       </Panel>
     )
