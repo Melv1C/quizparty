@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { Page, WebSocketRoute } from '@playwright/test';
 
 import {
   expect,
@@ -110,6 +110,63 @@ test('a phone and the TV that reload during a question find their place again', 
   for (const screen of [tv, second]) {
     await expect(screen.getByRole('heading', { name: text })).toBeVisible();
   }
+});
+
+test('a phone that loses its connection finds its question again by itself', async ({
+  page: tv,
+  browser,
+}) => {
+  const path = pathByTv(await openTv(tv));
+
+  const captain = await openPhone(browser, path);
+
+  await join(captain, 'Léa');
+
+  const sockets: WebSocketRoute[] = [];
+
+  let isDown = false;
+
+  const second = await openPhone(browser, path, async phone => {
+    await phone.routeWebSocket('**/ws', async socket => {
+      if (isDown) {
+        await socket.close();
+
+        return;
+      }
+
+      socket.connectToServer();
+
+      sockets.push(socket);
+    });
+  });
+
+  await join(second, 'Tom');
+
+  await captain.getByRole('button', { name: 'Lancer la partie' }).click();
+
+  await expect(second.getByRole('timer')).toBeVisible();
+
+  await captain.getByRole('button', { name: 'Pause' }).click();
+
+  const text = (await second.getByRole('heading').textContent()) ?? '';
+
+  const lost = second.getByText('Connexion perdue…');
+
+  isDown = true;
+
+  await sockets.at(-1)?.close();
+
+  await expect(lost).toBeVisible();
+
+  await expect(scoresOn(tv)).toHaveText(['Léa …', 'Tom … · déconnecté']);
+
+  isDown = false;
+
+  await expect(lost).toBeHidden();
+
+  await expect(scoresOn(tv)).toHaveText(['Léa …', 'Tom …']);
+
+  await expect(second.getByRole('heading', { name: text })).toBeVisible();
 });
 
 test('a phone with an unknown code is told so, and tries it only once', async ({ page }) => {

@@ -148,3 +148,13 @@ export const roundOn = (view: ServerMessage | undefined) =>
 /** How long the step on this TV still lasts, in milliseconds. */
 export const timeLeftOn = (view: ServerMessage | undefined) =>
   view?.type === 'tv' ? (view.round?.timeLeft ?? 0) : 0;
+
+export const playerOn = (view: ServerMessage | undefined, name: string) => {
+  const player = view?.type === 'tv' ? view.players.find(other => other.name === name) : undefined;
+
+  if (player === undefined) {
+    throw new TypeError(`${name} is not on the TV`);
+  }
+
+  return player;
+};
