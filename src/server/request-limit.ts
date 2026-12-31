@@ -11,10 +11,9 @@ export default definePlugin(app => {
   const { fetch } = app;
 
   app.fetch = async (request: H3Event['req']) => {
-    const { req: incoming, res: answer } = request.runtime?.node ?? {};
+    const incoming = request.runtime?.node?.req;
 
-    // WARNING: a WebSocket upgrade has no answer: the hub counts the connections
-    if (incoming === undefined || answer === undefined) {
+    if (incoming === undefined) {
       return fetch(request);
     }
 

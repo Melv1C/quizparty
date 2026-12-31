@@ -118,6 +118,12 @@ test('a visitor who makes 1,000 requests in 10 seconds gets no more, and the oth
     expect(refused.headers()['retry-after']).toBe('10');
   }
 
+  const upgrade = await request.get('/', {
+    headers: { Connection: 'Upgrade', Upgrade: 'websocket' },
+  });
+
+  expect(upgrade.status()).toBe(429);
+
   const neighbour = await playwright.request.newContext({
     baseURL,
     extraHTTPHeaders: { 'X-Forwarded-For': '198.51.100.7' },
