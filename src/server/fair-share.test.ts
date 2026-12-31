@@ -4,6 +4,10 @@ import { secretOn, startHub } from './hub-screens';
 
 const HOUR = 60 * 60 * 1000;
 
+const DAY = 24 * HOUR;
+
+const HOME = '192.0.2.1';
+
 const ELSEWHERE = '198.51.100.7';
 
 const HOST = { type: 'host', secret: null };
@@ -125,6 +129,43 @@ describe('the fair share of an address', () => {
     first?.close();
 
     expect(openScreen().isClosed()).toBe(false);
+  });
+});
+
+describe('the questions that an address uses up', () => {
+  it('are those of 10 games a day, then its games leave the new ones to the others', () => {
+    vi.useFakeTimers();
+
+    const { openScreen, createGame, openPhone, wait, deck } = startHub();
+    const draw = vi.spyOn(deck, 'draw');
+
+    const startAndStop = (address: string, times: number) => {
+      const { code } = createGame();
+      const [captain, friend] = [openScreen(address), openPhone(code)];
+
+      captain.send({ type: 'enter', code, secret: null });
+
+      captain.send({ type: 'join', name: 'Léa', look: {} });
+
+      friend.send({ type: 'join', name: 'Tom', look: {} });
+
+      for (let game = 0; game < times; game += 1) {
+        captain.send({ type: 'start', length: 10 });
+
+        captain.send({ type: 'stop' });
+      }
+
+      return draw.mock.calls.splice(0).map(call => call.at(-1));
+    };
+
+    const ten = Array.from({ length: 10 }, () => true);
+
+    expect(startAndStop(HOME, 12)).toStrictEqual([...ten, false, false]);
+    expect(startAndStop(ELSEWHERE, 1)).toStrictEqual([true]);
+
+    wait(DAY);
+
+    expect(startAndStop(HOME, 1)).toStrictEqual([true]);
   });
 });
 

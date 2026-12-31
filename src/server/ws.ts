@@ -1,14 +1,15 @@
 import nodeAdapter, { fromNodeUpgradeHandler } from 'crossws/adapters/node';
 import { defineWebSocketHandler } from 'nitro';
 
-import { addressOf } from './address';
 import { MAX_SIZE } from './body-limit';
 import { openDeck } from './deck';
 import { seedDraws } from './draw';
+import { cutIfFlooding } from './flood';
 import { Hub } from './hub';
+import { connectionOf, cutIfUnread } from './peer';
 import { createReporter } from './reports/reporter';
 
-const CLOSING_TIME = 1000;
+const serverOptions = { maxPayload: MAX_SIZE, maxFragments: 16 };
 
 const {
   GITHUB_REPORT_TOKEN: token,
@@ -29,39 +30,21 @@ const hub = new Hub((report, address) => {
   void sendReport(report, address);
 }, openDeck({ file }));
 
-interface Peer {
-  id: string;
-  request: Request;
-  remoteAddress?: string;
-  send: (text: string) => unknown;
-  close: () => void;
-  terminate: () => void;
-}
-
-const connectionOf = (peer: Peer) => ({
-  id: peer.id,
-  address: addressOf(peer.request.headers.get('x-forwarded-for'), peer.remoteAddress ?? ''),
-  send: (view: unknown) => {
-    peer.send(JSON.stringify(view));
-  },
-  close: () => {
-    peer.close();
-
-    setTimeout(() => {
-      peer.terminate();
-    }, CLOSING_TIME).unref();
-  },
-});
-
 // WARNING: Nitro gives no options to its own adapter, which reads messages of up to 100 MiB
 const adapter = nodeAdapter({
-  serverOptions: { maxPayload: MAX_SIZE },
+  serverOptions,
   hooks: {
     open(peer) {
       hub.open(connectionOf(peer));
     },
     message(peer, message) {
       hub.receive(connectionOf(peer), message.text());
+    },
+    // WARNING: a ping is answered before this runs, so a flood of them must count as messages
+    ping(peer) {
+      hub.receive(connectionOf(peer), '');
+
+      cutIfUnread(peer);
     },
     error(peer) {
       peer.terminate();
@@ -73,7 +56,9 @@ const adapter = nodeAdapter({
 });
 
 export default defineWebSocketHandler(
-  fromNodeUpgradeHandler(async (request, socket, head) =>
-    adapter.handleUpgrade(request, socket, head),
-  ),
+  fromNodeUpgradeHandler(async (request, socket, head) => {
+    await adapter.handleUpgrade(request, socket, head);
+
+    cutIfFlooding(socket);
+  }),
 );

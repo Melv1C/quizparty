@@ -7,7 +7,7 @@ import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/mes
 
 import { Allowance, JOINS, UNKNOWN_CODES } from './allowance';
 import { Connections } from './connections';
-import type { Deck } from './deck';
+import { COUNTED_GAMES, type Deck } from './deck';
 import { drawBelow } from './draw';
 import { randomLook } from './random-look';
 import { reportOn, type QuestionReport } from './reports/issue';
@@ -33,9 +33,14 @@ const parseJson = (text: string) => {
 export class Hub {
   readonly #rooms: Rooms;
   readonly #roomOf = new Map<string, Room>();
-  readonly #connections = new Connections();
+  readonly #connections = new Connections(connection => {
+    this.leave(connection.id);
+
+    connection.close();
+  });
   readonly #joins = new Allowance(JOINS);
   readonly #unknownCodes = new Allowance(UNKNOWN_CODES);
+  readonly #countedGames = new Allowance(COUNTED_GAMES);
   readonly #onReport: OnReport;
   readonly #deck: Deck;
 
@@ -55,13 +60,7 @@ export class Hub {
       return;
     }
 
-    const isHeard = this.#connections.hear(connection, () => {
-      this.leave(connection.id);
-
-      connection.close();
-    });
-
-    if (!isHeard) {
+    if (!this.#connections.hear(connection)) {
       return;
     }
 
@@ -272,7 +271,9 @@ export class Hub {
       secret: phone.secret,
       message,
       now: Date.now(),
-      ...this.#deck,
+      count: this.#deck.count,
+      draw: (length, settings) =>
+        this.#deck.draw(length, settings, this.#countedGames.spend(phone.address)),
       drawWorld: worlds => worlds[drawBelow(worlds.length, 'world')] ?? game.world,
     });
 

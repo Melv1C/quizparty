@@ -208,6 +208,23 @@ describe('the connections of a Hub', () => {
     expect(tv.shows()).toMatchObject({ players: [{ isConnected: true }, { isConnected: false }] });
   });
 
+  it('disconnects a screen that never says anything', () => {
+    vi.useFakeTimers();
+
+    const { openScreen, wait } = startHub();
+    const mute = openScreen();
+
+    mute.goSilent();
+
+    wait(8000);
+
+    expect(mute.isClosed()).toBe(false);
+
+    wait(2000);
+
+    expect(mute.isClosed()).toBe(true);
+  });
+
   it('hands the captain role over by itself, even during a pause', () => {
     vi.useFakeTimers();
 

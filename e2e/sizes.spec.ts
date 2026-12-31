@@ -3,6 +3,7 @@ import { request as openRequest, type IncomingMessage } from 'node:http';
 import type { Socket } from 'node:net';
 import { Readable, type Writable } from 'node:stream';
 import { finished } from 'node:stream/promises';
+import { setTimeout as wait } from 'node:timers/promises';
 
 import { expect, test } from './fixtures';
 
@@ -136,4 +137,45 @@ test('the server does not read a huge message to its end', async ({ baseURL }) =
   const { isReadToTheEnd } = await sendUntil(socket, HUGE, Promise.allSettled([finished(socket)]));
 
   expect(isReadToTheEnd).toBe(false);
+});
+
+test('the server closes a connection that floods it with pings, or with frames that ask for no answer', async ({
+  baseURL,
+}) => {
+  const [finalPing, finalPong, maskedEmpty] = [137, 138, 128];
+
+  for (const { opcode, allowed } of [
+    { opcode: finalPing, allowed: 100 },
+    { opcode: finalPong, allowed: 40_000 },
+  ]) {
+    const socket = await upgrade(String(baseURL));
+
+    const closed = Promise.allSettled([finished(socket)]);
+    const frame = Buffer.from([opcode, maskedEmpty, 0, 0, 0, 0]);
+
+    socket.write(Buffer.alloc(allowed * frame.length, frame));
+
+    expect(await Promise.race([closed, wait(500, 'open')])).toBe('open');
+
+    socket.write(Buffer.alloc(allowed * frame.length, frame));
+
+    await closed;
+  }
+});
+
+test('the server closes a connection that cuts a message into many fragments', async ({
+  baseURL,
+}) => {
+  const socket = await upgrade(String(baseURL));
+
+  const closed = Promise.allSettled([finished(socket)]);
+  const [firstText, following, maskedEmpty] = [1, 0, 128];
+
+  socket.write(Buffer.from([firstText, maskedEmpty, 0, 0, 0, 0]));
+
+  socket.write(Buffer.alloc(20 * 6, Buffer.from([following, maskedEmpty, 0, 0, 0, 0])));
+
+  await closed;
+
+  expect(socket.destroyed).toBe(true);
 });
