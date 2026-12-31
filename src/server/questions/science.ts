@@ -554,4 +554,63 @@ export const SCIENCE: ThemeQuestion[] = [
     difficulty: 'hard',
     funFact: 'Il en avait fait bouillir des milliers de litres, dans l’espoir d’en tirer de l’or.',
   },
+  {
+    type: 'choice',
+    text: 'Pour étudier la vision, qu’est-ce que Newton s’est glissé entre l’œil et l’os ?',
+    choices: ['Une plume', 'Un cheveu', 'Une grosse aiguille', 'Un bout de verre'],
+    rightAnswer: 2,
+    otherWordings: ['Une aiguille', 'Un poinçon', 'Une épingle'],
+    otherThemes: ['Histoire'],
+    difficulty: 'medium',
+    funFact:
+      'En appuyant, il voyait des cercles de couleur. Il a dessiné l’expérience dans son carnet.',
+  },
+  {
+    type: 'choice',
+    text: 'En 1816, avec quoi le docteur Laennec a-t-il fait le premier stéthoscope ?',
+    choices: ['Une flûte', 'Du papier roulé', 'Un entonnoir', 'Une corne de vache'],
+    rightAnswer: 1,
+    otherWordings: [
+      'Un cahier',
+      'Une feuille de papier',
+      'Un rouleau de papier',
+      'Du papier',
+      'Des feuilles roulées',
+    ],
+    otherThemes: ['Histoire'],
+    difficulty: 'medium',
+    funFact: 'Il devait écouter le cœur d’une jeune femme, sans coller l’oreille à sa poitrine.',
+  },
+  {
+    type: 'choice',
+    text: 'En 1984, qu’a bu le docteur Barry Marshall pour comprendre les ulcères ?',
+    choices: ['De l’acide', 'Du vinaigre', 'Des bactéries', 'Du piment liquide'],
+    rightAnswer: 2,
+    otherWordings: [
+      'Des microbes',
+      'Un bouillon de bactéries',
+      'Un bouillon de culture',
+      'Une culture de bactéries',
+    ],
+    difficulty: 'medium',
+    funFact:
+      'Il est vite tombé malade, et n’avait pas prévenu sa femme. Il a eu le prix Nobel en 2005.',
+  },
+  {
+    type: 'choice',
+    text: 'Qu’est-ce que l’astronome Tycho Brahe a perdu dans un duel, en 1566 ?',
+    choices: ['Une oreille', 'Un œil', 'Un doigt', 'Le nez'],
+    rightAnswer: 3,
+    otherWordings: [
+      'Son nez',
+      'Un bout de nez',
+      'Un morceau de nez',
+      'Le bout du nez',
+      'Une partie du nez',
+    ],
+    otherThemes: ['Histoire'],
+    difficulty: 'medium',
+    funFact:
+      'La dispute portait, dit-on, sur les maths. Il a ensuite porté un faux nez, sans doute en laiton.',
+  },
 ];

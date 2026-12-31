@@ -532,4 +532,33 @@ export const ANIMALS: ThemeQuestion[] = [
     difficulty: 'hard',
     funFact: 'Il le fait surtout la nuit, peut-être pour rester avec les autres dans le noir.',
   },
+  {
+    type: 'choice',
+    text: 'En 1987, que portaient des orques du Pacifique sur la tête, comme un chapeau ?',
+    choices: ['Une algue', 'Une méduse', 'Un saumon mort', 'Une étoile de mer'],
+    rightAnswer: 2,
+    otherWordings: ['Un saumon', 'Un poisson', 'Un poisson mort'],
+    otherThemes: ['Insolite'],
+    difficulty: 'medium',
+    funFact:
+      'La mode a duré quelques semaines. En 2024, on a photographié une orque coiffée d’un saumon.',
+  },
+  {
+    type: 'choice',
+    text: 'Que tient le crabe-boxeur dans chaque pince, pour se défendre ?',
+    choices: ['Un caillou', 'Un oursin', 'Un coquillage', 'Une anémone de mer'],
+    rightAnswer: 3,
+    otherWordings: ['Une anémone'],
+    difficulty: 'hard',
+    funFact: 'S’il en perd une, il coupe l’autre en deux, et chaque moitié redevient entière.',
+  },
+  {
+    type: 'choice',
+    text: 'En Australie, que mettent des dauphins sur leur nez pour fouiller le fond de la mer ?',
+    choices: ['Une coquille', 'Une algue', 'Une feuille', 'Une éponge'],
+    rightAnswer: 3,
+    otherWordings: ['Une éponge de mer', 'Une éponge marine'],
+    difficulty: 'medium',
+    funFact: 'Cette astuce passe surtout de mère en fille.',
+  },
 ];

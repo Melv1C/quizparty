@@ -550,4 +550,52 @@ export const FOOD: ThemeQuestion[] = [
     funFact:
       'En 1770, un Anglais aurait pris du caoutchouc au lieu du pain, par erreur : ça effaçait mieux.',
   },
+  {
+    type: 'choice',
+    text: 'Dans les années 1830, quelle sauce vendait-on comme médicament aux États-Unis ?',
+    choices: ['La moutarde', 'Le ketchup', 'La mayonnaise', 'Le tabasco'],
+    rightAnswer: 1,
+    otherWordings: ['La sauce tomate', 'La tomate', 'Le coulis de tomate'],
+    otherThemes: ['Sciences'],
+    difficulty: 'medium',
+    funFact:
+      'Un médecin lui prêtait le pouvoir de guérir la diarrhée. On en a même fait des pilules.',
+  },
+  {
+    type: 'choice',
+    text: 'Que trouve-t-on de vivant dans le « casu marzu », un fromage de Sardaigne ?',
+    choices: ['Des fourmis', 'Des asticots', 'Des escargots', 'Des araignées'],
+    rightAnswer: 1,
+    otherWordings: ['Des vers', 'Des larves', 'Des larves de mouche', 'Des mouches'],
+    otherThemes: ['Insolite'],
+    difficulty: 'medium',
+    funFact: 'Ces larves sautent jusqu’à 15 centimètres : il vaut mieux protéger ses yeux.',
+  },
+  {
+    type: 'choice',
+    text: 'En Islande, qu’est-ce que le « hákarl » ?',
+    choices: ['Du foie de phoque', 'Du lait de brebis', 'Du pain noir', 'Du requin fermenté'],
+    rightAnswer: 3,
+    otherWordings: ['Du requin', 'Du requin séché', 'Du requin pourri', 'Du poisson fermenté'],
+    otherThemes: ['Géographie'],
+    difficulty: 'medium',
+    funFact:
+      'Frais, ce poisson est toxique. Il fermente des semaines, puis sèche pendant des mois.',
+  },
+  {
+    type: 'choice',
+    text: 'D’après la tradition, à quoi servaient les blancs d’œufs dans les couvents portugais ?',
+    choices: ['Cirer le sol', 'Amidonner le linge', 'Laver les vitres', 'Coller les livres'],
+    rightAnswer: 1,
+    otherWordings: [
+      'Empeser le linge',
+      'Amidonner les habits',
+      'Amidonner les robes',
+      'Raidir les robes',
+      'Clarifier le vin',
+    ],
+    otherThemes: ['Histoire'],
+    difficulty: 'hard',
+    funFact: 'Avec les jaunes qui restaient, on faisait des gâteaux, comme les pastéis de nata.',
+  },
 ];
