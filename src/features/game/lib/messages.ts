@@ -76,7 +76,13 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('created'), code: z.string() }),
   z.object({
     type: z.literal('turned-away'),
-    reason: z.enum(['too-many-games', 'no-code-left', 'too-many-connections', 'too-many-codes']),
+    reason: z.enum([
+      'too-many-games',
+      'no-code-left',
+      'too-many-connections',
+      'too-many-attempts',
+      'too-many-codes',
+    ]),
   }),
   z.object({ type: z.literal('unknown-game') }),
   z.object({ type: z.literal('kicked') }),

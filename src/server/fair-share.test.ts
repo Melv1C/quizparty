@@ -128,6 +128,91 @@ describe('the fair share of an address', () => {
   });
 });
 
+describe('the traffic of an address', () => {
+  it('is 100 new connections a minute, however short, and a refused one does not make the wait longer', () => {
+    vi.useFakeTimers();
+
+    const { openScreen, wait } = startHub();
+    const open = (count: number) => Array.from({ length: count }, () => openScreen());
+
+    const closeAll = (screens: ReturnType<typeof open>) => {
+      for (const { close } of screens) {
+        close();
+      }
+    };
+
+    for (let batch = 0; batch < 4; batch += 1) {
+      const screens = open(25);
+
+      expect(screens.some(({ isClosed }) => isClosed())).toBe(false);
+
+      closeAll(screens);
+    }
+
+    wait(59_000);
+
+    const refused = open(25);
+
+    expect(refused.every(({ isClosed }) => isClosed())).toBe(true);
+
+    expect(refused[0]?.shows()).toStrictEqual({ type: 'turned-away', reason: 'too-many-attempts' });
+
+    expect(openScreen(ELSEWHERE).isClosed()).toBe(false);
+
+    wait(1000);
+
+    expect(openScreen().isClosed()).toBe(false);
+  });
+
+  it('is 1,000 messages in 10 seconds, even from new connections, and the others play on', () => {
+    vi.useFakeTimers();
+
+    const { openScreen, wait } = startHub();
+    const neighbour = openScreen(ELSEWHERE);
+
+    const flood = (count: number) => {
+      const screen = openScreen();
+
+      for (let message = 0; message < count; message += 1) {
+        screen.send({ type: 'ping' });
+      }
+
+      screen.close();
+
+      return screen.isClosed();
+    };
+
+    expect(Array.from({ length: 10 }, () => flood(100))).not.toContain(true);
+    expect(flood(1)).toBe(true);
+
+    neighbour.send(HOST);
+
+    expect(neighbour.shows()).toMatchObject({ type: 'tv' });
+
+    wait(10_000);
+
+    expect(flood(1)).toBe(false);
+  });
+
+  it('leaves room for 12 phones and a TV that come back at once after a restart of the server', () => {
+    const { openScreen } = startHub();
+    const secret = 'from before the restart';
+
+    const hellos = [
+      { type: 'host', secret },
+      ...Array.from({ length: 12 }, () => ({ type: 'enter', code: 'gone', secret })),
+    ];
+
+    for (const hello of hellos) {
+      const screen = openScreen();
+
+      screen.send(hello);
+
+      expect(screen.shows()).toStrictEqual({ type: 'unknown-game' });
+    }
+  });
+});
+
 describe('the tries of an address', () => {
   const TEN_MINUTES = 10 * 60 * 1000;
 
