@@ -12,6 +12,7 @@ import {
   scoresOn,
   skip,
   test as base,
+  turnOffBluff,
 } from './fixtures';
 import { choose, readQuestion } from './questions';
 
@@ -83,6 +84,8 @@ test.describe('a full game', () => {
     );
 
     await choose(captain, '10');
+
+    await turnOffBluff(captain);
 
     await start.click();
   });

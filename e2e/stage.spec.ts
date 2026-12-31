@@ -12,6 +12,7 @@ import {
   skip,
   skipButton,
   test as base,
+  turnOffBluff,
 } from './fixtures';
 
 const test = base.extend<
@@ -83,6 +84,8 @@ test.describe('the stage on the TV', () => {
   });
 
   test('goes on to the reveal', async ({ screens: { tv, captain, second } }) => {
+    await turnOffBluff(captain);
+
     await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 
     await answer(captain);
@@ -126,6 +129,8 @@ test.describe('a slow device', () => {
     await expect(remote.getByText('La 3D ralentit ton appareil.')).toBeVisible();
 
     await expect(remote.getByRole('region', { name: 'Son', exact: true })).toBeVisible();
+
+    await turnOffBluff(phone);
 
     await phone.getByRole('button', { name: 'Lancer la partie' }).click();
 

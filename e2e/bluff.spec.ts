@@ -18,7 +18,7 @@ test('two players trap each other with a bluff, from the options to the points',
 
   await options.click();
 
-  for (const type of ['Bluff', 'Choix', 'Nombre', 'Texte']) {
+  for (const type of ['Choix', 'Nombre', 'Texte']) {
     await captain.getByRole('button', { name: type, exact: true }).click();
   }
 
@@ -26,7 +26,7 @@ test('two players trap each other with a bluff, from the options to the points',
 
   await options.click();
 
-  await expect(options).toHaveText('Options avancées avec Bluff · sans Choix ni Nombre ni Texte');
+  await expect(options).toHaveText('Options avancées sans Choix ni Nombre ni Texte');
 
   await captain.getByRole('button', { name: 'Lancer la partie' }).click();
 

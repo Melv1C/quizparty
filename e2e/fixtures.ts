@@ -139,6 +139,19 @@ export const openLobby = async (tv: Page, browser: Browser) => {
   return { code, path, captain, second };
 };
 
+/** For a test that answers the first question whatever its type: `answer` and `readQuestion` know no bluff. */
+export const turnOffBluff = async (captain: Page) => {
+  const options = captain.getByRole('button', { name: 'Options avancées' });
+
+  await options.click();
+
+  await captain.getByRole('button', { name: 'Bluff', exact: true }).click();
+
+  await options.click();
+
+  await expect(options).toHaveText('Options avancées sans Bluff');
+};
+
 /** What the captain skips a step with, or goes on from the ranking with. */
 export const skipButton = (captain: Page) =>
   captain.getByRole('button', { name: /^(?:Passer|Prochaine question|Dernière question)$/u });

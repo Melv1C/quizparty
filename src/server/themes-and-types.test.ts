@@ -55,7 +55,7 @@ describe('the themes and the types of a game', () => {
 
     turn(true, ['Sport', 'Musique']);
 
-    turn(false, ['number', 'text']);
+    turn(false, ['number', 'text', 'bluff']);
 
     start(10);
 
@@ -73,7 +73,7 @@ describe('the themes and the types of a game', () => {
     expect(new Set(asked.map(({ theme }) => theme))).toStrictEqual(new Set(['Sport', 'Musique']));
   });
 
-  it('are all on but the bluff until the captain turns some off, which only they see', () => {
+  it('are all on until the captain turns some off, which only they see', () => {
     const { tv, captain, second, turn } = openLobby();
 
     turn(false, ['Sport'], second);
@@ -81,7 +81,7 @@ describe('the themes and the types of a game', () => {
     turn(false, ['Culture générale' as Option]);
 
     expect(captain.shows()).toMatchObject({
-      captain: { settings: { off: ['bluff'] }, lengths: [10, 15, 25] },
+      captain: { settings: { off: [] }, lengths: [10, 15, 25] },
     });
 
     turn(false, ['Sport']);
@@ -89,7 +89,7 @@ describe('the themes and the types of a game', () => {
     turn(false, ['text']);
 
     expect(captain.shows()).toMatchObject({
-      captain: { settings: { off: ['Sport', 'text', 'bluff'] } },
+      captain: { settings: { off: ['Sport', 'text'] } },
     });
 
     expect(second.shows()).toMatchObject({ captain: null });
@@ -105,7 +105,7 @@ describe('the themes and the types of a game', () => {
 
     expect(captain.shows()).toMatchObject({
       round: { step: 'question' },
-      captain: { settings: { off: ['bluff'] } },
+      captain: { settings: { off: [] } },
     });
   });
 
@@ -115,6 +115,8 @@ describe('the themes and the types of a game', () => {
     turn(false, ['choice']);
 
     turn(false, ['number']);
+
+    turn(false, ['bluff']);
 
     turn(false, ['text']);
 
