@@ -16,6 +16,8 @@ interface Player {
   /** Its colour is theirs alone */
   look: Look;
   points: number;
+  /** Once they have answered a question: nobody can take their seat any more */
+  hasPlayed: boolean;
   /** Since when their phone is disconnected */
   leftAt: number | null;
 }

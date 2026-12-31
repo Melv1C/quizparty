@@ -6,7 +6,7 @@ export const LOOK: Look = { colour: 'red', hat: 'crown', face: 'happy' };
 
 /** The game with one more player, whose secret is their name. */
 export const join = (game: Game, name: string, look = LOOK) => {
-  const joined = joinGame(game, { secret: name, name, look });
+  const joined = joinGame(game, { secret: name, name, look, now: 0 });
 
   if (typeof joined === 'string') {
     throw new TypeError(`${name} was refused: ${joined}`);

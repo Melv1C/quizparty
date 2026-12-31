@@ -128,6 +128,108 @@ describe('the fair share of an address', () => {
   });
 });
 
+describe('the tries of an address', () => {
+  const TEN_MINUTES = 10 * 60 * 1000;
+
+  it('are 60 joins in 10 minutes, even from new connections, and never stop a player who comes back', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone, wait } = startHub();
+    const tvs = Array.from({ length: 6 }, () => openTv());
+
+    const join = (code: string, name: string) => {
+      const phone = openPhone(code);
+
+      phone.send({ type: 'join', name, look: {} });
+
+      phone.close();
+
+      return phone.shows();
+    };
+
+    const names = Array.from({ length: 10 }, (_, index) => `Joueur ${index}`);
+    const joined = tvs.flatMap(tv => names.map(name => join(tv.code, name)));
+    const [{ code }] = tvs;
+
+    expect(new Set(joined.map(view => view?.type))).toStrictEqual(new Set(['player']));
+
+    expect(join(code, 'Léa')).toMatchObject({ type: 'name-needed', refusal: 'too-many-joins' });
+
+    expect(openPhone(code, secretOn(joined[0])).shows()).toMatchObject({ name: 'Joueur 0' });
+
+    wait(TEN_MINUTES);
+
+    expect(join(code, 'Léa')).toMatchObject({ type: 'player', name: 'Léa' });
+  });
+
+  it('are 30 unknown codes in 10 minutes, then the same answer for every code but their own game', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone, openScreen, wait } = startHub(undefined, ['0001']);
+    const { code } = openTv();
+    const unknown = '0000';
+    const player = openPhone(code);
+
+    player.send({ type: 'join', name: 'Léa', look: {} });
+
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      const phone = openPhone(unknown);
+
+      expect(phone.shows()).toStrictEqual({ type: 'unknown-game' });
+
+      phone.close();
+    }
+
+    const refusal = { type: 'turned-away', reason: 'too-many-codes' };
+
+    expect([code, unknown].map(tried => openPhone(tried).shows())).toStrictEqual([
+      refusal,
+      refusal,
+    ]);
+
+    const back = openPhone(code, secretOn(player.shows()));
+
+    expect(back.shows()).toMatchObject({ name: 'Léa' });
+
+    const neighbour = openScreen(ELSEWHERE);
+
+    neighbour.send({ type: 'enter', code, secret: null });
+
+    expect(neighbour.shows()).toMatchObject({ type: 'name-needed' });
+
+    wait(TEN_MINUTES);
+
+    expect(openPhone(code).shows()).toMatchObject({ type: 'name-needed' });
+  });
+
+  it('leave a seat for a real player when others joined and went away', () => {
+    vi.useFakeTimers();
+
+    const { openTv, openPhone, wait } = startHub();
+    const tv = openTv();
+
+    for (let index = 0; index < 12; index += 1) {
+      const phone = openPhone(tv.code);
+
+      phone.send({ type: 'join', name: `Joueur ${index}`, look: {} });
+
+      phone.close();
+    }
+
+    const friend = openPhone(tv.code);
+
+    friend.send({ type: 'join', name: 'Léa', look: {} });
+
+    expect(friend.shows()).toMatchObject({ type: 'name-needed', refusal: 'game-full' });
+
+    wait(30_000);
+
+    friend.send({ type: 'join', name: 'Léa', look: {} });
+
+    expect(friend.shows()).toMatchObject({ type: 'player', name: 'Léa', captain: {} });
+  });
+});
+
 describe('the fair share of a connection', () => {
   it('is 100 messages in 10 seconds, pings included: one more closes it, and the others play on', () => {
     vi.useFakeTimers();

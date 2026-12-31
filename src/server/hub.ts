@@ -5,11 +5,12 @@ import { joinGame } from '@/features/game/engine/join';
 import { play, type PlayMessage } from '@/features/game/engine/play';
 import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/messages';
 
+import { Allowance, JOINS, UNKNOWN_CODES } from './allowance';
 import { Connections } from './connections';
 import type { Deck } from './deck';
 import { randomLook } from './random-look';
 import { reportOn, type QuestionReport } from './reports/issue';
-import { moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
+import { knows, moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
 import { Rooms } from './rooms';
 
 type OnReport = (report: QuestionReport, address: string) => void;
@@ -32,6 +33,8 @@ export class Hub {
   readonly #rooms: Rooms;
   readonly #roomOf = new Map<string, Room>();
   readonly #connections = new Connections();
+  readonly #joins = new Allowance(JOINS);
+  readonly #unknownCodes = new Allowance(UNKNOWN_CODES);
   readonly #onReport: OnReport;
   readonly #deck: Deck;
 
@@ -92,11 +95,13 @@ export class Hub {
       }
     } else if (room !== undefined) {
       if (message.type === 'join') {
-        Hub.#join(room, connection, message);
+        this.#join(room, connection, message);
       } else if (message.type === 'place') {
         Hub.#place(room, connection, message.isRemote);
       } else if (message.type === 'stop' && room.screens.get(connection.id)?.role === 'tv') {
-        Hub.#stop(room);
+        room.game = stopGame(room.game);
+
+        moveOnAndShow(room);
       } else {
         this.#play(room, connection, message);
       }
@@ -178,18 +183,24 @@ export class Hub {
   }
 
   #enter(connection: Connection, { code, secret, isRemote }: EnterMessage) {
+    const { address, send } = connection;
     const room = this.#rooms.withCode(code);
+    const isKnown = room !== undefined && knows(room.game, secret);
 
-    if (room === undefined) {
-      connection.send({ type: 'unknown-game' });
+    // WARNING: the same answer for a right code and a wrong one, or it would tell which codes have a game
+    if (!isKnown && this.#unknownCodes.isSpent(address)) {
+      send({ type: 'turned-away', reason: 'too-many-codes' });
 
       return;
     }
 
-    const { players, kicked, hasTv } = room.game;
+    if (room === undefined) {
+      this.#unknownCodes.spend(address);
 
-    const isKnown =
-      players.some(player => player.secret === secret) || kicked.some(other => other === secret);
+      send({ type: 'unknown-game' });
+
+      return;
+    }
 
     this.#connect(room, {
       ...connection,
@@ -201,11 +212,11 @@ export class Hub {
     if (isKnown) {
       moveOnAndShow(room);
     } else {
-      connection.send({ type: 'name-needed', refusal: null, hasTv });
+      send({ type: 'name-needed', refusal: null, hasTv: room.game.hasTv });
     }
   }
 
-  static #join(room: Room, connection: Connection, { name, look, isRemote }: JoinMessage) {
+  #join(room: Room, connection: Connection, { name, look, isRemote }: JoinMessage) {
     const phone = room.screens.get(connection.id);
 
     if (phone?.role !== 'phone' || phone.secret !== null) {
@@ -213,13 +224,23 @@ export class Hub {
     }
 
     const secret = randomUUID();
-    const joined = joinGame(room.game, { secret, name, look: { ...randomLook(), ...look } });
+
+    const joined = this.#joins.isSpent(connection.address)
+      ? 'too-many-joins'
+      : joinGame(room.game, {
+          secret,
+          name,
+          look: { ...randomLook(), ...look },
+          now: Date.now(),
+        });
 
     if (typeof joined === 'string') {
       connection.send({ type: 'name-needed', refusal: joined, hasTv: room.game.hasTv });
 
       return;
     }
+
+    this.#joins.spend(connection.address);
 
     phone.secret = secret;
     phone.isRemote = isRemote;
@@ -239,12 +260,6 @@ export class Hub {
     phone.isRemote = isRemote;
 
     show(room, phone);
-  }
-
-  static #stop(room: Room) {
-    room.game = stopGame(room.game);
-
-    moveOnAndShow(room);
   }
 
   #play(room: Room, connection: Connection, message: PlayMessage) {

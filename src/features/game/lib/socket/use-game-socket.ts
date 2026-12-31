@@ -17,6 +17,11 @@ export function useGameSocket(hello: () => ClientMessage) {
         setMessage(received);
 
         setIsLost(false);
+
+        // WARNING: a phone that kept trying the code of a game that is gone would use up the tries of its home
+        if (received.type === 'unknown-game') {
+          connection.close();
+        }
       },
       onLost: () => {
         setIsLost(true);

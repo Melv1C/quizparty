@@ -14,6 +14,8 @@ const REFUSALS: Record<Refusal, string> = {
   'name-empty': 'Écris ton prénom pour rejoindre la partie.',
   'name-taken': 'Ce prénom est déjà pris. Choisis-en un autre.',
   'game-full': `La partie est complète : ${MAX_PLAYERS} joueurs maximum.`,
+  'too-many-joins':
+    'Trop de joueurs viennent de rejoindre avec ta connexion internet. Réessaie dans quelques minutes.',
 };
 
 export function JoinForm({

@@ -88,7 +88,13 @@ export function answerQuestion(
 
   const speedBonus = Math.round((MAX_SPEED_BONUS * left) / round.fullTime);
 
-  return { ...game, round: rules.withAnswer(secret, { value, timeLeft: left, speedBonus }) };
+  return {
+    ...game,
+    players: game.players.map(player =>
+      player.secret === secret ? { ...player, hasPlayed: true } : player,
+    ),
+    round: rules.withAnswer(secret, { value, timeLeft: left, speedBonus }),
+  };
 }
 
 const onPodium = (round: Round, now: number) =>
