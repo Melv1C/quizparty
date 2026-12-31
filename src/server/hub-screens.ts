@@ -19,7 +19,7 @@ const CHOICES = Array.from(
       choices: ['Vrai', 'Faux'],
       rightAnswer: 0,
       theme: 'Géographie',
-      funFact: 'Une anecdote.',
+      explanation: 'Une explication.',
     }) satisfies Question,
 );
 

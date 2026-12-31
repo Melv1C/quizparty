@@ -26,7 +26,7 @@ const roundView = (round: Round, now: number, isRightKnown = isRevealed(round)) 
       timeLeft: timeLeft(round, now),
       fullTime,
       isPaused: round.pausedAt !== null,
-      funFact: isRevealed(round) ? question.funFact : null,
+      explanation: isRevealed(round) ? question.explanation : null,
       position,
       total: position + upcoming.length,
       isLast: upcoming.length === 0,

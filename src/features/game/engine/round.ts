@@ -15,8 +15,8 @@ import { timeToAnswer } from './settings';
 
 const RUN_TIME = 1000 * RUN_SECONDS;
 const SUSPENSE = 1800;
-const REVEAL_TIME = 8500;
-const CORRECTION_TIME = 11_500;
+const REVEAL_TIME = 10_000;
+const CORRECTION_TIME = 13_000;
 
 const REVEAL_REACTIONS_DELAY = 1000;
 const PODIUM_REACTIONS_DELAY = WINNER_TOLD_AT + 1300;

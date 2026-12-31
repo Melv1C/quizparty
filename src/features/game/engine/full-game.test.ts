@@ -15,7 +15,7 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2', 'Question 3'].map(tex
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
   rightAnswer: 2,
   theme: 'Géographie',
-  funFact: 'Bruxelles compte 19 communes.',
+  explanation: 'Bruxelles compte 19 communes.',
 }));
 
 const answerAtOnce = (game: Game, choices: number[]) => {

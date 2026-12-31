@@ -19,7 +19,7 @@ const ALL: DeckQuestion[] = Array.from({ length: 12 }, (_, i) => ({
   rightAnswer: 0,
   theme: THEMES[Math.floor(i / 3)] ?? '',
   difficulty: 'medium',
-  funFact: '',
+  explanation: '',
 }));
 
 const textsOn = (theme: string) =>
@@ -33,7 +33,7 @@ const textsOn = (theme: string) =>
         variants: [],
         theme,
         difficulty: 'medium',
-        funFact: '',
+        explanation: '',
       }) satisfies DeckQuestion,
   );
 
@@ -45,7 +45,7 @@ const MIXED: DeckQuestion[] = [
     rightAnswer: 0,
     theme: 'Sport',
     difficulty: 'medium',
-    funFact: '',
+    explanation: '',
   },
   {
     type: 'number',
@@ -54,7 +54,7 @@ const MIXED: DeckQuestion[] = [
     margin: 1,
     theme: 'Sport',
     difficulty: 'medium',
-    funFact: '',
+    explanation: '',
   },
   ...textsOn('Sport'),
   ...textsOn('Musique'),
@@ -72,7 +72,7 @@ const leveled = (counts: Record<Level, number>) =>
           rightAnswer: 0,
           theme: THEMES[i % THEMES.length] ?? '',
           difficulty,
-          funFact: '',
+          explanation: '',
         }) satisfies DeckQuestion,
     ),
   );

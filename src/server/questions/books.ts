@@ -8,7 +8,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Il porte le surnom d’une ancienne petite amie d’Hergé.',
+    explanation: 'Il porte le surnom d’une ancienne petite amie d’Hergé.',
   },
   {
     type: 'text',
@@ -17,7 +17,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Sherlock', 'Holmes'],
     nearMisses: ['Hercule Poirot', 'Le docteur Watson', 'Arsène Lupin'],
     difficulty: 'easy',
-    funFact: 'Dans les livres de Conan Doyle, il ne dit jamais « Élémentaire, mon cher Watson ».',
+    explanation:
+      'Dans les livres de Conan Doyle, il ne dit jamais « Élémentaire, mon cher Watson ».',
   },
   {
     type: 'choice',
@@ -26,7 +27,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Il lui a consacré 75 romans et 28 nouvelles.',
+    explanation: 'Il lui a consacré 75 romans et 28 nouvelles.',
   },
   {
     type: 'number',
@@ -36,7 +37,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'albums',
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: '« Tintin et l’Alph-Art » est paru en 1986, trois ans après la mort d’Hergé.',
+    explanation: '« Tintin et l’Alph-Art » est paru en 1986, trois ans après la mort d’Hergé.',
   },
   {
     type: 'choice',
@@ -45,7 +46,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Debussy a fait un opéra de sa pièce « Pelléas et Mélisande ».',
+    explanation: 'Debussy a fait un opéra de sa pièce « Pelléas et Mélisande ».',
   },
   {
     type: 'number',
@@ -54,7 +55,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 10,
     otherThemes: ['Culture pop'],
     difficulty: 'hard',
-    funFact: 'Le premier tirage ne comptait que 500 exemplaires reliés.',
+    explanation: 'Le premier tirage ne comptait que 500 exemplaires reliés.',
   },
   {
     type: 'choice',
@@ -62,7 +63,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Astérix', 'Panoramix', 'Obélix', 'Abraracourcix'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Il est tombé dans la potion magique quand il était petit.',
+    explanation: 'Il est tombé dans la potion magique quand il était petit.',
   },
   {
     type: 'choice',
@@ -70,7 +71,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Le renard', 'Le mouton', 'Le serpent', 'Le lion'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'C’est l’un des livres les plus traduits au monde.',
+    explanation: 'C’est l’un des livres les plus traduits au monde.',
   },
   {
     type: 'text',
@@ -80,7 +81,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Joe Dalton', 'Billy the Kid', 'Jolly Jumper'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Depuis 1983, il mâche un brin d’herbe au lieu de fumer.',
+    explanation: 'Depuis 1983, il mâche un brin d’herbe au lieu de fumer.',
   },
   {
     type: 'number',
@@ -90,7 +91,8 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'romans',
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'J. K. Rowling en a eu l’idée dans un train en retard, entre Manchester et Londres.',
+    explanation:
+      'J. K. Rowling en a eu l’idée dans un train en retard, entre Manchester et Londres.',
   },
   {
     type: 'choice',
@@ -99,7 +101,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Le mot est né à table : il cherchait le mot « salière ».',
+    explanation: 'Le mot est né à table : il cherchait le mot « salière ».',
   },
   {
     type: 'choice',
@@ -107,7 +109,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Émile Zola', 'Victor Hugo', 'Alexandre Dumas', 'Honoré de Balzac'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Il a terminé le roman en Belgique, en 1861, pendant son exil.',
+    explanation: 'Il a terminé le roman en Belgique, en 1861, pendant son exil.',
   },
   {
     type: 'number',
@@ -116,7 +118,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 30,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Sa première aventure l’emmène au pays des Soviets.',
+    explanation: 'Sa première aventure l’emmène au pays des Soviets.',
   },
   {
     type: 'text',
@@ -125,7 +127,7 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Shakespeare'],
     nearMisses: ['Molière', 'Jean Racine', 'Victor Hugo'],
     difficulty: 'medium',
-    funFact: 'Dans ses signatures, il n’écrivait pas toujours son nom de la même façon.',
+    explanation: 'Dans ses signatures, il n’écrivait pas toujours son nom de la même façon.',
   },
   {
     type: 'choice',
@@ -133,7 +135,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Jean-Paul Sartre', 'Albert Camus', 'André Gide', 'François Mauriac'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Il avait écrit pour qu’on ne le choisisse pas, mais sa lettre est arrivée trop tard.',
+    explanation:
+      'Il avait écrit pour qu’on ne le choisisse pas, mais sa lettre est arrivée trop tard.',
   },
   {
     type: 'choice',
@@ -142,7 +145,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Avant la bande dessinée, il était chanteur d’opéra.',
+    explanation: 'Avant la bande dessinée, il était chanteur d’opéra.',
   },
   {
     type: 'number',
@@ -150,7 +153,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1605,
     margin: 150,
     difficulty: 'hard',
-    funFact: 'La deuxième est sortie dix ans plus tard, après une fausse suite d’un autre auteur.',
+    explanation:
+      'La deuxième est sortie dix ans plus tard, après une fausse suite d’un autre auteur.',
   },
   {
     type: 'text',
@@ -160,7 +164,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Marguerite Yourcenar', 'Adeline Dieudonné'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Elle s’inspire de l’année où elle a travaillé dans une entreprise japonaise.',
+    explanation: 'Elle s’inspire de l’année où elle a travaillé dans une entreprise japonaise.',
   },
   {
     type: 'choice',
@@ -168,7 +172,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'C’est le nom de son créateur, Victor Frankenstein. Le monstre n’a pas de nom.',
+    explanation: 'C’est le nom de son créateur, Victor Frankenstein. Le monstre n’a pas de nom.',
   },
   {
     type: 'choice',
@@ -177,7 +181,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique', 'Animaux'],
     difficulty: 'easy',
-    funFact: 'Son dessinateur, le Belge Jean Roba, avait lui-même un cocker nommé Bill.',
+    explanation: 'Son dessinateur, le Belge Jean Roba, avait lui-même un cocker nommé Bill.',
   },
   {
     type: 'text',
@@ -187,7 +191,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Fantasio', 'Achille Talon', 'Prunelle'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Gaston est apparu dans le journal en 1957, sans aucune explication.',
+    explanation: 'Gaston est apparu dans le journal en 1957, sans aucune explication.',
   },
   {
     type: 'number',
@@ -196,7 +200,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 80,
     unit: 'ans',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Chez Perrault, le conte continue : la mère du prince est une ogresse qui veut manger leurs enfants.',
   },
   {
@@ -206,7 +210,7 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Capitaine Achab'],
     nearMisses: ['Nemo', 'Ismaël', 'Haddock'],
     difficulty: 'medium',
-    funFact: 'Son second s’appelle Starbuck : la chaîne de cafés lui doit son nom.',
+    explanation: 'Son second s’appelle Starbuck : la chaîne de cafés lui doit son nom.',
   },
   {
     type: 'choice',
@@ -215,7 +219,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Le revolver s’est vendu 434 500 euros aux enchères en 2016.',
+    explanation: 'Le revolver s’est vendu 434 500 euros aux enchères en 2016.',
   },
   {
     type: 'choice',
@@ -224,7 +228,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'On l’a retrouvée dans un hôtel, inscrite sous le nom de famille de la maîtresse de son mari.',
   },
   {
@@ -233,7 +237,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['En bougeant un doigt', 'En soufflant', 'En clignant d’un œil', 'En sifflant'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'On lui récitait l’alphabet, en commençant par les lettres les plus utilisées.',
+    explanation: 'On lui récitait l’alphabet, en commençant par les lettres les plus utilisées.',
   },
   {
     type: 'choice',
@@ -242,7 +246,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Hugo Claus a eu un fils avec Sylvia Kristel, l’actrice d’« Emmanuelle ».',
+    explanation: 'Hugo Claus a eu un fils avec Sylvia Kristel, l’actrice d’« Emmanuelle ».',
   },
   {
     type: 'text',
@@ -252,7 +256,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Marguerite Duras', 'Simone de Beauvoir', 'Amélie Nothomb'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: '« Yourcenar » est une anagramme presque parfaite de son vrai nom, Crayencour.',
+    explanation: '« Yourcenar » est une anagramme presque parfaite de son vrai nom, Crayencour.',
   },
   {
     type: 'number',
@@ -261,7 +265,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 50,
     unit: 'jours',
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Du 4 novembre au 26 décembre 1838. Perec en a tiré le titre de son dernier roman, « 53 jours ».',
   },
   {
@@ -271,7 +275,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Son nom vient de « bhalu », qui veut dire « ours » en hindi.',
+    explanation: 'Son nom vient de « bhalu », qui veut dire « ours » en hindi.',
   },
   {
     type: 'choice',
@@ -279,7 +283,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Un chat', 'Une souris', 'Un lapin blanc', 'Un renard'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Lewis Carroll, l’auteur, enseignait les mathématiques à Oxford.',
+    explanation: 'Lewis Carroll, l’auteur, enseignait les mathématiques à Oxford.',
   },
   {
     type: 'choice',
@@ -287,7 +291,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Alexandre Dumas', 'Émile Zola', 'Balzac', 'Jules Verne'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Un de ses romans, refusé vers 1863, n’est sorti qu’en 1994 : « Paris au XXe siècle ».',
   },
   {
@@ -296,7 +300,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Tournesol', 'Haddock', 'Dupond', 'Nestor'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Ce capitaine doit son nom à un poisson, l’églefin fumé.',
+    explanation: 'Ce capitaine doit son nom à un poisson, l’églefin fumé.',
   },
   {
     type: 'choice',
@@ -304,7 +308,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Des pommes', 'Une galette', 'Du pain', 'Des œufs'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Chez Perrault, aucun chasseur n’arrive : l’histoire finit quand le loup la mange.',
+    explanation:
+      'Chez Perrault, aucun chasseur n’arrive : l’histoire finit quand le loup la mange.',
   },
   {
     type: 'text',
@@ -313,7 +318,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Fifi', 'Pippi', 'Pippi Langkous'],
     nearMisses: ['Heidi', 'Matilda', 'Alice'],
     difficulty: 'easy',
-    funFact: 'En Suède, son pays, on l’appelle Pippi Långstrump : « Pippi Longues-Chaussettes ».',
+    explanation:
+      'En Suède, son pays, on l’appelle Pippi Långstrump : « Pippi Longues-Chaussettes ».',
   },
   {
     type: 'text',
@@ -322,7 +328,7 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Crochet', 'Captain Hook', 'Hook'],
     nearMisses: ['Barbe-Noire', 'Jack Sparrow', 'Barbe-Bleue'],
     difficulty: 'easy',
-    funFact: 'Au théâtre, le même acteur joue souvent ce pirate et le père de Wendy.',
+    explanation: 'Au théâtre, le même acteur joue souvent ce pirate et le père de Wendy.',
   },
   {
     type: 'number',
@@ -331,7 +337,8 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 4,
     unit: 'planètes',
     difficulty: 'easy',
-    funFact: 'L’avion de Saint-Exupéry a disparu en 1944. On l’a retrouvé au large de Marseille.',
+    explanation:
+      'L’avion de Saint-Exupéry a disparu en 1944. On l’a retrouvé au large de Marseille.',
   },
   {
     type: 'number',
@@ -341,7 +348,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'Schtroumpfs',
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Le Grand Schtroumpf a 542 ans, et les autres une centaine d’années.',
+    explanation: 'Le Grand Schtroumpf a 542 ans, et les autres une centaine d’années.',
   },
   {
     type: 'choice',
@@ -349,7 +356,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Idéfix suit Obélix partout, et pleure quand on abat un arbre.',
+    explanation: 'Idéfix suit Obélix partout, et pleure quand on abat un arbre.',
   },
   {
     type: 'choice',
@@ -357,7 +364,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['En fourrure', 'En or', 'En verre', 'En soie'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Balzac croyait à une faute : pour lui, il fallait lire « vair », une fourrure.',
+    explanation: 'Balzac croyait à une faute : pour lui, il fallait lire « vair », une fourrure.',
   },
   {
     type: 'choice',
@@ -365,7 +372,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Baudelaire', 'Mallarmé', 'Apollinaire', 'Lamartine'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Interdits par un tribunal en 1857, six de ces poèmes n’ont été autorisés qu’en 1949.',
+    explanation:
+      'Interdits par un tribunal en 1857, six de ces poèmes n’ont été autorisés qu’en 1949.',
   },
   {
     type: 'choice',
@@ -374,7 +382,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'En 2021, vingt statues du Chat, d’environ deux tonnes chacune, ont occupé les Champs-Élysées.',
   },
   {
@@ -384,7 +392,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Tolkien a inventé le premier en corrigeant des examens, sur une page laissée vide.',
+    explanation:
+      'Tolkien a inventé le premier en corrigeant des examens, sur une page laissée vide.',
   },
   {
     type: 'text',
@@ -394,7 +403,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Sherlock Holmes', 'Maigret', 'Miss Marple'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'À sa mort, en 1975, le New York Times a publié sa nécrologie en première page.',
+    explanation: 'À sa mort, en 1975, le New York Times a publié sa nécrologie en première page.',
   },
   {
     type: 'text',
@@ -403,7 +412,7 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Monte-Cristo', 'Edmond Dantès', 'Dantès'],
     nearMisses: ['Jean Valjean', 'D’Artagnan', 'Arsène Lupin'],
     difficulty: 'medium',
-    funFact: 'Au château, on montre aux touristes le trou creusé dans son cachot.',
+    explanation: 'Au château, on montre aux touristes le trou creusé dans son cachot.',
   },
   {
     type: 'number',
@@ -412,7 +421,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 20,
     unit: 'ans',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Un vrai marin, Alexander Selkirk, avait survécu plus de quatre ans, seul sur une île.',
   },
   {
@@ -422,7 +431,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 14,
     unit: 'romans',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Zola est mort asphyxié par une cheminée bouchée : accident ou meurtre, on ne sait pas.',
   },
   {
@@ -432,7 +441,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Cyrano a vraiment existé, et a écrit un voyage imaginaire sur la Lune.',
+    explanation: 'Cyrano a vraiment existé, et a écrit un voyage imaginaire sur la Lune.',
   },
   {
     type: 'choice',
@@ -440,7 +449,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Cet auteur est mort quelques heures après avoir joué « Le Malade imaginaire ».',
+    explanation: 'Cet auteur est mort quelques heures après avoir joué « Le Malade imaginaire ».',
   },
   {
     type: 'choice',
@@ -448,7 +457,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['James Joyce', 'Marcel Proust', 'Samuel Beckett', 'Virginia Woolf'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Ses fans fêtent cette journée tous les 16 juin, dans les rues de Dublin.',
+    explanation: 'Ses fans fêtent cette journée tous les 16 juin, dans les rues de Dublin.',
   },
   {
     type: 'choice',
@@ -457,7 +466,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Sur sa tombe, à Paris, un homme de bronze sort de terre, une rose à la main.',
+    explanation: 'Sur sa tombe, à Paris, un homme de bronze sort de terre, une rose à la main.',
   },
   {
     type: 'choice',
@@ -465,7 +474,7 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Borges', 'Neruda', 'García Márquez', 'Vargas Llosa'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Trop pauvre pour payer l’envoi, l’auteur aurait posté le manuscrit en deux fois.',
+    explanation: 'Trop pauvre pour payer l’envoi, l’auteur aurait posté le manuscrit en deux fois.',
   },
   {
     type: 'text',
@@ -474,7 +483,7 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Kafka'],
     nearMisses: ['Milan Kundera', 'Stefan Zweig', 'Rainer Maria Rilke'],
     difficulty: 'hard',
-    funFact: 'Un ami devait brûler tous ses manuscrits après sa mort. Il les a publiés.',
+    explanation: 'Un ami devait brûler tous ses manuscrits après sa mort. Il les a publiés.',
   },
   {
     type: 'text',
@@ -484,7 +493,8 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Hergé', 'Morris', 'Jean Roba'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: '« Marsupilami » mélange « marsupial », « ami » et Pilou-Pilou, un animal de Popeye.',
+    explanation:
+      '« Marsupilami » mélange « marsupial », « ami » et Pilou-Pilou, un animal de Popeye.',
   },
   {
     type: 'text',
@@ -493,7 +503,7 @@ export const BOOKS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Charlotte Brontë', 'Anne Brontë', 'Jane Austen'],
     difficulty: 'hard',
-    funFact: 'En 1842, cette romancière a passé quelques mois dans un pensionnat de Bruxelles.',
+    explanation: 'En 1842, cette romancière a passé quelques mois dans un pensionnat de Bruxelles.',
   },
   {
     type: 'number',
@@ -502,7 +512,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 400,
     unit: 'personnages',
     difficulty: 'hard',
-    funFact: 'Sa femme, Sophie, a recopié plusieurs fois l’énorme manuscrit à la main.',
+    explanation: 'Sa femme, Sophie, a recopié plusieurs fois l’énorme manuscrit à la main.',
   },
   {
     type: 'number',
@@ -512,7 +522,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'bibles',
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Il en reste 49, et plusieurs n’ont plus toutes leurs pages.',
+    explanation: 'Il en reste 49, et plusieurs n’ont plus toutes leurs pages.',
   },
   {
     type: 'number',
@@ -522,7 +532,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'albums',
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Sur internet, un générateur de fausses couvertures a rendu l’héroïne célèbre une seconde fois.',
   },
   {
@@ -532,7 +542,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'hard',
-    funFact: 'L’« Iliade » s’arrête avant : c’est l’« Odyssée » qui parle du cheval.',
+    explanation: 'L’« Iliade » s’arrête avant : c’est l’« Odyssée » qui parle du cheval.',
   },
   {
     type: 'choice',
@@ -542,7 +552,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherWordings: ['Un ours brun', 'Un ours apprivoisé', 'Un ourson', 'Une ourse'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Le règlement interdisait les chiens, mais il ne disait rien des ours.',
+    explanation: 'Le règlement interdisait les chiens, mais il ne disait rien des ours.',
   },
   {
     type: 'choice',
@@ -551,7 +561,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Pansy O’Hara'],
     difficulty: 'hard',
-    funFact: 'L’autrice, Margaret Mitchell, ne l’a changé que juste avant l’impression.',
+    explanation: 'L’autrice, Margaret Mitchell, ne l’a changé que juste avant l’impression.',
   },
   {
     type: 'choice',
@@ -560,7 +570,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: ['Ses habits', 'Ses affaires', 'Son costume', 'Vêtements', 'Habits'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Resté chez lui en tricot de laine gris, il a écrit près de 200 000 mots en quelques mois.',
   },
   {
@@ -577,7 +587,8 @@ export const BOOKS: ThemeQuestion[] = [
     ],
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'C’était la moitié de « Des souris et des hommes » : deux mois de travail à refaire.',
+    explanation:
+      'C’était la moitié de « Des souris et des hommes » : deux mois de travail à refaire.',
   },
   {
     type: 'choice',
@@ -586,7 +597,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Une longue corde', 'Une corde à nœuds', 'Une échelle de corde'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Il avait aussi peur d’être enterré vivant : un mot près du lit disait qu’il n’était pas mort.',
   },
   {
@@ -602,6 +613,6 @@ export const BOOKS: ThemeQuestion[] = [
       'Des fruits',
     ],
     difficulty: 'hard',
-    funFact: 'Sa femme expliquait qu’il ne pouvait pas travailler sans leur odeur.',
+    explanation: 'Sa femme expliquait qu’il ne pouvait pas travailler sans leur odeur.',
   },
 ];

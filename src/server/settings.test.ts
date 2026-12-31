@@ -4,7 +4,7 @@ import type { Question } from '@/features/game/engine/question';
 
 import { secretOn, startHub, timeLeftOn } from './hub-screens';
 
-const ANY = { theme: 'Géographie', funFact: 'Une anecdote.' };
+const ANY = { theme: 'Géographie', explanation: 'Une explication.' };
 
 const CHOICE: Question = {
   ...ANY,

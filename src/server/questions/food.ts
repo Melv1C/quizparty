@@ -7,7 +7,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le concombre', 'L’avocat', 'La courgette', 'Le petit pois'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Son nom vient du nahuatl, la langue des Aztèques : « sauce à l’avocat ».',
+    explanation: 'Son nom vient du nahuatl, la langue des Aztèques : « sauce à l’avocat ».',
   },
   {
     type: 'text',
@@ -16,7 +16,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: ['Basilique'],
     nearMisses: ['Le persil', 'La menthe', 'La coriandre'],
     difficulty: 'easy',
-    funFact: 'Pesto vient de l’italien « pestare », qui veut dire « piler ».',
+    explanation: 'Pesto vient de l’italien « pestare », qui veut dire « piler ».',
   },
   {
     type: 'choice',
@@ -24,7 +24,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le curcuma', 'Le paprika', 'La cardamome', 'Le safran'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Il faut environ 150 000 fleurs pour en obtenir un kilo.',
+    explanation: 'Il faut environ 150 000 fleurs pour en obtenir un kilo.',
   },
   {
     type: 'number',
@@ -33,7 +33,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 40,
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    funFact: 'Avant lui, Ferrero vendait déjà une pâte à tartiner nommée Supercrema.',
+    explanation: 'Avant lui, Ferrero vendait déjà une pâte à tartiner nommée Supercrema.',
   },
   {
     type: 'choice',
@@ -41,7 +41,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Un palmier', 'Un cactus', 'Une orchidée', 'Une fougère'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Edmond Albius, un esclave de 12 ans, a trouvé comment la polliniser en 1841.',
+    explanation: 'Edmond Albius, un esclave de 12 ans, a trouvé comment la polliniser en 1841.',
   },
   {
     type: 'number',
@@ -50,7 +50,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 50,
     otherThemes: ['Culture pop'],
     difficulty: 'hard',
-    funFact: 'Son nom vient de la feuille de coca et de la noix de kola.',
+    explanation: 'Son nom vient de la feuille de coca et de la noix de kola.',
   },
   {
     type: 'choice',
@@ -58,7 +58,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La lentille', 'La fève', 'Le pois chiche', 'Le haricot blanc'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: '« Houmous » veut justement dire « pois chiche » en arabe.',
+    explanation: '« Houmous » veut justement dire « pois chiche » en arabe.',
   },
   {
     type: 'choice',
@@ -66,7 +66,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le mascarpone', 'La ricotta', 'La mozzarella', 'Le gorgonzola'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'En italien, son nom veut dire « remonte-moi le moral ».',
+    explanation: 'En italien, son nom veut dire « remonte-moi le moral ».',
   },
   {
     type: 'text',
@@ -75,7 +75,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: ['Mayo'],
     nearMisses: ['La béarnaise', 'La vinaigrette'],
     difficulty: 'easy',
-    funFact: 'Une légende la fait venir de Port-Mahon, une ville de Minorque.',
+    explanation: 'Une légende la fait venir de Port-Mahon, une ville de Minorque.',
   },
   {
     type: 'text',
@@ -84,7 +84,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['L’ail', 'Le poireau'],
     difficulty: 'easy',
-    funFact: 'Il libère un gaz irritant, et tes larmes servent à en débarrasser tes yeux.',
+    explanation: 'Il libère un gaz irritant, et tes larmes servent à en débarrasser tes yeux.',
   },
   {
     type: 'choice',
@@ -92,7 +92,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le thon', 'Le saumon', 'Le hareng', 'La morue'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Frais, le même poisson s’appelle le cabillaud.',
+    explanation: 'Frais, le même poisson s’appelle le cabillaud.',
   },
   {
     type: 'choice',
@@ -100,7 +100,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le blé', 'Le maïs', 'Le riz', 'L’orge'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Avant l’arrivée du maïs en Europe, on la faisait avec d’autres céréales, comme le millet.',
   },
   {
@@ -110,7 +110,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 20,
     unit: '%',
     difficulty: 'medium',
-    funFact: 'C’est encore plus que dans une pastèque.',
+    explanation: 'C’est encore plus que dans une pastèque.',
   },
   {
     type: 'text',
@@ -119,7 +119,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La noisette', 'La noix', 'La pistache'],
     difficulty: 'medium',
-    funFact: 'À Tallinn, en Estonie, il a même son musée.',
+    explanation: 'À Tallinn, en Estonie, il a même son musée.',
   },
   {
     type: 'choice',
@@ -127,7 +127,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['L’agave', 'Le cactus', 'La canne à sucre', 'Le palmier'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Malgré ses épines, c’est une cousine de l’asperge, pas un cactus.',
+    explanation: 'Malgré ses épines, c’est une cousine de l’asperge, pas un cactus.',
   },
   {
     type: 'choice',
@@ -140,7 +140,7 @@ export const FOOD: ThemeQuestion[] = [
     ],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Le poivron est à zéro, et la capsaïcine pure à 16 millions.',
+    explanation: 'Le poivron est à zéro, et la capsaïcine pure à 16 millions.',
   },
   {
     type: 'number',
@@ -148,7 +148,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1869,
     margin: 80,
     difficulty: 'hard',
-    funFact: 'Napoléon III cherchait un remplaçant du beurre, bon marché et facile à conserver.',
+    explanation:
+      'Napoléon III cherchait un remplaçant du beurre, bon marché et facile à conserver.',
   },
   {
     type: 'number',
@@ -156,7 +157,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1900,
     margin: 40,
     difficulty: 'hard',
-    funFact: 'Il était offert aux automobilistes : les étoiles ne sont arrivées qu’en 1926.',
+    explanation: 'Il était offert aux automobilistes : les étoiles ne sont arrivées qu’en 1926.',
   },
   {
     type: 'choice',
@@ -164,7 +165,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Du cacao, il ne garde que le beurre : c’est pour cela qu’il n’est pas brun.',
+    explanation: 'Du cacao, il ne garde que le beurre : c’est pour cela qu’il n’est pas brun.',
   },
   {
     type: 'choice',
@@ -173,7 +174,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Une tranche de pain tartinée de moutarde épaissit la sauce à la bière.',
+    explanation: 'Une tranche de pain tartinée de moutarde épaissit la sauce à la bière.',
   },
   {
     type: 'text',
@@ -183,7 +184,7 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Petit pois', 'Chou-fleur', 'Brocoli'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Les choux de Bruxelles sont moins amers depuis les années 1990, grâce à de nouvelles variétés.',
   },
   {
@@ -193,7 +194,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 6,
     unit: 'minutes',
     difficulty: 'easy',
-    funFact: 'Pour le reconnaître, fais-le tourner : un œuf dur file, un œuf cru vacille.',
+    explanation: 'Pour le reconnaître, fais-le tourner : un œuf dur file, un œuf cru vacille.',
   },
   {
     type: 'choice',
@@ -202,7 +203,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Le président islandais a dit en 2017, pour rire, qu’il aimerait l’interdire.',
+    explanation: 'Le président islandais a dit en 2017, pour rire, qu’il aimerait l’interdire.',
   },
   {
     type: 'text',
@@ -212,7 +213,7 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Maredsous', 'Passendale', 'Orval'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Les Liégeois le mangent volontiers avec du sirop.',
+    explanation: 'Les Liégeois le mangent volontiers avec du sirop.',
   },
   {
     type: 'choice',
@@ -221,7 +222,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Les flammes n’en retirent qu’un quart environ.',
+    explanation: 'Les flammes n’en retirent qu’un quart environ.',
   },
   {
     type: 'choice',
@@ -241,7 +242,8 @@ export const FOOD: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'À Pompéi, un riche marchand avait décoré sa maison de mosaïques de flacons de garum.',
+    explanation:
+      'À Pompéi, un riche marchand avait décoré sa maison de mosaïques de flacons de garum.',
   },
   {
     type: 'choice',
@@ -250,7 +252,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Racine de raifort', 'Cran de Bretagne', 'Radis de cheval'],
     difficulty: 'hard',
-    funFact: 'Le vrai wasabi se râpe à la dernière minute : son goût s’en va en un quart d’heure.',
+    explanation:
+      'Le vrai wasabi se râpe à la dernière minute : son goût s’en va en un quart d’heure.',
   },
   {
     type: 'number',
@@ -259,7 +262,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 450,
     unit: 'litres',
     difficulty: 'hard',
-    funFact: 'Une banque italienne accepte des meules en garantie de ses prêts.',
+    explanation: 'Une banque italienne accepte des meules en garantie de ses prêts.',
   },
   {
     type: 'number',
@@ -269,7 +272,7 @@ export const FOOD: ThemeQuestion[] = [
     unit: 'œufs',
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Un œuf d’autruche met environ une heure et demie à devenir dur.',
+    explanation: 'Un œuf d’autruche met environ une heure et demie à devenir dur.',
   },
   {
     type: 'choice',
@@ -277,7 +280,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le sel', 'L’huile', 'L’eau', 'La levure'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Ces champignons microscopiques mangent du sucre et rejettent du gaz.',
+    explanation: 'Ces champignons microscopiques mangent du sucre et rejettent du gaz.',
   },
   {
     type: 'choice',
@@ -285,7 +288,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La vodka', 'Le rhum', 'Le gin', 'Le whisky'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'On raconte que les marins du corsaire Drake en buvaient l’ancêtre, comme médicament.',
+    explanation:
+      'On raconte que les marins du corsaire Drake en buvaient l’ancêtre, comme médicament.',
   },
   {
     type: 'choice',
@@ -293,7 +297,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le croissant', 'La brioche', 'La couque', 'Le cramique'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Son ancêtre, le kipferl, vient d’Autriche.',
+    explanation: 'Son ancêtre, le kipferl, vient d’Autriche.',
   },
   {
     type: 'choice',
@@ -301,7 +305,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La noisette', 'La pistache', 'L’amande', 'La noix'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Son enveloppe verte, le brou, sert à teindre le bois.',
+    explanation: 'Son enveloppe verte, le brou, sert à teindre le bois.',
   },
   {
     type: 'text',
@@ -311,7 +315,7 @@ export const FOOD: ThemeQuestion[] = [
     nearMisses: ['Le cookie', 'Le petit-beurre', 'La galette'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Les Américains l’adorent en pâte à tartiner, sous le nom de « cookie butter ».',
+    explanation: 'Les Américains l’adorent en pâte à tartiner, sous le nom de « cookie butter ».',
   },
   {
     type: 'text',
@@ -320,7 +324,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La mayonnaise', 'Le curry', 'Le raifort'],
     difficulty: 'easy',
-    funFact: 'Une bonne partie de ses graines vient pourtant du Canada.',
+    explanation: 'Une bonne partie de ses graines vient pourtant du Canada.',
   },
   {
     type: 'number',
@@ -329,7 +333,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 70,
     unit: 'calories',
     difficulty: 'easy',
-    funFact: 'Les bananes sont un tout petit peu radioactives, à cause de leur potassium.',
+    explanation: 'Les bananes sont un tout petit peu radioactives, à cause de leur potassium.',
   },
   {
     type: 'number',
@@ -338,7 +342,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 6,
     unit: 'morceaux',
     difficulty: 'easy',
-    funFact: 'L’acidité de la boisson cache une partie du goût sucré.',
+    explanation: 'L’acidité de la boisson cache une partie du goût sucré.',
   },
   {
     type: 'number',
@@ -347,7 +351,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 40,
     unit: 'g',
     difficulty: 'easy',
-    funFact: 'La couleur de la coquille dépend de la race de la poule, pas de sa nourriture.',
+    explanation: 'La couleur de la coquille dépend de la race de la poule, pas de sa nourriture.',
   },
   {
     type: 'choice',
@@ -355,7 +359,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Les premières carottes cultivées, en Asie centrale, étaient plutôt violettes ou jaunes.',
   },
   {
@@ -364,7 +368,8 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La Grèce', 'La Turquie', 'L’Italie', 'L’Espagne'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Depuis 2002, les autres pays de l’Union européenne ne peuvent plus utiliser ce nom.',
+    explanation:
+      'Depuis 2002, les autres pays de l’Union européenne ne peuvent plus utiliser ce nom.',
   },
   {
     type: 'choice',
@@ -372,7 +377,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['L’esturgeon', 'Le saumon', 'Le brochet', 'Le thon'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Vers 1900, des bars américains en offraient aux clients, car le sel donne soif.',
+    explanation: 'Vers 1900, des bars américains en offraient aux clients, car le sel donne soif.',
   },
   {
     type: 'choice',
@@ -381,7 +386,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Certaines personnes ne sentent rien : cela dépend de leurs gènes.',
+    explanation: 'Certaines personnes ne sentent rien : cela dépend de leurs gènes.',
   },
   {
     type: 'choice',
@@ -390,7 +395,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Son cœur coulant se cristallise en quelques semaines : on en trouve donc peu à l’étranger.',
   },
   {
@@ -400,7 +405,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le minestrone', 'Le bortsch', 'La paella'],
     difficulty: 'medium',
-    funFact: 'La recette d’origine se faisait sans tomates : elles sont venues d’Amérique.',
+    explanation: 'La recette d’origine se faisait sans tomates : elles sont venues d’Amérique.',
   },
   {
     type: 'text',
@@ -409,7 +414,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le gorgonzola', 'Le camembert', 'Le comté'],
     difficulty: 'medium',
-    funFact: 'Une légende raconte qu’un berger amoureux y avait oublié son pain et son fromage.',
+    explanation:
+      'Une légende raconte qu’un berger amoureux y avait oublié son pain et son fromage.',
   },
   {
     type: 'number',
@@ -418,7 +424,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 40,
     unit: 'grains',
     difficulty: 'medium',
-    funFact: 'Le compositeur Beethoven en comptait soixante pour chacune de ses tasses.',
+    explanation: 'Le compositeur Beethoven en comptait soixante pour chacune de ses tasses.',
   },
   {
     type: 'choice',
@@ -426,7 +432,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Les farfalle', 'Les penne', 'Les fusilli', 'Les orecchiette'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Les orecchiette, elles, sont des « petites oreilles » en italien.',
+    explanation: 'Les orecchiette, elles, sont des « petites oreilles » en italien.',
   },
   {
     type: 'choice',
@@ -434,7 +440,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Les fortune cookies sont nés en Californie, d’après une recette japonaise.',
+    explanation: 'Les fortune cookies sont nés en Californie, d’après une recette japonaise.',
   },
   {
     type: 'choice',
@@ -442,7 +448,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Les lentilles en contiennent davantage, malgré les muscles de Popeye.',
+    explanation: 'Les lentilles en contiennent davantage, malgré les muscles de Popeye.',
   },
   {
     type: 'choice',
@@ -450,7 +456,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['La muscade', 'La cardamome', 'Le cumin', 'La cannelle'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Le Grec Hérodote croyait que des oiseaux géants en faisaient leurs nids.',
+    explanation: 'Le Grec Hérodote croyait que des oiseaux géants en faisaient leurs nids.',
   },
   {
     type: 'choice',
@@ -459,7 +465,8 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Glande thymus', 'Une glande', 'Une glande du cou'],
     difficulty: 'hard',
-    funFact: 'Cette glande rétrécit quand l’animal grandit : on ne la mange que chez les jeunes.',
+    explanation:
+      'Cette glande rétrécit quand l’animal grandit : on ne la mange que chez les jeunes.',
   },
   {
     type: 'choice',
@@ -467,7 +474,7 @@ export const FOOD: ThemeQuestion[] = [
     choices: ['Le riz', 'Le sorgho', 'Le soja', 'Le manioc'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Cette racine contient de quoi libérer du cyanure : il faut bien la préparer.',
+    explanation: 'Cette racine contient de quoi libérer du cyanure : il faut bien la préparer.',
   },
   {
     type: 'text',
@@ -476,7 +483,8 @@ export const FOOD: ThemeQuestion[] = [
     variants: ['Borscht', 'Borchtch', 'Borshch', 'Borsjt'],
     nearMisses: ['Le goulash', 'Le gaspacho', 'Le minestrone'],
     difficulty: 'hard',
-    funFact: 'L’Unesco l’a inscrite en 2022 sur sa liste du patrimoine à sauvegarder d’urgence.',
+    explanation:
+      'L’Unesco l’a inscrite en 2022 sur sa liste du patrimoine à sauvegarder d’urgence.',
   },
   {
     type: 'text',
@@ -485,7 +493,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le saltimbocca', 'Le carpaccio', 'Le risotto'],
     difficulty: 'hard',
-    funFact: 'Le meilleur morceau est la moelle, que l’on mange avec une petite cuillère.',
+    explanation: 'Le meilleur morceau est la moelle, que l’on mange avec une petite cuillère.',
   },
   {
     type: 'text',
@@ -494,7 +502,7 @@ export const FOOD: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La mandarine', 'Le kumquat', 'Le pamplemousse'],
     difficulty: 'hard',
-    funFact: 'Ce frère s’occupait des arbres d’un orphelinat, près d’Oran, en Algérie.',
+    explanation: 'Ce frère s’occupait des arbres d’un orphelinat, près d’Oran, en Algérie.',
   },
   {
     type: 'number',
@@ -503,7 +511,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 3000,
     unit: 'variétés',
     difficulty: 'hard',
-    funFact: 'Les Incas les séchaient déjà, en les laissant geler la nuit et fondre au soleil.',
+    explanation: 'Les Incas les séchaient déjà, en les laissant geler la nuit et fondre au soleil.',
   },
   {
     type: 'number',
@@ -512,7 +520,7 @@ export const FOOD: ThemeQuestion[] = [
     margin: 70,
     unit: '°C',
     difficulty: 'hard',
-    funFact: 'Un chocolatier de Quiberon a rendu célèbre le caramel au beurre salé, vers 1980.',
+    explanation: 'Un chocolatier de Quiberon a rendu célèbre le caramel au beurre salé, vers 1980.',
   },
   {
     type: 'number',
@@ -522,7 +530,7 @@ export const FOOD: ThemeQuestion[] = [
     unit: 'bulles',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Un physicien de Reims a consacré une grande partie de sa carrière à ces bulles.',
+    explanation: 'Un physicien de Reims a consacré une grande partie de sa carrière à ces bulles.',
   },
   {
     type: 'choice',
@@ -531,7 +539,7 @@ export const FOOD: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Les oiseaux en mangent sans souffrir, et sèment ses graines plus loin.',
+    explanation: 'Les oiseaux en mangent sans souffrir, et sèment ses graines plus loin.',
   },
   {
     type: 'choice',
@@ -547,7 +555,7 @@ export const FOOD: ThemeQuestion[] = [
       'De la croûte de pain',
     ],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'En 1770, un Anglais aurait pris du caoutchouc au lieu du pain, par erreur : ça effaçait mieux.',
   },
   {
@@ -558,7 +566,7 @@ export const FOOD: ThemeQuestion[] = [
     otherWordings: ['La sauce tomate', 'La tomate', 'Le coulis de tomate'],
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Un médecin lui prêtait le pouvoir de guérir la diarrhée. On en a même fait des pilules.',
   },
   {
@@ -569,7 +577,7 @@ export const FOOD: ThemeQuestion[] = [
     otherWordings: ['Des vers', 'Des larves', 'Des larves de mouche', 'Des mouches'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Ces larves sautent jusqu’à 15 centimètres : il vaut mieux protéger ses yeux.',
+    explanation: 'Ces larves sautent jusqu’à 15 centimètres : il vaut mieux protéger ses yeux.',
   },
   {
     type: 'choice',
@@ -579,7 +587,7 @@ export const FOOD: ThemeQuestion[] = [
     otherWordings: ['Du requin', 'Du requin séché', 'Du requin pourri', 'Du poisson fermenté'],
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Frais, ce poisson est toxique. Il fermente des semaines, puis sèche pendant des mois.',
   },
   {
@@ -596,6 +604,7 @@ export const FOOD: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Avec les jaunes qui restaient, on faisait des gâteaux, comme les pastéis de nata.',
+    explanation:
+      'Avec les jaunes qui restaient, on faisait des gâteaux, comme les pastéis de nata.',
   },
 ];

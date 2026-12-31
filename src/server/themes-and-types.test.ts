@@ -17,7 +17,7 @@ const questionsOn = (theme: string, count: number) =>
         choices: ['Vrai', 'Faux'],
         rightAnswer: 0,
         theme,
-        funFact: 'Une anecdote.',
+        explanation: 'Une explication.',
       }) satisfies Question,
   );
 

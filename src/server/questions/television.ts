@@ -8,7 +8,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'À la fin, chacun des six acteurs touchait un million de dollars par épisode.',
+    explanation: 'À la fin, chacun des six acteurs touchait un million de dollars par épisode.',
   },
   {
     type: 'text',
@@ -18,7 +18,7 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['Shelbyville', 'Quahog', 'South Park'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'Homer, Marge, Lisa et Maggie portent les prénoms de la famille de leur créateur.',
+    explanation: 'Homer, Marge, Lisa et Maggie portent les prénoms de la famille de leur créateur.',
   },
   {
     type: 'choice',
@@ -26,7 +26,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Liverpool', 'Londres', 'Birmingham', 'Manchester'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Un vrai gang de la ville portait ce nom à la fin du XIXe siècle.',
+    explanation: 'Un vrai gang de la ville portait ce nom à la fin du XIXe siècle.',
   },
   {
     type: 'text',
@@ -35,7 +35,8 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Walter', 'Walt', 'White', 'Mr White', 'Heisenberg'],
     nearMisses: ['Jesse Pinkman', 'Saul Goodman', 'Gus Fring'],
     difficulty: 'medium',
-    funFact: 'Son pseudonyme, Heisenberg, est le nom d’un physicien allemand, prix Nobel en 1932.',
+    explanation:
+      'Son pseudonyme, Heisenberg, est le nom d’un physicien allemand, prix Nobel en 1932.',
   },
   {
     type: 'number',
@@ -44,7 +45,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 15,
     otherThemes: ['Belgique', 'Insolite'],
     difficulty: 'medium',
-    funFact: 'Il annonçait la fin de la Belgique, et beaucoup de téléspectateurs y ont cru.',
+    explanation: 'Il annonçait la fin de la Belgique, et beaucoup de téléspectateurs y ont cru.',
   },
   {
     type: 'choice',
@@ -52,7 +53,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Des couleurs', 'Des planètes', 'Des villes', 'Des animaux'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Ils cachent leur visage derrière un masque de Salvador Dalí.',
+    explanation: 'Ils cachent leur visage derrière un masque de Salvador Dalí.',
   },
   {
     type: 'choice',
@@ -60,7 +61,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Aux États-Unis', 'En Espagne', 'En Suède', 'Aux Pays-Bas'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Son nom vient du roman « 1984 », de George Orwell.',
+    explanation: 'Son nom vient du roman « 1984 », de George Orwell.',
   },
   {
     type: 'text',
@@ -70,7 +71,7 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['Alice in Borderland', 'All of Us Are Dead', 'Hunger Games'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Son créateur l’a imaginée dès 2009, mais aucun producteur n’en a voulu pendant dix ans.',
   },
   {
@@ -80,7 +81,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 5,
     unit: 'saisons',
     difficulty: 'easy',
-    funFact: 'Elle a gagné 59 Emmy Awards.',
+    explanation: 'Elle a gagné 59 Emmy Awards.',
   },
   {
     type: 'choice',
@@ -88,7 +89,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Le sang', 'Les balles', 'Les empreintes', 'L’écriture'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Il ne tue que des meurtriers, selon un code appris de son père adoptif.',
+    explanation: 'Il ne tue que des meurtriers, selon un code appris de son père adoptif.',
   },
   {
     type: 'number',
@@ -96,7 +97,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1988,
     margin: 20,
     difficulty: 'medium',
-    funFact: 'Julien Lepers l’a présentée pendant 27 ans.',
+    explanation: 'Julien Lepers l’a présentée pendant 27 ans.',
   },
   {
     type: 'choice',
@@ -105,7 +106,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'L’émission est passée sur France 3 à partir de 1992.',
+    explanation: 'L’émission est passée sur France 3 à partir de 1992.',
   },
   {
     type: 'text',
@@ -114,7 +115,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Derry', 'Riverdale', 'Twin Peaks'],
     difficulty: 'hard',
-    funFact: 'Cette ville de l’Indiana est inventée : la série a été tournée près d’Atlanta.',
+    explanation: 'Cette ville de l’Indiana est inventée : la série a été tournée près d’Atlanta.',
   },
   {
     type: 'number',
@@ -123,7 +124,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 3,
     unit: 'Télétubbies',
     difficulty: 'easy',
-    funFact: 'Le bébé dans le soleil était une vraie petite fille, Jess Smith.',
+    explanation: 'Le bébé dans le soleil était une vraie petite fille, Jess Smith.',
   },
   {
     type: 'choice',
@@ -131,7 +132,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Le 13', 'Le 101', 'Le 2', 'Le 6'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: '« Je ne suis pas un numéro, je suis un homme libre ! », répète-t-il.',
+    explanation: '« Je ne suis pas un numéro, je suis un homme libre ! », répète-t-il.',
   },
   {
     type: 'choice',
@@ -139,7 +140,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Peter Falk', 'Raymond Burr', 'Tom Selleck', 'Telly Savalas'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Il avait un œil de verre depuis l’âge de trois ans.',
+    explanation: 'Il avait un œil de verre depuis l’âge de trois ans.',
   },
   {
     type: 'text',
@@ -148,7 +149,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['House', 'Gregory House', 'Docteur House'],
     nearMisses: ['Dr Ross', 'Dr Mamour', 'Dr Watson'],
     difficulty: 'medium',
-    funFact: 'L’acteur, Hugh Laurie, est anglais, mais il joue avec un accent américain.',
+    explanation: 'L’acteur, Hugh Laurie, est anglais, mais il joue avec un accent américain.',
   },
   {
     type: 'choice',
@@ -157,7 +158,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'Tout commence par un corps posé au milieu du pont, juste sur la frontière.',
+    explanation: 'Tout commence par un corps posé au milieu du pont, juste sur la frontière.',
   },
   {
     type: 'number',
@@ -167,7 +168,7 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'épisodes',
     otherThemes: ['Mythes et légendes'],
     difficulty: 'hard',
-    funFact: 'Alexandre Astier l’a créée, et il y joue le roi Arthur.',
+    explanation: 'Alexandre Astier l’a créée, et il y joue le roi Arthur.',
   },
   {
     type: 'choice',
@@ -175,7 +176,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'L’histoire se passe à Marseille, dans un quartier inventé : le Mistral.',
+    explanation: 'L’histoire se passe à Marseille, dans un quartier inventé : le Mistral.',
   },
   {
     type: 'choice',
@@ -184,7 +185,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Le créateur de la série, Stephen Hillenburg, était professeur de biologie marine.',
+    explanation:
+      'Le créateur de la série, Stephen Hillenburg, était professeur de biologie marine.',
   },
   {
     type: 'text',
@@ -194,7 +196,7 @@ export const TELEVISION: ThemeQuestion[] = [
     nearMisses: ['La famille Munster', 'Les Simpson', 'Les Tudor'],
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'Jenna Ortega a inventé elle-même la danse de Mercredi dans la série de Netflix.',
+    explanation: 'Jenna Ortega a inventé elle-même la danse de Mercredi dans la série de Netflix.',
   },
   {
     type: 'number',
@@ -203,7 +205,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 25,
     unit: 'jours',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'L’émission porte le nom d’une île de Thaïlande, mais la saison 1 a été tournée juste à côté.',
   },
   {
@@ -213,7 +215,8 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    funFact: 'Le cordyceps existe vraiment : il prend le contrôle de fourmis avant de les tuer.',
+    explanation:
+      'Le cordyceps existe vraiment : il prend le contrôle de fourmis avant de les tuer.',
   },
   {
     type: 'choice',
@@ -222,7 +225,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Dans leur sketch, un café met du jambon Spam dans presque tous ses plats, et des Vikings le chantent.',
   },
   {
@@ -232,7 +235,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 300,
     unit: 'joueurs',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Netflix en a tiré une vraie compétition : 456 candidats, 4,56 millions de dollars à gagner.',
   },
   {
@@ -241,7 +244,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Mr Bean a failli s’appeler Mr Cauliflower : « Monsieur Chou-fleur ».',
+    explanation: 'Mr Bean a failli s’appeler Mr Cauliflower : « Monsieur Chou-fleur ».',
   },
   {
     type: 'choice',
@@ -251,7 +254,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherWordings: ['Beau-frère', 'Le mari de leur sœur', 'Le mari d’une sœur', 'Leur beauf'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'L’Irlandaise Sharon Horgan en a tiré la série « Bad Sisters ».',
+    explanation: 'L’Irlandaise Sharon Horgan en a tiré la série « Bad Sisters ».',
   },
   {
     type: 'text',
@@ -260,7 +263,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['La famille Roy', 'Logan Roy'],
     nearMisses: ['Murdoch', 'Carrington', 'Ewing'],
     difficulty: 'hard',
-    funFact: 'Brian Cox, qui joue le père, a aussi été le premier Hannibal Lecter du cinéma.',
+    explanation: 'Brian Cox, qui joue le père, a aussi été le premier Hannibal Lecter du cinéma.',
   },
   {
     type: 'number',
@@ -269,7 +272,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 200,
     unit: 'épisodes',
     difficulty: 'hard',
-    funFact: 'La série s’est vendue dans une centaine de pays.',
+    explanation: 'La série s’est vendue dans une centaine de pays.',
   },
   {
     type: 'choice',
@@ -277,7 +280,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Un hôpital', 'Un lycée', 'Un tribunal', 'Une prison'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Son titre joue sur celui d’un vieux livre de médecine, « Gray’s Anatomy ».',
+    explanation: 'Son titre joue sur celui d’un vieux livre de médecine, « Gray’s Anatomy ».',
   },
   {
     type: 'choice',
@@ -285,7 +288,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Le lion', 'Le loup', 'Le cerf', 'Le dragon'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'L’actrice qui joue Sansa a adopté le chien qui jouait sa louve.',
+    explanation: 'L’actrice qui joue Sansa a adopté le chien qui jouait sa louve.',
   },
   {
     type: 'choice',
@@ -294,7 +297,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Son nom viendrait d’une chanson de Frank Sinatra : « doo-be-doo-be-doo ».',
+    explanation: 'Son nom viendrait d’une chanson de Frank Sinatra : « doo-be-doo-be-doo ».',
   },
   {
     type: 'choice',
@@ -302,7 +305,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Jean Dujardin', 'Omar Sy', 'Tahar Rahim', 'Pio Marmaï'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Pour une pub, l’acteur a collé l’affiche dans le métro parisien, sans être reconnu.',
+    explanation:
+      'Pour une pub, l’acteur a collé l’affiche dans le métro parisien, sans être reconnu.',
   },
   {
     type: 'text',
@@ -311,7 +315,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Bart'],
     nearMisses: ['Homer Simpson', 'Milhouse', 'Nelson'],
     difficulty: 'easy',
-    funFact: 'Ses lettres, mélangées, forment « brat », « sale gosse » en anglais.',
+    explanation: 'Ses lettres, mélangées, forment « brat », « sale gosse » en anglais.',
   },
   {
     type: 'text',
@@ -320,7 +324,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Dora'],
     nearMisses: ['Heidi', 'Peppa Pig', 'Fifi Brindacier'],
     difficulty: 'easy',
-    funFact: 'Son cousin Diego, qui sauve des animaux, a eu sa propre série.',
+    explanation: 'Son cousin Diego, qui sauve des animaux, a eu sa propre série.',
   },
   {
     type: 'number',
@@ -329,7 +333,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 6,
     unit: 'saisons',
     difficulty: 'easy',
-    funFact: 'Le fameux canapé orange traînait dans un sous-sol des studios Warner.',
+    explanation: 'Le fameux canapé orange traînait dans un sous-sol des studios Warner.',
   },
   {
     type: 'number',
@@ -338,7 +342,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 4,
     unit: 'Rangers',
     difficulty: 'easy',
-    funFact: 'Les combats venaient d’une série japonaise : on y ajoutait des acteurs américains.',
+    explanation:
+      'Les combats venaient d’une série japonaise : on y ajoutait des acteurs américains.',
   },
   {
     type: 'number',
@@ -347,7 +352,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 40,
     unit: 'épisodes',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'L’élément chimique numéro 62, le samarium, sert à soulager la douleur de certains cancers.',
   },
   {
@@ -356,7 +361,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'L’acteur a tiré son salut de la main d’une bénédiction juive, vue enfant à la synagogue.',
   },
   {
@@ -365,7 +370,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['L’Irlande', 'L’Angleterre', 'L’Écosse', 'Les États-Unis'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Le vrai château, Highclere, appartenait au lord qui a payé les fouilles d’Howard Carter.',
   },
   {
@@ -374,7 +379,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Médecin', 'Banquier', 'Avocat', 'Policier'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Son nom se lit « It’s all good, man » : « tout va bien, mec ».',
+    explanation: 'Son nom se lit « It’s all good, man » : « tout va bien, mec ».',
   },
   {
     type: 'choice',
@@ -383,7 +388,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Le village de la série, Heiderfeld, est inventé : inutile de le chercher sur une carte.',
   },
   {
@@ -392,7 +397,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Ferrari', 'Ford', 'Chevrolet', 'Pontiac'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Un cascadeur la conduisait caché dans un faux siège, pour qu’elle semble rouler seule.',
   },
   {
@@ -402,7 +407,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Thomas Magnum', 'Magnum P.I.'],
     nearMisses: ['Columbo', 'MacGyver', 'Kojak'],
     difficulty: 'medium',
-    funFact: 'À cause de cette série, l’acteur Tom Selleck a raté le rôle d’Indiana Jones.',
+    explanation: 'À cause de cette série, l’acteur Tom Selleck a raté le rôle d’Indiana Jones.',
   },
   {
     type: 'text',
@@ -411,7 +416,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Angus MacGyver', 'McGuyver', 'McGiver', 'MacGuiver'],
     nearMisses: ['Magnum', 'Columbo', 'Michael Knight'],
     difficulty: 'medium',
-    funFact: 'Son nom est devenu un verbe anglais : « to MacGyver » veut dire « bricoler ».',
+    explanation: 'Son nom est devenu un verbe anglais : « to MacGyver » veut dire « bricoler ».',
   },
   {
     type: 'text',
@@ -420,7 +425,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Dr Who'],
     nearMisses: ['Dr House', 'Star Trek', 'Sherlock'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Quand un acteur s’en va, le héros se « régénère » et change de visage : très pratique.',
   },
   {
@@ -430,7 +435,8 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 20,
     otherThemes: ['Belgique', 'Histoire'],
     difficulty: 'medium',
-    funFact: 'La même année, le couronnement d’Élisabeth II a fait vendre beaucoup de téléviseurs.',
+    explanation:
+      'La même année, le couronnement d’Élisabeth II a fait vendre beaucoup de téléviseurs.',
   },
   {
     type: 'number',
@@ -440,7 +446,7 @@ export const TELEVISION: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Napoléon voulait ce fort pour protéger l’arsenal de Rochefort. Il a été fini bien trop tard.',
   },
   {
@@ -450,7 +456,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Livres et BD'],
     difficulty: 'medium',
-    funFact: 'La vraie Laura Ingalls a publié son premier livre à 65 ans.',
+    explanation: 'La vraie Laura Ingalls a publié son premier livre à 65 ans.',
   },
   {
     type: 'choice',
@@ -459,7 +465,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Planète Melmac'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       '« Melmac » était aussi le nom d’une vaisselle en plastique très connue aux États-Unis.',
   },
   {
@@ -468,7 +474,8 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Borgen', 'The Killing', 'The Rain', 'Rita'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: '« Borgen », « le château », est le surnom du palais où siège le parlement danois.',
+    explanation:
+      '« Borgen », « le château », est le surnom du palais où siège le parlement danois.',
   },
   {
     type: 'choice',
@@ -477,7 +484,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Cerises', 'Tarte aux cerises', 'Tarte à la cerise', 'À la cerise'],
     difficulty: 'hard',
-    funFact: 'Le vrai café de la série, près de Seattle, en vend toujours.',
+    explanation: 'Le vrai café de la série, près de Seattle, en vend toujours.',
   },
   {
     type: 'text',
@@ -486,7 +493,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Suits', 'The Office', 'Succession'],
     difficulty: 'hard',
-    funFact: 'Les acteurs y fumaient des cigarettes aux herbes, sans tabac.',
+    explanation: 'Les acteurs y fumaient des cigarettes aux herbes, sans tabac.',
   },
   {
     type: 'text',
@@ -495,7 +502,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: ['Soprano', 'Les Soprano', 'The Sopranos'],
     nearMisses: ['Al Capone', 'Tony Montana', 'Vito Corleone'],
     difficulty: 'hard',
-    funFact: 'La série finit sur un écran noir : des téléspectateurs ont cru à une panne.',
+    explanation: 'La série finit sur un écran noir : des téléspectateurs ont cru à une panne.',
   },
   {
     type: 'text',
@@ -504,7 +511,7 @@ export const TELEVISION: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Engrenages', 'Homeland', 'Dix pour cent'],
     difficulty: 'hard',
-    funFact: 'Dans le jargon des espions, une « légende » est une fausse vie inventée.',
+    explanation: 'Dans le jargon des espions, une « légende » est une fausse vie inventée.',
   },
   {
     type: 'number',
@@ -513,7 +520,7 @@ export const TELEVISION: ThemeQuestion[] = [
     margin: 45,
     unit: 'épisodes',
     difficulty: 'hard',
-    funFact: 'Le lieutenant parle sans cesse de sa femme, mais on ne la voit jamais.',
+    explanation: 'Le lieutenant parle sans cesse de sa femme, mais on ne la voit jamais.',
   },
   {
     type: 'number',
@@ -521,7 +528,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1989,
     margin: 12,
     difficulty: 'hard',
-    funFact: 'Leur peau est jaune pour attirer l’œil de ceux qui changent de chaîne.',
+    explanation: 'Leur peau est jaune pour attirer l’œil de ceux qui changent de chaîne.',
   },
   {
     type: 'choice',
@@ -529,7 +536,7 @@ export const TELEVISION: ThemeQuestion[] = [
     choices: ['Anthony Edwards', 'George Clooney', 'Noah Wyle', 'Eriq La Salle'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Cet acteur était aussi Goose, le copilote de Tom Cruise dans « Top Gun ».',
+    explanation: 'Cet acteur était aussi Goose, le copilote de Tom Cruise dans « Top Gun ».',
   },
   {
     type: 'choice',
@@ -538,7 +545,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux', 'Cinéma'],
     difficulty: 'hard',
-    funFact: 'Des mâles jouaient le rôle : en été, ils gardent un plus beau poil.',
+    explanation: 'Des mâles jouaient le rôle : en été, ils gardent un plus beau poil.',
   },
   {
     type: 'choice',
@@ -561,7 +568,7 @@ export const TELEVISION: ThemeQuestion[] = [
       'Un rôdeur',
     ],
     difficulty: 'hard',
-    funFact: 'Ce gros ballon blanc s’appelle le Rôdeur, et il étouffe les fuyards.',
+    explanation: 'Ce gros ballon blanc s’appelle le Rôdeur, et il étouffe les fuyards.',
   },
   {
     type: 'choice',
@@ -570,7 +577,7 @@ export const TELEVISION: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Insomnia', 'Insomnie'],
     difficulty: 'hard',
-    funFact: 'Elle s’est aussi appelée « Six of One » et « Friends Like Us » avant sa sortie.',
+    explanation: 'Elle s’est aussi appelée « Six of One » et « Friends Like Us » avant sa sortie.',
   },
   {
     type: 'choice',
@@ -585,7 +592,7 @@ export const TELEVISION: ThemeQuestion[] = [
       'Du sucre cristallisé',
     ],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Une confiserie d’Albuquerque en préparait au début. Elle en a ensuite vendu aux fans.',
   },
   {
@@ -596,6 +603,7 @@ export const TELEVISION: ThemeQuestion[] = [
     otherWordings: ['Dog', 'Il n’a pas de nom', 'Pas de nom', 'Aucun nom', 'Sans nom'],
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Peter Falk ne voulait pas de chien dans la série, puis il a vu ce basset fatigué.',
+    explanation:
+      'Peter Falk ne voulait pas de chien dans la série, puis il a vu ce basset fatigué.',
   },
 ];

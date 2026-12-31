@@ -18,7 +18,7 @@ const BLUFFS = Array.from(
       rightAnswer: 1,
       otherWordings: ['Alpaga'],
       theme: 'Animaux',
-      funFact: 'Une anecdote.',
+      explanation: 'Une explication.',
     }) satisfies Question,
 );
 

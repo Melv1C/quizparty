@@ -7,7 +7,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['L’écureuil volant', 'Le phalanger', 'La chauve-souris', 'Le galéopithèque'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Une espèce de mammifères sur cinq est une chauve-souris.',
+    explanation: 'Une espèce de mammifères sur cinq est une chauve-souris.',
   },
   {
     type: 'text',
@@ -16,7 +16,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Autruche d’Afrique'],
     nearMisses: ['L’émeu', 'Le condor', 'L’albatros'],
     difficulty: 'easy',
-    funFact: 'Elle ne vole pas, mais elle court jusqu’à 70 km/h.',
+    explanation: 'Elle ne vole pas, mais elle court jusqu’à 70 km/h.',
   },
   {
     type: 'choice',
@@ -24,7 +24,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Noire', 'Rose', 'Blanche', 'Grise'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Ses poils ne sont pas blancs non plus : ils sont creux et translucides.',
+    explanation: 'Ses poils ne sont pas blancs non plus : ils sont creux et translucides.',
   },
   {
     type: 'number',
@@ -33,7 +33,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 6,
     unit: 'vertèbres',
     difficulty: 'medium',
-    funFact: 'Autant que dans le tien, mais chacune mesure plus de 25 centimètres.',
+    explanation: 'Autant que dans le tien, mais chacune mesure plus de 25 centimètres.',
   },
   {
     type: 'choice',
@@ -43,7 +43,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherWordings: ['Wombat commun'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Il les empile pour marquer son territoire.',
+    explanation: 'Il les empile pour marquer son territoire.',
   },
   {
     type: 'number',
@@ -52,7 +52,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 20,
     unit: 'dents',
     difficulty: 'hard',
-    funFact: 'Un chien adulte en a douze de plus.',
+    explanation: 'Un chien adulte en a douze de plus.',
   },
   {
     type: 'choice',
@@ -60,7 +60,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le marcassin', 'Le chevreau', 'Le faon', 'Le levraut'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Ses taches blanches aident à le cacher, puis disparaissent quand il grandit.',
+    explanation: 'Ses taches blanches aident à le cacher, puis disparaissent quand il grandit.',
   },
   {
     type: 'choice',
@@ -68,7 +68,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le guépard', 'Le lion', 'L’antilope', 'Le lévrier'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Il ne sait pas rugir, mais il ronronne comme un chat.',
+    explanation: 'Il ne sait pas rugir, mais il ronronne comme un chat.',
   },
   {
     type: 'text',
@@ -77,7 +77,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Rorqual bleu', 'Baleine'],
     nearMisses: ['Le cachalot', 'Le requin-baleine', 'L’éléphant'],
     difficulty: 'easy',
-    funFact: 'À la naissance, son petit pèse déjà plus de deux tonnes.',
+    explanation: 'À la naissance, son petit pèse déjà plus de deux tonnes.',
   },
   {
     type: 'number',
@@ -86,7 +86,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 4,
     unit: 'bras',
     difficulty: 'easy',
-    funFact: 'Elle a aussi trois cœurs et le sang bleu.',
+    explanation: 'Elle a aussi trois cœurs et le sang bleu.',
   },
   {
     type: 'choice',
@@ -94,7 +94,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Koala', 'Castor', 'Loutre', 'Ornithorynque'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Le mâle porte un aiguillon venimeux à chaque patte arrière.',
+    explanation: 'Le mâle porte un aiguillon venimeux à chaque patte arrière.',
   },
   {
     type: 'choice',
@@ -102,7 +102,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le martinet', 'Le colibri', 'L’hirondelle', 'Le faucon'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Son cœur peut battre plus de 1000 fois par minute.',
+    explanation: 'Son cœur peut battre plus de 1000 fois par minute.',
   },
   {
     type: 'number',
@@ -111,7 +111,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 12,
     unit: 'mois',
     difficulty: 'medium',
-    funFact: 'C’est la plus longue gestation de tous les mammifères terrestres.',
+    explanation: 'C’est la plus longue gestation de tous les mammifères terrestres.',
   },
   {
     type: 'text',
@@ -120,7 +120,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Cheval de mer'],
     nearMisses: ['L’hippopotame', 'Le dragon de mer'],
     difficulty: 'medium',
-    funFact: 'Il nage si lentement qu’il passe son temps accroché aux algues par la queue.',
+    explanation: 'Il nage si lentement qu’il passe son temps accroché aux algues par la queue.',
   },
   {
     type: 'choice',
@@ -130,7 +130,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherWordings: ['Ours koala'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Il dort jusqu’à 20 heures par jour.',
+    explanation: 'Il dort jusqu’à 20 heures par jour.',
   },
   {
     type: 'choice',
@@ -138,7 +138,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le condor des Andes', 'Le pélican blanc', 'Le marabout', 'L’albatros hurleur'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Ses ailes ouvertes peuvent dépasser trois mètres.',
+    explanation: 'Ses ailes ouvertes peuvent dépasser trois mètres.',
   },
   {
     type: 'number',
@@ -147,7 +147,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 20,
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Son nom vient de Dolly Parton, car elle a été clonée à partir d’une cellule de mamelle.',
   },
   {
@@ -157,7 +157,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le zèbre', 'L’antilope', 'Le tapir'],
     difficulty: 'hard',
-    funFact: 'Sa langue est si longue qu’il se nettoie les oreilles et les yeux avec.',
+    explanation: 'Sa langue est si longue qu’il se nettoie les oreilles et les yeux avec.',
   },
   {
     type: 'choice',
@@ -166,7 +166,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Elles sont minuscules, et rangées sur sa langue : la radula.',
+    explanation: 'Elles sont minuscules, et rangées sur sa langue : la radula.',
   },
   {
     type: 'choice',
@@ -174,7 +174,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['La loutre', 'Le castor', 'Le ragondin', 'Le rat musqué'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Ses incisives sont orange, car leur émail contient du fer.',
+    explanation: 'Ses incisives sont orange, car leur émail contient du fer.',
   },
   {
     type: 'text',
@@ -183,7 +183,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Panda géant', 'Grand panda'],
     nearMisses: ['Panda roux', 'Koala'],
     difficulty: 'easy',
-    funFact: 'À Pairi Daiza, un petit est né en 2016, puis des jumeaux en 2019.',
+    explanation: 'À Pairi Daiza, un petit est né en 2016, puis des jumeaux en 2019.',
   },
   {
     type: 'number',
@@ -192,7 +192,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 12,
     unit: 'jours',
     difficulty: 'easy',
-    funFact: 'Le poussin casse sa coquille avec une petite pointe sur le bec, qui tombe ensuite.',
+    explanation:
+      'Le poussin casse sa coquille avec une petite pointe sur le bec, qui tombe ensuite.',
   },
   {
     type: 'choice',
@@ -200,7 +201,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le moustique', 'Le serpent', 'Le requin', 'L’hippopotame'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Seules les femelles piquent : elles ont besoin de sang pour leurs œufs.',
+    explanation: 'Seules les femelles piquent : elles ont besoin de sang pour leurs œufs.',
   },
   {
     type: 'choice',
@@ -208,7 +209,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le lamantin', 'Le phoque', 'La loutre de mer', 'Le manchot'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'La loutre de mer a la fourrure la plus dense du monde animal.',
+    explanation: 'La loutre de mer a la fourrure la plus dense du monde animal.',
   },
   {
     type: 'number',
@@ -217,7 +218,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 7,
     unit: 'km',
     difficulty: 'medium',
-    funFact: 'Le lion est le seul félin dont la queue se termine par une touffe de poils.',
+    explanation: 'Le lion est le seul félin dont la queue se termine par une touffe de poils.',
   },
   {
     type: 'choice',
@@ -226,7 +227,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Le champion en a 1306. On l’a trouvé en Australie, à 60 mètres sous terre.',
+    explanation: 'Le champion en a 1306. On l’a trouvé en Australie, à 60 mètres sous terre.',
   },
   {
     type: 'text',
@@ -236,7 +237,7 @@ export const ANIMALS: ThemeQuestion[] = [
     nearMisses: ['Acarien', 'Tique'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Des tardigrades ont passé dix jours hors d’un satellite en 2007, et certains ont eu des petits.',
   },
   {
@@ -246,7 +247,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 60_000,
     unit: 'km',
     difficulty: 'hard',
-    funFact: 'Dans sa vie, cet oiseau vole l’équivalent de trois allers-retours vers la Lune.',
+    explanation: 'Dans sa vie, cet oiseau vole l’équivalent de trois allers-retours vers la Lune.',
   },
   {
     type: 'choice',
@@ -255,7 +256,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Un malinois, Cairo, accompagnait le commando qui a trouvé Ben Laden, en 2011.',
+    explanation: 'Un malinois, Cairo, accompagnait le commando qui a trouvé Ben Laden, en 2011.',
   },
   {
     type: 'choice',
@@ -263,7 +264,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['De l’eucalyptus', 'Du bambou', 'Des fourmis', 'Des poissons'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Ces feuilles sont toxiques pour presque tous les autres animaux.',
+    explanation: 'Ces feuilles sont toxiques pour presque tous les autres animaux.',
   },
   {
     type: 'choice',
@@ -272,7 +273,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mots et expressions'],
     difficulty: 'easy',
-    funFact: 'Les éléphants se parlent aussi avec des sons trop graves pour nos oreilles.',
+    explanation: 'Les éléphants se parlent aussi avec des sons trop graves pour nos oreilles.',
   },
   {
     type: 'text',
@@ -281,7 +282,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le lama', 'L’alpaga', 'Le zébu'],
     difficulty: 'easy',
-    funFact: 'Cette bosse ne contient pas d’eau, mais de la graisse.',
+    explanation: 'Cette bosse ne contient pas d’eau, mais de la graisse.',
   },
   {
     type: 'number',
@@ -290,7 +291,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 40_000,
     unit: 'abeilles',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Une ouvrière ne produit, dans toute sa vie, qu’une fraction de cuillère à café de miel.',
   },
   {
@@ -299,7 +300,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['La libellule', 'La coccinelle', 'La mante religieuse', 'La cigale'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Cet insecte sait tourner la tête à 180 degrés, ce qui est très rare chez les insectes.',
   },
   {
@@ -308,7 +309,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Les taureaux distinguent mal le rouge : c’est le mouvement de la cape qui les fait charger.',
   },
   {
@@ -318,7 +319,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 3,
     unit: 'poches',
     difficulty: 'easy',
-    funFact: 'Une vache passe environ huit heures par jour à ruminer.',
+    explanation: 'Une vache passe environ huit heures par jour à ruminer.',
   },
   {
     type: 'choice',
@@ -326,7 +327,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Les insectes', 'Les arachnides', 'Les crustacés', 'Les mollusques'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Les scorpions et les acariens en font partie aussi.',
+    explanation: 'Les scorpions et les acariens en font partie aussi.',
   },
   {
     type: 'text',
@@ -335,7 +336,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Bête à bon Dieu'],
     nearMisses: ['Le scarabée', 'L’abeille', 'La libellule'],
     difficulty: 'easy',
-    funFact: 'Une coccinelle peut manger plusieurs dizaines de pucerons par jour.',
+    explanation: 'Une coccinelle peut manger plusieurs dizaines de pucerons par jour.',
   },
   {
     type: 'number',
@@ -344,7 +345,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 120,
     unit: 'kilos',
     difficulty: 'easy',
-    funFact: 'Un éléphant sème des arbres avec ses crottes, parfois à des dizaines de kilomètres.',
+    explanation:
+      'Un éléphant sème des arbres avec ses crottes, parfois à des dizaines de kilomètres.',
   },
   {
     type: 'choice',
@@ -352,7 +354,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le flamant rose', 'La chouette', 'Le chat', 'Le caméléon'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Ses yeux, eux, ne bougent pas : ce sont des tubes fixés dans son crâne.',
+    explanation: 'Ses yeux, eux, ne bougent pas : ce sont des tubes fixés dans son crâne.',
   },
   {
     type: 'choice',
@@ -360,7 +362,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le castor', 'Le capybara', 'Le porc-épic', 'Le ragondin'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Au Japon, des zoos lui préparent des bains chauds en hiver.',
+    explanation: 'Au Japon, des zoos lui préparent des bains chauds en hiver.',
   },
   {
     type: 'choice',
@@ -368,7 +370,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Les chiens voient le bleu et le jaune, mais confondent le rouge et le vert.',
+    explanation: 'Les chiens voient le bleu et le jaune, mais confondent le rouge et le vert.',
   },
   {
     type: 'number',
@@ -378,7 +380,7 @@ export const ANIMALS: ThemeQuestion[] = [
     unit: 'km/h',
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Des faucons nichent sur la cathédrale de Bruxelles : on a filmé leurs petits en direct.',
   },
   {
@@ -387,7 +389,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le coucou', 'La pie', 'Le merle', 'Le geai'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'À peine né, le petit pousse les autres œufs hors du nid.',
+    explanation: 'À peine né, le petit pousse les autres œufs hors du nid.',
   },
   {
     type: 'text',
@@ -396,7 +398,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le morse', 'L’espadon', 'Le béluga'],
     difficulty: 'medium',
-    funFact: 'Au Moyen Âge, on vendait très cher cette dent comme une vraie corne de licorne.',
+    explanation: 'Au Moyen Âge, on vendait très cher cette dent comme une vraie corne de licorne.',
   },
   {
     type: 'choice',
@@ -405,7 +407,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Une mutation donne à cette race des muscles énormes : on dit qu’elle est « cularde ».',
   },
   {
@@ -415,7 +417,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 4000,
     unit: 'piquants',
     difficulty: 'medium',
-    funFact: 'Ce sont des poils transformés, faits de la même matière que tes ongles.',
+    explanation: 'Ce sont des poils transformés, faits de la même matière que tes ongles.',
   },
   {
     type: 'choice',
@@ -424,7 +426,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Une tortue d’Australie, celle de la rivière Fitzroy, tire ainsi son oxygène de l’eau.',
   },
   {
@@ -434,7 +436,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Dronte', 'Dronte de Maurice'],
     nearMisses: ['Le kiwi', 'Le moa', 'L’émeu'],
     difficulty: 'medium',
-    funFact: 'Moins de cent ans après l’arrivée des marins hollandais, on n’en voyait déjà plus.',
+    explanation:
+      'Moins de cent ans après l’arrivée des marins hollandais, on n’en voyait déjà plus.',
   },
   {
     type: 'choice',
@@ -443,7 +446,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Daman des rochers', 'Daman du Cap', 'Hyrax'],
     difficulty: 'hard',
-    funFact: 'Cette petite bête ressemble à une marmotte, mais elle a deux mini-défenses.',
+    explanation: 'Cette petite bête ressemble à une marmotte, mais elle a deux mini-défenses.',
   },
   {
     type: 'choice',
@@ -451,7 +454,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['L’iguane marin', 'Le basilic', 'Le caméléon', 'Le gecko'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'On le surnomme « lézard Jésus-Christ ».',
+    explanation: 'On le surnomme « lézard Jésus-Christ ».',
   },
   {
     type: 'text',
@@ -460,7 +463,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le hérisson', 'L’échidné', 'Le fourmilier'],
     difficulty: 'hard',
-    funFact: 'C’est l’un des mammifères les plus braconnés au monde, à cause de ses écailles.',
+    explanation: 'C’est l’un des mammifères les plus braconnés au monde, à cause de ses écailles.',
   },
   {
     type: 'number',
@@ -469,7 +472,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 120,
     unit: 'ans',
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Ce requin peut vivre au moins 270 ans : aucun autre vertébré connu ne vit aussi longtemps.',
   },
   {
@@ -478,7 +481,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le Japon', 'Le Brésil', 'L’Australie', 'Le Mexique'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Cet amphibien fait repousser ses pattes, et même une partie de son cerveau.',
+    explanation: 'Cet amphibien fait repousser ses pattes, et même une partie de son cerveau.',
   },
   {
     type: 'text',
@@ -487,7 +490,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Thylacine', 'Loup de Tasmanie', 'Loup marsupial'],
     nearMisses: ['Le diable de Tasmanie', 'Le dingo', 'Le quoll'],
     difficulty: 'hard',
-    funFact: 'Le dernier est mort dans un zoo, deux mois après la loi qui protégeait l’espèce.',
+    explanation: 'Le dernier est mort dans un zoo, deux mois après la loi qui protégeait l’espèce.',
   },
   {
     type: 'number',
@@ -496,7 +499,7 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 15,
     unit: 'coups',
     difficulty: 'hard',
-    funFact: 'Sa langue est si longue qu’elle s’enroule autour de son crâne.',
+    explanation: 'Sa langue est si longue qu’elle s’enroule autour de son crâne.',
   },
   {
     type: 'choice',
@@ -504,7 +507,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'Blessée ou affamée, Turritopsis redevient un polype, puis recommence sa vie.',
+    explanation: 'Blessée ou affamée, Turritopsis redevient un polype, puis recommence sa vie.',
   },
   {
     type: 'choice',
@@ -512,7 +515,7 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['La murène', 'Le mérou', 'Le congre', 'La baudroie'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Le mâle, minuscule, finit par partager son sang, et n’a plus besoin de manger.',
+    explanation: 'Le mâle, minuscule, finit par partager son sang, et n’a plus besoin de manger.',
   },
   {
     type: 'text',
@@ -521,7 +524,7 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le gorille', 'Le babouin', 'L’orang-outan'],
     difficulty: 'hard',
-    funFact: 'À l’état sauvage, ce singe ne vit que dans un seul pays : la RD Congo.',
+    explanation: 'À l’état sauvage, ce singe ne vit que dans un seul pays : la RD Congo.',
   },
   {
     type: 'choice',
@@ -530,7 +533,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Hareng de l’Atlantique', 'Hareng du Pacifique', 'Un poisson'],
     difficulty: 'hard',
-    funFact: 'Il le fait surtout la nuit, peut-être pour rester avec les autres dans le noir.',
+    explanation: 'Il le fait surtout la nuit, peut-être pour rester avec les autres dans le noir.',
   },
   {
     type: 'choice',
@@ -540,7 +543,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherWordings: ['Un saumon', 'Un poisson', 'Un poisson mort'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'La mode a duré quelques semaines. En 2024, on a photographié une orque coiffée d’un saumon.',
   },
   {
@@ -550,7 +553,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Une anémone'],
     difficulty: 'hard',
-    funFact: 'S’il en perd une, il coupe l’autre en deux, et chaque moitié redevient entière.',
+    explanation: 'S’il en perd une, il coupe l’autre en deux, et chaque moitié redevient entière.',
   },
   {
     type: 'choice',
@@ -559,6 +562,6 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Une éponge de mer', 'Une éponge marine'],
     difficulty: 'medium',
-    funFact: 'Cette astuce passe surtout de mère en fille.',
+    explanation: 'Cette astuce passe surtout de mère en fille.',
   },
 ];

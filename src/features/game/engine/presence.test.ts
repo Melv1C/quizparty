@@ -16,7 +16,7 @@ const QUESTIONS: Question[] = ['Question 1', 'Question 2'].map(text => ({
   choices: ['Gand', 'Liège', 'Bruxelles', 'Namur'],
   rightAnswer: 2,
   theme: 'Géographie',
-  funFact: 'Bruxelles a 19 communes.',
+  explanation: 'Bruxelles a 19 communes.',
 }));
 
 const lobby = () => lobbyWith(['Léa', 'Tom', 'Zoé']);

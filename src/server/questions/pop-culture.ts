@@ -8,7 +8,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: ['Super Mario', 'Mario Bros', 'Super Mario Bros'],
     nearMisses: ['Luigi', 'Bowser', 'Sonic'],
     difficulty: 'easy',
-    funFact: 'En 1981, dans son premier jeu, il s’appelait Jumpman et il était charpentier.',
+    explanation: 'En 1981, dans son premier jeu, il s’appelait Jumpman et il était charpentier.',
   },
   {
     type: 'choice',
@@ -16,7 +16,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['D’Allemagne', 'Du Danemark', 'Des Pays-Bas', 'De Suède'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Son nom vient de « leg godt », qui veut dire « joue bien ».',
+    explanation: 'Son nom vient de « leg godt », qui veut dire « joue bien ».',
   },
   {
     type: 'number',
@@ -25,7 +25,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 12,
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Steve Jobs l’a présenté comme un iPod, un téléphone et un appareil internet.',
+    explanation: 'Steve Jobs l’a présenté comme un iPod, un téléphone et un appareil internet.',
   },
   {
     type: 'choice',
@@ -34,7 +34,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Musique'],
     difficulty: 'medium',
-    funFact: 'Fenty est tout simplement son nom de famille.',
+    explanation: 'Fenty est tout simplement son nom de famille.',
   },
   {
     type: 'text',
@@ -44,7 +44,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     nearMisses: ['Raichu', 'Pichu', 'Psykokwak'],
     otherThemes: ['Séries et télé'],
     difficulty: 'easy',
-    funFact: 'En japonais, « pika » évoque une étincelle, et « chu » le cri d’une souris.',
+    explanation: 'En japonais, « pika » évoque une étincelle, et « chu » le cri d’une souris.',
   },
   {
     type: 'choice',
@@ -53,7 +53,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'C’était le surnom de son fondateur, le champion de tennis René Lacoste.',
+    explanation: 'C’était le surnom de son fondateur, le champion de tennis René Lacoste.',
   },
   {
     type: 'number',
@@ -62,7 +62,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 3,
     unit: 'faces',
     difficulty: 'easy',
-    funFact: 'Son inventeur, Ernő Rubik, a mis un mois à résoudre le premier.',
+    explanation: 'Son inventeur, Ernő Rubik, a mis un mois à résoudre le premier.',
   },
   {
     type: 'choice',
@@ -71,7 +71,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'La chienne s’appelait Kabosu, et le mème a donné son nom à une cryptomonnaie.',
+    explanation: 'La chienne s’appelait Kabosu, et le mème a donné son nom à une cryptomonnaie.',
   },
   {
     type: 'text',
@@ -81,7 +81,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     nearMisses: ['G-Dragon', 'Rain', 'BTS'],
     otherThemes: ['Musique'],
     difficulty: 'medium',
-    funFact: 'C’est la première vidéo à avoir dépassé le milliard de vues sur YouTube.',
+    explanation: 'C’est la première vidéo à avoir dépassé le milliard de vues sur YouTube.',
   },
   {
     type: 'choice',
@@ -90,7 +90,8 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    funFact: 'À Seattle, en 2023, un de ses concerts a fait trembler le sol comme un petit séisme.',
+    explanation:
+      'À Seattle, en 2023, un de ses concerts a fait trembler le sol comme un petit séisme.',
   },
   {
     type: 'number',
@@ -99,7 +100,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 80,
     unit: 'Pokémon',
     difficulty: 'hard',
-    funFact: 'Mew, le dernier, a été ajouté en secret juste avant la sortie des jeux.',
+    explanation: 'Mew, le dernier, a été ajouté en secret juste avant la sortie des jeux.',
   },
   {
     type: 'choice',
@@ -107,7 +108,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Rouge', 'Orange', 'Rose', 'Bleu'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Les trois autres s’appellent Blinky, Pinky et Inky.',
+    explanation: 'Les trois autres s’appellent Blinky, Pinky et Inky.',
   },
   {
     type: 'text',
@@ -117,7 +118,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     nearMisses: ['Samus Aran', 'Jill Valentine'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Au début du projet, elle devait s’appeler Laura Cruz.',
+    explanation: 'Au début du projet, elle devait s’appeler Laura Cruz.',
   },
   {
     type: 'choice',
@@ -127,7 +128,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     otherWordings: [],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: '« Google » vient de « googol » : un 1 suivi de cent zéros.',
+    explanation: '« Google » vient de « googol » : un 1 suivi de cent zéros.',
   },
   {
     type: 'number',
@@ -135,7 +136,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 2005,
     margin: 10,
     difficulty: 'hard',
-    funFact: 'Elle dure moins de 20 secondes : un des fondateurs y parle devant des éléphants.',
+    explanation: 'Elle dure moins de 20 secondes : un des fondateurs y parle devant des éléphants.',
   },
   {
     type: 'choice',
@@ -144,7 +145,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact: 'Katy Perry et d’autres stars ont réenregistré leurs chansons dans cette langue.',
+    explanation: 'Katy Perry et d’autres stars ont réenregistré leurs chansons dans cette langue.',
   },
   {
     type: 'text',
@@ -153,7 +154,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Zelda', 'Ganon', 'Epona'],
     difficulty: 'hard',
-    funFact: 'Zelda, c’est la princesse : son nom vient de Zelda Fitzgerald.',
+    explanation: 'Zelda, c’est la princesse : son nom vient de Zelda Fitzgerald.',
   },
   {
     type: 'choice',
@@ -162,7 +163,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Larian Studios a reçu pour lui le prix du jeu de l’année 2023.',
+    explanation: 'Larian Studios a reçu pour lui le prix du jeu de l’année 2023.',
   },
   {
     type: 'number',
@@ -171,7 +172,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 20,
     unit: 'cases',
     difficulty: 'easy',
-    funFact: 'Son ancêtre, créé par Elizabeth Magie, critiquait les propriétaires trop riches.',
+    explanation: 'Son ancêtre, créé par Elizabeth Magie, critiquait les propriétaires trop riches.',
   },
   {
     type: 'choice',
@@ -180,7 +181,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'medium',
-    funFact: 'Il portait déjà du rouge au XIXe siècle, mais la marque l’a rendu célèbre.',
+    explanation: 'Il portait déjà du rouge au XIXe siècle, mais la marque l’a rendu célèbre.',
   },
   {
     type: 'choice',
@@ -189,7 +190,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Ses chaussures s’inspirent des bottes de Michael Jackson et des couleurs du Père Noël.',
   },
   {
@@ -199,7 +200,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Bratz', 'Sindy', 'Polly Pocket'],
     difficulty: 'easy',
-    funFact: 'Barbie a un nom complet : Barbara Millicent Roberts.',
+    explanation: 'Barbie a un nom complet : Barbara Millicent Roberts.',
   },
   {
     type: 'text',
@@ -208,7 +209,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Furby', 'Pokémon', 'Digimon'],
     difficulty: 'easy',
-    funFact: 'Son nom mélange « tamago », l’œuf, et « watch », la montre en anglais.',
+    explanation: 'Son nom mélange « tamago », l’œuf, et « watch », la montre en anglais.',
   },
   {
     type: 'number',
@@ -217,7 +218,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 4,
     unit: 'cartes',
     difficulty: 'easy',
-    funFact: 'La règle officielle interdit d’empiler les cartes +2 et +4.',
+    explanation: 'La règle officielle interdit d’empiler les cartes +2 et +4.',
   },
   {
     type: 'choice',
@@ -226,7 +227,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'La marque, née à Anvers, porte le nom de l’auteur du « Livre de la jungle ».',
+    explanation: 'La marque, née à Anvers, porte le nom de l’auteur du « Livre de la jungle ».',
   },
   {
     type: 'number',
@@ -235,7 +236,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 100,
     unit: 'caractères',
     difficulty: 'medium',
-    funFact: 'Un SMS en comptait 160 : on en gardait 20 pour le nom de l’utilisateur.',
+    explanation: 'Un SMS en comptait 160 : on en gardait 20 pour le nom de l’utilisateur.',
   },
   {
     type: 'choice',
@@ -244,7 +245,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Hello Kitty est née près de Londres, et elle pèse « trois pommes ».',
+    explanation: 'Hello Kitty est née près de Londres, et elle pèse « trois pommes ».',
   },
   {
     type: 'choice',
@@ -253,7 +254,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'On a déterré des cartouches en 2014, et l’une d’elles est entrée dans un musée de Washington.',
   },
   {
@@ -262,7 +263,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['En Suède', 'En Finlande', 'Au Japon', 'Au Canada'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Son studio, Rovio, avait créé 51 jeux avant celui-là et frôlait la faillite.',
+    explanation: 'Son studio, Rovio, avait créé 51 jeux avant celui-là et frôlait la faillite.',
   },
   {
     type: 'text',
@@ -271,7 +272,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: ['Pajitnov', 'Pazhitnov'],
     nearMisses: ['Mikhaïl Kalachnikov', 'Ernő Rubik', 'Shigeru Miyamoto'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Le mot « Tetris » mélange « tétra », quatre en grec, et le tennis, son sport préféré.',
   },
   {
@@ -280,7 +281,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Le yo-yo', 'Le diabolo', 'Le hand spinner', 'Le bilboquet'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'À Francfort, la douane en a détruit 35 tonnes, jugées dangereuses.',
+    explanation: 'À Francfort, la douane en a détruit 35 tonnes, jugées dangereuses.',
   },
   {
     type: 'choice',
@@ -288,7 +289,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Le saboteur', 'L’espion', 'Le fantôme', 'L’imposteur'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Sorti en 2018, le jeu n’est devenu célèbre que deux ans plus tard.',
+    explanation: 'Sorti en 2018, le jeu n’est devenu célèbre que deux ans plus tard.',
   },
   {
     type: 'choice',
@@ -296,7 +297,8 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Le zombie', 'Le squelette', 'L’enderman', 'Le creeper'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Ce monstre est né d’un cochon raté : son créateur avait inversé hauteur et longueur.',
+    explanation:
+      'Ce monstre est né d’un cochon raté : son créateur avait inversé hauteur et longueur.',
   },
   {
     type: 'choice',
@@ -304,7 +306,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Un hibou', 'Un perroquet', 'Un colibri', 'Un toucan'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'En 2025, l’application a annoncé sa mort, pour rire, puis l’a ressuscité.',
+    explanation: 'En 2025, l’application a annoncé sa mort, pour rire, puis l’a ressuscité.',
   },
   {
     type: 'choice',
@@ -312,7 +314,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['TikTok', 'Discord', 'WhatsApp', 'Snapchat'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Le fantôme rappellerait que les messages disparaissent une fois lus.',
+    explanation: 'Le fantôme rappellerait que les messages disparaissent une fois lus.',
   },
   {
     type: 'text',
@@ -321,7 +323,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Minecraft', 'Roblox', 'Apex Legends'],
     difficulty: 'easy',
-    funFact: 'En 2020, plus de 12 millions de joueurs y ont suivi un concert de Travis Scott.',
+    explanation: 'En 2020, plus de 12 millions de joueurs y ont suivi un concert de Travis Scott.',
   },
   {
     type: 'text',
@@ -330,7 +332,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: ['Peter Parker', 'L’homme-araignée'],
     nearMisses: ['Batman', 'Superman', 'Iron Man'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Son éditeur trouvait l’idée mauvaise : d’après lui, les gens détestent les araignées.',
   },
   {
@@ -340,7 +342,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 30,
     unit: 'cartes',
     difficulty: 'easy',
-    funFact: 'Bien mélangées, elles forment presque sûrement un ordre jamais vu auparavant.',
+    explanation: 'Bien mélangées, elles forment presque sûrement un ordre jamais vu auparavant.',
   },
   {
     type: 'number',
@@ -349,7 +351,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 35,
     unit: 'cases',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Avec un grain de blé sur la première, puis le double à chaque case, aucun grenier ne suffit.',
   },
   {
@@ -358,7 +360,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'La marque, née en 1889, a aussi essayé les taxis et le riz instantané.',
+    explanation: 'La marque, née en 1889, a aussi essayé les taxis et le riz instantané.',
   },
   {
     type: 'choice',
@@ -366,7 +368,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Versace', 'Jimmy Choo', 'Louboutin', 'Prada'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'L’idée lui est venue du vernis à ongles de son assistante.',
+    explanation: 'L’idée lui est venue du vernis à ongles de son assistante.',
   },
   {
     type: 'choice',
@@ -375,7 +377,8 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Fondée en 1829, elle aurait déposé le premier brevet de sac à main en cuir, en 1908.',
+    explanation:
+      'Fondée en 1829, elle aurait déposé le premier brevet de sac à main en cuir, en 1908.',
   },
   {
     type: 'choice',
@@ -383,7 +386,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Le violet', 'L’orange', 'Le blanc', 'Le jaune'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Le cube peut prendre plus de 43 milliards de milliards de positions.',
+    explanation: 'Le cube peut prendre plus de 43 milliards de milliards de positions.',
   },
   {
     type: 'choice',
@@ -391,7 +394,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Cluedo', 'Risk', 'Mastermind', 'Loup-garou'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Un musicien anglais l’a inventé pendant les alertes aériennes de la guerre.',
+    explanation: 'Un musicien anglais l’a inventé pendant les alertes aériennes de la guerre.',
   },
   {
     type: 'text',
@@ -400,7 +403,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: ['Gotham'],
     nearMisses: ['Metropolis', 'New York', 'Smallville'],
     difficulty: 'medium',
-    funFact: '« Gotham » était déjà un surnom de New York au début du XIXe siècle.',
+    explanation: '« Gotham » était déjà un surnom de New York au début du XIXe siècle.',
   },
   {
     type: 'text',
@@ -410,7 +413,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     nearMisses: ['Naruto', 'Dragon Ball', 'Bleach'],
     otherThemes: ['Livres et BD'],
     difficulty: 'medium',
-    funFact: 'C’est le manga le plus vendu, avec plus de 500 millions d’exemplaires.',
+    explanation: 'C’est le manga le plus vendu, avec plus de 500 millions d’exemplaires.',
   },
   {
     type: 'number',
@@ -419,7 +422,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 60,
     unit: 'lettres',
     difficulty: 'medium',
-    funFact: 'Un Néo-Zélandais a été champion du monde francophone sans parler français.',
+    explanation: 'Un Néo-Zélandais a été champion du monde francophone sans parler français.',
   },
   {
     type: 'number',
@@ -427,7 +430,8 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 1989,
     margin: 12,
     difficulty: 'medium',
-    funFact: 'Une Game Boy, brûlée dans un bombardement de la guerre du Golfe, marchait encore.',
+    explanation:
+      'Une Game Boy, brûlée dans un bombardement de la guerre du Golfe, marchait encore.',
   },
   {
     type: 'number',
@@ -437,7 +441,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     unit: 'pierres',
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Le nom de Thanos vient de Thanatos, la mort en grec.',
+    explanation: 'Le nom de Thanos vient de Thanatos, la mort en grec.',
   },
   {
     type: 'choice',
@@ -445,7 +449,8 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Des marchands s’en servaient déjà au XVIe siècle, pour compter des jarres de vin.',
+    explanation:
+      'Des marchands s’en servaient déjà au XVIe siècle, pour compter des jarres de vin.',
   },
   {
     type: 'choice',
@@ -454,7 +459,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'En 1986, les Six ont loué une camionnette pour montrer leurs habits à Londres.',
+    explanation: 'En 1986, les Six ont loué une camionnette pour montrer leurs habits à Londres.',
   },
   {
     type: 'choice',
@@ -463,7 +468,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    funFact: 'Ce graphiste l’a dessiné dans un taxi, et n’a rien demandé en échange.',
+    explanation: 'Ce graphiste l’a dessiné dans un taxi, et n’a rien demandé en échange.',
   },
   {
     type: 'choice',
@@ -471,7 +476,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     choices: ['La Suède', 'Le Canada', 'La Tchéquie', 'La Pologne'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'En 2011, le Premier ministre du pays a offert le deuxième jeu à Barack Obama.',
+    explanation: 'En 2011, le Premier ministre du pays a offert le deuxième jeu à Barack Obama.',
   },
   {
     type: 'text',
@@ -480,7 +485,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: ['Dungeons and Dragons', 'Dungeons & Dragons', 'D&D', 'DnD'],
     nearMisses: ['Warhammer', 'Magic', 'World of Warcraft'],
     difficulty: 'hard',
-    funFact: 'Dans les années 1980, des parents américains l’accusaient d’être satanique.',
+    explanation: 'Dans les années 1980, des parents américains l’accusaient d’être satanique.',
   },
   {
     type: 'text',
@@ -489,7 +494,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: ['Quant'],
     nearMisses: ['Vivienne Westwood', 'Coco Chanel', 'Twiggy'],
     difficulty: 'hard',
-    funFact: 'Cette styliste lui a donné le nom de sa voiture préférée, la Mini.',
+    explanation: 'Cette styliste lui a donné le nom de sa voiture préférée, la Mini.',
   },
   {
     type: 'text',
@@ -498,7 +503,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['HAL 9000', 'Cortana', 'Siri'],
     difficulty: 'hard',
-    funFact: 'Cette voix promet sans cesse un gâteau, mais « le gâteau est un mensonge ».',
+    explanation: 'Cette voix promet sans cesse un gâteau, mais « le gâteau est un mensonge ».',
   },
   {
     type: 'number',
@@ -506,7 +511,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 256,
     margin: 200,
     difficulty: 'hard',
-    funFact: 'La moitié droite de l’écran se remplit alors de lettres et de symboles.',
+    explanation: 'La moitié droite de l’écran se remplit alors de lettres et de symboles.',
   },
   {
     type: 'number',
@@ -515,7 +520,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 700,
     unit: 'millions',
     difficulty: 'hard',
-    funFact: 'L’ordinateur d’un mathématicien danois a mis plusieurs jours à les compter.',
+    explanation: 'L’ordinateur d’un mathématicien danois a mis plusieurs jours à les compter.',
   },
   {
     type: 'number',
@@ -524,7 +529,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     margin: 200,
     unit: 'dollars',
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Plus tard, la marque a donné des actions à Carolyn Davidson, l’étudiante qui l’a dessiné.',
   },
   {
@@ -534,7 +539,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Elles voyagent sur la sonde Juno : ce sont Galilée et deux dieux romains, en aluminium.',
   },
   {
@@ -551,7 +556,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
       'Un pointeur laser cassé',
     ],
     difficulty: 'hard',
-    funFact: 'L’acheteur l’a payé 14,83 dollars, en sachant qu’il était cassé.',
+    explanation: 'L’acheteur l’a payé 14,83 dollars, en sachant qu’il était cassé.',
   },
   {
     type: 'choice',
@@ -560,7 +565,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Les murs', 'La suie', 'La tapisserie', 'Un mur'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Elle enlevait la suie du charbon. Avec le chauffage au gaz, elle ne servait plus à rien.',
   },
   {
@@ -571,7 +576,7 @@ export const POP_CULTURE: ThemeQuestion[] = [
     otherWordings: ['Mortimer Mouse', 'Mortimer la souris'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Sa femme, Lillian, préférait Mickey. Mortimer est devenu un rival, dans un film de 1936.',
   },
   {
@@ -589,6 +594,6 @@ export const POP_CULTURE: ThemeQuestion[] = [
     ],
     otherThemes: ['Mots et expressions', 'Sport'],
     difficulty: 'hard',
-    funFact: 'Des étudiants se lançaient, dit-on, les moules vides de la Frisbie Pie Company.',
+    explanation: 'Des étudiants se lançaient, dit-on, les moules vides de la Frisbie Pie Company.',
   },
 ];

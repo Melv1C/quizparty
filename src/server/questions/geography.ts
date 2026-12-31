@@ -7,7 +7,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Toronto', 'Montréal', 'Vancouver', 'Ottawa'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'La reine Victoria l’a choisie en 1857, pour départager Montréal, Toronto et Québec.',
+    explanation:
+      'La reine Victoria l’a choisie en 1857, pour départager Montréal, Toronto et Québec.',
   },
   {
     type: 'text',
@@ -16,7 +17,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Lisboa', 'Lisbon'],
     nearMisses: ['Porto', 'Madrid'],
     difficulty: 'easy',
-    funFact: 'En 1755, un séisme, un raz-de-marée et des incendies l’ont détruite le même jour.',
+    explanation:
+      'En 1755, un séisme, un raz-de-marée et des incendies l’ont détruite le même jour.',
   },
   {
     type: 'choice',
@@ -24,7 +26,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Au Mexique', 'En Namibie', 'Au Chili', 'En Australie'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'La NASA y a testé des robots avant de les envoyer sur Mars.',
+    explanation: 'La NASA y a testé des robots avant de les envoyer sur Mars.',
   },
   {
     type: 'number',
@@ -33,7 +35,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 5,
     unit: 'pays',
     difficulty: 'medium',
-    funFact: 'La plus courte de ces frontières, avec le Danemark, ne fait que 68 km.',
+    explanation: 'La plus courte de ces frontières, avec le Danemark, ne fait que 68 km.',
   },
   {
     type: 'choice',
@@ -41,7 +43,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Lesotho', 'Le Botswana', 'Le Zimbabwe', 'L’Eswatini'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'C’est le seul pays du monde situé tout entier à plus de 1000 mètres d’altitude.',
+    explanation: 'C’est le seul pays du monde situé tout entier à plus de 1000 mètres d’altitude.',
   },
   {
     type: 'text',
@@ -50,7 +52,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le Soudan', 'Le Congo', 'L’Égypte', 'Le Nigeria'],
     difficulty: 'hard',
-    funFact: 'Il l’est depuis 2011, quand le Soudan s’est coupé en deux.',
+    explanation: 'Il l’est depuis 2011, quand le Soudan s’est coupé en deux.',
   },
   {
     type: 'choice',
@@ -59,7 +61,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments', 'Histoire'],
     difficulty: 'easy',
-    funFact: 'Il pouvait accueillir au moins 50 000 spectateurs.',
+    explanation: 'Il pouvait accueillir au moins 50 000 spectateurs.',
   },
   {
     type: 'choice',
@@ -67,7 +69,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['L’Atlantique', 'L’océan Indien', 'Le Pacifique', 'L’Arctique'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Il est plus grand que toutes les terres du monde réunies.',
+    explanation: 'Il est plus grand que toutes les terres du monde réunies.',
   },
   {
     type: 'text',
@@ -76,7 +78,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La Grèce', 'L’Espagne', 'Le Chili'],
     difficulty: 'easy',
-    funFact: 'Il entoure entièrement deux autres pays.',
+    explanation: 'Il entoure entièrement deux autres pays.',
   },
   {
     type: 'number',
@@ -85,7 +87,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 8,
     unit: 'étoiles',
     difficulty: 'easy',
-    funFact: 'Ce nombre n’a rien à voir avec celui des pays : il symbolise l’unité.',
+    explanation: 'Ce nombre n’a rien à voir avec celui des pays : il symbolise l’unité.',
   },
   {
     type: 'choice',
@@ -93,7 +95,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Canberra', 'Sydney', 'Melbourne', 'Perth'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Elle a été construite exprès, pour départager Sydney et Melbourne.',
+    explanation: 'Elle a été construite exprès, pour départager Sydney et Melbourne.',
   },
   {
     type: 'choice',
@@ -102,7 +104,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Il est dessiné sur le drapeau du pays.',
+    explanation: 'Il est dessiné sur le drapeau du pays.',
   },
   {
     type: 'number',
@@ -111,7 +113,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 8,
     unit: 'pays',
     difficulty: 'medium',
-    funFact: 'Il passe aussi par quatre capitales : Vienne, Bratislava, Budapest et Belgrade.',
+    explanation: 'Il passe aussi par quatre capitales : Vienne, Bratislava, Budapest et Belgrade.',
   },
   {
     type: 'text',
@@ -120,7 +122,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Cité du Vatican', 'État du Vatican'],
     nearMisses: ['Monaco', 'Saint-Marin', 'Malte'],
     difficulty: 'medium',
-    funFact: 'Central Park, à New York, est presque huit fois plus grand.',
+    explanation: 'Central Park, à New York, est presque huit fois plus grand.',
   },
   {
     type: 'choice',
@@ -128,7 +130,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['La Russie', 'Les États-Unis', 'La France', 'Le Royaume-Uni'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Avec l’outre-mer, elle en a douze, contre onze pour la Russie.',
+    explanation: 'Avec l’outre-mer, elle en a douze, contre onze pour la Russie.',
   },
   {
     type: 'choice',
@@ -136,7 +138,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Tanganyika', 'Le Baïkal', 'Le lac Supérieur', 'Le Titicaca'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Il contient environ un cinquième de l’eau douce liquide à la surface du globe.',
+    explanation: 'Il contient environ un cinquième de l’eau douce liquide à la surface du globe.',
   },
   {
     type: 'number',
@@ -145,7 +147,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 100,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Encore plus tôt, la ville s’appelait Byzance.',
+    explanation: 'Encore plus tôt, la ville s’appelait Byzance.',
   },
   {
     type: 'text',
@@ -154,7 +156,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Auckland', 'Christchurch', 'Canberra'],
     difficulty: 'hard',
-    funFact: 'Aucune capitale d’un pays indépendant n’est située plus au sud.',
+    explanation: 'Aucune capitale d’un pays indépendant n’est située plus au sud.',
   },
   {
     type: 'choice',
@@ -162,7 +164,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Le Bosphore sépare sa rive européenne de sa rive asiatique.',
+    explanation: 'Le Bosphore sépare sa rive européenne de sa rive asiatique.',
   },
   {
     type: 'choice',
@@ -171,7 +173,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'La Meuse naît en France et se jette dans la mer du Nord, 950 km plus loin.',
+    explanation: 'La Meuse naît en France et se jette dans la mer du Nord, 950 km plus loin.',
   },
   {
     type: 'text',
@@ -180,7 +182,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Mont Everest'],
     nearMisses: ['K2', 'Mont Blanc', 'Kilimandjaro'],
     difficulty: 'easy',
-    funFact: 'George Everest, un géomètre, ne voulait pas que l’on donne son nom à la montagne.',
+    explanation:
+      'George Everest, un géomètre, ne voulait pas que l’on donne son nom à la montagne.',
   },
   {
     type: 'number',
@@ -190,7 +193,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     unit: 'km',
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'En Eurostar, on va plus vite de Bruxelles à Paris qu’en train de Bruxelles à Arlon.',
+    explanation:
+      'En Eurostar, on va plus vite de Bruxelles à Paris qu’en train de Bruxelles à Arlon.',
   },
   {
     type: 'choice',
@@ -198,7 +202,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Au Niger', 'Au Mali', 'Au Tchad', 'Au Sénégal'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'En 2012, ses habitants ont sauvé des milliers de manuscrits anciens, cachés dans des malles.',
   },
   {
@@ -208,7 +212,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Suez'],
     nearMisses: ['Canal de Panama', 'Canal de Corinthe'],
     difficulty: 'medium',
-    funFact: 'Un porte-conteneurs coincé en travers l’a bouché pendant six jours, en 2021.',
+    explanation: 'Un porte-conteneurs coincé en travers l’a bouché pendant six jours, en 2021.',
   },
   {
     type: 'choice',
@@ -217,7 +221,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire', 'Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Les rois de Koush en ont bâti plus de 200, plus petites et plus pointues.',
+    explanation: 'Les rois de Koush en ont bâti plus de 200, plus petites et plus pointues.',
   },
   {
     type: 'choice',
@@ -225,7 +229,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['La mer des Sargasses', 'La mer de Corail', 'La mer de Barents', 'La mer d’Arafura'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Les anguilles de nos rivières naîtraient toutes là-bas, de l’autre côté de l’Atlantique.',
   },
   {
@@ -235,7 +239,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Des plongeurs y ont trouvé des bijoux en or de l’âge du bronze.',
+    explanation: 'Des plongeurs y ont trouvé des bijoux en or de l’âge du bronze.',
   },
   {
     type: 'number',
@@ -244,7 +248,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 200_000,
     unit: 'îles',
     difficulty: 'hard',
-    funFact: 'Moins de mille de ces îles sont habitées.',
+    explanation: 'Moins de mille de ces îles sont habitées.',
   },
   {
     type: 'text',
@@ -254,7 +258,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     nearMisses: ['Bénin', 'Mali', 'Ghana'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: '« Burkina Faso » veut dire « pays des hommes intègres ».',
+    explanation: '« Burkina Faso » veut dire « pays des hommes intègres ».',
   },
   {
     type: 'choice',
@@ -262,7 +266,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['La Suède', 'Le Danemark', 'L’Irlande', 'Le Canada'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Ce drapeau ne date que de 1965. L’ancien portait encore l’Union Jack britannique.',
+    explanation:
+      'Ce drapeau ne date que de 1965. L’ancien portait encore l’Union Jack britannique.',
   },
   {
     type: 'choice',
@@ -271,7 +276,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'La foudre frappe souvent la statue : en 2014, elle lui a abîmé un pouce.',
+    explanation: 'La foudre frappe souvent la statue : en 2014, elle lui a abîmé un pouce.',
   },
   {
     type: 'text',
@@ -280,7 +285,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['New York City', 'NYC', 'NY'],
     nearMisses: ['Los Angeles', 'Chicago', 'Boston'],
     difficulty: 'easy',
-    funFact: 'Le surnom vient du monde des courses de chevaux, dans les années 1920.',
+    explanation: 'Le surnom vient du monde des courses de chevaux, dans les années 1920.',
   },
   {
     type: 'number',
@@ -289,7 +294,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 30,
     unit: 'étoiles',
     difficulty: 'easy',
-    funFact: 'En 1777, le premier drapeau n’en avait que treize, une par colonie.',
+    explanation: 'En 1777, le premier drapeau n’en avait que treize, une par colonie.',
   },
   {
     type: 'choice',
@@ -297,7 +302,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Canada', 'La Chine', 'La Russie', 'Les États-Unis'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Sa superficie est presque celle de la planète naine Pluton.',
+    explanation: 'Sa superficie est presque celle de la planète naine Pluton.',
   },
   {
     type: 'text',
@@ -306,7 +311,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['La Loire', 'Le Rhône', 'La Marne'],
     difficulty: 'easy',
-    funFact: 'Sa source, en Bourgogne, appartient à la Ville de Paris.',
+    explanation: 'Sa source, en Bourgogne, appartient à la Ville de Paris.',
   },
   {
     type: 'choice',
@@ -314,7 +319,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Vérone', 'Gênes', 'Milan', 'Venise'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'La ville repose sur des millions de pieux en bois, plantés dans la vase.',
+    explanation: 'La ville repose sur des millions de pieux en bois, plantés dans la vase.',
   },
   {
     type: 'number',
@@ -323,7 +328,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 1500,
     unit: 'm',
     difficulty: 'easy',
-    funFact: 'Sa hauteur change d’une mesure à l’autre, selon l’épaisseur de la neige.',
+    explanation: 'Sa hauteur change d’une mesure à l’autre, selon l’épaisseur de la neige.',
   },
   {
     type: 'choice',
@@ -331,7 +336,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'C’est Ankara, depuis 1923, mais Istanbul est bien plus peuplée.',
+    explanation: 'C’est Ankara, depuis 1923, mais Istanbul est bien plus peuplée.',
   },
   {
     type: 'text',
@@ -340,7 +345,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Mont Etna', 'Ethna'],
     nearMisses: ['Le Vésuve', 'Le Stromboli', 'Le Teide'],
     difficulty: 'easy',
-    funFact: 'Ce volcan souffle parfois de grands anneaux de fumée, comme un fumeur de pipe.',
+    explanation: 'Ce volcan souffle parfois de grands anneaux de fumée, comme un fumeur de pipe.',
   },
   {
     type: 'choice',
@@ -348,7 +353,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Casablanca', 'Marrakech', 'Fès', 'Rabat'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Des cigognes nichent en pleine ville, sur les ruines antiques du Chellah.',
+    explanation: 'Des cigognes nichent en pleine ville, sur les ruines antiques du Chellah.',
   },
   {
     type: 'choice',
@@ -357,7 +362,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Sa façade sert d’entrée au temple du Graal dans « Indiana Jones et la Dernière Croisade ».',
   },
   {
@@ -367,7 +372,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Des explorateurs les ont amenés au XIXe siècle, puis on les a relâchés dans le désert.',
   },
   {
@@ -377,7 +382,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 3000,
     unit: 'km',
     difficulty: 'medium',
-    funFact: 'Le Nil et l’Amazone se disputent toujours le titre de plus long fleuve du monde.',
+    explanation: 'Le Nil et l’Amazone se disputent toujours le titre de plus long fleuve du monde.',
   },
   {
     type: 'choice',
@@ -385,7 +390,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['L’Atlantique', 'Le Pacifique', 'L’océan Indien', 'L’Arctique'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'C’est le pays le plus plat du monde : son altitude moyenne est d’environ un mètre et demi.',
   },
   {
@@ -395,7 +400,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Edinburgh'],
     nearMisses: ['Glasgow', 'Dublin', 'Cardiff'],
     difficulty: 'medium',
-    funFact: 'Presque chaque jour, un coup de canon y donne l’heure, à 13 heures précises.',
+    explanation: 'Presque chaque jour, un coup de canon y donne l’heure, à 13 heures précises.',
   },
   {
     type: 'number',
@@ -404,7 +409,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 35,
     unit: 'km',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Les ouvriers français et anglais se sont serré la main sous la mer, en décembre 1990.',
   },
   {
@@ -413,7 +418,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['La Grèce', 'La Turquie', 'L’Iran', 'L’Arménie'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'À Derinkuyu, une ville souterraine pouvait abriter jusqu’à 20 000 personnes.',
+    explanation: 'À Derinkuyu, une ville souterraine pouvait abriter jusqu’à 20 000 personnes.',
   },
   {
     type: 'text',
@@ -422,7 +427,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Morte'],
     nearMisses: ['La mer Rouge', 'La mer Noire', 'La mer Caspienne'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Ses rives sont le point le plus bas des continents, à plus de 430 mètres sous la mer.',
   },
   {
@@ -432,7 +437,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 12,
     unit: 'Länder',
     difficulty: 'medium',
-    funFact: 'Trois d’entre eux sont des villes-États : Berlin, Hambourg et Brême.',
+    explanation: 'Trois d’entre eux sont des villes-États : Berlin, Hambourg et Brême.',
   },
   {
     type: 'choice',
@@ -440,7 +445,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Almaty', 'Tachkent', 'Astana', 'Bichkek'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Entre 2019 et 2022, la ville portait le prénom de l’ancien président : Noursoultan.',
+    explanation:
+      'Entre 2019 et 2022, la ville portait le prénom de l’ancien président : Noursoultan.',
   },
   {
     type: 'choice',
@@ -448,7 +454,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Le Guyana', 'Le Suriname', 'Le Belize', 'Le Honduras'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'On y parle néerlandais, car c’est une ancienne colonie des Pays-Bas.',
+    explanation: 'On y parle néerlandais, car c’est une ancienne colonie des Pays-Bas.',
   },
   {
     type: 'text',
@@ -457,7 +463,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Ulaanbaatar'],
     nearMisses: ['Astana', 'Pékin', 'Bichkek'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’est la capitale la plus froide du monde : la moyenne de l’année est autour de 0 °C.',
   },
   {
@@ -467,7 +473,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 5000,
     unit: 'm',
     difficulty: 'hard',
-    funFact: 'En 2019, un explorateur a cru voir un sac en plastique tout au fond.',
+    explanation: 'En 2019, un explorateur a cru voir un sac en plastique tout au fond.',
   },
   {
     type: 'choice',
@@ -475,7 +481,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Pérou et Bolivie', 'Chili et Pérou', 'Équateur et Pérou', 'Chili et Bolivie'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'La Bolivie n’a plus de côte, mais elle garde une marine, qui navigue sur ce lac.',
+    explanation: 'La Bolivie n’a plus de côte, mais elle garde une marine, qui navigue sur ce lac.',
   },
   {
     type: 'choice',
@@ -483,7 +489,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’est l’Antarctique : un désert se reconnaît au manque de pluie ou de neige, pas à la chaleur.',
   },
   {
@@ -494,7 +500,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     unit: 'km',
     otherThemes: ['Histoire', 'Art et monuments'],
     difficulty: 'hard',
-    funFact: 'Ce total compte les murs de toutes les dynasties, même ceux qui ont disparu.',
+    explanation: 'Ce total compte les murs de toutes les dynasties, même ceux qui ont disparu.',
   },
   {
     type: 'text',
@@ -503,7 +509,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     variants: ['Saint-Domingue', 'St Domingue'],
     nearMisses: ['Cuba', 'Porto Rico', 'La Jamaïque'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'La Santa María, l’un des navires de la première expédition de Colomb, s’y est échouée.',
   },
   {
@@ -512,7 +518,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     choices: ['Rome', 'New York', 'Madrid', 'Pékin'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'New York est à peu près à la hauteur de Naples, malgré ses hivers glacés.',
+    explanation: 'New York est à peu près à la hauteur de Naples, malgré ses hivers glacés.',
   },
   {
     type: 'number',
@@ -521,7 +527,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     margin: 25,
     unit: 'pays',
     difficulty: 'hard',
-    funFact: 'Le plus jeune, le Soudan du Sud, n’existe que depuis 2011.',
+    explanation: 'Le plus jeune, le Soudan du Sud, n’existe que depuis 2011.',
   },
   {
     type: 'choice',
@@ -539,7 +545,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
       'Une baïonnette',
     ],
     difficulty: 'hard',
-    funFact: 'On y voit aussi un livre et une houe, pour l’éducation et l’agriculture.',
+    explanation: 'On y voit aussi un livre et une houe, pour l’éducation et l’agriculture.',
   },
   {
     type: 'choice',
@@ -549,7 +555,8 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['L’écrevisse', 'La gambas', 'Un crustacé'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Vers 1472, des marins portugais y ont baptisé un fleuve « rivière des crevettes ».',
+    explanation:
+      'Vers 1472, des marins portugais y ont baptisé un fleuve « rivière des crevettes ».',
   },
   {
     type: 'choice',
@@ -559,7 +566,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['Une mine de charbon', 'Une mine', 'Le charbon d’une mine'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Presque tout le monde est parti. En 2002, la poste a supprimé son code postal.',
+    explanation: 'Presque tout le monde est parti. En 2002, la poste a supprimé son code postal.',
   },
   {
     type: 'choice',
@@ -568,7 +575,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Des jambes', '3 jambes', 'Trois jambes en armure', 'Un triskèle', 'Des pieds'],
     difficulty: 'medium',
-    funFact: '« Où qu’on le jette, il restera debout », dit la devise de l’île sur ce symbole.',
+    explanation: '« Où qu’on le jette, il restera debout », dit la devise de l’île sur ce symbole.',
   },
   {
     type: 'choice',
@@ -578,7 +585,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['Fleur nouvelle', 'Fleur', 'Jeune fleur'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact: 'L’impératrice Taytu avait choisi l’endroit pour ses sources chaudes.',
+    explanation: 'L’impératrice Taytu avait choisi l’endroit pour ses sources chaudes.',
   },
   {
     type: 'choice',
@@ -595,7 +602,7 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'L’une d’elles a coulé en mer. Tout le monde a accepté qu’elle garde sa valeur.',
+    explanation: 'L’une d’elles a coulé en mer. Tout le monde a accepté qu’elle garde sa valeur.',
   },
   {
     type: 'choice',
@@ -605,6 +612,6 @@ export const GEOGRAPHY: ThemeQuestion[] = [
     otherWordings: ['Un costume de zèbre', 'Une tenue de zèbre', 'En zèbre'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'En 2001, au début, il fallait deux personnes par costume.',
+    explanation: 'En 2001, au début, il fallait deux personnes par costume.',
   },
 ];

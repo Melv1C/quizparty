@@ -14,7 +14,7 @@ const revealed = () => {
       choices: ['Gand', 'Bruxelles'],
       rightAnswer: 1,
       theme: 'Géographie',
-      funFact: 'Bruxelles a 19 communes.',
+      explanation: 'Bruxelles a 19 communes.',
     },
   ]);
 

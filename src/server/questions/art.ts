@@ -8,7 +8,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['De Vinci', 'Vinci', 'Léonard'],
     nearMisses: ['Michel-Ange', 'Raphaël', 'Botticelli'],
     difficulty: 'easy',
-    funFact: 'En 1911, un vitrier l’a volée au Louvre et l’a cachée deux ans chez lui.',
+    explanation: 'En 1911, un vitrier l’a volée au Louvre et l’a cachée deux ans chez lui.',
   },
   {
     type: 'choice',
@@ -16,7 +16,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Le Sacré-Cœur', 'La tour Eiffel', 'Le Panthéon', 'L’Arc de Triomphe'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Son antenne de télégraphie sans fil a aidé à la sauver.',
+    explanation: 'Son antenne de télégraphie sans fil a aidé à la sauver.',
   },
   {
     type: 'choice',
@@ -24,7 +24,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Michel-Ange', 'Botticelli', 'Raphaël', 'Le Caravage'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Il se voyait surtout comme un sculpteur.',
+    explanation: 'Il se voyait surtout comme un sculpteur.',
   },
   {
     type: 'number',
@@ -34,7 +34,7 @@ export const ART: ThemeQuestion[] = [
     unit: 'marches',
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Il devait permettre aux soldats de la citadelle de descendre vite en ville.',
+    explanation: 'Il devait permettre aux soldats de la citadelle de descendre vite en ville.',
   },
   {
     type: 'text',
@@ -44,7 +44,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Madrid', 'Séville', 'Valence'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Sa construction a commencé en 1882, et son architecte, Gaudí, y est enterré.',
+    explanation: 'Sa construction a commencé en 1882, et son architecte, Gaudí, y est enterré.',
   },
   {
     type: 'choice',
@@ -53,7 +53,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    funFact: 'Elle est en cuivre : elle était brune avant de devenir verte.',
+    explanation: 'Elle est en cuivre : elle était brune avant de devenir verte.',
   },
   {
     type: 'text',
@@ -63,7 +63,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Basquiat', 'JR', 'Keith Haring'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Trois ans plus tard, en 2021, l’œuvre à moitié détruite s’est revendue bien plus cher.',
   },
   {
@@ -72,7 +72,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Gustav Klimt', 'Paul Klee', 'Edvard Munch', 'Egon Schiele'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Deux de ses versions ont été volées, en 1994 et en 2004, puis retrouvées.',
+    explanation: 'Deux de ses versions ont été volées, en 1994 et en 2004, puis retrouvées.',
   },
   {
     type: 'number',
@@ -82,7 +82,7 @@ export const ART: ThemeQuestion[] = [
     unit: 'présidents',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Chaque visage mesure 18 mètres de haut.',
+    explanation: 'Chaque visage mesure 18 mètres de haut.',
   },
   {
     type: 'choice',
@@ -91,7 +91,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'Un empereur l’a fait construire pour sa femme, morte en couches.',
+    explanation: 'Un empereur l’a fait construire pour sa femme, morte en couches.',
   },
   {
     type: 'text',
@@ -101,7 +101,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Léon Spilliaert', 'René Magritte', 'Paul Delvaux'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Sa famille tenait une boutique de souvenirs, où l’on vendait des masques.',
+    explanation: 'Sa famille tenait une boutique de souvenirs, où l’on vendait des masques.',
   },
   {
     type: 'choice',
@@ -109,7 +109,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Gauguin', 'Van Gogh', 'Monet', 'Cézanne'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Il a peint environ 900 tableaux en une dizaine d’années.',
+    explanation: 'Il a peint environ 900 tableaux en une dizaine d’années.',
   },
   {
     type: 'number',
@@ -118,7 +118,7 @@ export const ART: ThemeQuestion[] = [
     margin: 5,
     unit: 'degrés',
     difficulty: 'medium',
-    funFact: 'Elle a commencé à pencher pendant sa construction.',
+    explanation: 'Elle a commencé à pencher pendant sa construction.',
   },
   {
     type: 'choice',
@@ -127,7 +127,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Un de ses panneaux, volé en 1934, n’a jamais été retrouvé.',
+    explanation: 'Un de ses panneaux, volé en 1934, n’a jamais été retrouvé.',
   },
   {
     type: 'text',
@@ -136,7 +136,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Frida', 'Kahlo'],
     nearMisses: ['Georgia O’Keeffe', 'Diego Rivera'],
     difficulty: 'medium',
-    funFact: 'Elle s’est mise à peindre dans son lit, après un grave accident de bus.',
+    explanation: 'Elle s’est mise à peindre dans son lit, après un grave accident de bus.',
   },
   {
     type: 'choice',
@@ -144,7 +144,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Yves Klein', 'Jeff Koons', 'Christo', 'Daniel Buren'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'L’Arc de Triomphe a été emballé à son tour en 2021, un an après sa mort.',
+    explanation: 'L’Arc de Triomphe a été emballé à son tour en 2021, un an après sa mort.',
   },
   {
     type: 'number',
@@ -153,7 +153,7 @@ export const ART: ThemeQuestion[] = [
     margin: 500,
     unit: 'ans',
     difficulty: 'hard',
-    funFact: 'Commencée en 1248, elle a été finie en 1880, après une très longue pause.',
+    explanation: 'Commencée en 1248, elle a été finie en 1880, après une très longue pause.',
   },
   {
     type: 'choice',
@@ -162,7 +162,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'On lui doit aussi la gare de l’aéroport de Lyon.',
+    explanation: 'On lui doit aussi la gare de l’aéroport de Lyon.',
   },
   {
     type: 'number',
@@ -171,7 +171,7 @@ export const ART: ThemeQuestion[] = [
     margin: 30,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Le tableau mesure près de huit mètres de long.',
+    explanation: 'Le tableau mesure près de huit mètres de long.',
   },
   {
     type: 'choice',
@@ -180,7 +180,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Les couleurs ont disparu avec le temps, et on les a crues toutes blanches.',
+    explanation: 'Les couleurs ont disparu avec le temps, et on les a crues toutes blanches.',
   },
   {
     type: 'choice',
@@ -188,7 +188,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Édouard Manet', 'Claude Monet', 'Auguste Renoir', 'Edgar Degas'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Monet a fait dévier un bras de rivière, à Giverny, pour alimenter son étang.',
+    explanation: 'Monet a fait dévier un bras de rivière, à Giverny, pour alimenter son étang.',
   },
   {
     type: 'text',
@@ -198,7 +198,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Anubis', 'Khéops', 'Ramsès II'],
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    funFact: 'Napoléon n’y est pour rien : un dessin de 1737 le montre déjà sans nez.',
+    explanation: 'Napoléon n’y est pour rien : un dessin de 1737 le montre déjà sans nez.',
   },
   {
     type: 'number',
@@ -207,7 +207,7 @@ export const ART: ThemeQuestion[] = [
     margin: 150,
     unit: 'mètres',
     difficulty: 'easy',
-    funFact: 'En été, la chaleur dilate le fer et la fait grandir de plusieurs centimètres.',
+    explanation: 'En été, la chaleur dilate le fer et la fait grandir de plusieurs centimètres.',
   },
   {
     type: 'choice',
@@ -215,7 +215,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Camille Claudel', 'Antoine Bourdelle', 'Aristide Maillol', 'Auguste Rodin'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Au départ, la statue représentait le poète Dante, assis au-dessus de la porte de l’Enfer.',
   },
   {
@@ -225,7 +225,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Dalí'],
     nearMisses: ['Pablo Picasso', 'Joan Miró', 'Antoni Gaudí'],
     difficulty: 'medium',
-    funFact: 'On lui doit aussi le logo des sucettes Chupa Chups.',
+    explanation: 'On lui doit aussi le logo des sucettes Chupa Chups.',
   },
   {
     type: 'choice',
@@ -234,7 +234,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'La cloche est fêlée depuis 1859, ce qui lui donne un son particulier.',
+    explanation: 'La cloche est fêlée depuis 1859, ce qui lui donne un son particulier.',
   },
   {
     type: 'choice',
@@ -256,7 +256,7 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique', 'Insolite'],
     difficulty: 'hard',
-    funFact: 'Wim Delvoye a aussi tatoué des cochons vivants.',
+    explanation: 'Wim Delvoye a aussi tatoué des cochons vivants.',
   },
   {
     type: 'choice',
@@ -264,7 +264,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Ieoh Ming Pei', 'Tadao Ando', 'Oscar Niemeyer', 'Frank Gehry'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact: 'La pyramide compte 673 vitres, et pas 666 comme le dit une légende.',
+    explanation: 'La pyramide compte 673 vitres, et pas 666 comme le dit une légende.',
   },
   {
     type: 'text',
@@ -274,7 +274,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Antoine van Dyck', 'Jacob Jordaens', 'Pieter Bruegel', 'Rembrandt'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Rubens était aussi diplomate : le roi d’Espagne et celui d’Angleterre l’ont fait chevalier.',
   },
   {
@@ -284,7 +284,7 @@ export const ART: ThemeQuestion[] = [
     margin: 50,
     unit: 'cm',
     difficulty: 'hard',
-    funFact: '« La Joconde » n’est pas peinte sur une toile, mais sur une planche de peuplier.',
+    explanation: '« La Joconde » n’est pas peinte sur une toile, mais sur une planche de peuplier.',
   },
   {
     type: 'choice',
@@ -292,7 +292,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Andy Warhol', 'Lichtenstein', 'Jeff Koons', 'Keith Haring'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Cet artiste disait avoir mangé de cette soupe à midi, tous les jours, pendant vingt ans.',
   },
   {
@@ -301,7 +301,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Athènes', 'Rome', 'Istanbul', 'Le Caire'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'En 1687, le Parthénon servait de dépôt de poudre : une bombe l’a fait exploser.',
+    explanation: 'En 1687, le Parthénon servait de dépôt de poudre : une bombe l’a fait exploser.',
   },
   {
     type: 'choice',
@@ -309,7 +309,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Un livre', 'Une épée', 'Une torche', 'Un drapeau'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'On n’y monte plus depuis 1916, quand un dépôt de munitions a explosé tout près.',
+    explanation: 'On n’y monte plus depuis 1916, quand un dépôt de munitions a explosé tout près.',
   },
   {
     type: 'choice',
@@ -317,7 +317,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Le Louvre', 'Beaubourg', 'L’Orangerie', 'Orsay'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Orson Welles y a tourné « Le Procès », quand la gare était à l’abandon.',
+    explanation: 'Orson Welles y a tourné « Le Procès », quand la gare était à l’abandon.',
   },
   {
     type: 'text',
@@ -327,7 +327,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Chambord', 'Fontainebleau', 'Chenonceau'],
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Pour ses fontaines, des milliers de soldats ont essayé de détourner une rivière, l’Eure.',
   },
   {
@@ -337,7 +337,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Picasso'],
     nearMisses: ['Joan Miró', 'Salvador Dalí', 'Francisco de Goya'],
     difficulty: 'easy',
-    funFact: 'En 1911, la police l’a interrogé après le vol de « La Joconde », par erreur.',
+    explanation: 'En 1911, la police l’a interrogé après le vol de « La Joconde », par erreur.',
   },
   {
     type: 'text',
@@ -346,7 +346,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Marbre de Carrare', 'Marbre blanc'],
     nearMisses: ['Le granit', 'Le plâtre', 'Le bronze'],
     difficulty: 'easy',
-    funFact: 'Deux sculpteurs avaient déjà abîmé, puis abandonné ce bloc, bien avant Michel-Ange.',
+    explanation:
+      'Deux sculpteurs avaient déjà abîmé, puis abandonné ce bloc, bien avant Michel-Ange.',
   },
   {
     type: 'number',
@@ -355,7 +356,7 @@ export const ART: ThemeQuestion[] = [
     margin: 6,
     unit: 'millions',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Avec trente secondes par œuvre exposée, il faudrait près de 300 heures pour tout voir.',
   },
   {
@@ -366,7 +367,7 @@ export const ART: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Du haut de la tour, on voit le Soleil se coucher quelques minutes plus tard que du sol.',
   },
   {
@@ -375,7 +376,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Deux ingénieurs de son entreprise, Maurice Koechlin et Émile Nouguier, l’ont imaginée.',
   },
   {
@@ -384,7 +385,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Poucette', 'La Petite Sirène', 'Gerda', 'La Reine des neiges'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Des vandales ont coupé la tête de la statue deux fois, en 1964 et en 1998.',
+    explanation: 'Des vandales ont coupé la tête de la statue deux fois, en 1964 et en 1998.',
   },
   {
     type: 'choice',
@@ -392,7 +393,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Madrid', 'Bilbao', 'Valence', 'Séville'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Devant l’entrée, un chien de douze mètres, « Puppy », est couvert de fleurs vivantes.',
   },
   {
@@ -402,7 +403,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Le cinéma français lui doit aussi ses trophées, eux aussi en métal compressé.',
+    explanation: 'Le cinéma français lui doit aussi ses trophées, eux aussi en métal compressé.',
   },
   {
     type: 'choice',
@@ -410,7 +411,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Un lavabo', 'Une baignoire', 'Un arrosoir', 'Un urinoir'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'L’original a disparu : les musées montrent des copies approuvées par l’artiste.',
+    explanation: 'L’original a disparu : les musées montrent des copies approuvées par l’artiste.',
   },
   {
     type: 'text',
@@ -419,7 +420,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Klimt'],
     nearMisses: ['Egon Schiele', 'Oskar Kokoschka', 'Alfons Mucha'],
     difficulty: 'medium',
-    funFact: 'À Bruxelles, une frise de ce peintre orne la salle à manger du palais Stoclet.',
+    explanation: 'À Bruxelles, une frise de ce peintre orne la salle à manger du palais Stoclet.',
   },
   {
     type: 'text',
@@ -428,7 +429,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Vermeer', 'Jan Vermeer'],
     nearMisses: ['Rembrandt', 'Frans Hals', 'Van Gogh'],
     difficulty: 'medium',
-    funFact: 'On ne connaît que 35 tableaux environ de ce peintre, mort couvert de dettes.',
+    explanation: 'On ne connaît que 35 tableaux environ de ce peintre, mort couvert de dettes.',
   },
   {
     type: 'number',
@@ -438,7 +439,8 @@ export const ART: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Un séisme l’a renversé, et ses morceaux seraient restés par terre pendant 800 ans.',
+    explanation:
+      'Un séisme l’a renversé, et ses morceaux seraient restés par terre pendant 800 ans.',
   },
   {
     type: 'number',
@@ -448,7 +450,8 @@ export const ART: ThemeQuestion[] = [
     unit: 'statues',
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact: 'Celles dont on ne voit que la tête ont en fait un corps entier, caché sous la terre.',
+    explanation:
+      'Celles dont on ne voit que la tête ont en fait un corps entier, caché sous la terre.',
   },
   {
     type: 'number',
@@ -457,7 +460,7 @@ export const ART: ThemeQuestion[] = [
     margin: 300,
     unit: 'millions',
     difficulty: 'medium',
-    funFact: 'En 2005, des marchands l’avaient payé moins de 10 000 dollars.',
+    explanation: 'En 2005, des marchands l’avaient payé moins de 10 000 dollars.',
   },
   {
     type: 'choice',
@@ -465,7 +468,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'La scène se passe en plein jour : c’est le vernis qui a noirci avec le temps.',
+    explanation: 'La scène se passe en plein jour : c’est le vernis qui a noirci avec le temps.',
   },
   {
     type: 'choice',
@@ -473,7 +476,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Bruegel', 'Memling', 'Van der Weyden', 'Jérôme Bosch'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Une partition est peinte sur les fesses d’un damné : en 2014, une étudiante l’a jouée.',
   },
   {
@@ -483,7 +486,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'Le temple est resté des siècles sous la cendre et la jungle, jusqu’en 1814.',
+    explanation: 'Le temple est resté des siècles sous la cendre et la jungle, jusqu’en 1814.',
   },
   {
     type: 'choice',
@@ -491,7 +494,7 @@ export const ART: ThemeQuestion[] = [
     choices: ['Frank Lloyd Wright', 'Le Corbusier', 'Gropius', 'Alvar Aalto'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'D’après un de ses élèves, il l’a dessinée en deux heures, pendant que le client arrivait en voiture.',
   },
   {
@@ -512,7 +515,7 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Son nom viendrait de la compagnie Pan American et d’un général soviétique.',
+    explanation: 'Son nom viendrait de la compagnie Pan American et d’un général soviétique.',
   },
   {
     type: 'text',
@@ -521,7 +524,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Giacometti'],
     nearMisses: ['Constantin Brancusi', 'Henry Moore', 'Jean Tinguely'],
     difficulty: 'hard',
-    funFact: 'Le visage de ce sculpteur a longtemps été sur les billets de 100 francs suisses.',
+    explanation: 'Le visage de ce sculpteur a longtemps été sur les billets de 100 francs suisses.',
   },
   {
     type: 'text',
@@ -531,7 +534,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Rubens', 'Jordaens', 'Van Dyck'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Dans un seul tableau, ce peintre a illustré une centaine de proverbes flamands.',
+    explanation: 'Dans un seul tableau, ce peintre a illustré une centaine de proverbes flamands.',
   },
   {
     type: 'text',
@@ -540,7 +543,7 @@ export const ART: ThemeQuestion[] = [
     variants: ['Kusama'],
     nearMisses: ['Yoko Ono', 'Takashi Murakami', 'Hokusai'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Dans les années 1970, cette artiste a choisi de s’installer dans un hôpital psychiatrique.',
   },
   {
@@ -550,7 +553,7 @@ export const ART: ThemeQuestion[] = [
     margin: 20,
     unit: 'estampes',
     difficulty: 'hard',
-    funFact:
+    explanation:
       '« La Grande Vague », de Hokusai, en fait partie : le mont Fuji y est tout petit, au fond.',
   },
   {
@@ -561,7 +564,7 @@ export const ART: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Une deuxième tour, aussi haute, était prévue : on n’a jamais eu l’argent pour la finir.',
   },
   {
@@ -571,7 +574,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Le chimpanzé s’appelait Congo. En 2005, trois de ses tableaux ont été vendus aux enchères.',
   },
   {
@@ -582,7 +585,7 @@ export const ART: ThemeQuestion[] = [
     otherWordings: ['Des ânes', 'Une ânesse', 'Un ânon', 'Un baudet', 'Un bourricot'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Des farceurs l’avaient signé « Boronali », l’anagramme d’Aliboron, un vieux nom d’âne.',
   },
   {
@@ -599,7 +602,7 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'En 2013, la ville a voulu surélever la statue pour l’empêcher. Une pétition l’a fait reculer.',
   },
   {
@@ -615,7 +618,7 @@ export const ART: ThemeQuestion[] = [
       'Une cuillère',
     ],
     difficulty: 'hard',
-    funFact: 'L’idée vient d’un café où Picasso admirait son bracelet en fourrure.',
+    explanation: 'L’idée vient d’un café où Picasso admirait son bracelet en fourrure.',
   },
   {
     type: 'choice',
@@ -631,7 +634,7 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'On dit qu’il contient au moins un exemplaire de chaque os du corps.',
+    explanation: 'On dit qu’il contient au moins un exemplaire de chaque os du corps.',
   },
   {
     type: 'choice',
@@ -641,6 +644,6 @@ export const ART: ThemeQuestion[] = [
     otherWordings: ['Vador', 'Darth Vader', 'Anakin Skywalker'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: 'Un garçon de 13 ans l’avait dessiné pour un concours, dans les années 1980.',
+    explanation: 'Un garçon de 13 ans l’avait dessiné pour un concours, dans les années 1980.',
   },
 ];

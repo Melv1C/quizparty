@@ -7,7 +7,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Le Titanic', 'Le Lusitania', 'Le Britannic', 'L’Olympic'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Sa quatrième cheminée était fausse : elle servait au style et à l’aération.',
+    explanation: 'Sa quatrième cheminée était fausse : elle servait au style et à l’aération.',
   },
   {
     type: 'text',
@@ -16,7 +16,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Ambiorix', 'Astérix', 'Clovis'],
     difficulty: 'easy',
-    funFact: 'César l’a gardé en prison, puis exhibé dans les rues de Rome en 46 avant J.-C.',
+    explanation: 'César l’a gardé en prison, puis exhibé dans les rues de Rome en 46 avant J.-C.',
   },
   {
     type: 'choice',
@@ -25,7 +25,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Son nom veut dire « vieille montagne ».',
+    explanation: 'Son nom veut dire « vieille montagne ».',
   },
   {
     type: 'number',
@@ -33,7 +33,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1821,
     margin: 40,
     difficulty: 'medium',
-    funFact: 'Son corps n’est revenu à Paris qu’en 1840.',
+    explanation: 'Son corps n’est revenu à Paris qu’en 1840.',
   },
   {
     type: 'choice',
@@ -42,7 +42,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Avec une quarantaine de minutes, c’est la guerre la plus courte de l’histoire.',
+    explanation: 'Avec une quarantaine de minutes, c’est la guerre la plus courte de l’histoire.',
   },
   {
     type: 'text',
@@ -51,7 +51,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Vienne', 'Belgrade', 'Zagreb'],
     difficulty: 'hard',
-    funFact: 'Personne n’avait prévenu les chauffeurs que l’itinéraire avait changé.',
+    explanation: 'Personne n’avait prévenu les chauffeurs que l’itinéraire avait changé.',
   },
   {
     type: 'choice',
@@ -59,7 +59,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Louis XIV', 'Louis XVI', 'Louis XVIII', 'Charles X'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Sa femme, Marie-Antoinette, a connu le même sort neuf mois plus tard.',
+    explanation: 'Sa femme, Marie-Antoinette, a connu le même sort neuf mois plus tard.',
   },
   {
     type: 'choice',
@@ -67,7 +67,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Le mur d’Hadrien', 'La muraille de Chine', 'Le mur de Berlin', 'Le mur des Fédérés'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Il a coupé la ville en deux pendant 28 ans.',
+    explanation: 'Il a coupé la ville en deux pendant 28 ans.',
   },
   {
     type: 'text',
@@ -76,7 +76,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Colomb', 'Christopher Columbus', 'Cristobal Colon'],
     nearMisses: ['Magellan', 'Amerigo Vespucci', 'Vasco de Gama'],
     difficulty: 'easy',
-    funFact: 'Jusqu’à sa mort, il est resté persuadé d’avoir atteint les Indes.',
+    explanation: 'Jusqu’à sa mort, il est resté persuadé d’avoir atteint les Indes.',
   },
   {
     type: 'number',
@@ -84,7 +84,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1789,
     margin: 30,
     difficulty: 'easy',
-    funFact: 'Il n’y restait que sept prisonniers.',
+    explanation: 'Il n’y restait que sept prisonniers.',
   },
   {
     type: 'choice',
@@ -92,7 +92,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Rouen', 'Orléans', 'Reims', 'Paris'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Elle avait environ 19 ans.',
+    explanation: 'Elle avait environ 19 ans.',
   },
   {
     type: 'choice',
@@ -100,7 +100,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Carthage', 'Syracuse', 'Ostie', 'Pompéi'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'On y a trouvé une mosaïque qui dit « Attention au chien ».',
+    explanation: 'On y a trouvé une mosaïque qui dit « Attention au chien ».',
   },
   {
     type: 'number',
@@ -109,7 +109,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 30,
     unit: 'ans',
     difficulty: 'medium',
-    funFact: 'Elle a commencé en 1337 et fini en 1453, avec de longues trêves.',
+    explanation: 'Elle a commencé en 1337 et fini en 1453, avec de longues trêves.',
   },
   {
     type: 'text',
@@ -118,7 +118,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Cléopâtre VII'],
     nearMisses: ['Néfertiti', 'Hatchepsout'],
     difficulty: 'medium',
-    funFact: 'Elle est plus proche de nous que de la construction de la pyramide de Khéops.',
+    explanation: 'Elle est plus proche de nous que de la construction de la pyramide de Khéops.',
   },
   {
     type: 'choice',
@@ -126,7 +126,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Cabral', 'Vespucci', 'Elcano', 'Cortés'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'Sur environ 240 marins partis avec Magellan, 18 seulement sont revenus avec Elcano.',
+    explanation:
+      'Sur environ 240 marins partis avec Magellan, 18 seulement sont revenus avec Elcano.',
   },
   {
     type: 'choice',
@@ -134,7 +135,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['La Suède', 'La Finlande', 'La Norvège', 'La Suisse'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'En Belgique, elles ont dû attendre 1948 pour élire le Parlement.',
+    explanation: 'En Belgique, elles ont dû attendre 1948 pour élire le Parlement.',
   },
   {
     type: 'number',
@@ -142,7 +143,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 476,
     margin: 150,
     difficulty: 'hard',
-    funFact: 'Romulus Augustule n’était encore qu’un adolescent.',
+    explanation: 'Romulus Augustule n’était encore qu’un adolescent.',
   },
   {
     type: 'text',
@@ -151,7 +152,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Amundsen'],
     nearMisses: ['Robert Scott', 'Ernest Shackleton', 'Fridtjof Nansen'],
     difficulty: 'hard',
-    funFact: 'Il a devancé d’un mois l’équipe de Scott, qui est morte sur le chemin du retour.',
+    explanation: 'Il a devancé d’un mois l’équipe de Scott, qui est morte sur le chemin du retour.',
   },
   {
     type: 'choice',
@@ -159,7 +160,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Cette image vient surtout des costumes d’opéra du XIXe siècle.',
+    explanation: 'Cette image vient surtout des costumes d’opéra du XIXe siècle.',
   },
   {
     type: 'choice',
@@ -167,7 +168,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Louis XIV', 'Louis XV', 'Henri IV', 'François Ier'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Avec 72 ans de règne, Louis XIV bat même Élisabeth II.',
+    explanation: 'Avec 72 ans de règne, Louis XIV bat même Élisabeth II.',
   },
   {
     type: 'text',
@@ -176,7 +177,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Kennedy', 'JFK', 'JF Kennedy', 'John Fitzgerald Kennedy'],
     nearMisses: ['Robert Kennedy', 'Abraham Lincoln'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Lee Harvey Oswald, arrêté pour ce meurtre, a été abattu deux jours plus tard, en direct à la télé.',
   },
   {
@@ -185,7 +186,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Ramsès II', 'Khéops', 'Toutânkhamon', 'Akhenaton'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'La reine Élisabeth de Belgique a visité le tombeau dès février 1923.',
+    explanation: 'La reine Élisabeth de Belgique a visité le tombeau dès février 1923.',
   },
   {
     type: 'number',
@@ -194,7 +195,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 5,
     unit: 'épouses',
     difficulty: 'easy',
-    funFact: 'Deux d’entre elles ont fini décapitées.',
+    explanation: 'Deux d’entre elles ont fini décapitées.',
   },
   {
     type: 'choice',
@@ -203,7 +204,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'La fête de la Communauté flamande, le 11 juillet, rappelle cette bataille.',
+    explanation: 'La fête de la Communauté flamande, le 11 juillet, rappelle cette bataille.',
   },
   {
     type: 'text',
@@ -212,7 +213,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Midway', 'Guam'],
     difficulty: 'medium',
-    funFact: 'Du pétrole remonte encore de l’épave du cuirassé Arizona, coulé ce jour-là.',
+    explanation: 'Du pétrole remonte encore de l’épave du cuirassé Arizona, coulé ce jour-là.',
   },
   {
     type: 'choice',
@@ -221,7 +222,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Un Grec, Ératosthène, avait déjà calculé son tour au IIIe siècle avant J.-C.',
+    explanation: 'Un Grec, Ératosthène, avait déjà calculé son tour au IIIe siècle avant J.-C.',
   },
   {
     type: 'choice',
@@ -235,7 +236,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Les trois hommes ont survécu à une chute d’une vingtaine de mètres.',
+    explanation: 'Les trois hommes ont survécu à une chute d’une vingtaine de mètres.',
   },
   {
     type: 'number',
@@ -245,7 +246,7 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    funFact: 'La comète de Halley y est brodée, comme un mauvais présage pour le roi Harold.',
+    explanation: 'La comète de Halley y est brodée, comme un mauvais présage pour le roi Harold.',
   },
   {
     type: 'text',
@@ -255,7 +256,7 @@ export const HISTORY: ThemeQuestion[] = [
     nearMisses: ['Vercingétorix', 'Boduognat'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Ambiorix s’est enfui, et César ne l’a jamais attrapé. Sa statue est à Tongres.',
+    explanation: 'Ambiorix s’est enfui, et César ne l’a jamais attrapé. Sa statue est à Tongres.',
   },
   {
     type: 'choice',
@@ -264,7 +265,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sport'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Les athlètes y couraient tout nus, et les femmes mariées n’avaient pas le droit de regarder.',
   },
   {
@@ -274,7 +275,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'D’après l’historien Polybe, un seul a survécu au premier hiver en Italie.',
+    explanation: 'D’après l’historien Polybe, un seul a survécu au premier hiver en Italie.',
   },
   {
     type: 'text',
@@ -283,7 +284,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Mandela'],
     nearMisses: ['Desmond Tutu', 'Steve Biko', 'Frederik de Klerk'],
     difficulty: 'easy',
-    funFact: 'Son prix Nobel de la paix, il l’a partagé avec le président qui l’avait libéré.',
+    explanation: 'Son prix Nobel de la paix, il l’a partagé avec le président qui l’avait libéré.',
   },
   {
     type: 'number',
@@ -293,7 +294,7 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Livres et BD'],
     difficulty: 'easy',
-    funFact: 'Dans ses pages, la jeune fille s’adresse à une amie imaginaire, Kitty.',
+    explanation: 'Dans ses pages, la jeune fille s’adresse à une amie imaginaire, Kitty.',
   },
   {
     type: 'choice',
@@ -301,7 +302,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Les grognards', 'Les zouaves', 'Les poilus', 'Les dragons'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'En 1914, ils portaient encore un pantalon rouge vif : une cible parfaite.',
+    explanation: 'En 1914, ils portaient encore un pantalon rouge vif : une cible parfaite.',
   },
   {
     type: 'text',
@@ -310,7 +311,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Mussolini'],
     nearMisses: ['Francisco Franco', 'Adolf Hitler', 'Silvio Berlusconi'],
     difficulty: 'easy',
-    funFact: 'Avant la politique, ce dictateur a été instituteur, puis journaliste.',
+    explanation: 'Avant la politique, ce dictateur a été instituteur, puis journaliste.',
   },
   {
     type: 'choice',
@@ -318,7 +319,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Gengis Khan', 'Attila', 'Tamerlan', 'Kubilai Khan'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: '« Gengis Khan » est un titre : à sa naissance, on l’avait appelé Temüjin.',
+    explanation: '« Gengis Khan » est un titre : à sa naissance, on l’avait appelé Temüjin.',
   },
   {
     type: 'choice',
@@ -326,7 +327,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Il mesurait environ 1,68 mètre, plutôt plus que la moyenne des Français d’alors.',
+    explanation: 'Il mesurait environ 1,68 mètre, plutôt plus que la moyenne des Français d’alors.',
   },
   {
     type: 'number',
@@ -335,7 +336,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 15,
     unit: 'ans',
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Ce conquérant a donné son nom à de nombreuses villes, et celui de son cheval à une autre.',
   },
   {
@@ -346,7 +347,7 @@ export const HISTORY: ThemeQuestion[] = [
     nearMisses: ['Neil Armstrong', 'Buzz Aldrin', 'Alexeï Leonov'],
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'À son retour, une paysanne et sa petite-fille l’ont vu tomber du ciel dans leur champ.',
   },
   {
@@ -355,7 +356,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Utah', 'Omaha', 'Dakota', 'Juno'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Les deux autres plages s’appelaient Gold et Sword.',
+    explanation: 'Les deux autres plages s’appelaient Gold et Sword.',
   },
   {
     type: 'choice',
@@ -363,7 +364,7 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Perse', 'Moghol', 'Byzantin', 'Ottoman'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'En 1529, ses troupes ont assiégé Vienne, sans réussir à la prendre.',
+    explanation: 'En 1529, ses troupes ont assiégé Vienne, sans réussir à la prendre.',
   },
   {
     type: 'text',
@@ -372,7 +373,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Grigori Raspoutine'],
     nearMisses: ['Lénine', 'Ivan le Terrible', 'Trotski'],
     difficulty: 'medium',
-    funFact: 'Le groupe disco Boney M. en a fait un tube, en 1978.',
+    explanation: 'Le groupe disco Boney M. en a fait un tube, en 1978.',
   },
   {
     type: 'number',
@@ -381,7 +382,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 15,
     unit: 'coups',
     difficulty: 'medium',
-    funFact: 'Selon le médecin qui a examiné le corps, un seul était mortel.',
+    explanation: 'Selon le médecin qui a examiné le corps, un seul était mortel.',
   },
   {
     type: 'choice',
@@ -390,7 +391,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Ce nom apparaît pour la première fois en 1507, sur la carte d’un cartographe allemand.',
   },
   {
@@ -400,7 +401,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux', 'Insolite'],
     difficulty: 'medium',
-    funFact: 'À Falaise, en 1386, une truie a même été condamnée à mort.',
+    explanation: 'À Falaise, en 1386, une truie a même été condamnée à mort.',
   },
   {
     type: 'number',
@@ -410,7 +411,8 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'soldats',
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    funFact: 'Ces statues étaient peintes de couleurs vives, qui s’abîment dès qu’on les déterre.',
+    explanation:
+      'Ces statues étaient peintes de couleurs vives, qui s’abîment dès qu’on les déterre.',
   },
   {
     type: 'choice',
@@ -418,7 +420,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['La Prusse', 'La Pologne', 'L’Autriche', 'L’Espagne'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: '« Qu’ils mangent de la brioche » : elle n’a sans doute jamais prononcé cette phrase.',
+    explanation:
+      '« Qu’ils mangent de la brioche » : elle n’a sans doute jamais prononcé cette phrase.',
   },
   {
     type: 'text',
@@ -428,7 +431,8 @@ export const HISTORY: ThemeQuestion[] = [
     nearMisses: ['Le choléra', 'La variole', 'La grippe espagnole'],
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Des ports isolaient les bateaux quarante jours : de là vient le mot « quarantaine ».',
+    explanation:
+      'Des ports isolaient les bateaux quarante jours : de là vient le mot « quarantaine ».',
   },
   {
     type: 'number',
@@ -437,7 +441,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 20,
     unit: 'heures',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'L’aviateur n’avait emporté que quelques sandwichs, et pas de radio, pour rester léger.',
   },
   {
@@ -447,7 +451,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Mexico est bâtie par-dessus, et la ville s’enfonce encore dans le sol de l’ancien lac.',
   },
   {
@@ -475,7 +479,7 @@ export const HISTORY: ThemeQuestion[] = [
     ],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Ces morceaux de poterie s’appelaient « ostraka » : de là vient le mot « ostracisme ».',
   },
   {
@@ -485,7 +489,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Boudica', 'Boudicca'],
     nearMisses: ['Cléopâtre', 'Guenièvre', 'Marie Stuart'],
     difficulty: 'hard',
-    funFact: 'Sous Londres, une couche de terre brûlée garde encore la trace de l’incendie.',
+    explanation: 'Sous Londres, une couche de terre brûlée garde encore la trace de l’incendie.',
   },
   {
     type: 'number',
@@ -493,7 +497,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 800,
     margin: 150,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Cet empereur gardait des tablettes sous son oreiller, pour s’exercer à écrire la nuit.',
   },
   {
@@ -503,7 +507,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    funFact: '« Salomon, je t’ai surpassé ! », aurait-il crié en y entrant la première fois.',
+    explanation: '« Salomon, je t’ai surpassé ! », aurait-il crié en y entrant la première fois.',
   },
   {
     type: 'text',
@@ -512,7 +516,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Néfertiti', 'Cléopâtre', 'Néfertari'],
     difficulty: 'hard',
-    funFact: 'Après sa mort, on a effacé son nom et son image de nombreux monuments.',
+    explanation: 'Après sa mort, on a effacé son nom et son image de nombreux monuments.',
   },
   {
     type: 'number',
@@ -521,7 +525,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 250,
     unit: 'caisses',
     difficulty: 'hard',
-    funFact: 'Une partie des révoltés s’étaient déguisés en Mohawks.',
+    explanation: 'Une partie des révoltés s’étaient déguisés en Mohawks.',
   },
   {
     type: 'choice',
@@ -530,7 +534,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'L’empereur Vespasien a taxé son commerce : « L’argent n’a pas d’odeur », disait-il.',
+    explanation:
+      'L’empereur Vespasien a taxé son commerce : « L’argent n’a pas d’odeur », disait-il.',
   },
   {
     type: 'text',
@@ -539,7 +544,7 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Bismarck', 'Von Bismarck', 'Otto Bismarck'],
     nearMisses: ['Hindenburg', 'Metternich', 'Guillaume Ier'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'L’Empire allemand est né en France, dans la galerie des Glaces du château de Versailles.',
   },
   {
@@ -549,7 +554,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Les troupes belges l’ont pris en 1916, depuis le Congo voisin.',
+    explanation: 'Les troupes belges l’ont pris en 1916, depuis le Congo voisin.',
   },
   {
     type: 'choice',
@@ -558,7 +563,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Barbe', 'Une longue barbe', 'Sa moustache', 'Barbe et moustache', 'Ses poils'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Celui qui payait recevait un jeton, avec une barbe dessinée dessus, à montrer en cas de contrôle.',
   },
   {
@@ -569,7 +574,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherWordings: ['Un porc', 'Un porcelet', 'Une truie', 'Un verrat'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Il mangeait les pommes de terre d’un Américain. Il est resté la seule victime du conflit.',
   },
   {
@@ -586,7 +591,7 @@ export const HISTORY: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'En anglais, ces dentiers s’appelaient des « dents de Waterloo ».',
+    explanation: 'En anglais, ces dentiers s’appelaient des « dents de Waterloo ».',
   },
   {
     type: 'choice',
@@ -603,7 +608,8 @@ export const HISTORY: ThemeQuestion[] = [
     ],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact: 'À Londres, Mary Smith soufflait des pois secs sur les fenêtres avec une sarbacane.',
+    explanation:
+      'À Londres, Mary Smith soufflait des pois secs sur les fenêtres avec une sarbacane.',
   },
   {
     type: 'choice',
@@ -619,7 +625,8 @@ export const HISTORY: ThemeQuestion[] = [
     ],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Il en fallait tant que l’Allemagne aurait interdit un temps de faire des saucisses.',
+    explanation:
+      'Il en fallait tant que l’Allemagne aurait interdit un temps de faire des saucisses.',
   },
   {
     type: 'choice',
@@ -635,6 +642,6 @@ export const HISTORY: ThemeQuestion[] = [
       'Son discours',
     ],
     difficulty: 'medium',
-    funFact: 'Il a quand même parlé longtemps au public avant d’aller à l’hôpital.',
+    explanation: 'Il a quand même parlé longtemps au public avant d’aller à l’hôpital.',
   },
 ];

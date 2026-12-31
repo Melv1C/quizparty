@@ -15,7 +15,7 @@ const QUESTION: Question = {
   rightAnswer: 10,
   margin: 10,
   theme: 'Corps',
-  funFact: 'Dix.',
+  explanation: 'Dix.',
 };
 
 const change = (game: Game, secret: string, picked: PickedLook) =>

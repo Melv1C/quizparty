@@ -7,7 +7,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Mufasa', 'Scar', 'Rafiki', 'Zazu'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Le film a gagné deux Oscars, tous les deux pour sa musique.',
+    explanation: 'Le film a gagné deux Oscars, tous les deux pour sa musique.',
   },
   {
     type: 'text',
@@ -16,7 +16,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Sparrow', 'Capitaine Sparrow', 'Capitaine Jack Sparrow'],
     nearMisses: ['Will Turner', 'Barbossa', 'Davy Jones'],
     difficulty: 'easy',
-    funFact: 'Depp s’est inspiré de Keith Richards, qui joue ensuite le père du pirate.',
+    explanation: 'Depp s’est inspiré de Keith Richards, qui joue ensuite le père du pirate.',
   },
   {
     type: 'choice',
@@ -24,7 +24,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Martin Scorsese', 'Quentin Tarantino', 'David Fincher', 'Les frères Coen'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Le film a gagné la Palme d’or au Festival de Cannes en 1994.',
+    explanation: 'Le film a gagné la Palme d’or au Festival de Cannes en 1994.',
   },
   {
     type: 'text',
@@ -33,7 +33,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Dujardin'],
     nearMisses: ['Omar Sy', 'Vincent Cassel', 'Gérard Depardieu'],
     difficulty: 'medium',
-    funFact: 'C’est le premier Français à recevoir l’Oscar du meilleur acteur.',
+    explanation: 'C’est le premier Français à recevoir l’Oscar du meilleur acteur.',
   },
   {
     type: 'choice',
@@ -42,7 +42,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Les deux frères ont gagné une deuxième Palme d’or en 2005, avec « L’Enfant ».',
+    explanation: 'Les deux frères ont gagné une deuxième Palme d’or en 2005, avec « L’Enfant ».',
   },
   {
     type: 'number',
@@ -51,7 +51,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 8,
     unit: 'Oscars',
     difficulty: 'hard',
-    funFact: 'Il a gagné dans toutes les catégories où il était nommé.',
+    explanation: 'Il a gagné dans toutes les catégories où il était nommé.',
   },
   {
     type: 'choice',
@@ -59,7 +59,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Brad Pitt', 'Leonardo DiCaprio', 'Matt Damon', 'Keanu Reeves'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Quand il dessine Rose, les mains à l’écran sont celles du réalisateur.',
+    explanation: 'Quand il dessine Rose, les mains à l’écran sont celles du réalisateur.',
   },
   {
     type: 'choice',
@@ -67,7 +67,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Sven', 'Kristoff', 'Olaf', 'Hans'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Il rêve de voir l’été, sans savoir ce qui l’attend.',
+    explanation: 'Il rêve de voir l’été, sans savoir ce qui l’attend.',
   },
   {
     type: 'text',
@@ -76,7 +76,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Fiona', 'Hulk', 'Yoda'],
     difficulty: 'easy',
-    funFact: 'Son film a reçu le tout premier Oscar du meilleur film d’animation.',
+    explanation: 'Son film a reçu le tout premier Oscar du meilleur film d’animation.',
   },
   {
     type: 'text',
@@ -85,7 +85,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Bond'],
     nearMisses: ['Jason Bourne', 'Ethan Hunt', 'OSS 117'],
     difficulty: 'easy',
-    funFact: 'Son créateur, Ian Fleming, a pris le nom d’un spécialiste des oiseaux.',
+    explanation: 'Son créateur, Ian Fleming, a pris le nom d’un spécialiste des oiseaux.',
   },
   {
     type: 'choice',
@@ -94,7 +94,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Musique'],
     difficulty: 'medium',
-    funFact: 'On lui doit aussi celles des « Dents de la mer » et du premier « Harry Potter ».',
+    explanation: 'On lui doit aussi celles des « Dents de la mer » et du premier « Harry Potter ».',
   },
   {
     type: 'choice',
@@ -102,7 +102,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Fernandel', 'Jean Gabin', 'Yves Montand', 'Bourvil'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Le film a attiré plus de 17 millions de spectateurs en France.',
+    explanation: 'Le film a attiré plus de 17 millions de spectateurs en France.',
   },
   {
     type: 'number',
@@ -111,7 +111,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 15,
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    funFact: 'En anglais, Dark Vador s’appelle Darth Vader, et Z-6PO s’appelle C-3PO.',
+    explanation: 'En anglais, Dark Vador s’appelle Darth Vader, et Z-6PO s’appelle C-3PO.',
   },
   {
     type: 'text',
@@ -120,7 +120,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Blanche-Neige', 'Blanche-Neige et les 7 nains'],
     nearMisses: ['Cendrillon', 'Pinocchio', 'Bambi'],
     difficulty: 'medium',
-    funFact: 'Walt Disney a reçu pour lui un Oscar d’honneur et sept petites statuettes.',
+    explanation: 'Walt Disney a reçu pour lui un Oscar d’honneur et sept petites statuettes.',
   },
   {
     type: 'choice',
@@ -128,7 +128,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Park Chan-wook', 'Wong Kar-wai', 'Bong Joon-ho', 'Hirokazu Kore-eda'],
     rightAnswer: 2,
     difficulty: 'hard',
-    funFact: 'C’est le premier film non anglophone à gagner l’Oscar du meilleur film.',
+    explanation: 'C’est le premier film non anglophone à gagner l’Oscar du meilleur film.',
   },
   {
     type: 'choice',
@@ -137,7 +137,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Des étudiants ont tourné ce film en noir et blanc, avec presque pas d’argent.',
+    explanation: 'Des étudiants ont tourné ce film en noir et blanc, avec presque pas d’argent.',
   },
   {
     type: 'number',
@@ -145,7 +145,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1895,
     margin: 30,
     difficulty: 'hard',
-    funFact: 'Ce jour-là, à Paris, il n’y avait que 33 spectateurs payants.',
+    explanation: 'Ce jour-là, à Paris, il n’y avait que 33 spectateurs payants.',
   },
   {
     type: 'number',
@@ -153,7 +153,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1982,
     margin: 15,
     difficulty: 'hard',
-    funFact: 'Les M&M’s ont refusé d’y apparaître : E.T. mange donc des Reese’s Pieces.',
+    explanation: 'Les M&M’s ont refusé d’y apparaître : E.T. mange donc des Reese’s Pieces.',
   },
   {
     type: 'choice',
@@ -162,7 +162,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Culture pop'],
     difficulty: 'hard',
-    funFact: 'Il dit : « Non, je suis ton père. » Presque tout le monde s’en souvient mal.',
+    explanation: 'Il dit : « Non, je suis ton père. » Presque tout le monde s’en souvient mal.',
   },
   {
     type: 'choice',
@@ -171,7 +171,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Dans la nature, quand la mère meurt, c’est le père qui devient une femelle.',
+    explanation: 'Dans la nature, quand la mère meurt, c’est le père qui devient une femelle.',
   },
   {
     type: 'choice',
@@ -179,7 +179,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Robin Williams', 'Kevin Costner', 'Tom Hanks', 'Bill Murray'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Son frère Jim a couru à sa place dans plusieurs scènes.',
+    explanation: 'Son frère Jim a couru à sa place dans plusieurs scènes.',
   },
   {
     type: 'number',
@@ -189,7 +189,7 @@ export const CINEMA: ThemeQuestion[] = [
     unit: 'tickets',
     otherThemes: ['Livres et BD'],
     difficulty: 'easy',
-    funFact: 'Pour le film de 2005, on a dressé 40 écureuils à casser des noix.',
+    explanation: 'Pour le film de 2005, on a dressé 40 écureuils à casser des noix.',
   },
   {
     type: 'choice',
@@ -198,7 +198,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Son titre veut dire « gros cou » : un vantard, à Bruxelles.',
+    explanation: 'Son titre veut dire « gros cou » : un vantard, à Bruxelles.',
   },
   {
     type: 'number',
@@ -207,7 +207,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 20,
     unit: 'images',
     difficulty: 'medium',
-    funFact: 'Les films muets en avaient souvent moins : on tournait la caméra à la main.',
+    explanation: 'Les films muets en avaient souvent moins : on tournait la caméra à la main.',
   },
   {
     type: 'text',
@@ -216,7 +216,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Miyazaki'],
     nearMisses: ['Isao Takahata', 'Makoto Shinkai', 'Akira Kurosawa'],
     difficulty: 'medium',
-    funFact: 'Totoro apparaît sur le logo de son studio, Ghibli.',
+    explanation: 'Totoro apparaît sur le logo de son studio, Ghibli.',
   },
   {
     type: 'choice',
@@ -225,7 +225,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'Une employée qui travaillait chez elle, après une naissance, en avait une copie.',
+    explanation: 'Une employée qui travaillait chez elle, après une naissance, en avait une copie.',
   },
   {
     type: 'choice',
@@ -241,7 +241,7 @@ export const CINEMA: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Le film est en noir et blanc : seule comptait la bonne nuance de gris.',
+    explanation: 'Le film est en noir et blanc : seule comptait la bonne nuance de gris.',
   },
   {
     type: 'number',
@@ -250,7 +250,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 250_000,
     unit: 'figurants',
     difficulty: 'hard',
-    funFact: 'La scène dure à peine plus de deux minutes dans le film.',
+    explanation: 'La scène dure à peine plus de deux minutes dans le film.',
   },
   {
     type: 'text',
@@ -260,7 +260,8 @@ export const CINEMA: ThemeQuestion[] = [
     nearMisses: ['Agnès Varda', 'Marion Hänsel'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'En 2022, des critiques du monde entier l’ont élu meilleur film de tous les temps.',
+    explanation:
+      'En 2022, des critiques du monde entier l’ont élu meilleur film de tous les temps.',
   },
   {
     type: 'choice',
@@ -269,7 +270,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux', 'Cuisine'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Les animateurs de Pixar gardaient de vrais rats au studio, pour observer leurs mouvements.',
   },
   {
@@ -279,7 +280,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'Dans une première version du scénario, la machine était un réfrigérateur.',
+    explanation: 'Dans une première version du scénario, la machine était un réfrigérateur.',
   },
   {
     type: 'text',
@@ -288,7 +289,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Samba', 'Bienvenue chez les Ch’tis', 'Lupin'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Le film s’inspire d’une histoire vraie, celle de Philippe Pozzo di Borgo et d’Abdel Sellou.',
   },
   {
@@ -298,7 +299,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 90,
     unit: 'minutes',
     difficulty: 'easy',
-    funFact: 'Le film a coûté plus cher que le paquebot, même en comptant l’inflation.',
+    explanation: 'Le film a coûté plus cher que le paquebot, même en comptant l’inflation.',
   },
   {
     type: 'choice',
@@ -307,7 +308,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'En Espagne, dans la version doublée, il dit « Sayonara, baby ».',
+    explanation: 'En Espagne, dans la version doublée, il dit « Sayonara, baby ».',
   },
   {
     type: 'text',
@@ -316,7 +317,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Indiana', 'Indy', 'Docteur Jones', 'Dr Jones'],
     nearMisses: ['Lara Croft', 'Benjamin Gates', 'Alan Grant'],
     difficulty: 'easy',
-    funFact: 'Son prénom vient du chien de George Lucas, un malamute.',
+    explanation: 'Son prénom vient du chien de George Lucas, un malamute.',
   },
   {
     type: 'number',
@@ -325,7 +326,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 25,
     unit: 'mois',
     difficulty: 'easy',
-    funFact: 'Sa course s’arrête à Monument Valley, où les fans refont la photo sur la route.',
+    explanation: 'Sa course s’arrête à Monument Valley, où les fans refont la photo sur la route.',
   },
   {
     type: 'text',
@@ -334,7 +335,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Buzz', 'Buzz Lightyear'],
     nearMisses: ['Woody', 'Rex', 'Zurg'],
     difficulty: 'easy',
-    funFact: 'Son nom rend hommage à Buzz Aldrin, le deuxième homme à marcher sur la Lune.',
+    explanation: 'Son nom rend hommage à Buzz Aldrin, le deuxième homme à marcher sur la Lune.',
   },
   {
     type: 'choice',
@@ -343,7 +344,8 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'D’après son créateur, le code vert à l’écran vient de recettes de sushis japonaises.',
+    explanation:
+      'D’après son créateur, le code vert à l’écran vient de recettes de sushis japonaises.',
   },
   {
     type: 'number',
@@ -352,7 +354,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 5,
     unit: 'ans',
     difficulty: 'easy',
-    funFact: 'Le vieux film de gangsters que regarde Kevin n’existe pas : on l’a tourné exprès.',
+    explanation:
+      'Le vieux film de gangsters que regarde Kevin n’existe pas : on l’a tourné exprès.',
   },
   {
     type: 'choice',
@@ -360,7 +363,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Heath Ledger', 'Joaquin Phoenix', 'Jack Nicholson', 'Jared Leto'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'L’acteur a gagné l’Oscar en 2009, un an après sa mort.',
+    explanation: 'L’acteur a gagné l’Oscar en 2009, un an après sa mort.',
   },
   {
     type: 'choice',
@@ -368,7 +371,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Venise', 'Locarno', 'Berlin', 'Cannes'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'À Venise, le grand prix est un lion, et à Locarno, un léopard.',
+    explanation: 'À Venise, le grand prix est un lion, et à Locarno, un léopard.',
   },
   {
     type: 'number',
@@ -377,7 +380,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 4,
     unit: 'acteurs',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'George Lazenby ne l’a joué qu’une fois : c’était un mannequin, presque sans expérience.',
   },
   {
@@ -388,7 +391,7 @@ export const CINEMA: ThemeQuestion[] = [
     nearMisses: ['Zamunda', 'Le Rwanda', 'L’Ouganda'],
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    funFact: 'La langue que l’on y parle existe : c’est le xhosa, d’Afrique du Sud.',
+    explanation: 'La langue que l’on y parle existe : c’est le xhosa, d’Afrique du Sud.',
   },
   {
     type: 'choice',
@@ -396,7 +399,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Un moustique', 'Un œuf', 'Une dent', 'Un os'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Le cri du tyrannosaure mélange ceux d’un éléphanteau, d’un tigre et d’un alligator.',
+    explanation:
+      'Le cri du tyrannosaure mélange ceux d’un éléphanteau, d’un tigre et d’un alligator.',
   },
   {
     type: 'text',
@@ -405,7 +409,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Tautou'],
     nearMisses: ['Marion Cotillard', 'Audrey Hepburn', 'Mélanie Laurent'],
     difficulty: 'medium',
-    funFact: 'Le rôle était d’abord écrit pour une Anglaise, Emily Watson.',
+    explanation: 'Le rôle était d’abord écrit pour une Anglaise, Emily Watson.',
   },
   {
     type: 'choice',
@@ -413,7 +417,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Ridley Scott', 'David Fincher', 'Christopher Nolan', 'Denis Villeneuve'],
     rightAnswer: 2,
     difficulty: 'medium',
-    funFact: 'Pour la bagarre sans pesanteur, on a construit un vrai couloir d’hôtel qui tourne.',
+    explanation:
+      'Pour la bagarre sans pesanteur, on a construit un vrai couloir d’hôtel qui tourne.',
   },
   {
     type: 'number',
@@ -422,7 +427,7 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 12,
     unit: 'millions',
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Les Italiens en ont tourné leur version : « Benvenuti al Sud », « Bienvenue dans le Sud ».',
   },
   {
@@ -432,7 +437,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['The Tramp'],
     nearMisses: ['Buster Keaton', 'Laurel', 'Hardy'],
     difficulty: 'medium',
-    funFact: 'En 1978, des voleurs ont enlevé le cercueil de Chaplin pour demander une rançon.',
+    explanation: 'En 1978, des voleurs ont enlevé le cercueil de Chaplin pour demander une rançon.',
   },
   {
     type: 'choice',
@@ -441,7 +446,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'On n’entendait pas rugir le premier, Slats : c’était l’époque du cinéma muet.',
+    explanation: 'On n’entendait pas rugir le premier, Slats : c’était l’époque du cinéma muet.',
   },
   {
     type: 'choice',
@@ -450,7 +455,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Daniel Auteuil et Pascal Duquenne ont partagé le prix d’interprétation à Cannes.',
+    explanation: 'Daniel Auteuil et Pascal Duquenne ont partagé le prix d’interprétation à Cannes.',
   },
   {
     type: 'choice',
@@ -458,7 +463,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Sofia Coppola', 'Jane Campion', 'Julia Ducournau', 'Agnès Varda'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'C’était en 1993, pour « La Leçon de piano ». La deuxième a dû attendre 2021.',
+    explanation: 'C’était en 1993, pour « La Leçon de piano ». La deuxième a dû attendre 2021.',
   },
   {
     type: 'number',
@@ -466,7 +471,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 1929,
     margin: 25,
     difficulty: 'hard',
-    funFact: 'La remise des prix n’a duré qu’un quart d’heure.',
+    explanation: 'La remise des prix n’a duré qu’un quart d’heure.',
   },
   {
     type: 'text',
@@ -475,7 +480,7 @@ export const CINEMA: ThemeQuestion[] = [
     variants: ['Méliès'],
     nearMisses: ['Louis Lumière', 'Charles Pathé', 'Jean Cocteau'],
     difficulty: 'hard',
-    funFact: 'Ruiné, ce cinéaste a fini par vendre des jouets à la gare Montparnasse.',
+    explanation: 'Ruiné, ce cinéaste a fini par vendre des jouets à la gare Montparnasse.',
   },
   {
     type: 'choice',
@@ -483,7 +488,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Un cheval', 'Un bateau', 'Une poupée', 'Une luge'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Steven Spielberg a acheté l’un des exemplaires du film aux enchères, en 1982.',
+    explanation: 'Steven Spielberg a acheté l’un des exemplaires du film aux enchères, en 1982.',
   },
   {
     type: 'choice',
@@ -491,7 +496,7 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Nommé cinq fois, il n’a reçu qu’un prix d’honneur, et son discours a tenu en quelques mots.',
   },
   {
@@ -510,7 +515,7 @@ export const CINEMA: ThemeQuestion[] = [
       'Un effet sonore',
     ],
     difficulty: 'hard',
-    funFact: 'Ce son date de 1951, et le bruiteur de « Star Wars » l’a rendu célèbre.',
+    explanation: 'Ce son date de 1951, et le bruiteur de « Star Wars » l’a rendu célèbre.',
   },
   {
     type: 'number',
@@ -519,7 +524,8 @@ export const CINEMA: ThemeQuestion[] = [
     margin: 10,
     unit: 'ans',
     difficulty: 'hard',
-    funFact: 'L’équipe se retrouvait quelques jours par an, et l’on voit le jeune acteur grandir.',
+    explanation:
+      'L’équipe se retrouvait quelques jours par an, et l’on voit le jeune acteur grandir.',
   },
   {
     type: 'text',
@@ -529,7 +535,7 @@ export const CINEMA: ThemeQuestion[] = [
     nearMisses: ['Greta Garbo', 'Marlene Dietrich', 'Ava Gardner'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'Cette actrice voulait guider des torpilles sans que l’ennemi brouille le signal.',
+    explanation: 'Cette actrice voulait guider des torpilles sans que l’ennemi brouille le signal.',
   },
   {
     type: 'choice',
@@ -537,7 +543,8 @@ export const CINEMA: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Dans le livre, les souliers rubis sont en argent : le rouge rendait mieux à l’écran.',
+    explanation:
+      'Dans le livre, les souliers rubis sont en argent : le rouge rendait mieux à l’écran.',
   },
   {
     type: 'choice',
@@ -547,7 +554,7 @@ export const CINEMA: ThemeQuestion[] = [
     otherWordings: ['Tortue géante', 'Tortue terrestre'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Leurs ébats peuvent durer des heures : l’ingénieur du son a eu le temps d’enregistrer.',
   },
   {
@@ -564,7 +571,7 @@ export const CINEMA: ThemeQuestion[] = [
       'Nourriture pour chien',
     ],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Pour ses autres bruits, on a mis un micro dans un préservatif, puis dans de la farine mouillée.',
   },
   {
@@ -575,7 +582,7 @@ export const CINEMA: ThemeQuestion[] = [
     otherWordings: ['Kirk', 'James Kirk', 'James T. Kirk', 'William Shatner'],
     otherThemes: ['Séries et télé'],
     difficulty: 'hard',
-    funFact: 'Il aurait coûté 1,98 dollar. On l’a peint en blanc et on a agrandi les yeux.',
+    explanation: 'Il aurait coûté 1,98 dollar. On l’a peint en blanc et on a agrandi les yeux.',
   },
   {
     type: 'choice',
@@ -584,7 +591,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: ['Une branche de céleri', 'Le céleri en branche'],
     difficulty: 'medium',
-    funFact: 'Pour les pas dans la neige, on écrase souvent de la fécule de maïs dans un sac.',
+    explanation: 'Pour les pas dans la neige, on écrase souvent de la fécule de maïs dans un sac.',
   },
   {
     type: 'choice',
@@ -593,6 +600,7 @@ export const CINEMA: ThemeQuestion[] = [
     rightAnswer: 0,
     otherWordings: ['De la viande', 'Un steak', 'Du bœuf', 'Un morceau de viande', 'Viande'],
     difficulty: 'medium',
-    funFact: 'On a testé plusieurs sortes de melons, et ajouté le bruit d’un gros morceau de bœuf.',
+    explanation:
+      'On a testé plusieurs sortes de melons, et ajouté le bruit d’un gros morceau de bœuf.',
   },
 ];

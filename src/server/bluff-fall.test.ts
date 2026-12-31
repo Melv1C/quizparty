@@ -21,7 +21,7 @@ describe('the fall of the lies', () => {
 
     voteFor(tom, 'GIRAFE');
 
-    const untold = { authors: [], rightAnswer: null, funFact: null };
+    const untold = { authors: [], rightAnswer: null, explanation: null };
 
     for (const screen of [tv, lea, tom, zoe]) {
       expect(screen.shows()).toMatchObject({ round: { step: 'vote', ...untold } });
@@ -53,7 +53,7 @@ describe('the fall of the lies', () => {
     const told = { rightAnswer: truth, authors: proposals.map(text => author[text]) };
 
     for (const screen of [tv, zoe]) {
-      expect(roundOn(screen.shows())).toMatchObject({ step: 'fall', ...told, funFact: null });
+      expect(roundOn(screen.shows())).toMatchObject({ step: 'fall', ...told, explanation: null });
     }
 
     for (const phone of [lea, tom]) {

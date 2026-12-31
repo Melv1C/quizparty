@@ -7,7 +7,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['ABBA', 'Pink Floyd', 'Queen', 'The Beatles'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Elle dure presque six minutes et n’a pas de refrain.',
+    explanation: 'Elle dure presque six minutes et n’a pas de refrain.',
   },
   {
     type: 'text',
@@ -17,7 +17,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Damso', 'Roméo Elvis', 'Jacques Brel'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Son nom de scène est « maestro » en verlan.',
+    explanation: 'Son nom de scène est « maestro » en verlan.',
   },
   {
     type: 'choice',
@@ -25,7 +25,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vivaldi', 'Mozart', 'Bach', 'Haendel'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Il était prêtre et roux : on le surnommait « le Prêtre roux ».',
+    explanation: 'Il était prêtre et roux : on le surnommait « le Prêtre roux ».',
   },
   {
     type: 'number',
@@ -34,7 +34,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 25,
     unit: 'ans',
     difficulty: 'medium',
-    funFact: 'Son Requiem n’était pas fini : ses élèves l’ont terminé.',
+    explanation: 'Son Requiem n’était pas fini : ses élèves l’ont terminé.',
   },
   {
     type: 'choice',
@@ -43,7 +43,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Léon Thérémine l’a inventé en 1920 : on bouge les mains près de deux antennes.',
+    explanation: 'Léon Thérémine l’a inventé en 1920 : on bouge les mains près de deux antennes.',
   },
   {
     type: 'number',
@@ -52,7 +52,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 30,
     unit: 'cordes',
     difficulty: 'hard',
-    funFact: 'Elle se joue aussi avec les pieds : elle a sept pédales.',
+    explanation: 'Elle se joue aussi avec les pieds : elle a sept pédales.',
   },
   {
     type: 'choice',
@@ -60,7 +60,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Boney M.', 'Les Bee Gees', 'ABBA', 'Roxette'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Ils l’ont chantée devant le roi de Suède la veille de son mariage.',
+    explanation: 'Ils l’ont chantée devant le roi de Suède la veille de son mariage.',
   },
   {
     type: 'choice',
@@ -69,7 +69,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    funFact: 'Son album « Thriller » est le plus vendu de l’histoire.',
+    explanation: 'Son album « Thriller » est le plus vendu de l’histoire.',
   },
   {
     type: 'text',
@@ -79,7 +79,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Georges Brassens', 'Salvatore Adamo', 'Jacques Dutronc'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Il est enterré aux îles Marquises, près du peintre Gauguin.',
+    explanation: 'Il est enterré aux îles Marquises, près du peintre Gauguin.',
   },
   {
     type: 'number',
@@ -88,7 +88,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 40,
     unit: 'touches',
     difficulty: 'easy',
-    funFact: 'Il y en a 52 blanches et 36 noires.',
+    explanation: 'Il y en a 52 blanches et 36 noires.',
   },
   {
     type: 'choice',
@@ -96,7 +96,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Londres', 'Manchester', 'Birmingham', 'Liverpool'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'Ils ont joué près de 300 fois au Cavern Club, une cave de la ville.',
+    explanation: 'Ils ont joué près de 300 fois au Cavern Club, une cave de la ville.',
   },
   {
     type: 'choice',
@@ -104,7 +104,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Schubert', 'Beethoven', 'Brahms', 'Wagner'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Son « Ode à la joie » est devenue l’hymne européen.',
+    explanation: 'Son « Ode à la joie » est devenue l’hymne européen.',
   },
   {
     type: 'number',
@@ -113,7 +113,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 20,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Elle disait avoir 15 ans, mais elle n’en avait que 13.',
+    explanation: 'Elle disait avoir 15 ans, mais elle n’en avait que 13.',
   },
   {
     type: 'text',
@@ -122,7 +122,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Marley'],
     nearMisses: ['Ziggy Marley', 'Peter Tosh', 'Jimmy Cliff'],
     difficulty: 'medium',
-    funFact: 'La chanson est signée Vincent Ford, un ami qui tenait une soupe populaire.',
+    explanation: 'La chanson est signée Vincent Ford, un ami qui tenait une soupe populaire.',
   },
   {
     type: 'choice',
@@ -131,7 +131,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Enfant, il a survécu à une chute de trois étages et à un verre d’acide bu par erreur.',
   },
   {
@@ -140,7 +140,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['La Traviata', 'Tosca', 'Aïda', 'Carmen'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact: 'Bizet est mort trois mois après la première, sans en connaître le succès.',
+    explanation: 'Bizet est mort trois mois après la première, sans en connaître le succès.',
   },
   {
     type: 'number',
@@ -149,7 +149,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 250,
     unit: 'Hz',
     difficulty: 'hard',
-    funFact: 'Une conférence internationale l’a fixée à Londres, en 1939.',
+    explanation: 'Une conférence internationale l’a fixée à Londres, en 1939.',
   },
   {
     type: 'text',
@@ -159,7 +159,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Stéphane Grappelli', 'Toots Thielemans'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Un incendie lui a abîmé deux doigts : il a inventé sa propre façon de jouer.',
+    explanation: 'Un incendie lui a abîmé deux doigts : il a inventé sa propre façon de jouer.',
   },
   {
     type: 'choice',
@@ -167,7 +167,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Il est en laiton, mais son anche le range parmi les bois.',
+    explanation: 'Il est en laiton, mais son anche le range parmi les bois.',
   },
   {
     type: 'choice',
@@ -175,7 +175,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Barbara', 'Édith Piaf', 'Dalida', 'Juliette Gréco'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact: 'Elle mesurait 1,47 m : « piaf » veut dire « moineau » en argot.',
+    explanation: 'Elle mesurait 1,47 m : « piaf » veut dire « moineau » en argot.',
   },
   {
     type: 'text',
@@ -185,7 +185,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Adèle', 'Axelle Red', 'Lara Fabian'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    funFact: 'Son frère est le rappeur Roméo Elvis, et son père le chanteur Marka.',
+    explanation: 'Son frère est le rappeur Roméo Elvis, et son père le chanteur Marka.',
   },
   {
     type: 'number',
@@ -194,7 +194,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 4,
     unit: 'cordes',
     difficulty: 'easy',
-    funFact: 'Keith Richards, des Rolling Stones, en enlève souvent une.',
+    explanation: 'Keith Richards, des Rolling Stones, en enlève souvent une.',
   },
   {
     type: 'choice',
@@ -202,7 +202,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Freddie Mercury', 'George Michael', 'Elton John', 'David Bowie'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Il avait quatre dents en trop, et pensait qu’elles aidaient sa voix.',
+    explanation: 'Il avait quatre dents en trop, et pensait qu’elles aidaient sa voix.',
   },
   {
     type: 'choice',
@@ -211,7 +211,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'En 2025, sa grande scène a brûlé deux jours avant l’ouverture. Il a eu lieu quand même.',
   },
   {
@@ -221,7 +221,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Daft'],
     nearMisses: ['Justice', 'Air', 'Kavinsky'],
     difficulty: 'medium',
-    funFact: 'Le nom vient d’un journal anglais qui trouvait leur ancien groupe « punk et bête ».',
+    explanation:
+      'Le nom vient d’un journal anglais qui trouvait leur ancien groupe « punk et bête ».',
   },
   {
     type: 'choice',
@@ -229,7 +230,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Diana Ross', 'Aretha Franklin', 'Tina Turner', 'Dolly Parton'],
     rightAnswer: 3,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Elvis voulait la chanter, mais son manager exigeait la moitié des droits : elle a refusé.',
   },
   {
@@ -238,7 +239,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'L’air existait déjà : il en a seulement tiré douze variations pour piano.',
+    explanation: 'L’air existait déjà : il en a seulement tiré douze variations pour piano.',
   },
   {
     type: 'number',
@@ -248,7 +249,7 @@ export const MUSIC: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'Il a commencé en 2001, par un silence de 17 mois, et finira en 2640.',
+    explanation: 'Il a commencé en 2001, par un silence de 17 mois, et finira en 2640.',
   },
   {
     type: 'text',
@@ -258,7 +259,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Adamo', 'Stromae', 'Plastic Bertrand'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Il a aussi été cuisinier, notamment pour Marvin Gaye et ses musiciens, à Ostende.',
+    explanation:
+      'Il a aussi été cuisinier, notamment pour Marvin Gaye et ses musiciens, à Ostende.',
   },
   {
     type: 'choice',
@@ -266,7 +268,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['La trompette', 'L’accordéon', 'Le violon', 'Le hautbois'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Les poils de l’archet sont du crin de cheval.',
+    explanation: 'Les poils de l’archet sont du crin de cheval.',
   },
   {
     type: 'choice',
@@ -274,7 +276,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['The Rolling Stones', 'The Who', 'The Beatles', 'The Doors'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Keith Richards en a trouvé la mélodie en dormant, et l’a enregistrée à moitié réveillé.',
   },
   {
@@ -285,7 +287,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Lara Fabian', 'Mariah Carey', 'Garou'],
     otherThemes: ['Cinéma'],
     difficulty: 'easy',
-    funFact: 'Cette chanteuse a gagné l’Eurovision en 1988, mais pour la Suisse.',
+    explanation: 'Cette chanteuse a gagné l’Eurovision en 1988, mais pour la Suisse.',
   },
   {
     type: 'text',
@@ -294,7 +296,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Elvis', 'Presley'],
     nearMisses: ['Johnny Cash', 'Michael Jackson', 'Chuck Berry'],
     difficulty: 'easy',
-    funFact: 'On visite encore sa maison de Memphis, Graceland, avec ses avions privés.',
+    explanation: 'On visite encore sa maison de Memphis, Graceland, avec ses avions privés.',
   },
   {
     type: 'number',
@@ -303,7 +305,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 70,
     unit: 'musiciens',
     difficulty: 'easy',
-    funFact: 'Avant le concert, tous s’accordent sur la note d’un seul instrument : le hautbois.',
+    explanation:
+      'Avant le concert, tous s’accordent sur la note d’un seul instrument : le hautbois.',
   },
   {
     type: 'number',
@@ -312,7 +315,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 15,
     unit: 'ans',
     difficulty: 'easy',
-    funFact: 'On parle du « club des 27 » : Jim Morrison en fait partie aussi.',
+    explanation: 'On parle du « club des 27 » : Jim Morrison en fait partie aussi.',
   },
   {
     type: 'choice',
@@ -320,7 +323,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['George Michael', 'Elton John', 'Phil Collins', 'Robbie Williams'],
     rightAnswer: 1,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Aux obsèques de Lady Di, en 1997, ce chanteur a joué une nouvelle « Candle in the Wind ».',
   },
   {
@@ -329,7 +332,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Le groupe s’appelait Destiny’s Child, et chantait « Survivor ».',
+    explanation: 'Le groupe s’appelait Destiny’s Child, et chantait « Survivor ».',
   },
   {
     type: 'choice',
@@ -337,7 +340,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Le cor', 'La flûte de Pan', 'La cornemuse', 'L’harmonica'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Un joueur de cornemuse jouait chaque matin, à 9 heures, sous la fenêtre d’Élisabeth II.',
   },
   {
@@ -346,7 +349,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Bob Sinclar', 'Martin Solveig', 'David Guetta', 'Kungs'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Sia n’avait enregistré qu’un essai pour une autre chanteuse : on a gardé sa voix.',
+    explanation:
+      'Sia n’avait enregistré qu’un essai pour une autre chanteuse : on a gardé sa voix.',
   },
   {
     type: 'choice',
@@ -354,7 +358,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Verdi', 'Rossini', 'Wagner', 'Mozart'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: 'L’air de la Reine de la nuit voyage dans l’espace, sur le disque des sondes Voyager.',
+    explanation:
+      'L’air de la Reine de la nuit voyage dans l’espace, sur le disque des sondes Voyager.',
   },
   {
     type: 'choice',
@@ -363,7 +368,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    funFact: 'Son nom de scène vient d’un personnage de la bande dessinée « Barbarella ».',
+    explanation: 'Son nom de scène vient d’un personnage de la bande dessinée « Barbarella ».',
   },
   {
     type: 'choice',
@@ -371,7 +376,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['L’Écosse', 'L’Irlande', 'L’Australie', 'Le Canada'],
     rightAnswer: 1,
     difficulty: 'medium',
-    funFact: 'Le batteur a formé le groupe grâce à une petite annonce, dans son école de Dublin.',
+    explanation:
+      'Le batteur a formé le groupe grâce à une petite annonce, dans son école de Dublin.',
   },
   {
     type: 'choice',
@@ -379,7 +385,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Le saxophone', 'Le piano', 'La contrebasse', 'La trompette'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact: '« Kind of Blue », son disque le plus célèbre, a été enregistré en deux séances.',
+    explanation: '« Kind of Blue », son disque le plus célèbre, a été enregistré en deux séances.',
   },
   {
     type: 'text',
@@ -388,7 +394,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Strauss', 'Johann Strauss fils', 'Strauss fils', 'Strauss II'],
     nearMisses: ['Frédéric Chopin', 'Franz Schubert', 'Johannes Brahms'],
     difficulty: 'medium',
-    funFact: 'Dans « 2001, l’Odyssée de l’espace », des vaisseaux dansent sur cette valse.',
+    explanation: 'Dans « 2001, l’Odyssée de l’espace », des vaisseaux dansent sur cette valse.',
   },
   {
     type: 'text',
@@ -397,7 +403,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Bowie'],
     nearMisses: ['Mick Jagger', 'Lou Reed', 'Iggy Pop'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Ses yeux semblaient de deux couleurs : un coup de poing avait figé l’une de ses pupilles.',
   },
   {
@@ -408,7 +414,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['50 Cent', 'Jay-Z', 'Dr. Dre'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    funFact: '« Lose Yourself » a été la première chanson de rap à gagner un Oscar.',
+    explanation: '« Lose Yourself » a été la première chanson de rap à gagner un Oscar.',
   },
   {
     type: 'number',
@@ -416,7 +422,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1969,
     margin: 15,
     difficulty: 'medium',
-    funFact: 'Les organisateurs attendaient 50 000 personnes : il en est venu plus de 400 000.',
+    explanation: 'Les organisateurs attendaient 50 000 personnes : il en est venu plus de 400 000.',
   },
   {
     type: 'number',
@@ -425,7 +431,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 300,
     unit: 'kilos',
     difficulty: 'medium',
-    funFact: 'Ses cordes tirent ensemble sur le cadre avec une force d’une vingtaine de tonnes.',
+    explanation:
+      'Ses cordes tirent ensemble sur le cadre avec une force d’une vingtaine de tonnes.',
   },
   {
     type: 'choice',
@@ -433,7 +440,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    funFact: 'Le guitariste, gaucher, remontait les cordes dans l’autre sens.',
+    explanation: 'Le guitariste, gaucher, remontait les cordes dans l’autre sens.',
   },
   {
     type: 'choice',
@@ -442,7 +449,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Ce Liégeois a été organiste de l’église Sainte-Clotilde, à Paris, pendant plus de trente ans.',
   },
   {
@@ -452,7 +459,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'hard',
-    funFact: 'Son corps a attendu des années avant que l’Église accepte de l’enterrer.',
+    explanation: 'Son corps a attendu des années avant que l’Église accepte de l’enterrer.',
   },
   {
     type: 'choice',
@@ -461,7 +468,8 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    funFact: 'Son harmonica sonne au générique de fin de la série américaine « Sesame Street ».',
+    explanation:
+      'Son harmonica sonne au générique de fin de la série américaine « Sesame Street ».',
   },
   {
     type: 'text',
@@ -470,7 +478,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Callas', 'La Callas'],
     nearMisses: ['Montserrat Caballé', 'Nana Mouskouri', 'Cecilia Bartoli'],
     difficulty: 'hard',
-    funFact: 'Ses cendres ont été dispersées dans la mer Égée.',
+    explanation: 'Ses cendres ont été dispersées dans la mer Égée.',
   },
   {
     type: 'text',
@@ -479,7 +487,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Stravinsky', 'Stravinski'],
     nearMisses: ['Tchaïkovski', 'Rachmaninov', 'Prokofiev'],
     difficulty: 'hard',
-    funFact: 'À la première, en 1913, le public aurait crié plus fort que l’orchestre.',
+    explanation: 'À la première, en 1913, le public aurait crié plus fort que l’orchestre.',
   },
   {
     type: 'text',
@@ -488,7 +496,7 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Évora', 'Cesária'],
     nearMisses: ['Miriam Makeba', 'Amália Rodrigues', 'Angélique Kidjo'],
     difficulty: 'hard',
-    funFact: 'Cette chanteuse n’est devenue célèbre dans le monde que vers cinquante ans.',
+    explanation: 'Cette chanteuse n’est devenue célèbre dans le monde que vers cinquante ans.',
   },
   {
     type: 'number',
@@ -497,7 +505,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 60,
     unit: 'symphonies',
     difficulty: 'hard',
-    funFact: 'À la fin des « Adieux », les musiciens soufflent leur bougie et sortent un par un.',
+    explanation:
+      'À la fin des « Adieux », les musiciens soufflent leur bougie et sortent un par un.',
   },
   {
     type: 'number',
@@ -506,7 +515,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 10,
     unit: 'heures',
     difficulty: 'hard',
-    funFact: 'Pour les jouer, Wagner a fait bâtir son propre théâtre, à Bayreuth.',
+    explanation: 'Pour les jouer, Wagner a fait bâtir son propre théâtre, à Bayreuth.',
   },
   {
     type: 'number',
@@ -515,7 +524,7 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 14,
     unit: 'cordes',
     difficulty: 'hard',
-    funFact: 'Sa caisse est une grosse calebasse coupée en deux et couverte de peau.',
+    explanation: 'Sa caisse est une grosse calebasse coupée en deux et couverte de peau.',
   },
   {
     type: 'choice',
@@ -523,7 +532,7 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’est « Comme d’habitude », de Claude François. Paul Anka en a écrit le texte anglais.',
   },
   {
@@ -534,7 +543,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherWordings: ['Un sansonnet', 'Un étourneau sansonnet', 'Un oiseau'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Cet oiseau savait siffler un air d’un de ses concertos pour piano.',
+    explanation: 'Cet oiseau savait siffler un air d’un de ses concertos pour piano.',
   },
   {
     type: 'choice',
@@ -550,7 +559,7 @@ export const MUSIC: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Il s’était frappé le pied en battant la mesure, et a refusé qu’on lui coupe l’orteil.',
   },
   {
@@ -567,7 +576,8 @@ export const MUSIC: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact: 'C’était un piège : s’il en restait, le groupe savait qu’on avait mal lu le contrat.',
+    explanation:
+      'C’était un piège : s’il en restait, le groupe savait qu’on avait mal lu le contrat.',
   },
   {
     type: 'choice',
@@ -582,7 +592,7 @@ export const MUSIC: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'En 2014, il a donné plus de 200 objets au Texas.',
+    explanation: 'En 2014, il a donné plus de 200 objets au Texas.',
   },
   {
     type: 'choice',
@@ -592,7 +602,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherWordings: ['Une cireuse', 'Une cireuse à parquet'],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'À la fin, quatre tireurs font taire les trois aspirateurs et la cireuse à coups de fusil.',
   },
   {
@@ -609,6 +619,6 @@ export const MUSIC: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    funFact: 'L’idée lui est venue en rêve. À la première, en 1995, chacun avait le sien.',
+    explanation: 'L’idée lui est venue en rêve. À la première, en 1995, chacun avait le sien.',
   },
 ];

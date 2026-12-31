@@ -6,7 +6,11 @@ import { lobbyWith } from '@/features/game/engine/test/lobby';
 import type { Question } from './question';
 import { playerView, remoteView, tvView } from './views';
 
-const QUESTION = { text: 'Question', theme: 'Culture générale', funFact: 'Une anecdote.' } as const;
+const QUESTION = {
+  text: 'Question',
+  theme: 'Culture générale',
+  explanation: 'Une explication.',
+} as const;
 
 const QUESTIONS: Question[] = [
   { ...QUESTION, type: 'choice', choices: ['Vrai', 'Faux'], rightAnswer: 1 },
@@ -27,7 +31,7 @@ describe('the fall', () => {
         gain: 0,
         points: 0,
         canReact: false,
-        round: { step: 'fall', timeLeft: time, rightAnswer: null, funFact: null },
+        round: { step: 'fall', timeLeft: time, rightAnswer: null, explanation: null },
       });
 
       expect(tv.round).toMatchObject({ step: 'fall', rightAnswer: 1 });

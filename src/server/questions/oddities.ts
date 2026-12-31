@@ -8,7 +8,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    funFact: 'Cette couleur aide à la retrouver parmi les débris.',
+    explanation: 'Cette couleur aide à la retrouver parmi les débris.',
   },
   {
     type: 'text',
@@ -18,7 +18,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le litchi', 'Le ramboutan', 'La papaye'],
     otherThemes: ['Cuisine'],
     difficulty: 'medium',
-    funFact: 'À Singapour, il est même interdit dans le métro.',
+    explanation: 'À Singapour, il est même interdit dans le métro.',
   },
   {
     type: 'choice',
@@ -27,7 +27,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux', 'Histoire'],
     difficulty: 'medium',
-    funFact: 'Les soldats avaient des mitrailleuses, mais les oiseaux se dispersaient trop vite.',
+    explanation:
+      'Les soldats avaient des mitrailleuses, mais les oiseaux se dispersaient trop vite.',
   },
   {
     type: 'number',
@@ -36,7 +37,7 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 5,
     unit: 'fois',
     difficulty: 'medium',
-    funFact: 'Il a survécu chaque fois, entre 1942 et 1977.',
+    explanation: 'Il a survécu chaque fois, entre 1942 et 1977.',
   },
   {
     type: 'text',
@@ -46,7 +47,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le pélican', 'La cigogne', 'Le héron'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Ses petits naissent gris.',
+    explanation: 'Ses petits naissent gris.',
   },
   {
     type: 'choice',
@@ -55,7 +56,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Il est fait de deux triangles posés l’un sur l’autre.',
+    explanation: 'Il est fait de deux triangles posés l’un sur l’autre.',
   },
   {
     type: 'number',
@@ -65,7 +66,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'lettres',
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'En gallois, on en compte 51 : « ll » et « ch » n’y sont qu’une seule lettre.',
+    explanation: 'En gallois, on en compte 51 : « ll » et « ch » n’y sont qu’une seule lettre.',
   },
   {
     type: 'choice',
@@ -74,7 +75,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Mots et expressions'],
     difficulty: 'medium',
-    funFact: '« Ça », le roman de Stephen King, n’a rien arrangé.',
+    explanation: '« Ça », le roman de Stephen King, n’a rien arrangé.',
   },
   {
     type: 'choice',
@@ -84,7 +85,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Les prix Ig Nobel', 'Les prix Ignobles', 'Les anti-Nobel'],
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'En 2000, un gagnant avait fait léviter une grenouille avec des aimants.',
+    explanation: 'En 2000, un gagnant avait fait léviter une grenouille avec des aimants.',
   },
   {
     type: 'choice',
@@ -101,7 +102,7 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Cuisine'],
     difficulty: 'hard',
-    funFact: 'Le premier arrivé en bas gagne le fromage.',
+    explanation: 'Le premier arrivé en bas gagne le fromage.',
   },
   {
     type: 'number',
@@ -111,7 +112,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'heures',
     otherThemes: ['Sport'],
     difficulty: 'medium',
-    funFact: 'John Isner a gagné le dernier set 70 jeux à 68, au bout de trois jours.',
+    explanation: 'John Isner a gagné le dernier set 70 jeux à 68, au bout de trois jours.',
   },
   {
     type: 'choice',
@@ -121,7 +122,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Un manchot royal', 'Un manchot empereur', 'Un pingouin', 'Un pingouin royal'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Il s’appelle Nils Olav, et il a été anobli en 2008.',
+    explanation: 'Il s’appelle Nils Olav, et il a été anobli en 2008.',
   },
   {
     type: 'text',
@@ -131,7 +132,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Néron', 'Jules César', 'Commode'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'Le cheval, Incitatus, aurait eu une écurie de marbre.',
+    explanation: 'Le cheval, Incitatus, aurait eu une écurie de marbre.',
   },
   {
     type: 'choice',
@@ -140,7 +141,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
-    funFact: 'Il contient trop peu d’eau et trop de sucre pour que les microbes y vivent.',
+    explanation: 'Il contient trop peu d’eau et trop de sucre pour que les microbes y vivent.',
   },
   {
     type: 'number',
@@ -150,7 +151,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'yeux',
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    funFact: 'Elle en a deux gros sur les côtés, et trois petits sur le dessus de la tête.',
+    explanation: 'Elle en a deux gros sur les côtés, et trois petits sur le dessus de la tête.',
   },
   {
     type: 'choice',
@@ -159,7 +160,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'medium',
-    funFact: 'Sur les armoiries du Royaume-Uni, elle est enchaînée.',
+    explanation: 'Sur les armoiries du Royaume-Uni, elle est enchaînée.',
   },
   {
     type: 'text',
@@ -168,7 +169,7 @@ export const ODDITIES: ThemeQuestion[] = [
     variants: ['Canard', 'Canard jaune', 'Canard de bain', 'Canard en caoutchouc'],
     nearMisses: ['Le bateau', 'Le Lego'],
     difficulty: 'easy',
-    funFact: 'Leur long voyage a aidé des scientifiques à étudier les courants marins.',
+    explanation: 'Leur long voyage a aidé des scientifiques à étudier les courants marins.',
   },
   {
     type: 'choice',
@@ -177,7 +178,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Cuisine', 'Sciences'],
     difficulty: 'hard',
-    funFact: 'La fraise est un « faux fruit » : ses vrais fruits sont les petits grains.',
+    explanation: 'La fraise est un « faux fruit » : ses vrais fruits sont les petits grains.',
   },
   {
     type: 'number',
@@ -187,7 +188,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'doigts',
     otherThemes: ['Séries et télé'],
     difficulty: 'easy',
-    funFact: 'Presque tous les personnages de la série en ont quatre, mais Dieu en a cinq.',
+    explanation: 'Presque tous les personnages de la série en ont quatre, mais Dieu en a cinq.',
   },
   {
     type: 'choice',
@@ -196,7 +197,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'easy',
-    funFact: 'De si loin, on ne distingue aucune construction humaine.',
+    explanation: 'De si loin, on ne distingue aucune construction humaine.',
   },
   {
     type: 'choice',
@@ -204,7 +205,7 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['Des oranges', 'Des œufs', 'Des tomates', 'Des melons'],
     rightAnswer: 2,
     difficulty: 'easy',
-    funFact: 'Le règlement demande d’écraser chaque tomate avant de la lancer.',
+    explanation: 'Le règlement demande d’écraser chaque tomate avant de la lancer.',
   },
   {
     type: 'text',
@@ -214,7 +215,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Caramel', 'Nougat', 'Sucette'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    funFact: 'Depuis 2004, les pharmacies peuvent en vendre, mais seulement pour la santé.',
+    explanation: 'Depuis 2004, les pharmacies peuvent en vendre, mais seulement pour la santé.',
   },
   {
     type: 'number',
@@ -223,7 +224,8 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 25,
     unit: 'ans',
     difficulty: 'easy',
-    funFact: 'Jeanne Calment disait avoir rencontré Van Gogh, et l’avoir trouvé très désagréable.',
+    explanation:
+      'Jeanne Calment disait avoir rencontré Van Gogh, et l’avoir trouvé très désagréable.',
   },
   {
     type: 'choice',
@@ -232,7 +234,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact:
+    explanation:
       'Des chercheurs ont même appris à des poissons rouges à conduire un aquarium à roulettes.',
   },
   {
@@ -243,7 +245,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Ont dansé', 'Ils ont dansé', 'Danser sans arrêt'],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'La ville a engagé des musiciens pour les aider, ce qui a aggravé les choses.',
+    explanation: 'La ville a engagé des musiciens pour les aider, ce qui a aggravé les choses.',
   },
   {
     type: 'choice',
@@ -260,7 +262,7 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique', 'Animaux'],
     difficulty: 'medium',
-    funFact: 'Jusqu’en 1817, c’étaient de vrais chats, bien vivants.',
+    explanation: 'Jusqu’en 1817, c’étaient de vrais chats, bien vivants.',
   },
   {
     type: 'number',
@@ -270,7 +272,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'jours',
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Randy Gardner a ensuite dormi plus de 14 heures.',
+    explanation: 'Randy Gardner a ensuite dormi plus de 14 heures.',
   },
   {
     type: 'choice',
@@ -287,7 +289,7 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'La vague avançait à environ 55 km/h et a fait 21 morts.',
+    explanation: 'La vague avançait à environ 55 km/h et a fait 21 morts.',
   },
   {
     type: 'text',
@@ -297,7 +299,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Liberland', 'Molossia', 'Helgoland'],
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'Sealand vend des titres de lord et de lady sur internet.',
+    explanation: 'Sealand vend des titres de lord et de lady sur internet.',
   },
   {
     type: 'number',
@@ -307,7 +309,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Son ancien commandant, devenu libraire, est venu lui en donner l’ordre dans la jungle.',
   },
   {
@@ -316,7 +318,7 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['Une casserole', 'Un oreiller', 'Un grille-pain', 'Un téléphone'],
     rightAnswer: 3,
     difficulty: 'easy',
-    funFact: 'Le même pays a un championnat où l’on court en portant sa femme sur le dos.',
+    explanation: 'Le même pays a un championnat où l’on court en portant sa femme sur le dos.',
   },
   {
     type: 'choice',
@@ -324,7 +326,7 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['L’ouvre-boîte', 'La fourchette', 'Le tire-bouchon', 'La passoire'],
     rightAnswer: 0,
     difficulty: 'easy',
-    funFact: 'Avant, les soldats ouvraient les boîtes au couteau, ou même à la baïonnette.',
+    explanation: 'Avant, les soldats ouvraient les boîtes au couteau, ou même à la baïonnette.',
   },
   {
     type: 'choice',
@@ -333,7 +335,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie', 'Cinéma'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'En 2008, son maire voulait attaquer en justice le réalisateur de « The Dark Knight ».',
   },
   {
@@ -343,7 +345,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
-    funFact: 'Ce fruit-là coûte très cher, et on ne le mange pas : il décore les vitrines.',
+    explanation: 'Ce fruit-là coûte très cher, et on ne le mange pas : il décore les vitrines.',
   },
   {
     type: 'text',
@@ -353,7 +355,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le castor', 'L’ours', 'L’écureuil'],
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'La plus célèbre, Phil, se trompe plus d’une fois sur deux.',
+    explanation: 'La plus célèbre, Phil, se trompe plus d’une fois sur deux.',
   },
   {
     type: 'text',
@@ -363,7 +365,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Les Tic Tac', 'Les Skittles', 'Les Haribo'],
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    funFact: 'Une foule de trous minuscules, à sa surface, fait sortir tout le gaz d’un coup.',
+    explanation: 'Une foule de trous minuscules, à sa surface, fait sortir tout le gaz d’un coup.',
   },
   {
     type: 'number',
@@ -372,7 +374,7 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 60,
     unit: 'cm',
     difficulty: 'easy',
-    funFact: 'À sa mort, à 22 ans, cet Américain grandissait encore.',
+    explanation: 'À sa mort, à 22 ans, cet Américain grandissait encore.',
   },
   {
     type: 'number',
@@ -382,7 +384,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'hot-dogs',
     otherThemes: ['Cuisine'],
     difficulty: 'easy',
-    funFact: 'À ce concours, on trempe le pain dans l’eau pour l’avaler plus vite.',
+    explanation: 'À ce concours, on trempe le pain dans l’eau pour l’avaler plus vite.',
   },
   {
     type: 'number',
@@ -392,7 +394,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    funFact: 'Son maître lui servait des œufs, du bacon et du café avec de la crème.',
+    explanation: 'Son maître lui servait des œufs, du bacon et du café avec de la crème.',
   },
   {
     type: 'choice',
@@ -401,7 +403,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sciences'],
     difficulty: 'easy',
-    funFact: 'À New York, l’Empire State Building la reçoit une vingtaine de fois par an.',
+    explanation: 'À New York, l’Empire State Building la reçoit une vingtaine de fois par an.',
   },
   {
     type: 'choice',
@@ -411,7 +413,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Des chats', 'Un chat roux', 'Un chaton', 'Un matou'],
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Ce maire, Stubbs, buvait son eau à l’herbe à chat dans un verre à vin.',
+    explanation: 'Ce maire, Stubbs, buvait son eau à l’herbe à chat dans un verre à vin.',
   },
   {
     type: 'choice',
@@ -428,7 +430,7 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Musique'],
     difficulty: 'easy',
-    funFact: 'À la fin du concert, le public reçoit un bol de soupe.',
+    explanation: 'À la fin du concert, le public reçoit un bol de soupe.',
   },
   {
     type: 'choice',
@@ -436,7 +438,7 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['Le 3e', 'Le 7e', 'Le 9e', 'Le 4e'],
     rightAnswer: 3,
     difficulty: 'medium',
-    funFact:
+    explanation:
       'En chinois, le nom de ce chiffre se prononce presque comme le mot « mort », d’où la peur.',
   },
   {
@@ -446,7 +448,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Une éleveuse y a même loué des cochons d’Inde, pour tenir compagnie aux veufs.',
+    explanation: 'Une éleveuse y a même loué des cochons d’Inde, pour tenir compagnie aux veufs.',
   },
   {
     type: 'text',
@@ -455,7 +457,7 @@ export const ODDITIES: ThemeQuestion[] = [
     variants: ['Trombone rouge'],
     nearMisses: ['Un stylo', 'Une bille', 'Un bouton'],
     difficulty: 'medium',
-    funFact: 'Quatorze échanges ont suffi, dont un après-midi avec le chanteur Alice Cooper.',
+    explanation: 'Quatorze échanges ont suffi, dont un après-midi avec le chanteur Alice Cooper.',
   },
   {
     type: 'text',
@@ -465,7 +467,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Le cœur', 'Le foie', 'Le poumon'],
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Le médecin l’a découpé en 240 morceaux et gardé chez lui, dans des bocaux.',
+    explanation: 'Le médecin l’a découpé en 240 morceaux et gardé chez lui, dans des bocaux.',
   },
   {
     type: 'number',
@@ -475,7 +477,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'mois',
     otherThemes: ['Animaux'],
     difficulty: 'medium',
-    funFact: 'Son propriétaire le nourrissait au compte-gouttes, directement dans la gorge.',
+    explanation: 'Son propriétaire le nourrissait au compte-gouttes, directement dans la gorge.',
   },
   {
     type: 'number',
@@ -485,7 +487,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'personnes',
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    funFact: 'Avec 70 personnes, on en est sûr à 99,9 %.',
+    explanation: 'Avec 70 personnes, on en est sûr à 99,9 %.',
   },
   {
     type: 'number',
@@ -494,7 +496,7 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 4000,
     unit: 'euros',
     difficulty: 'medium',
-    funFact: 'On ramasse les pièces pour les donner à une association qui aide les pauvres.',
+    explanation: 'On ramasse les pièces pour les donner à une association qui aide les pauvres.',
   },
   {
     type: 'choice',
@@ -503,7 +505,8 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    funFact: 'L’escroc, Victor Lustig, a même essayé une deuxième fois, avec un autre ferrailleur.',
+    explanation:
+      'L’escroc, Victor Lustig, a même essayé une deuxième fois, avec un autre ferrailleur.',
   },
   {
     type: 'choice',
@@ -512,7 +515,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Du sirop', 'Érable'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'C’était au Québec. Pour cacher le vol, une partie des tonneaux avait été remplie d’eau.',
   },
   {
@@ -522,7 +525,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Des chercheurs de Syrie ont été les premiers à en reprendre, en 2015, à cause de la guerre.',
   },
   {
@@ -533,7 +536,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Un goéland', 'Un goéland argenté', 'Une mouette rieuse', 'Un oiseau de mer'],
     otherThemes: ['Belgique', 'Animaux'],
     difficulty: 'hard',
-    funFact: 'À La Panne, le jury note le cri sur 15 points, et le spectacle sur 5.',
+    explanation: 'À La Panne, le jury note le cri sur 15 points, et le spectacle sur 5.',
   },
   {
     type: 'choice',
@@ -542,7 +545,7 @@ export const ODDITIES: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact:
+    explanation:
       'Le pays a changé de côté sur la ligne de date, pour vivre au même rythme que l’Australie.',
   },
   {
@@ -553,7 +556,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['Abraham Lincoln', 'Benjamin Franklin', 'Buffalo Bill'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Des commerçants acceptaient les billets que cet empereur faisait imprimer.',
+    explanation: 'Des commerçants acceptaient les billets que cet empereur faisait imprimer.',
   },
   {
     type: 'text',
@@ -563,7 +566,7 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['La rose', 'Le lys', 'Le tournesol'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    funFact: 'Les fleurs rayées, les plus chères, devaient leurs couleurs à un virus.',
+    explanation: 'Les fleurs rayées, les plus chères, devaient leurs couleurs à un virus.',
   },
   {
     type: 'text',
@@ -573,7 +576,8 @@ export const ODDITIES: ThemeQuestion[] = [
     nearMisses: ['L’Autriche', 'L’Allemagne', 'L’Italie'],
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    funFact: 'Près de 170 soldats s’étaient trompés de chemin, la nuit. Personne n’avait rien vu.',
+    explanation:
+      'Près de 170 soldats s’étaient trompés de chemin, la nuit. Personne n’avait rien vu.',
   },
   {
     type: 'number',
@@ -583,7 +587,7 @@ export const ODDITIES: ThemeQuestion[] = [
     unit: 'cuillères',
     otherThemes: ['Sciences'],
     difficulty: 'hard',
-    funFact: 'L’étude, très sérieuse, a paru dans une grande revue médicale britannique.',
+    explanation: 'L’étude, très sérieuse, a paru dans une grande revue médicale britannique.',
   },
   {
     type: 'number',
@@ -592,7 +596,7 @@ export const ODDITIES: ThemeQuestion[] = [
     margin: 45,
     unit: 'ans',
     difficulty: 'hard',
-    funFact: 'Le hoquet a commencé en 1922, pendant que ce fermier pesait un cochon.',
+    explanation: 'Le hoquet a commencé en 1922, pendant que ce fermier pesait un cochon.',
   },
   {
     type: 'choice',
@@ -600,7 +604,8 @@ export const ODDITIES: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    funFact: 'Cette loi n’existe pas, mais un sondage l’a élue la plus absurde du pays, en 2007.',
+    explanation:
+      'Cette loi n’existe pas, mais un sondage l’a élue la plus absurde du pays, en 2007.',
   },
   {
     type: 'choice',
@@ -614,7 +619,8 @@ export const ODDITIES: ThemeQuestion[] = [
       'De la mousse de nombril',
     ],
     difficulty: 'hard',
-    funFact: 'Son record du monde : 22,1 grammes en 26 ans. Un musée lui a acheté trois bocaux.',
+    explanation:
+      'Son record du monde : 22,1 grammes en 26 ans. Un musée lui a acheté trois bocaux.',
   },
   {
     type: 'choice',
@@ -624,7 +630,7 @@ export const ODDITIES: ThemeQuestion[] = [
     otherWordings: ['Une grimace moche', 'Faire des grimaces', 'Des têtes bizarres'],
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
-    funFact: 'Au championnat du monde, ils passent la tête dans un collier de cheval.',
+    explanation: 'Au championnat du monde, ils passent la tête dans un collier de cheval.',
   },
   {
     type: 'choice',
@@ -640,7 +646,7 @@ export const ODDITIES: ThemeQuestion[] = [
     ],
     otherThemes: ['Culture pop'],
     difficulty: 'medium',
-    funFact:
+    explanation:
       'Tout part de deux rideaux de douche collés. On l’a ensuite essayé comme isolant de serre.',
   },
 ];

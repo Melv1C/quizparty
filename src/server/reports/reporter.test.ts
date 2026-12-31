@@ -13,7 +13,7 @@ const QUESTION: Question = {
   choices: ['Gand', 'Bruxelles'],
   rightAnswer: 1,
   theme: 'Géographie',
-  funFact: 'Bruxelles a 19 communes.',
+  explanation: 'Bruxelles a 19 communes.',
 };
 
 const TITLE = 'Question signalée : Quelle est la capitale de la Belgique ?';
@@ -298,7 +298,7 @@ describe(createReporter, () => {
       rightAnswer: 'Léonard de Vinci',
       variants: [],
       theme: 'Art et monuments',
-      funFact: 'Elle n’a pas de sourcils.',
+      explanation: 'Elle n’a pas de sourcils.',
     };
 
     await report({ question, reason: 'several-answers', answer: '``` @Melv1C' });
