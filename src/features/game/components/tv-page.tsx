@@ -19,6 +19,7 @@ import { GameSound } from '@/features/sound/components/game-sound';
 import { Stage } from '@/features/stage/components/stage';
 import { canDrawStage } from '@/features/stage/lib/stage-choice';
 import { SITE_NAME } from '@/lib/site';
+import { useKeepAwake } from '@/lib/use-keep-awake';
 import { cn } from '@/lib/utils';
 
 import { Invite } from './lobby/invite';
@@ -37,6 +38,8 @@ export function TvPage() {
     type: 'host',
     secret: sessionStorage.getItem(SECRET_KEY),
   }));
+
+  useKeepAwake();
 
   useEffect(() => {
     if (message?.type === 'tv') {

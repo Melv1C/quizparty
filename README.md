@@ -15,7 +15,7 @@ vp run dev              # the URL worktree:setup printed
 ## Product decisions
 
 - **Audience**: a group of friends at home, 4 to 10 of them most often. Not a product to sell yet. French only, says "tu".
-- **In front of the TV**: a laptop connected to the TV shows the 3D game. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
+- **In front of the TV**: a laptop connected to the TV, or the browser of the TV, shows the 3D game. Its page asks the device to keep the screen on, since nobody touches it during a game; a TV can ignore that. Phones show plain 2D screens and join with a QR code or a 4-digit code, without an app or an account.
 - **At a distance**: a player elsewhere sees the 3D stage and answers on one page, on a phone or a computer. Each player says where they are when they join, and can switch later. A slow device falls back to a plain 2D page. One game takes any mix of both, with the same rules, and friends talk on their usual call.
 - **Starting a game**: from the TV page, or without a TV by a player, who becomes the captain and invites the others with a link.
 - **Worlds**: a giant toy box, colourful and chaotic, the crater of a toy volcano, a river in a toy jungle, a lake of hot chocolate among giant sweets, an ice floe under northern lights, the sea beside a pirate ship, or space with its astronauts, around a black hole. A game stays in one world, and the TV shows the captain's pick at once. A surprise, the default, is revealed at the start and is never the world of the game before. All characters share one toy-like shape; each player picks a colour, a hat and a face.
