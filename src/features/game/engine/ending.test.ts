@@ -36,7 +36,9 @@ const stop = (game: Game, secret: string) => send(game, { type: 'stop', secret }
 
 describe('the stop of a game', () => {
   it.each(phases())('brings the captain back from the %s to the same lobby', (_step, game) => {
-    expect(stop(game, 'Léa')).toStrictEqual({ ...lobby(), playedWorld: game.world });
+    const players = game.players.map(player => ({ ...player, points: 0 }));
+
+    expect(stop(game, 'Léa')).toStrictEqual({ ...lobby(), players, playedWorld: game.world });
   });
 
   it.each(phases())('is refused to another player during the %s', (_step, game) => {

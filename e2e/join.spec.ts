@@ -112,10 +112,18 @@ test('a phone and the TV that reload during a question find their place again', 
   }
 });
 
-test('a phone with an unknown code is told so', async ({ page }) => {
+test('a phone with an unknown code is told so, and tries it only once', async ({ page }) => {
+  const connecting = page.waitForEvent('websocket');
+
   await open(page, '/jouer/abcd');
 
   await expect(page.getByText('Aucune partie n’a le code abcd.')).toBeVisible();
+
+  const socket = await connecting;
+
+  await expect.poll(() => socket.isClosed()).toBe(true);
+
+  await expect(page.getByText('Connexion perdue…')).toBeHidden();
 });
 
 test('leaving a game that is over loads the site again', async ({ page }) => {

@@ -2,34 +2,39 @@ import type { Page } from '@playwright/test';
 
 import { expect, open, test } from './fixtures';
 
-const openScreens = async (page: Page, count: number) => {
-  const answers = await page.evaluateHandle(total => {
-    const received: unknown[] = [];
+const HOST = { type: 'host', secret: null };
 
-    for (let screen = 0; screen < total; screen += 1) {
-      const socket = new WebSocket(`${location.origin.replace('http', 'ws')}/ws`);
+const openScreens = async (page: Page, count: number, hello: object = HOST) => {
+  const answers = await page.evaluateHandle(
+    ([total, first]) => {
+      const received: unknown[] = [];
 
-      const send = (message: object) => {
-        socket.send(JSON.stringify(message));
-      };
+      for (let screen = 0; screen < total; screen += 1) {
+        const socket = new WebSocket(`${location.origin.replace('http', 'ws')}/ws`);
 
-      socket.addEventListener(
-        'message',
-        ({ data }) => {
-          received.push(data);
-        },
-        { once: true },
-      );
+        const send = (message: object) => {
+          socket.send(JSON.stringify(message));
+        };
 
-      socket.addEventListener('open', () => {
-        send({ type: 'host', secret: null });
+        socket.addEventListener(
+          'message',
+          ({ data }) => {
+            received.push(data);
+          },
+          { once: true },
+        );
 
-        setInterval(send, 2000, { type: 'ping' });
-      });
-    }
+        socket.addEventListener('open', () => {
+          send(first);
 
-    return received;
-  }, count);
+          setInterval(send, 2000, { type: 'ping' });
+        });
+      }
+
+      return received;
+    },
+    [count, hello] as const,
+  );
 
   await expect.poll(async () => answers.evaluate(({ length }) => length)).toBe(count);
 };
@@ -48,6 +53,21 @@ test('a visitor who holds 10 games reads why they get no other', async ({ page, 
 
     await expect(visitor.getByRole('button', { name: 'Réessayer' })).toBeVisible();
   }
+});
+
+test('a visitor who tried 30 codes without a game reads why they can enter no other', async ({
+  page,
+  context,
+}) => {
+  await open(page, '/');
+
+  await openScreens(page, 30, { type: 'enter', code: 'none', secret: null });
+
+  const visitor = await context.newPage();
+
+  await open(visitor, '/jouer/0000');
+
+  await expect(visitor.getByRole('heading', { name: 'Trop de codes essayés' })).toBeVisible();
 });
 
 test('a visitor with 50 screens reads why no other connects, until one closes', async ({

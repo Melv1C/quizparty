@@ -91,14 +91,45 @@ describe(joinGame, () => {
   it('refuses an empty name and a name already used, whatever its capitals', () => {
     const game = gameWith('Léa');
 
-    expect(joinGame(game, { secret: 'new', name: '  ', look: LOOK })).toBe('name-empty');
-    expect(joinGame(game, { secret: 'new', name: ' LÉA ', look: LOOK })).toBe('name-taken');
+    expect(joinGame(game, { secret: 'new', name: '  ', look: LOOK, now: START })).toBe(
+      'name-empty',
+    );
+
+    expect(joinGame(game, { secret: 'new', name: ' LÉA ', look: LOOK, now: START })).toBe(
+      'name-taken',
+    );
   });
 
   it('refuses a 13th player', () => {
     const game = gameWith(...Array.from({ length: 12 }, (_, i) => `Player ${i + 1}`));
 
-    expect(joinGame(game, { secret: 'new', name: 'Player 13', look: LOOK })).toBe('game-full');
+    expect(joinGame(game, { secret: 'new', name: 'Player 13', look: LOOK, now: START })).toBe(
+      'game-full',
+    );
+  });
+
+  it('gives the seat of whoever left the longest ago, never answered, and is gone for 30 seconds', () => {
+    const names = Array.from({ length: 12 }, (_, i) => `Player ${i + 1}`);
+    const started = start(gameWith(...names), { name: 'Player 1' });
+    const answered = answer(started, ['Player 2', 0]);
+
+    const leave = (game: Game, now: number, ...gone: string[]) =>
+      updatePresence(game, {
+        now,
+        connected: new Set(names.filter(name => !gone.includes(name))),
+      });
+
+    const first = leave(answered, START, 'Player 2', 'Player 5');
+    const both = leave(first, START + 1, 'Player 2', 'Player 5', 'Player 4');
+
+    const joinAt = (now: number) =>
+      joinGame(both, { secret: 'new', name: 'Player 13', look: LOOK, now });
+
+    expect(joinAt(START + 29_999)).toBe('game-full');
+
+    const seats = names.filter(name => name !== 'Player 5').map(name => ({ name }));
+
+    expect(joinAt(START + 60_000)).toMatchObject({ players: [...seats, { name: 'Player 13' }] });
   });
 });
 

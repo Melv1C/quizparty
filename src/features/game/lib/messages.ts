@@ -58,7 +58,7 @@ export const clientMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('kick'), name: z.string().max(MAX_NAME_LENGTH) }),
 ]);
 
-const refusalSchema = z.enum(['name-empty', 'name-taken', 'game-full']);
+const refusalSchema = z.enum(['name-empty', 'name-taken', 'game-full', 'too-many-joins']);
 
 const takenColoursSchema = z.array(lookSchema.shape.colour);
 
@@ -76,7 +76,7 @@ export const serverMessageSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('created'), code: z.string() }),
   z.object({
     type: z.literal('turned-away'),
-    reason: z.enum(['too-many-games', 'no-code-left', 'too-many-connections']),
+    reason: z.enum(['too-many-games', 'no-code-left', 'too-many-connections', 'too-many-codes']),
   }),
   z.object({ type: z.literal('unknown-game') }),
   z.object({ type: z.literal('kicked') }),

@@ -25,6 +25,10 @@ export interface Room {
   nextStep?: NodeJS.Timeout;
 }
 
+/** Whether this secret is one of the game's, the kicked players' included. */
+export const knows = ({ players, kicked }: Game, secret: string | null) =>
+  players.some(player => player.secret === secret) || kicked.some(other => other === secret);
+
 export const show = (room: Room, screen: Screen) => {
   if (screen.role === 'tv') {
     screen.send(tvView(room.game, Date.now()));
