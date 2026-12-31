@@ -438,7 +438,7 @@ export const ART: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Quel objet Marcel Duchamp a-t-il exposé sous le nom de « Fontaine » ?',
+    text: 'Quel objet Marcel Duchamp a-t-il voulu exposer sous le nom de « Fontaine » ?',
     choices: ['Un lavabo', 'Une baignoire', 'Un arrosoir', 'Un urinoir'],
     rightAnswer: 3,
     difficulty: 'medium',

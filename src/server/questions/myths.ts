@@ -300,12 +300,12 @@ export const MYTHS: ThemeQuestion[] = [
   },
   {
     type: 'number',
-    text: 'Combien sont les Danaïdes, condamnées à remplir un tonneau percé aux Enfers ?',
+    text: 'Combien sont les Danaïdes, ces sœurs célèbres pour leur tonneau percé ?',
     rightAnswer: 50,
     margin: 40,
     difficulty: 'hard',
     explanation:
-      '« Danaïdes » veut dire « filles de Danaos », et ce roi en avait cinquante. Presque toutes ont tué leur mari, d’où la punition.',
+      'Le roi Danaos avait 50 filles. Aux Enfers, 49 remplissent un tonneau percé pour avoir tué leur mari. Une seule a épargné le sien.',
   },
   {
     type: 'choice',
