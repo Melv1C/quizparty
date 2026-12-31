@@ -7,7 +7,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['L’écureuil volant', 'Le phalanger', 'La chauve-souris', 'Le galéopithèque'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Une espèce de mammifères sur cinq est une chauve-souris.',
+    explanation:
+      'Ses ailes sont des mains : une peau tendue entre de très longs doigts. Les trois autres animaux ne font que planer.',
   },
   {
     type: 'text',
@@ -16,7 +17,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Autruche d’Afrique'],
     nearMisses: ['L’émeu', 'Le condor', 'L’albatros'],
     difficulty: 'easy',
-    explanation: 'Elle ne vole pas, mais elle court jusqu’à 70 km/h.',
+    explanation:
+      'Elle mesure jusqu’à 2,70 mètres et pèse plus de 100 kilos : trop lourde pour voler, elle court jusqu’à 70 km/h.',
   },
   {
     type: 'choice',
@@ -24,7 +26,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Noire', 'Rose', 'Blanche', 'Grise'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Ses poils ne sont pas blancs non plus : ils sont creux et translucides.',
+    explanation:
+      'Ses poils sont translucides et creux : ils renvoient la lumière et paraissent blancs. En dessous, la peau est bien noire.',
   },
   {
     type: 'number',
@@ -33,7 +36,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 6,
     unit: 'vertèbres',
     difficulty: 'medium',
-    explanation: 'Autant que dans le tien, mais chacune mesure plus de 25 centimètres.',
+    explanation:
+      'Presque tous les mammifères en ont sept, toi aussi. Mais chez la girafe, chacune mesure plus de 25 centimètres.',
   },
   {
     type: 'choice',
@@ -43,7 +47,8 @@ export const ANIMALS: ThemeQuestion[] = [
     otherWordings: ['Wombat commun'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Il les empile pour marquer son territoire.',
+    explanation:
+      'Son intestin est plus élastique à certains endroits, ce qui forme des angles. Il empile ces cubes pour marquer son territoire.',
   },
   {
     type: 'number',
@@ -52,7 +57,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 20,
     unit: 'dents',
     difficulty: 'hard',
-    explanation: 'Un chien adulte en a douze de plus.',
+    explanation:
+      'Un chat en a 16 en haut et 14 en bas, dont quatre canines pour tuer ses proies. Un chien, au museau plus long, en a 42.',
   },
   {
     type: 'choice',
@@ -60,7 +66,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le marcassin', 'Le chevreau', 'Le faon', 'Le levraut'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Ses taches blanches aident à le cacher, puis disparaissent quand il grandit.',
+    explanation:
+      'Le marcassin est le petit du sanglier, le chevreau celui de la chèvre, et le levraut celui du lièvre.',
   },
   {
     type: 'choice',
@@ -68,7 +75,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le guépard', 'Le lion', 'L’antilope', 'Le lévrier'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Il ne sait pas rugir, mais il ronronne comme un chat.',
+    explanation:
+      'Il dépasse 100 km/h sur quelques centaines de mètres, grâce à son dos très souple et à ses griffes qui accrochent le sol.',
   },
   {
     type: 'text',
@@ -77,7 +85,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Rorqual bleu', 'Baleine'],
     nearMisses: ['Le cachalot', 'Le requin-baleine', 'L’éléphant'],
     difficulty: 'easy',
-    explanation: 'À la naissance, son petit pèse déjà plus de deux tonnes.',
+    explanation:
+      'Elle peut mesurer 30 mètres et peser 150 tonnes, autant que 25 éléphants. L’eau aide à porter ce poids énorme.',
   },
   {
     type: 'number',
@@ -86,7 +95,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 4,
     unit: 'bras',
     difficulty: 'easy',
-    explanation: 'Elle a aussi trois cœurs et le sang bleu.',
+    explanation:
+      'Le mot « poulpe », son autre nom, veut dire « plusieurs pieds » en grec. Le calmar a huit bras aussi, plus deux tentacules.',
   },
   {
     type: 'choice',
@@ -94,7 +104,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Koala', 'Castor', 'Loutre', 'Ornithorynque'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Le mâle porte un aiguillon venimeux à chaque patte arrière.',
+    explanation:
+      'Avec les échidnés, c’est le seul mammifère à pondre. Ses petits boivent pourtant du lait, qui coule sur le ventre de leur mère.',
   },
   {
     type: 'choice',
@@ -102,7 +113,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le martinet', 'Le colibri', 'L’hirondelle', 'Le faucon'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Son cœur peut battre plus de 1000 fois par minute.',
+    explanation:
+      'Ses ailes pivotent à l’épaule et dessinent des 8 : elles peuvent pousser l’air vers l’avant comme vers l’arrière.',
   },
   {
     type: 'number',
@@ -111,7 +123,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 12,
     unit: 'mois',
     difficulty: 'medium',
-    explanation: 'C’est la plus longue gestation de tous les mammifères terrestres.',
+    explanation:
+      'C’est la plus longue gestation des mammifères terrestres. À la naissance, l’éléphanteau pèse déjà environ 100 kilos.',
   },
   {
     type: 'text',
@@ -120,7 +133,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Cheval de mer'],
     nearMisses: ['L’hippopotame', 'Le dragon de mer'],
     difficulty: 'medium',
-    explanation: 'Il nage si lentement qu’il passe son temps accroché aux algues par la queue.',
+    explanation:
+      'En grec, « hippos » veut dire « cheval » : sa tête y ressemble. Le mâle porte les œufs quelques semaines, jusqu’à la naissance.',
   },
   {
     type: 'choice',
@@ -130,7 +144,8 @@ export const ANIMALS: ThemeQuestion[] = [
     otherWordings: ['Ours koala'],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Il dort jusqu’à 20 heures par jour.',
+    explanation:
+      'Ces petites crêtes de peau l’aident sans doute à saisir les branches et à bien sentir les feuilles qu’il choisit.',
   },
   {
     type: 'choice',
@@ -138,7 +153,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le condor des Andes', 'Le pélican blanc', 'Le marabout', 'L’albatros hurleur'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Ses ailes ouvertes peuvent dépasser trois mètres.',
+    explanation:
+      'Ses ailes ouvertes peuvent dépasser 3 mètres. Longues et étroites, elles le font planer des heures au-dessus de l’océan.',
   },
   {
     type: 'number',
@@ -148,7 +164,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'hard',
     explanation:
-      'Son nom vient de Dolly Parton, car elle a été clonée à partir d’une cellule de mamelle.',
+      'Dolly est née en Écosse, le 5 juillet. C’est le premier mammifère cloné à partir d’une cellule d’un animal adulte.',
   },
   {
     type: 'text',
@@ -157,7 +173,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le zèbre', 'L’antilope', 'Le tapir'],
     difficulty: 'hard',
-    explanation: 'Sa langue est si longue qu’il se nettoie les oreilles et les yeux avec.',
+    explanation:
+      'Ses rayures le camouflent sans doute dans la forêt du Congo, où il vit. Comme la girafe, il a une très longue langue.',
   },
   {
     type: 'choice',
@@ -166,7 +183,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Elles sont minuscules, et rangées sur sa langue : la radula.',
+    explanation:
+      'Les dents de l’escargot sont minuscules et rangées sur sa langue, la radula. Il s’en sert comme d’une râpe pour manger.',
   },
   {
     type: 'choice',
@@ -174,7 +192,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['La loutre', 'Le castor', 'Le ragondin', 'Le rat musqué'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Ses incisives sont orange, car leur émail contient du fer.',
+    explanation:
+      'Le barrage fait monter l’eau : l’entrée de sa hutte reste sous la surface, à l’abri des loups et des ours.',
   },
   {
     type: 'text',
@@ -183,7 +202,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Panda géant', 'Grand panda'],
     nearMisses: ['Panda roux', 'Koala'],
     difficulty: 'easy',
-    explanation: 'À Pairi Daiza, un petit est né en 2016, puis des jumeaux en 2019.',
+    explanation:
+      'Le bambou le nourrit si mal qu’il doit en manger plus de dix kilos par jour, pendant dix heures ou plus.',
   },
   {
     type: 'number',
@@ -193,7 +213,7 @@ export const ANIMALS: ThemeQuestion[] = [
     unit: 'jours',
     difficulty: 'easy',
     explanation:
-      'Le poussin casse sa coquille avec une petite pointe sur le bec, qui tombe ensuite.',
+      'La poule garde ses œufs à environ 38 °C pendant trois semaines. L’autruche, aux œufs bien plus gros, en met six.',
   },
   {
     type: 'choice',
@@ -201,7 +221,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le moustique', 'Le serpent', 'Le requin', 'L’hippopotame'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Seules les femelles piquent : elles ont besoin de sang pour leurs œufs.',
+    explanation:
+      'Il transmet des maladies : à lui seul, le paludisme tue plus de 600 000 personnes par an. Les requins en tuent une dizaine.',
   },
   {
     type: 'choice',
@@ -209,7 +230,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le lamantin', 'Le phoque', 'La loutre de mer', 'Le manchot'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'La loutre de mer a la fourrure la plus dense du monde animal.',
+    explanation:
+      'Elle dort sur le dos, à la surface de l’eau. Elle s’enroule aussi dans de grandes algues, qui lui servent d’ancre.',
   },
   {
     type: 'number',
@@ -218,7 +240,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 7,
     unit: 'km',
     difficulty: 'medium',
-    explanation: 'Le lion est le seul félin dont la queue se termine par une touffe de poils.',
+    explanation:
+      'Le lion prévient ainsi ses rivaux et retrouve sa troupe. De près, il rugit à 114 décibels, comme un concert de rock.',
   },
   {
     type: 'choice',
@@ -227,7 +250,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'Le champion en a 1306. On l’a trouvé en Australie, à 60 mètres sous terre.',
+    explanation:
+      'Une espèce trouvée en Australie, à 60 mètres sous terre, en a jusqu’à 1 306. Avant elle, le record était de 750.',
   },
   {
     type: 'text',
@@ -238,7 +262,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'hard',
     explanation:
-      'Des tardigrades ont passé dix jours hors d’un satellite en 2007, et certains ont eu des petits.',
+      'Il se dessèche, se met en boule et cesse presque de vivre. En 2007, certains ont survécu dix jours hors d’un satellite.',
   },
   {
     type: 'number',
@@ -247,7 +271,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 60_000,
     unit: 'km',
     difficulty: 'hard',
-    explanation: 'Dans sa vie, cet oiseau vole l’équivalent de trois allers-retours vers la Lune.',
+    explanation:
+      'La sterne arctique vole de l’Arctique à l’Antarctique et retour, avec de grands détours : elle suit l’été d’un pôle à l’autre.',
   },
   {
     type: 'choice',
@@ -256,7 +281,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Un malinois, Cairo, accompagnait le commando qui a trouvé Ben Laden, en 2011.',
+    explanation:
+      'C’est un berger français. Le quatrième berger belge est le tervueren : les quatre portent le nom d’un lieu de chez nous.',
   },
   {
     type: 'choice',
@@ -264,7 +290,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['De l’eucalyptus', 'Du bambou', 'Des fourmis', 'Des poissons'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Ces feuilles sont toxiques pour presque tous les autres animaux.',
+    explanation:
+      'Ces feuilles sont toxiques, mais son foie les supporte. Elles nourrissent si peu que l’animal dort jusqu’à 20 heures par jour.',
   },
   {
     type: 'choice',
@@ -273,7 +300,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mots et expressions'],
     difficulty: 'easy',
-    explanation: 'Les éléphants se parlent aussi avec des sons trop graves pour nos oreilles.',
+    explanation:
+      'On dit que l’éléphant barrit, en soufflant dans sa trompe. Le cerf brame, le tigre feule et le cheval hennit.',
   },
   {
     type: 'text',
@@ -282,7 +310,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le lama', 'L’alpaga', 'Le zébu'],
     difficulty: 'easy',
-    explanation: 'Cette bosse ne contient pas d’eau, mais de la graisse.',
+    explanation:
+      'Le chameau d’Asie en a deux. Ces bosses ne contiennent pas d’eau, mais de la graisse, une réserve pour les jours sans manger.',
   },
   {
     type: 'number',
@@ -292,7 +321,7 @@ export const ANIMALS: ThemeQuestion[] = [
     unit: 'abeilles',
     difficulty: 'easy',
     explanation:
-      'Une ouvrière ne produit, dans toute sa vie, qu’une fraction de cuillère à café de miel.',
+      'En été, la reine pond jusqu’à 2 000 œufs par jour. En hiver, la ruche ne compte plus qu’environ 10 000 abeilles.',
   },
   {
     type: 'choice',
@@ -301,7 +330,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'easy',
     explanation:
-      'Cet insecte sait tourner la tête à 180 degrés, ce qui est très rare chez les insectes.',
+      'Ce repas l’aide à pondre plus d’œufs. Son nom vient de ses pattes avant, repliées comme des mains qui prient.',
   },
   {
     type: 'choice',
@@ -319,7 +348,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 3,
     unit: 'poches',
     difficulty: 'easy',
-    explanation: 'Une vache passe environ huit heures par jour à ruminer.',
+    explanation:
+      'L’herbe est dure à digérer : la vache la remâche, et ses quatre poches s’appellent panse, bonnet, feuillet et caillette.',
   },
   {
     type: 'choice',
@@ -327,7 +357,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Les insectes', 'Les arachnides', 'Les crustacés', 'Les mollusques'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Les scorpions et les acariens en font partie aussi.',
+    explanation:
+      'Les araignées ont huit pattes, alors que les insectes en ont six. Les scorpions et les acariens sont aussi des arachnides.',
   },
   {
     type: 'text',
@@ -336,7 +367,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Bête à bon Dieu'],
     nearMisses: ['Le scarabée', 'L’abeille', 'La libellule'],
     difficulty: 'easy',
-    explanation: 'Une coccinelle peut manger plusieurs dizaines de pucerons par jour.',
+    explanation:
+      'Elle dévore les pucerons qui abîment les plantes : les jardiniers l’aiment bien. On l’appelle aussi « bête à bon Dieu ».',
   },
   {
     type: 'number',
@@ -346,7 +378,7 @@ export const ANIMALS: ThemeQuestion[] = [
     unit: 'kilos',
     difficulty: 'easy',
     explanation:
-      'Un éléphant sème des arbres avec ses crottes, parfois à des dizaines de kilomètres.',
+      'L’herbe et l’écorce nourrissent peu, et un éléphant les digère mal : il passe jusqu’à 18 heures par jour à manger.',
   },
   {
     type: 'choice',
@@ -354,7 +386,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le flamant rose', 'La chouette', 'Le chat', 'Le caméléon'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Ses yeux, eux, ne bougent pas : ce sont des tubes fixés dans son crâne.',
+    explanation:
+      'Ses yeux ne bougent pas dans son crâne, alors elle tourne la tête. Son cou a 14 vertèbres, deux fois plus que le tien.',
   },
   {
     type: 'choice',
@@ -362,7 +395,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le castor', 'Le capybara', 'Le porc-épic', 'Le ragondin'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Au Japon, des zoos lui préparent des bains chauds en hiver.',
+    explanation:
+      'Il pèse environ 50 kilos, contre une vingtaine pour le castor, le deuxième. Il vit près de l’eau, en Amérique du Sud.',
   },
   {
     type: 'choice',
@@ -381,7 +415,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     explanation:
-      'Des faucons nichent sur la cathédrale de Bruxelles : on a filmé leurs petits en direct.',
+      'Le faucon pèlerin monte très haut, puis se laisse tomber, ailes repliées. C’est la vitesse d’un TGV !',
   },
   {
     type: 'choice',
@@ -389,7 +423,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le coucou', 'La pie', 'Le merle', 'Le geai'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'À peine né, le petit pousse les autres œufs hors du nid.',
+    explanation:
+      'L’autre oiseau couve son œuf sans le savoir. À peine né, le petit coucou pousse les autres œufs hors du nid.',
   },
   {
     type: 'text',
@@ -398,7 +433,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le morse', 'L’espadon', 'Le béluga'],
     difficulty: 'medium',
-    explanation: 'Au Moyen Âge, on vendait très cher cette dent comme une vraie corne de licorne.',
+    explanation:
+      'Cette canine pousse à travers la lèvre, surtout chez le mâle. On la vendait jadis comme une corne de licorne.',
   },
   {
     type: 'choice',
@@ -408,7 +444,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     explanation:
-      'Une mutation donne à cette race des muscles énormes : on dit qu’elle est « cularde ».',
+      'Cette race à viande a des muscles énormes, à cause d’une mutation. « Blanc Bleu » vient des couleurs de sa robe.',
   },
   {
     type: 'number',
@@ -417,7 +453,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 4000,
     unit: 'piquants',
     difficulty: 'medium',
-    explanation: 'Ce sont des poils transformés, faits de la même matière que tes ongles.',
+    explanation:
+      'Chaque piquant est un poil transformé, creux et dur. Il en faut des milliers pour protéger tout l’animal roulé en boule.',
   },
   {
     type: 'choice',
@@ -427,7 +464,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'medium',
     explanation:
-      'Une tortue d’Australie, celle de la rivière Fitzroy, tire ainsi son oxygène de l’eau.',
+      'En Australie, la tortue de la rivière Fitzroy aspire de l’eau par le derrière, et des poches y captent l’oxygène.',
   },
   {
     type: 'text',
@@ -437,7 +474,7 @@ export const ANIMALS: ThemeQuestion[] = [
     nearMisses: ['Le kiwi', 'Le moa', 'L’émeu'],
     difficulty: 'medium',
     explanation:
-      'Moins de cent ans après l’arrivée des marins hollandais, on n’en voyait déjà plus.',
+      'Des marins hollandais sont arrivés en 1598 : ils l’ont chassé, et leurs rats et leurs cochons ont mangé ses œufs, pondus au sol.',
   },
   {
     type: 'choice',
@@ -446,7 +483,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherWordings: ['Daman des rochers', 'Daman du Cap', 'Hyrax'],
     difficulty: 'hard',
-    explanation: 'Cette petite bête ressemble à une marmotte, mais elle a deux mini-défenses.',
+    explanation:
+      'Il ressemble à une marmotte, mais ses gènes le trahissent. Comme l’éléphant, il a des incisives qui poussent en défenses.',
   },
   {
     type: 'choice',
@@ -454,7 +492,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['L’iguane marin', 'Le basilic', 'Le caméléon', 'Le gecko'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'On le surnomme « lézard Jésus-Christ ».',
+    explanation:
+      'Il court si vite que ses pattes n’ont pas le temps de s’enfoncer. Ses longs doigts frangés frappent l’eau et le portent.',
   },
   {
     type: 'text',
@@ -463,7 +502,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le hérisson', 'L’échidné', 'Le fourmilier'],
     difficulty: 'hard',
-    explanation: 'C’est l’un des mammifères les plus braconnés au monde, à cause de ses écailles.',
+    explanation:
+      'Ses écailles sont en kératine, comme tes ongles. En boule, il forme une armure que même un lion a du mal à ouvrir.',
   },
   {
     type: 'number',
@@ -473,7 +513,7 @@ export const ANIMALS: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'hard',
     explanation:
-      'Ce requin peut vivre au moins 270 ans : aucun autre vertébré connu ne vit aussi longtemps.',
+      'Ce requin vit au ralenti dans une eau glacée : il ne grandit que d’environ un centimètre par an, et peut dépasser 270 ans.',
   },
   {
     type: 'choice',
@@ -481,7 +521,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Le Japon', 'Le Brésil', 'L’Australie', 'Le Mexique'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Cet amphibien fait repousser ses pattes, et même une partie de son cerveau.',
+    explanation:
+      'L’axolotl sauvage n’existe plus que dans les canaux de Xochimilco, à Mexico. Son nom vient de la langue des Aztèques.',
   },
   {
     type: 'text',
@@ -490,7 +531,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: ['Thylacine', 'Loup de Tasmanie', 'Loup marsupial'],
     nearMisses: ['Le diable de Tasmanie', 'Le dingo', 'Le quoll'],
     difficulty: 'hard',
-    explanation: 'Le dernier est mort dans un zoo, deux mois après la loi qui protégeait l’espèce.',
+    explanation:
+      'Les éleveurs l’accusaient de tuer leurs moutons, et une prime récompensait les chasseurs. Le dernier est mort dans un zoo.',
   },
   {
     type: 'number',
@@ -499,7 +541,8 @@ export const ANIMALS: ThemeQuestion[] = [
     margin: 15,
     unit: 'coups',
     difficulty: 'hard',
-    explanation: 'Sa langue est si longue qu’elle s’enroule autour de son crâne.',
+    explanation:
+      'Le pic ne creuse pas, il joue du tambour : ce bruit attire une femelle et défend son territoire. Ça dure à peine une seconde.',
   },
   {
     type: 'choice',
@@ -507,7 +550,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'Blessée ou affamée, Turritopsis redevient un polype, puis recommence sa vie.',
+    explanation:
+      'Blessée ou affamée, Turritopsis redevient un polype, la forme de sa jeunesse, puis recommence sa vie.',
   },
   {
     type: 'choice',
@@ -515,7 +559,8 @@ export const ANIMALS: ThemeQuestion[] = [
     choices: ['La murène', 'Le mérou', 'Le congre', 'La baudroie'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Le mâle, minuscule, finit par partager son sang, et n’a plus besoin de manger.',
+    explanation:
+      'Dans le noir des abysses, on se croise rarement : le mâle, minuscule, s’accroche à la femelle et finit par partager son sang.',
   },
   {
     type: 'text',
@@ -524,7 +569,8 @@ export const ANIMALS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le gorille', 'Le babouin', 'L’orang-outan'],
     difficulty: 'hard',
-    explanation: 'À l’état sauvage, ce singe ne vit que dans un seul pays : la RD Congo.',
+    explanation:
+      'Il vit en groupes plutôt paisibles, où les caresses calment les conflits. À l’état sauvage, on ne le trouve qu’en RD Congo.',
   },
   {
     type: 'choice',
@@ -533,7 +579,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Hareng de l’Atlantique', 'Hareng du Pacifique', 'Un poisson'],
     difficulty: 'hard',
-    explanation: 'Il le fait surtout la nuit, peut-être pour rester avec les autres dans le noir.',
+    explanation:
+      'Il lâche des bulles par l’anus, surtout la nuit, avec un bruit que les autres entendent. Le banc resterait ainsi groupé.',
   },
   {
     type: 'choice',
@@ -544,7 +591,7 @@ export const ANIMALS: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'medium',
     explanation:
-      'La mode a duré quelques semaines. En 2024, on a photographié une orque coiffée d’un saumon.',
+      'Une femelle a commencé, et d’autres l’ont imitée pendant quelques semaines. C’était peut-être un jeu : on n’en est pas sûr.',
   },
   {
     type: 'choice',
@@ -553,7 +600,8 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Une anémone'],
     difficulty: 'hard',
-    explanation: 'S’il en perd une, il coupe l’autre en deux, et chaque moitié redevient entière.',
+    explanation:
+      'Les tentacules de l’anémone piquent : le crabe l’agite devant ses ennemis, comme un gant de boxe.',
   },
   {
     type: 'choice',
@@ -562,6 +610,7 @@ export const ANIMALS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Une éponge de mer', 'Une éponge marine'],
     difficulty: 'medium',
-    explanation: 'Cette astuce passe surtout de mère en fille.',
+    explanation:
+      'L’éponge protège leur nez des cailloux et des animaux piquants. Cette astuce passe surtout de mère en fille.',
   },
 ];

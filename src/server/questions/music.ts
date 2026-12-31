@@ -7,7 +7,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['ABBA', 'Pink Floyd', 'Queen', 'The Beatles'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Elle dure presque six minutes et n’a pas de refrain.',
+    explanation:
+      'Freddie Mercury, le chanteur du groupe, l’a écrite. Sortie en 1975, elle mélange ballade, opéra et rock, sans refrain.',
   },
   {
     type: 'text',
@@ -17,7 +18,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Damso', 'Roméo Elvis', 'Jacques Brel'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Son nom de scène est « maestro » en verlan.',
+    explanation:
+      'Paul Van Haver a choisi ce nom de scène : c’est « maestro » en verlan. « Alors on danse » l’a lancé dans toute l’Europe.',
   },
   {
     type: 'choice',
@@ -25,7 +27,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vivaldi', 'Mozart', 'Bach', 'Haendel'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Il était prêtre et roux : on le surnommait « le Prêtre roux ».',
+    explanation:
+      'Ses quatre concertos pour violon imitent la nature : des oiseaux au printemps, un orage en été, le froid en hiver.',
   },
   {
     type: 'number',
@@ -34,7 +37,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 25,
     unit: 'ans',
     difficulty: 'medium',
-    explanation: 'Son Requiem n’était pas fini : ses élèves l’ont terminé.',
+    explanation:
+      'Mozart est né en janvier 1756 et mort en décembre 1791, d’une maladie que personne n’a pu identifier avec certitude.',
   },
   {
     type: 'choice',
@@ -43,7 +47,8 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Léon Thérémine l’a inventé en 1920 : on bouge les mains près de deux antennes.',
+    explanation:
+      'On bouge les mains près de deux antennes : l’une règle la note, l’autre le volume. Léon Thérémine l’a inventé en 1920.',
   },
   {
     type: 'number',
@@ -52,7 +57,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 30,
     unit: 'cordes',
     difficulty: 'hard',
-    explanation: 'Elle se joue aussi avec les pieds : elle a sept pédales.',
+    explanation:
+      'Il y a sept cordes par octave, sur six octaves et demie environ. Sept pédales servent à jouer les dièses et les bémols.',
   },
   {
     type: 'choice',
@@ -60,7 +66,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Boney M.', 'Les Bee Gees', 'ABBA', 'Roxette'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Ils l’ont chantée devant le roi de Suède la veille de son mariage.',
+    explanation:
+      'Ce groupe suédois l’a sortie en 1976, deux ans après avoir gagné l’Eurovision avec « Waterloo ».',
   },
   {
     type: 'choice',
@@ -69,7 +76,8 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
-    explanation: 'Son album « Thriller » est le plus vendu de l’histoire.',
+    explanation:
+      'Son album « Thriller », sorti en 1982, est le plus vendu de l’histoire. Elvis Presley, lui, est le roi du rock.',
   },
   {
     type: 'text',
@@ -79,7 +87,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Georges Brassens', 'Salvatore Adamo', 'Jacques Dutronc'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Il est enterré aux îles Marquises, près du peintre Gauguin.',
+    explanation:
+      'Brel l’a sortie en 1959. Pour lui, ce n’était pas une chanson d’amour, mais un hymne à la lâcheté.',
   },
   {
     type: 'number',
@@ -88,7 +97,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 40,
     unit: 'touches',
     difficulty: 'easy',
-    explanation: 'Il y en a 52 blanches et 36 noires.',
+    explanation:
+      'Il y a 12 touches par octave : sept blanches et cinq noires. Un piano couvre un peu plus de sept octaves.',
   },
   {
     type: 'choice',
@@ -96,7 +106,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Londres', 'Manchester', 'Birmingham', 'Liverpool'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Ils ont joué près de 300 fois au Cavern Club, une cave de la ville.',
+    explanation:
+      'John Lennon, Paul McCartney, George Harrison et Ringo Starr y sont nés. Ils y ont joué près de 300 fois au Cavern Club.',
   },
   {
     type: 'choice',
@@ -104,7 +115,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Schubert', 'Beethoven', 'Brahms', 'Wagner'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Son « Ode à la joie » est devenue l’hymne européen.',
+    explanation:
+      'À la première, en 1824, il n’entendait pas les applaudissements : une chanteuse l’a tourné vers le public.',
   },
   {
     type: 'number',
@@ -113,7 +125,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 20,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Elle disait avoir 15 ans, mais elle n’en avait que 13.',
+    explanation:
+      'C’est la seule victoire de la Belgique. Sandra Kim chantait « J’aime la vie », et elle n’avait que 13 ans.',
   },
   {
     type: 'text',
@@ -122,7 +135,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Marley'],
     nearMisses: ['Ziggy Marley', 'Peter Tosh', 'Jimmy Cliff'],
     difficulty: 'medium',
-    explanation: 'La chanson est signée Vincent Ford, un ami qui tenait une soupe populaire.',
+    explanation:
+      'Ce tube de reggae date de 1974. En Jamaïque, son titre veut dire « non, femme, ne pleure pas ».',
   },
   {
     type: 'choice',
@@ -132,7 +146,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Enfant, il a survécu à une chute de trois étages et à un verre d’acide bu par erreur.',
+      'Sax y est né en 1814, d’un père fabricant d’instruments. Il a breveté le saxophone à Paris, en 1846.',
   },
   {
     type: 'choice',
@@ -140,7 +154,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['La Traviata', 'Tosca', 'Aïda', 'Carmen'],
     rightAnswer: 3,
     difficulty: 'hard',
-    explanation: 'Bizet est mort trois mois après la première, sans en connaître le succès.',
+    explanation:
+      'Dans cet opéra de Georges Bizet, créé en 1875, la gitane Carmen chante cet air pour séduire les hommes qui l’entourent.',
   },
   {
     type: 'number',
@@ -149,7 +164,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 250,
     unit: 'Hz',
     difficulty: 'hard',
-    explanation: 'Une conférence internationale l’a fixée à Londres, en 1939.',
+    explanation:
+      'Ça fait 440 vibrations par seconde. Avant qu’on choisisse ce nombre, en 1939, le « la » changeait d’un pays à l’autre.',
   },
   {
     type: 'text',
@@ -159,7 +175,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Stéphane Grappelli', 'Toots Thielemans'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Un incendie lui a abîmé deux doigts : il a inventé sa propre façon de jouer.',
+    explanation:
+      'Il y est né en 1910, dans une famille de Manouches de passage. Un incendie lui a abîmé deux doigts, sans l’arrêter.',
   },
   {
     type: 'choice',
@@ -167,7 +184,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Il est en laiton, mais son anche le range parmi les bois.',
+    explanation:
+      'Le saxophone est en laiton, mais le son vient d’une anche en roseau, comme pour la clarinette : c’est un bois.',
   },
   {
     type: 'choice',
@@ -175,7 +193,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Barbara', 'Édith Piaf', 'Dalida', 'Juliette Gréco'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Elle mesurait 1,47 m : « piaf » veut dire « moineau » en argot.',
+    explanation:
+      'Elle en a écrit les paroles en 1945. Elle s’appelait Édith Gassion : « piaf », « moineau » en argot, était son surnom.',
   },
   {
     type: 'text',
@@ -185,7 +204,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Adèle', 'Axelle Red', 'Lara Fabian'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Son frère est le rappeur Roméo Elvis, et son père le chanteur Marka.',
+    explanation:
+      'Cette chanson de son album « Brol » dénonce le sexisme. Son titre détourne le mot d’ordre « Balance ton porc ».',
   },
   {
     type: 'number',
@@ -194,7 +214,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 4,
     unit: 'cordes',
     difficulty: 'easy',
-    explanation: 'Keith Richards, des Rolling Stones, en enlève souvent une.',
+    explanation:
+      'Ce sont mi, la, ré, sol, si et mi, de la plus grave à la plus aiguë. Une guitare basse, elle, n’en a souvent que quatre.',
   },
   {
     type: 'choice',
@@ -202,7 +223,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Freddie Mercury', 'George Michael', 'Elton John', 'David Bowie'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Il avait quatre dents en trop, et pensait qu’elles aidaient sa voix.',
+    explanation:
+      'Le chanteur de Queen a changé de nom à Londres. Zanzibar, une île d’Afrique de l’Est, fait aujourd’hui partie de la Tanzanie.',
   },
   {
     type: 'choice',
@@ -212,7 +234,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     explanation:
-      'En 2025, sa grande scène a brûlé deux jours avant l’ouverture. Il a eu lieu quand même.',
+      'Le festival a lieu près d’Anvers depuis 2005, dans un parc aménagé sur d’anciennes carrières d’argile : De Schorre.',
   },
   {
     type: 'text',
@@ -222,7 +244,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Justice', 'Air', 'Kavinsky'],
     difficulty: 'medium',
     explanation:
-      'Le nom vient d’un journal anglais qui trouvait leur ancien groupe « punk et bête ».',
+      'Thomas Bangalter et Guy-Manuel de Homem-Christo voulaient que l’on parle de leur musique, pas de leur visage.',
   },
   {
     type: 'choice',
@@ -231,7 +253,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'hard',
     explanation:
-      'Elvis voulait la chanter, mais son manager exigeait la moitié des droits : elle a refusé.',
+      'Elle l’a sortie en 1974, pour dire adieu à son partenaire de télévision. Whitney Houston l’a reprise en 1992.',
   },
   {
     type: 'choice',
@@ -239,7 +261,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'L’air existait déjà : il en a seulement tiré douze variations pour piano.',
+    explanation:
+      'C’est une vieille chanson française, sans auteur connu. Mozart en a seulement tiré douze variations pour piano.',
   },
   {
     type: 'number',
@@ -249,7 +272,8 @@ export const MUSIC: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Il a commencé en 2001, par un silence de 17 mois, et finira en 2640.',
+    explanation:
+      'En 2000, Halberstadt avait un orgue depuis 639 ans : d’où cette durée. Le titre veut dire « Aussi lent que possible ».',
   },
   {
     type: 'text',
@@ -260,7 +284,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Il a aussi été cuisinier, notamment pour Marvin Gaye et ses musiciens, à Ostende.',
+      'Avant sa carrière solo, il chantait dans le groupe TC Matic. Cette ballade de 1995 est l’une de ses chansons les plus connues.',
   },
   {
     type: 'choice',
@@ -268,7 +292,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['La trompette', 'L’accordéon', 'Le violon', 'Le hautbois'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Les poils de l’archet sont du crin de cheval.',
+    explanation:
+      'Les crins de l’archet frottent les cordes et les font vibrer. Dans la trompette et le hautbois, on souffle.',
   },
   {
     type: 'choice',
@@ -277,7 +302,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'easy',
     explanation:
-      'Keith Richards en a trouvé la mélodie en dormant, et l’a enregistrée à moitié réveillé.',
+      'Mick Jagger et Keith Richards l’ont écrite en 1965. Richards en a trouvé la mélodie en dormant.',
   },
   {
     type: 'text',
@@ -287,7 +312,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Lara Fabian', 'Mariah Carey', 'Garou'],
     otherThemes: ['Cinéma'],
     difficulty: 'easy',
-    explanation: 'Cette chanteuse a gagné l’Eurovision en 1988, mais pour la Suisse.',
+    explanation:
+      'James Horner a composé cette chanson pour le film, en 1997. C’est le plus grand tube de Céline Dion.',
   },
   {
     type: 'text',
@@ -296,7 +322,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Elvis', 'Presley'],
     nearMisses: ['Johnny Cash', 'Michael Jackson', 'Chuck Berry'],
     difficulty: 'easy',
-    explanation: 'On visite encore sa maison de Memphis, Graceland, avec ses avions privés.',
+    explanation:
+      'Dans les années 1950, il a fait connaître le rock dans le monde entier. « King » veut dire « roi » en anglais.',
   },
   {
     type: 'number',
@@ -306,7 +333,7 @@ export const MUSIC: ThemeQuestion[] = [
     unit: 'musiciens',
     difficulty: 'easy',
     explanation:
-      'Avant le concert, tous s’accordent sur la note d’un seul instrument : le hautbois.',
+      'Les cordes en font plus de la moitié : un violon joue bien moins fort qu’une trompette, alors il en faut beaucoup.',
   },
   {
     type: 'number',
@@ -324,7 +351,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'easy',
     explanation:
-      'Aux obsèques de Lady Di, en 1997, ce chanteur a joué une nouvelle « Candle in the Wind ».',
+      'Cette chanson de 1972 parle d’un astronaute loin des siens. « Rocketman » est aussi le titre du film sur la vie d’Elton John.',
   },
   {
     type: 'choice',
@@ -341,7 +368,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'easy',
     explanation:
-      'Un joueur de cornemuse jouait chaque matin, à 9 heures, sous la fenêtre d’Élisabeth II.',
+      'Elle accompagnait les clans écossais à la guerre. Le joueur gonfle un sac, et l’air du sac fait sonner les tuyaux.',
   },
   {
     type: 'choice',
@@ -350,7 +377,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'easy',
     explanation:
-      'Sia n’avait enregistré qu’un essai pour une autre chanteuse : on a gardé sa voix.',
+      'Ce tube est sorti en 2011. Sia n’avait enregistré qu’un essai pour une autre chanteuse : Guetta a gardé sa voix.',
   },
   {
     type: 'choice',
@@ -359,7 +386,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'medium',
     explanation:
-      'L’air de la Reine de la nuit voyage dans l’espace, sur le disque des sondes Voyager.',
+      'Il l’a créée à Vienne en 1791, deux mois avant sa mort. Le prince Tamino y reçoit une flûte magique qui le protège.',
   },
   {
     type: 'choice',
@@ -368,7 +395,8 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Son nom de scène vient d’un personnage de la bande dessinée « Barbarella ».',
+    explanation:
+      'Née au Portugal, elle a grandi en Belgique. Elle était encore adolescente à la sortie de ce tube, en 1979.',
   },
   {
     type: 'choice',
@@ -377,7 +405,7 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'medium',
     explanation:
-      'Le batteur a formé le groupe grâce à une petite annonce, dans son école de Dublin.',
+      'Les quatre musiciens se sont connus dans une école de Dublin, en 1976. Bono est le chanteur, et The Edge le guitariste.',
   },
   {
     type: 'choice',
@@ -385,7 +413,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Le saxophone', 'Le piano', 'La contrebasse', 'La trompette'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: '« Kind of Blue », son disque le plus célèbre, a été enregistré en deux séances.',
+    explanation:
+      'Sur l’album « Kind of Blue », en 1959, il est à la trompette, John Coltrane au saxophone et Bill Evans au piano.',
   },
   {
     type: 'text',
@@ -394,7 +423,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Strauss', 'Johann Strauss fils', 'Strauss fils', 'Strauss II'],
     nearMisses: ['Frédéric Chopin', 'Franz Schubert', 'Johannes Brahms'],
     difficulty: 'medium',
-    explanation: 'Dans « 2001, l’Odyssée de l’espace », des vaisseaux dansent sur cette valse.',
+    explanation:
+      'Cet Autrichien, surnommé « le roi de la valse », l’a écrite vers 1866. Le Danube coule à Vienne, sa ville.',
   },
   {
     type: 'text',
@@ -404,7 +434,7 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['Mick Jagger', 'Lou Reed', 'Iggy Pop'],
     difficulty: 'medium',
     explanation:
-      'Ses yeux semblaient de deux couleurs : un coup de poing avait figé l’une de ses pupilles.',
+      'En 1972, il se déguise en Ziggy, une star du rock venue de l’espace, aux cheveux rouges. Il l’abandonne un an plus tard.',
   },
   {
     type: 'text',
@@ -414,7 +444,8 @@ export const MUSIC: ThemeQuestion[] = [
     nearMisses: ['50 Cent', 'Jay-Z', 'Dr. Dre'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    explanation: '« Lose Yourself » a été la première chanson de rap à gagner un Oscar.',
+    explanation:
+      '8 Mile est une route de Detroit, sa ville. Le film s’inspire de sa jeunesse, et sa chanson « Lose Yourself » a eu un Oscar.',
   },
   {
     type: 'number',
@@ -422,7 +453,8 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 1969,
     margin: 15,
     difficulty: 'medium',
-    explanation: 'Les organisateurs attendaient 50 000 personnes : il en est venu plus de 400 000.',
+    explanation:
+      'C’était en août, moins d’un mois après les premiers pas sur la Lune. Plus de 400 000 personnes sont venues dans un champ.',
   },
   {
     type: 'number',
@@ -432,7 +464,7 @@ export const MUSIC: ThemeQuestion[] = [
     unit: 'kilos',
     difficulty: 'medium',
     explanation:
-      'Ses cordes tirent ensemble sur le cadre avec une force d’une vingtaine de tonnes.',
+      'Plus de 200 cordes tirent sur le cadre avec une force d’une vingtaine de tonnes. Il est donc en fonte, solide mais lourde.',
   },
   {
     type: 'choice',
@@ -440,7 +472,8 @@ export const MUSIC: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Le guitariste, gaucher, remontait les cordes dans l’autre sens.',
+    explanation:
+      'Hendrix était gaucher. Il remontait les cordes dans l’autre sens, pour garder la plus grave en haut.',
   },
   {
     type: 'choice',
@@ -450,7 +483,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Ce Liégeois a été organiste de l’église Sainte-Clotilde, à Paris, pendant plus de trente ans.',
+      'Né en 1822, il a fait carrière à Paris, comme organiste. « Panis angelicus » veut dire « pain des anges » en latin.',
   },
   {
     type: 'choice',
@@ -459,7 +492,8 @@ export const MUSIC: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'hard',
-    explanation: 'Son corps a attendu des années avant que l’Église accepte de l’enterrer.',
+    explanation:
+      'Il jouait si vite et si bien que cela semblait impossible. Son visage maigre et ses très longs doigts aidaient la légende.',
   },
   {
     type: 'choice',
@@ -469,7 +503,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Son harmonica sonne au générique de fin de la série américaine « Sesame Street ».',
+      'Toots a donné à ce petit instrument une vraie place dans le jazz. On l’entend au générique de fin de « Sesame Street ».',
   },
   {
     type: 'text',
@@ -478,7 +512,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Callas', 'La Callas'],
     nearMisses: ['Montserrat Caballé', 'Nana Mouskouri', 'Cecilia Bartoli'],
     difficulty: 'hard',
-    explanation: 'Ses cendres ont été dispersées dans la mer Égée.',
+    explanation:
+      '« Divina » veut dire « divine » en italien. Née à New York de parents grecs, elle a triomphé à la Scala de Milan.',
   },
   {
     type: 'text',
@@ -487,7 +522,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Stravinsky', 'Stravinski'],
     nearMisses: ['Tchaïkovski', 'Rachmaninov', 'Prokofiev'],
     difficulty: 'hard',
-    explanation: 'À la première, en 1913, le public aurait crié plus fort que l’orchestre.',
+    explanation:
+      'Il a écrit ce ballet pour les Ballets russes, à Paris. À la première, en 1913, une partie du public a hurlé d’indignation.',
   },
   {
     type: 'text',
@@ -496,7 +532,8 @@ export const MUSIC: ThemeQuestion[] = [
     variants: ['Évora', 'Cesária'],
     nearMisses: ['Miriam Makeba', 'Amália Rodrigues', 'Angélique Kidjo'],
     difficulty: 'hard',
-    explanation: 'Cette chanteuse n’est devenue célèbre dans le monde que vers cinquante ans.',
+    explanation:
+      'Elle chantait souvent pieds nus sur scène. Sa musique, la morna, est un chant lent et nostalgique du Cap-Vert.',
   },
   {
     type: 'number',
@@ -506,7 +543,7 @@ export const MUSIC: ThemeQuestion[] = [
     unit: 'symphonies',
     difficulty: 'hard',
     explanation:
-      'À la fin des « Adieux », les musiciens soufflent leur bougie et sortent un par un.',
+      'Haydn a travaillé près de 30 ans pour les princes Esterházy, avec un orchestre à lui : de quoi en écrire beaucoup.',
   },
   {
     type: 'number',
@@ -515,7 +552,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 10,
     unit: 'heures',
     difficulty: 'hard',
-    explanation: 'Pour les jouer, Wagner a fait bâtir son propre théâtre, à Bayreuth.',
+    explanation:
+      'On les joue en quatre soirs. « L’Or du Rhin » dure environ 2 h 30, et les trois autres, 4 heures chacun ou un peu plus.',
   },
   {
     type: 'number',
@@ -524,7 +562,8 @@ export const MUSIC: ThemeQuestion[] = [
     margin: 14,
     unit: 'cordes',
     difficulty: 'hard',
-    explanation: 'Sa caisse est une grosse calebasse coupée en deux et couverte de peau.',
+    explanation:
+      'En général, la main gauche en a 11 et la main droite 10. Le joueur les pince avec ses pouces et ses index.',
   },
   {
     type: 'choice',
@@ -543,7 +582,8 @@ export const MUSIC: ThemeQuestion[] = [
     otherWordings: ['Un sansonnet', 'Un étourneau sansonnet', 'Un oiseau'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    explanation: 'Cet oiseau savait siffler un air d’un de ses concertos pour piano.',
+    explanation:
+      'Il savait siffler un air d’un concerto de Mozart, qui l’a gardé trois ans et lui a même écrit un poème d’adieu.',
   },
   {
     type: 'choice',
@@ -560,7 +600,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'Il s’était frappé le pied en battant la mesure, et a refusé qu’on lui coupe l’orteil.',
+      'On battait alors la mesure en tapant par terre avec un grand bâton. Lully s’est frappé le pied, et la gangrène l’a tué.',
   },
   {
     type: 'choice',
@@ -592,7 +632,8 @@ export const MUSIC: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'En 2014, il a donné plus de 200 objets au Texas.',
+    explanation:
+      'Enfant, il adorait Davy Crockett à la télévision. Le vrai est mort dans cette bataille, au Texas, en 1836.',
   },
   {
     type: 'choice',
@@ -603,7 +644,7 @@ export const MUSIC: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'medium',
     explanation:
-      'À la fin, quatre tireurs font taire les trois aspirateurs et la cireuse à coups de fusil.',
+      'C’est une parodie : trois aspirateurs et une cireuse jouent avec l’orchestre, avant d’être abattus au fusil !',
   },
   {
     type: 'choice',
@@ -619,6 +660,7 @@ export const MUSIC: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'L’idée lui est venue en rêve. À la première, en 1995, chacun avait le sien.',
+    explanation:
+      'Chacun des quatre musiciens joue dans le sien, en plein vol. Le bruit des pales fait partie de la musique.',
   },
 ];

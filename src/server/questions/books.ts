@@ -18,7 +18,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Hercule Poirot', 'Le docteur Watson', 'Arsène Lupin'],
     difficulty: 'easy',
     explanation:
-      'Dans les livres de Conan Doyle, il ne dit jamais « Élémentaire, mon cher Watson ».',
+      'Conan Doyle l’a créé en 1887, et le loge là avec le docteur Watson. À l’époque, la rue n’avait pas encore de numéro 221.',
   },
   {
     type: 'choice',
@@ -27,7 +27,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Il lui a consacré 75 romans et 28 nouvelles.',
+    explanation:
+      'Ce Liégeois a publié le premier « Maigret » en 1931. Il a consacré à son commissaire 75 romans et 28 nouvelles.',
   },
   {
     type: 'number',
@@ -37,7 +38,8 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'albums',
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: '« Tintin et l’Alph-Art » est paru en 1986, trois ans après la mort d’Hergé.',
+    explanation:
+      'Hergé a fini 23 albums, des « Soviets » aux « Picaros ». « Tintin et l’Alph-Art » est paru en 1986, après sa mort.',
   },
   {
     type: 'choice',
@@ -46,7 +48,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Debussy a fait un opéra de sa pièce « Pelléas et Mélisande ».',
+    explanation:
+      'Né à Gand, il écrivait en français. On lui doit surtout du théâtre, comme « Pelléas et Mélisande » et « L’Oiseau bleu ».',
   },
   {
     type: 'number',
@@ -55,7 +58,8 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 10,
     otherThemes: ['Culture pop'],
     difficulty: 'hard',
-    explanation: 'Le premier tirage ne comptait que 500 exemplaires reliés.',
+    explanation:
+      '« Harry Potter à l’école des sorciers » est sorti au Royaume-Uni le 26 juin 1997, après le refus de plusieurs éditeurs.',
   },
   {
     type: 'choice',
@@ -63,7 +67,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Astérix', 'Panoramix', 'Obélix', 'Abraracourcix'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Il est tombé dans la potion magique quand il était petit.',
+    explanation:
+      'Il les taille et les livre lui-même. Tombé petit dans la marmite de potion magique, il a assez de force pour les porter.',
   },
   {
     type: 'choice',
@@ -71,7 +76,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Le renard', 'Le mouton', 'Le serpent', 'Le lion'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'C’est l’un des livres les plus traduits au monde.',
+    explanation:
+      'Pour lui, apprivoiser, c’est « créer des liens ». Il apprend aussi au Petit Prince qu’on ne voit bien qu’avec le cœur.',
   },
   {
     type: 'text',
@@ -81,7 +87,8 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Joe Dalton', 'Billy the Kid', 'Jolly Jumper'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Depuis 1983, il mâche un brin d’herbe au lieu de fumer.',
+    explanation:
+      'Le Belge Morris l’a créé en 1946. Un dessin célèbre le montre en train de trouer son ombre, qui n’a pas encore tiré.',
   },
   {
     type: 'number',
@@ -92,7 +99,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherThemes: ['Culture pop'],
     difficulty: 'easy',
     explanation:
-      'J. K. Rowling en a eu l’idée dans un train en retard, entre Manchester et Londres.',
+      'Il y en a un par année d’études à Poudlard, de 11 à 17 ans. Le premier est sorti en 1997, et le dernier en 2007.',
   },
   {
     type: 'choice',
@@ -101,7 +108,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Le mot est né à table : il cherchait le mot « salière ».',
+    explanation:
+      'Ce dessinateur bruxellois les a fait apparaître en 1958, dans une histoire de sa série « Johan et Pirlouit ».',
   },
   {
     type: 'choice',
@@ -109,7 +117,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Émile Zola', 'Victor Hugo', 'Alexandre Dumas', 'Honoré de Balzac'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Il a terminé le roman en Belgique, en 1861, pendant son exil.',
+    explanation:
+      'Il l’a publié en 1862, pendant son exil. Le roman suit Jean Valjean, un ancien bagnard poursuivi par l’inspecteur Javert.',
   },
   {
     type: 'number',
@@ -118,7 +127,8 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 30,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Sa première aventure l’emmène au pays des Soviets.',
+    explanation:
+      '« Tintin au pays des Soviets » a commencé le 10 janvier 1929, dans « Le Petit Vingtième », un journal belge pour enfants.',
   },
   {
     type: 'text',
@@ -127,7 +137,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Shakespeare'],
     nearMisses: ['Molière', 'Jean Racine', 'Victor Hugo'],
     difficulty: 'medium',
-    explanation: 'Dans ses signatures, il n’écrivait pas toujours son nom de la même façon.',
+    explanation:
+      'Il a écrit cette pièce vers 1595. À Vérone, en Italie, deux jeunes gens s’aiment alors que leurs familles se détestent.',
   },
   {
     type: 'choice',
@@ -136,7 +147,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'hard',
     explanation:
-      'Il avait écrit pour qu’on ne le choisisse pas, mais sa lettre est arrivée trop tard.',
+      'Ce philosophe refusait tous les honneurs officiels. Pour lui, un écrivain ne doit pas devenir une institution.',
   },
   {
     type: 'choice',
@@ -145,7 +156,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Avant la bande dessinée, il était chanteur d’opéra.',
+    explanation:
+      'Ce Bruxellois a lancé la série en 1946, dans le premier numéro du journal « Tintin ». Il avait travaillé avec Hergé.',
   },
   {
     type: 'number',
@@ -154,7 +166,7 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 150,
     difficulty: 'hard',
     explanation:
-      'La deuxième est sortie dix ans plus tard, après une fausse suite d’un autre auteur.',
+      'Cervantès l’a publiée en Espagne. La deuxième partie est sortie dix ans plus tard, après une fausse suite d’un autre auteur.',
   },
   {
     type: 'text',
@@ -191,7 +203,8 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Fantasio', 'Achille Talon', 'Prunelle'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Gaston est apparu dans le journal en 1957, sans aucune explication.',
+    explanation:
+      'Franquin l’a créé en 1957. Il est censé trier le courrier, mais il préfère faire la sieste ou inventer des machines.',
   },
   {
     type: 'number',
@@ -201,7 +214,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'easy',
     explanation:
-      'Chez Perrault, le conte continue : la mère du prince est une ogresse qui veut manger leurs enfants.',
+      'Une méchante fée avait prédit sa mort. Une autre fée a changé ce sort en un sommeil de cent ans.',
   },
   {
     type: 'text',
@@ -210,7 +223,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Capitaine Achab'],
     nearMisses: ['Nemo', 'Ismaël', 'Haddock'],
     difficulty: 'medium',
-    explanation: 'Son second s’appelle Starbuck : la chaîne de cafés lui doit son nom.',
+    explanation:
+      'Le cachalot lui a arraché une jambe, et il veut se venger à tout prix. Herman Melville a publié ce roman en 1851.',
   },
   {
     type: 'choice',
@@ -219,7 +233,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Le revolver s’est vendu 434 500 euros aux enchères en 2016.',
+    explanation:
+      'Les deux poètes vivaient une passion orageuse. Rimbaud voulait partir : Verlaine, ivre, l’a blessé au poignet.',
   },
   {
     type: 'choice',
@@ -229,7 +244,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'medium',
     explanation:
-      'On l’a retrouvée dans un hôtel, inscrite sous le nom de famille de la maîtresse de son mari.',
+      'On avait retrouvé sa voiture vide. Elle logeait en fait dans un hôtel, sous le nom de famille de la maîtresse de son mari.',
   },
   {
     type: 'choice',
@@ -237,7 +252,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['En bougeant un doigt', 'En soufflant', 'En clignant d’un œil', 'En sifflant'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'On lui récitait l’alphabet, en commençant par les lettres les plus utilisées.',
+    explanation:
+      'Un AVC l’avait paralysé, sauf l’œil gauche. On lui récitait l’alphabet, et il clignait à la bonne lettre.',
   },
   {
     type: 'choice',
@@ -246,7 +262,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Hugo Claus a eu un fils avec Sylvia Kristel, l’actrice d’« Emmanuelle ».',
+    explanation:
+      'Né à Bruges, il a publié ce roman en 1983. On y suit un jeune Flamand pendant la Seconde Guerre mondiale.',
   },
   {
     type: 'text',
@@ -256,7 +273,8 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Marguerite Duras', 'Simone de Beauvoir', 'Amélie Nothomb'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: '« Yourcenar » est une anagramme presque parfaite de son vrai nom, Crayencour.',
+    explanation:
+      'Elle a été élue en 1980, 345 ans après la création de l’Académie. On lui doit les « Mémoires d’Hadrien ».',
   },
   {
     type: 'number',
@@ -266,7 +284,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'jours',
     difficulty: 'hard',
     explanation:
-      'Du 4 novembre au 26 décembre 1838. Perec en a tiré le titre de son dernier roman, « 53 jours ».',
+      'C’était du 4 novembre au 26 décembre 1838. Stendhal dictait son roman, ce qui va plus vite que de l’écrire à la main.',
   },
   {
     type: 'choice',
@@ -283,7 +301,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Un chat', 'Une souris', 'Un lapin blanc', 'Un renard'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Lewis Carroll, l’auteur, enseignait les mathématiques à Oxford.',
+    explanation:
+      'Il porte une montre et répète qu’il est en retard. Curieuse, Alice le suit et tombe au pays des merveilles.',
   },
   {
     type: 'choice',
@@ -292,7 +311,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'Un de ses romans, refusé vers 1863, n’est sorti qu’en 1994 : « Paris au XXe siècle ».',
+      'Il l’a publié en 1869 et 1870. Le capitaine Nemo y parcourt les océans dans son sous-marin, le « Nautilus ».',
   },
   {
     type: 'choice',
@@ -300,7 +319,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Tournesol', 'Haddock', 'Dupond', 'Nestor'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Ce capitaine doit son nom à un poisson, l’églefin fumé.',
+    explanation:
+      'Ce capitaine de marine a les jurons de son métier : un sabord est l’ouverture par laquelle un navire tire au canon.',
   },
   {
     type: 'choice',
@@ -309,7 +329,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'easy',
     explanation:
-      'Chez Perrault, aucun chasseur n’arrive : l’histoire finit quand le loup la mange.',
+      'Sa grand-mère est malade. La fillette lui apporte aussi « un petit pot de beurre », une phrase devenue célèbre.',
   },
   {
     type: 'text',
@@ -319,7 +339,7 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Heidi', 'Matilda', 'Alice'],
     difficulty: 'easy',
     explanation:
-      'En Suède, son pays, on l’appelle Pippi Långstrump : « Pippi Longues-Chaussettes ».',
+      'Elle est la fille la plus forte du monde. La Suédoise Astrid Lindgren l’a inventée en 1941 pour sa fille malade.',
   },
   {
     type: 'text',
@@ -328,7 +348,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Crochet', 'Captain Hook', 'Hook'],
     nearMisses: ['Barbe-Noire', 'Jack Sparrow', 'Barbe-Bleue'],
     difficulty: 'easy',
-    explanation: 'Au théâtre, le même acteur joue souvent ce pirate et le père de Wendy.',
+    explanation:
+      'Peter Pan lui a coupé la main, et un crochet la remplace. Le crocodile l’a trouvée si bonne qu’il poursuit le pirate.',
   },
   {
     type: 'number',
@@ -338,7 +359,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'planètes',
     difficulty: 'easy',
     explanation:
-      'L’avion de Saint-Exupéry a disparu en 1944. On l’a retrouvé au large de Marseille.',
+      'Le Petit Prince y rencontre un roi, un vaniteux, un buveur, un businessman, un allumeur de réverbères et un géographe.',
   },
   {
     type: 'number',
@@ -348,7 +369,8 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'Schtroumpfs',
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Le Grand Schtroumpf a 542 ans, et les autres une centaine d’années.',
+    explanation:
+      'Dans « Le Centième Schtroumpf », le Grand Schtroumpf n’en compte que 99. Un reflet sorti d’un miroir devient le centième.',
   },
   {
     type: 'choice',
@@ -356,7 +378,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Idéfix suit Obélix partout, et pleure quand on abat un arbre.',
+    explanation:
+      'C’est le chien d’Obélix. Il le suit depuis « Le Tour de Gaule d’Astérix », et pleure quand on abat un arbre.',
   },
   {
     type: 'choice',
@@ -364,7 +387,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['En fourrure', 'En or', 'En verre', 'En soie'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'Balzac croyait à une faute : pour lui, il fallait lire « vair », une fourrure.',
+    explanation:
+      'Balzac croyait à une faute : pour lui, il fallait lire « vair », une fourrure. Mais Perrault a bien écrit « verre ».',
   },
   {
     type: 'choice',
@@ -373,7 +397,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'medium',
     explanation:
-      'Interdits par un tribunal en 1857, six de ces poèmes n’ont été autorisés qu’en 1949.',
+      'Il a publié ce recueil en 1857. Un tribunal a interdit six poèmes, jugés choquants : ils n’ont été autorisés qu’en 1949.',
   },
   {
     type: 'choice',
@@ -382,8 +406,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation:
-      'En 2021, vingt statues du Chat, d’environ deux tonnes chacune, ont occupé les Champs-Élysées.',
+    explanation: 'Il a créé ce gros chat à cravate en 1983, pour le journal « Le Soir ».',
   },
   {
     type: 'choice',
@@ -393,7 +416,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
     explanation:
-      'Tolkien a inventé le premier en corrigeant des examens, sur une page laissée vide.',
+      'Les hobbits sont petits, avec des pieds poilus, et vivent dans la Comté. Frodon doit aller détruire l’Anneau.',
   },
   {
     type: 'text',
@@ -403,7 +426,8 @@ export const BOOKS: ThemeQuestion[] = [
     nearMisses: ['Sherlock Holmes', 'Maigret', 'Miss Marple'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'À sa mort, en 1975, le New York Times a publié sa nécrologie en première page.',
+    explanation:
+      'Cet ancien policier s’est réfugié en Angleterre pendant la Première Guerre mondiale. Il apparaît dans un roman de 1920.',
   },
   {
     type: 'text',
@@ -412,7 +436,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Monte-Cristo', 'Edmond Dantès', 'Dantès'],
     nearMisses: ['Jean Valjean', 'D’Artagnan', 'Arsène Lupin'],
     difficulty: 'medium',
-    explanation: 'Au château, on montre aux touristes le trou creusé dans son cachot.',
+    explanation:
+      'C’est Edmond Dantès, enfermé 14 ans sur une fausse accusation. Il doit son titre à l’île où il a trouvé un trésor.',
   },
   {
     type: 'number',
@@ -422,7 +447,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'medium',
     explanation:
-      'Un vrai marin, Alexander Selkirk, avait survécu plus de quatre ans, seul sur une île.',
+      'Le roman le dit au jour près : 28 ans, 2 mois et 19 jours. Un vrai marin, Alexander Selkirk, avait tenu plus de quatre ans.',
   },
   {
     type: 'number',
@@ -432,7 +457,7 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'romans',
     difficulty: 'medium',
     explanation:
-      'Zola est mort asphyxié par une cheminée bouchée : accident ou meurtre, on ne sait pas.',
+      'Zola y suit une même famille sous Napoléon III. Il a publié ces vingt romans entre 1871 et 1893, presque un par an.',
   },
   {
     type: 'choice',
@@ -441,7 +466,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Cyrano a vraiment existé, et a écrit un voyage imaginaire sur la Lune.',
+    explanation:
+      'Cyrano était un écrivain du 17e siècle, qui a imaginé un voyage sur la Lune. Edmond Rostand en a fait un héros en 1897.',
   },
   {
     type: 'choice',
@@ -449,7 +475,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Cet auteur est mort quelques heures après avoir joué « Le Malade imaginaire ».',
+    explanation:
+      'Molière est un nom de scène, pris vers 1644, à ses débuts d’acteur. Il n’a jamais expliqué ce choix.',
   },
   {
     type: 'choice',
@@ -457,7 +484,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['James Joyce', 'Marcel Proust', 'Samuel Beckett', 'Virginia Woolf'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'Ses fans fêtent cette journée tous les 16 juin, dans les rues de Dublin.',
+    explanation:
+      'Cet Irlandais y suit des habitants de Dublin le 16 juin 1904. Ses fans fêtent cette journée chaque année.',
   },
   {
     type: 'choice',
@@ -466,7 +494,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Sur sa tombe, à Paris, un homme de bronze sort de terre, une rose à la main.',
+    explanation:
+      'Cet écrivain né à Tournai l’a publié en 1892. Un veuf y croise, à Bruges, une femme qui ressemble à son épouse morte.',
   },
   {
     type: 'choice',
@@ -474,7 +503,8 @@ export const BOOKS: ThemeQuestion[] = [
     choices: ['Borges', 'Neruda', 'García Márquez', 'Vargas Llosa'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'Trop pauvre pour payer l’envoi, l’auteur aurait posté le manuscrit en deux fois.',
+    explanation:
+      'Ce Colombien l’a publié en 1967. Il y raconte sept générations d’une famille, dans le village imaginaire de Macondo.',
   },
   {
     type: 'text',
@@ -483,7 +513,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: ['Kafka'],
     nearMisses: ['Milan Kundera', 'Stefan Zweig', 'Rainer Maria Rilke'],
     difficulty: 'hard',
-    explanation: 'Un ami devait brûler tous ses manuscrits après sa mort. Il les a publiés.',
+    explanation:
+      'Il l’a publiée en 1915. Gregor Samsa, un vendeur, se réveille changé en insecte, et sa famille finit par le rejeter.',
   },
   {
     type: 'text',
@@ -494,7 +525,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      '« Marsupilami » mélange « marsupial », « ami » et Pilou-Pilou, un animal de Popeye.',
+      'L’animal est apparu en 1952 dans « Spirou et Fantasio ». Son nom mélange « marsupial », « ami » et Pilou-Pilou, de Popeye.',
   },
   {
     type: 'text',
@@ -503,7 +534,8 @@ export const BOOKS: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Charlotte Brontë', 'Anne Brontë', 'Jane Austen'],
     difficulty: 'hard',
-    explanation: 'En 1842, cette romancière a passé quelques mois dans un pensionnat de Bruxelles.',
+    explanation:
+      'Elle l’a publié en 1847, sous le nom d’Ellis Bell. C’est son seul roman. Sa sœur Charlotte a écrit « Jane Eyre ».',
   },
   {
     type: 'number',
@@ -512,7 +544,8 @@ export const BOOKS: ThemeQuestion[] = [
     margin: 400,
     unit: 'personnages',
     difficulty: 'hard',
-    explanation: 'Sa femme, Sophie, a recopié plusieurs fois l’énorme manuscrit à la main.',
+    explanation:
+      'Le roman suit cinq familles russes pendant les guerres contre Napoléon. Environ 160 personnages ont vraiment existé.',
   },
   {
     type: 'number',
@@ -522,7 +555,8 @@ export const BOOKS: ThemeQuestion[] = [
     unit: 'bibles',
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Il en reste 49, et plusieurs n’ont plus toutes leurs pages.',
+    explanation:
+      'Une lettre de 1455 parle de 158 ou 180 exemplaires. C’était énorme : un copiste pouvait passer plus d’un an sur un seul.',
   },
   {
     type: 'number',
@@ -533,7 +567,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Sur internet, un générateur de fausses couvertures a rendu l’héroïne célèbre une seconde fois.',
+      'Les Belges Gilbert Delahaye et Marcel Marlier ont lancé la série. Il en est sorti environ un par an.',
   },
   {
     type: 'choice',
@@ -542,7 +576,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Mythes et légendes'],
     difficulty: 'hard',
-    explanation: 'L’« Iliade » s’arrête avant : c’est l’« Odyssée » qui parle du cheval.',
+    explanation:
+      'L’« Iliade » s’arrête avant, aux funérailles du Troyen Hector. C’est l’« Odyssée » qui parle du cheval.',
   },
   {
     type: 'choice',
@@ -561,7 +596,8 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 3,
     otherWordings: ['Pansy O’Hara'],
     difficulty: 'hard',
-    explanation: 'L’autrice, Margaret Mitchell, ne l’a changé que juste avant l’impression.',
+    explanation:
+      '« Pansy » veut dire « pensée », la fleur. L’éditeur a demandé un autre prénom à Margaret Mitchell, juste avant l’impression.',
   },
   {
     type: 'choice',
@@ -571,7 +607,7 @@ export const BOOKS: ThemeQuestion[] = [
     otherWordings: ['Ses habits', 'Ses affaires', 'Son costume', 'Vêtements', 'Habits'],
     difficulty: 'medium',
     explanation:
-      'Resté chez lui en tricot de laine gris, il a écrit près de 200 000 mots en quelques mois.',
+      'Sans habits pour sortir, il était obligé de rester écrire. Il n’avait gardé qu’un grand tricot de laine gris.',
   },
   {
     type: 'choice',
@@ -597,8 +633,7 @@ export const BOOKS: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Une longue corde', 'Une corde à nœuds', 'Une échelle de corde'],
     difficulty: 'medium',
-    explanation:
-      'Il avait aussi peur d’être enterré vivant : un mot près du lit disait qu’il n’était pas mort.',
+    explanation: 'Avec cette corde, il aurait pu s’enfuir par la fenêtre si son hôtel avait brûlé.',
   },
   {
     type: 'choice',

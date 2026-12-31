@@ -7,7 +7,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Le Titanic', 'Le Lusitania', 'Le Britannic', 'L’Olympic'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Sa quatrième cheminée était fausse : elle servait au style et à l’aération.',
+    explanation:
+      'Il faisait son tout premier voyage, de Southampton à New York. Le Lusitania, lui, a été torpillé en 1915.',
   },
   {
     type: 'text',
@@ -16,7 +17,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Ambiorix', 'Astérix', 'Clovis'],
     difficulty: 'easy',
-    explanation: 'César l’a gardé en prison, puis exhibé dans les rues de Rome en 46 avant J.-C.',
+    explanation:
+      'Il avait uni une grande partie des peuples gaulois contre Rome. Encerclé et affamé, il s’est rendu en 52 avant J.-C.',
   },
   {
     type: 'choice',
@@ -25,7 +27,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
-    explanation: 'Son nom veut dire « vieille montagne ».',
+    explanation:
+      'Ils l’ont bâti au XVe siècle, dans les Andes du Pérou. Mayas, Aztèques et Olmèques vivaient bien plus au nord.',
   },
   {
     type: 'number',
@@ -33,7 +36,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1821,
     margin: 40,
     difficulty: 'medium',
-    explanation: 'Son corps n’est revenu à Paris qu’en 1840.',
+    explanation:
+      'Vaincu à Waterloo en 1815, Napoléon était prisonnier des Britanniques sur cette île. Il y est mort à 51 ans.',
   },
   {
     type: 'choice',
@@ -42,7 +46,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Avec une quarantaine de minutes, c’est la guerre la plus courte de l’histoire.',
+    explanation:
+      'Le nouveau sultan ne plaisait pas aux Britanniques : leurs navires ont bombardé son palais pendant une quarantaine de minutes.',
   },
   {
     type: 'text',
@@ -51,7 +56,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Vienne', 'Belgrade', 'Zagreb'],
     difficulty: 'hard',
-    explanation: 'Personne n’avait prévenu les chauffeurs que l’itinéraire avait changé.',
+    explanation:
+      'Le 28 juin, un Serbe de Bosnie, Gavrilo Princip, y a tiré sur l’héritier d’Autriche. La Première Guerre mondiale a suivi.',
   },
   {
     type: 'choice',
@@ -59,7 +65,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Louis XIV', 'Louis XVI', 'Louis XVIII', 'Charles X'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Sa femme, Marie-Antoinette, a connu le même sort neuf mois plus tard.',
+    explanation:
+      'La Révolution l’a jugé pour trahison, et exécuté le 21 janvier 1793. Louis XVIII et Charles X étaient ses petits frères.',
   },
   {
     type: 'choice',
@@ -67,7 +74,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Le mur d’Hadrien', 'La muraille de Chine', 'Le mur de Berlin', 'Le mur des Fédérés'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Il a coupé la ville en deux pendant 28 ans.',
+    explanation:
+      'Il coupait la ville en deux depuis 1961. Ce soir-là, l’Allemagne de l’Est a annoncé que ses habitants pouvaient passer.',
   },
   {
     type: 'text',
@@ -76,7 +84,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Colomb', 'Christopher Columbus', 'Cristobal Colon'],
     nearMisses: ['Magellan', 'Amerigo Vespucci', 'Vasco de Gama'],
     difficulty: 'easy',
-    explanation: 'Jusqu’à sa mort, il est resté persuadé d’avoir atteint les Indes.',
+    explanation:
+      'Il cherchait une route vers l’Asie par l’ouest, pour le compte de l’Espagne. L’Amérique se trouvait sur le chemin.',
   },
   {
     type: 'number',
@@ -84,7 +93,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1789,
     margin: 30,
     difficulty: 'easy',
-    explanation: 'Il n’y restait que sept prisonniers.',
+    explanation:
+      'Le 14 juillet, des Parisiens cherchaient de la poudre dans cette prison royale. C’est le début de la Révolution française.',
   },
   {
     type: 'choice',
@@ -92,7 +102,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Rouen', 'Orléans', 'Reims', 'Paris'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Elle avait environ 19 ans.',
+    explanation:
+      'Les Anglais tenaient la ville, et c’est là qu’ils l’ont fait juger pour hérésie. Jeanne d’Arc avait environ 19 ans.',
   },
   {
     type: 'choice',
@@ -100,7 +111,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Carthage', 'Syracuse', 'Ostie', 'Pompéi'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'On y a trouvé une mosaïque qui dit « Attention au chien ».',
+    explanation:
+      'Cette ville romaine était à une dizaine de km du volcan. Des mètres de cendres et de pierres l’ont recouverte, et conservée.',
   },
   {
     type: 'number',
@@ -109,7 +121,8 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 30,
     unit: 'ans',
     difficulty: 'medium',
-    explanation: 'Elle a commencé en 1337 et fini en 1453, avec de longues trêves.',
+    explanation:
+      'La France et l’Angleterre se sont battues de 1337 à 1453, avec de longues trêves. « Cent Ans » est un chiffre rond.',
   },
   {
     type: 'text',
@@ -118,7 +131,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Cléopâtre VII'],
     nearMisses: ['Néfertiti', 'Hatchepsout'],
     difficulty: 'medium',
-    explanation: 'Elle est plus proche de nous que de la construction de la pyramide de Khéops.',
+    explanation:
+      'Elle s’était alliée à César pour garder son trône. Leur fils, surnommé Césarion, est né en 47 avant J.-C.',
   },
   {
     type: 'choice',
@@ -127,7 +141,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'hard',
     explanation:
-      'Sur environ 240 marins partis avec Magellan, 18 seulement sont revenus avec Elcano.',
+      'Magellan est mort aux Philippines en 1521. Ce marin basque a ramené le dernier navire en Espagne un an plus tard.',
   },
   {
     type: 'choice',
@@ -135,7 +149,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['La Suède', 'La Finlande', 'La Norvège', 'La Suisse'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'En Belgique, elles ont dû attendre 1948 pour élire le Parlement.',
+    explanation:
+      'Elle faisait pourtant encore partie de l’Empire russe. La Norvège a suivi en 1913, et la Suisse seulement en 1971.',
   },
   {
     type: 'number',
@@ -143,7 +158,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 476,
     margin: 150,
     difficulty: 'hard',
-    explanation: 'Romulus Augustule n’était encore qu’un adolescent.',
+    explanation:
+      'Le chef germain Odoacre a chassé le jeune Romulus Augustule. L’empire d’Orient, lui, a tenu jusqu’en 1453.',
   },
   {
     type: 'text',
@@ -160,7 +176,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Cette image vient surtout des costumes d’opéra du XIXe siècle.',
+    explanation:
+      'Les casques retrouvés n’ont pas de cornes. Cette image vient surtout des costumes d’opéra du XIXe siècle.',
   },
   {
     type: 'choice',
@@ -168,7 +185,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Louis XIV', 'Louis XV', 'Henri IV', 'François Ier'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Avec 72 ans de règne, Louis XIV bat même Élisabeth II.',
+    explanation:
+      'Il avait pris le Soleil pour emblème. À 14 ans, il avait même dansé en costume de Soleil dans un ballet de la cour.',
   },
   {
     type: 'text',
@@ -178,7 +196,7 @@ export const HISTORY: ThemeQuestion[] = [
     nearMisses: ['Robert Kennedy', 'Abraham Lincoln'],
     difficulty: 'easy',
     explanation:
-      'Lee Harvey Oswald, arrêté pour ce meurtre, a été abattu deux jours plus tard, en direct à la télé.',
+      'Il traversait la ville en voiture décapotée quand on lui a tiré dessus. Lee Harvey Oswald a été arrêté le jour même.',
   },
   {
     type: 'choice',
@@ -186,7 +204,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Ramsès II', 'Khéops', 'Toutânkhamon', 'Akhenaton'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'La reine Élisabeth de Belgique a visité le tombeau dès février 1923.',
+    explanation:
+      'L’Anglais Howard Carter a trouvé sa tombe dans la Vallée des Rois. La plupart des autres étaient pillées depuis longtemps.',
   },
   {
     type: 'number',
@@ -195,7 +214,8 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 5,
     unit: 'épouses',
     difficulty: 'easy',
-    explanation: 'Deux d’entre elles ont fini décapitées.',
+    explanation:
+      'Henri VIII a répudié deux épouses et fait décapiter deux autres. Une est morte après un accouchement, la dernière lui a survécu.',
   },
   {
     type: 'choice',
@@ -204,7 +224,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'La fête de la Communauté flamande, le 11 juillet, rappelle cette bataille.',
+    explanation:
+      'Les chevaliers français en portaient, et beaucoup sont morts ce jour-là. D’où le nom de « bataille des Éperons d’or ».',
   },
   {
     type: 'text',
@@ -213,7 +234,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Midway', 'Guam'],
     difficulty: 'medium',
-    explanation: 'Du pétrole remonte encore de l’épave du cuirassé Arizona, coulé ce jour-là.',
+    explanation:
+      'Le Japon voulait détruire la flotte américaine du Pacifique. Dès le lendemain, les États-Unis sont entrés en guerre.',
   },
   {
     type: 'choice',
@@ -222,7 +244,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Sciences'],
     difficulty: 'medium',
-    explanation: 'Un Grec, Ératosthène, avait déjà calculé son tour au IIIe siècle avant J.-C.',
+    explanation:
+      'Les savants la savaient ronde, comme les Grecs. Ératosthène avait même calculé son tour au IIIe siècle avant J.-C.',
   },
   {
     type: 'choice',
@@ -236,7 +259,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Insolite'],
     difficulty: 'hard',
-    explanation: 'Les trois hommes ont survécu à une chute d’une vingtaine de mètres.',
+    explanation:
+      'En 1618, des protestants ont défenestré des hommes de l’empereur, un catholique. La guerre qui a suivi a duré jusqu’en 1648.',
   },
   {
     type: 'number',
@@ -246,7 +270,8 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'm',
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    explanation: 'La comète de Halley y est brodée, comme un mauvais présage pour le roi Harold.',
+    explanation:
+      'Comme une BD géante, la broderie raconte, scène après scène, la conquête de l’Angleterre par Guillaume de Normandie, en 1066.',
   },
   {
     type: 'text',
@@ -256,7 +281,8 @@ export const HISTORY: ThemeQuestion[] = [
     nearMisses: ['Vercingétorix', 'Boduognat'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Ambiorix s’est enfui, et César ne l’a jamais attrapé. Sa statue est à Tongres.',
+    explanation:
+      'Il a promis aux Romains de les laisser partir, puis les a attaqués dans un vallon. Sa statue se trouve à Tongres.',
   },
   {
     type: 'choice',
@@ -266,7 +292,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Sport'],
     difficulty: 'easy',
     explanation:
-      'Les athlètes y couraient tout nus, et les femmes mariées n’avaient pas le droit de regarder.',
+      'On y honorait Zeus à Olympie, tous les quatre ans, depuis 776 avant J.-C. selon la tradition. D’où le nom de ces Jeux.',
   },
   {
     type: 'choice',
@@ -275,7 +301,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Animaux'],
     difficulty: 'easy',
-    explanation: 'D’après l’historien Polybe, un seul a survécu au premier hiver en Italie.',
+    explanation:
+      'Hannibal en avait 37, pour effrayer l’armée romaine. Presque tous sont morts dès le premier hiver en Italie.',
   },
   {
     type: 'text',
@@ -284,7 +311,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Mandela'],
     nearMisses: ['Desmond Tutu', 'Steve Biko', 'Frederik de Klerk'],
     difficulty: 'easy',
-    explanation: 'Son prix Nobel de la paix, il l’a partagé avec le président qui l’avait libéré.',
+    explanation:
+      'Il combattait l’apartheid, qui privait les Noirs de leurs droits. Libéré en 1990, il a été élu président en 1994.',
   },
   {
     type: 'number',
@@ -294,7 +322,8 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'ans',
     otherThemes: ['Livres et BD'],
     difficulty: 'easy',
-    explanation: 'Dans ses pages, la jeune fille s’adresse à une amie imaginaire, Kitty.',
+    explanation:
+      'Anne Frank a reçu ce cahier pour ses 13 ans, en juin 1942. Un mois plus tard, sa famille se cachait à Amsterdam.',
   },
   {
     type: 'choice',
@@ -302,7 +331,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Les grognards', 'Les zouaves', 'Les poilus', 'Les dragons'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'En 1914, ils portaient encore un pantalon rouge vif : une cible parfaite.',
+    explanation:
+      'En argot, « poilu » voulait déjà dire « courageux ». Les grognards, eux, étaient les vieux soldats de Napoléon.',
   },
   {
     type: 'text',
@@ -311,7 +341,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Mussolini'],
     nearMisses: ['Francisco Franco', 'Adolf Hitler', 'Silvio Berlusconi'],
     difficulty: 'easy',
-    explanation: 'Avant la politique, ce dictateur a été instituteur, puis journaliste.',
+    explanation:
+      '« Duce » veut dire « chef » ou « guide » en italien. Il a dirigé l’Italie fasciste de 1922 à 1943.',
   },
   {
     type: 'choice',
@@ -319,7 +350,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Gengis Khan', 'Attila', 'Tamerlan', 'Kubilai Khan'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: '« Gengis Khan » est un titre : à sa naissance, on l’avait appelé Temüjin.',
+    explanation:
+      'Né Temüjin, il a uni les tribus mongoles, et reçu ce titre en 1206. Kubilai Khan, lui, était son petit-fils.',
   },
   {
     type: 'choice',
@@ -327,7 +359,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Il mesurait environ 1,68 mètre, plutôt plus que la moyenne des Français d’alors.',
+    explanation:
+      'Napoléon mesurait environ 1,68 mètre, plutôt plus que la moyenne des Français d’alors.',
   },
   {
     type: 'number',
@@ -337,7 +370,7 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'ans',
     difficulty: 'easy',
     explanation:
-      'Ce conquérant a donné son nom à de nombreuses villes, et celui de son cheval à une autre.',
+      'Roi à 20 ans, Alexandre avait conquis un empire jusqu’à l’Inde. Une fièvre l’a emporté à Babylone, en 323 avant J.-C.',
   },
   {
     type: 'text',
@@ -348,7 +381,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'easy',
     explanation:
-      'À son retour, une paysanne et sa petite-fille l’ont vu tomber du ciel dans leur champ.',
+      'Le 12 avril 1961, ce Soviétique a fait le tour de la Terre en 108 minutes. Armstrong, lui, a marché sur la Lune en 1969.',
   },
   {
     type: 'choice',
@@ -356,7 +389,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Utah', 'Omaha', 'Dakota', 'Juno'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'Les deux autres plages s’appelaient Gold et Sword.',
+    explanation:
+      'Utah et Omaha étaient des plages américaines, et Juno une plage canadienne. Les deux autres s’appelaient Gold et Sword.',
   },
   {
     type: 'choice',
@@ -364,7 +398,8 @@ export const HISTORY: ThemeQuestion[] = [
     choices: ['Perse', 'Moghol', 'Byzantin', 'Ottoman'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'En 1529, ses troupes ont assiégé Vienne, sans réussir à la prendre.',
+    explanation:
+      'Au XVIe siècle, ce sultan régnait de la Hongrie à l’Égypte, depuis Istanbul, prise aux Byzantins en 1453.',
   },
   {
     type: 'text',
@@ -373,7 +408,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Grigori Raspoutine'],
     nearMisses: ['Lénine', 'Ivan le Terrible', 'Trotski'],
     difficulty: 'medium',
-    explanation: 'Le groupe disco Boney M. en a fait un tube, en 1978.',
+    explanation:
+      'Il semblait soulager Alexis, le fils hémophile de la tsarine. Des nobles, inquiets de son influence, l’ont tué en 1916.',
   },
   {
     type: 'number',
@@ -382,7 +418,8 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 15,
     unit: 'coups',
     difficulty: 'medium',
-    explanation: 'Selon le médecin qui a examiné le corps, un seul était mortel.',
+    explanation:
+      'Des dizaines de sénateurs avaient comploté contre César. Selon le médecin qui a examiné le corps, un seul coup était mortel.',
   },
   {
     type: 'choice',
@@ -392,7 +429,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'medium',
     explanation:
-      'Ce nom apparaît pour la première fois en 1507, sur la carte d’un cartographe allemand.',
+      'Il a compris que ces terres étaient un nouveau continent, et pas l’Asie. Un cartographe lui a rendu hommage en 1507.',
   },
   {
     type: 'choice',
@@ -401,7 +438,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Animaux', 'Insolite'],
     difficulty: 'medium',
-    explanation: 'À Falaise, en 1386, une truie a même été condamnée à mort.',
+    explanation:
+      'À Falaise, en 1386, une truie qui avait tué un enfant a été jugée, condamnée à mort et pendue.',
   },
   {
     type: 'number',
@@ -412,7 +450,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Art et monuments'],
     difficulty: 'medium',
     explanation:
-      'Ces statues étaient peintes de couleurs vives, qui s’abîment dès qu’on les déterre.',
+      'Cette armée devait protéger l’empereur dans l’au-delà. Le nombre est estimé, car beaucoup de soldats sont encore enterrés.',
   },
   {
     type: 'choice',
@@ -421,7 +459,7 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 2,
     difficulty: 'medium',
     explanation:
-      '« Qu’ils mangent de la brioche » : elle n’a sans doute jamais prononcé cette phrase.',
+      'Née à Vienne, Marie-Antoinette a épousé le futur Louis XVI à 14 ans, pour renforcer l’alliance entre les deux pays.',
   },
   {
     type: 'text',
@@ -432,7 +470,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'medium',
     explanation:
-      'Des ports isolaient les bateaux quarante jours : de là vient le mot « quarantaine ».',
+      'Sa bactérie se transmet surtout par les piqûres de puces. Arrivée par bateau en 1347, la peste a vite traversé l’Europe.',
   },
   {
     type: 'number',
@@ -442,7 +480,7 @@ export const HISTORY: ThemeQuestion[] = [
     unit: 'heures',
     difficulty: 'medium',
     explanation:
-      'L’aviateur n’avait emporté que quelques sandwichs, et pas de radio, pour rester léger.',
+      'Lindbergh a parcouru environ 5 800 km sans escale, de New York à Paris, à quelque 170 km/h. Il a lutté contre le sommeil.',
   },
   {
     type: 'choice',
@@ -452,7 +490,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'hard',
     explanation:
-      'Mexico est bâtie par-dessus, et la ville s’enfonce encore dans le sol de l’ancien lac.',
+      'Elle était bâtie sur une île, là où se trouve Mexico aujourd’hui. Cuzco, elle, était la capitale des Incas.',
   },
   {
     type: 'choice',
@@ -489,7 +527,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: ['Boudica', 'Boudicca'],
     nearMisses: ['Cléopâtre', 'Guenièvre', 'Marie Stuart'],
     difficulty: 'hard',
-    explanation: 'Sous Londres, une couche de terre brûlée garde encore la trace de l’incendie.',
+    explanation:
+      'Les Romains avaient pris ses terres et l’avaient fait fouetter. Vers l’an 60, elle a soulevé son peuple, les Icènes.',
   },
   {
     type: 'number',
@@ -498,7 +537,7 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 150,
     difficulty: 'hard',
     explanation:
-      'Cet empereur gardait des tablettes sous son oreiller, pour s’exercer à écrire la nuit.',
+      'Charlemagne régnait déjà sur une grande partie de l’Europe. Le pape l’a couronné à Rome, le jour de Noël.',
   },
   {
     type: 'choice',
@@ -507,7 +546,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    explanation: '« Salomon, je t’ai surpassé ! », aurait-il crié en y entrant la première fois.',
+    explanation:
+      'Une émeute avait brûlé l’église précédente, en 532. Il a fait bâtir celle-ci en cinq ans, avec une immense coupole.',
   },
   {
     type: 'text',
@@ -516,7 +556,8 @@ export const HISTORY: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Néfertiti', 'Cléopâtre', 'Néfertari'],
     difficulty: 'hard',
-    explanation: 'Après sa mort, on a effacé son nom et son image de nombreux monuments.',
+    explanation:
+      'La fausse barbe était un signe du pouvoir des pharaons, presque tous des hommes. Elle a régné une vingtaine d’années.',
   },
   {
     type: 'number',
@@ -525,7 +566,8 @@ export const HISTORY: ThemeQuestion[] = [
     margin: 250,
     unit: 'caisses',
     difficulty: 'hard',
-    explanation: 'Une partie des révoltés s’étaient déguisés en Mohawks.',
+    explanation:
+      'Les colons refusaient de payer une taxe anglaise sur le thé. Ils ont vidé trois navires : plus de 40 tonnes en tout.',
   },
   {
     type: 'choice',
@@ -535,7 +577,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'hard',
     explanation:
-      'L’empereur Vespasien a taxé son commerce : « L’argent n’a pas d’odeur », disait-il.',
+      'L’urine vieillie contient de l’ammoniaque, qui enlève la graisse. L’empereur Vespasien a même taxé son commerce.',
   },
   {
     type: 'text',
@@ -545,7 +587,7 @@ export const HISTORY: ThemeQuestion[] = [
     nearMisses: ['Hindenburg', 'Metternich', 'Guillaume Ier'],
     difficulty: 'hard',
     explanation:
-      'L’Empire allemand est né en France, dans la galerie des Glaces du château de Versailles.',
+      'Ministre du roi de Prusse, il a réuni les États allemands après trois guerres : contre le Danemark, l’Autriche et la France.',
   },
   {
     type: 'choice',
@@ -554,7 +596,8 @@ export const HISTORY: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Les troupes belges l’ont pris en 1916, depuis le Congo voisin.',
+    explanation:
+      'Le Rwanda faisait partie de l’Afrique orientale allemande. Les troupes belges l’ont pris en 1916, depuis le Congo voisin.',
   },
   {
     type: 'choice',
@@ -564,7 +607,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherWordings: ['Barbe', 'Une longue barbe', 'Sa moustache', 'Barbe et moustache', 'Ses poils'],
     difficulty: 'hard',
     explanation:
-      'Celui qui payait recevait un jeton, avec une barbe dessinée dessus, à montrer en cas de contrôle.',
+      'Le tsar voulait que les Russes ressemblent aux Européens de l’Ouest. Celui qui payait recevait un jeton à montrer.',
   },
   {
     type: 'choice',
@@ -575,7 +618,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'Il mangeait les pommes de terre d’un Américain. Il est resté la seule victime du conflit.',
+      'Il mangeait les pommes de terre d’un Américain, qui l’a abattu, sur une île que les deux pays se disputaient.',
   },
   {
     type: 'choice',
@@ -591,7 +634,8 @@ export const HISTORY: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'En anglais, ces dentiers s’appelaient des « dents de Waterloo ».',
+    explanation:
+      'De vraies dents semblaient plus naturelles que l’ivoire. En anglais, on parlait de « dents de Waterloo ».',
   },
   {
     type: 'choice',
@@ -609,7 +653,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Mots et expressions'],
     difficulty: 'hard',
     explanation:
-      'À Londres, Mary Smith soufflait des pois secs sur les fenêtres avec une sarbacane.',
+      'Peu d’ouvriers avaient un réveil. On tapait donc à leur fenêtre avec une longue perche, pour quelques sous par semaine.',
   },
   {
     type: 'choice',
@@ -626,7 +670,7 @@ export const HISTORY: ThemeQuestion[] = [
     otherThemes: ['Sciences'],
     difficulty: 'hard',
     explanation:
-      'Il en fallait tant que l’Allemagne aurait interdit un temps de faire des saucisses.',
+      'La membrane de ces boyaux est légère et laisse peu passer l’hydrogène. Il en fallait environ 250 000 pour un seul zeppelin.',
   },
   {
     type: 'choice',
@@ -642,6 +686,7 @@ export const HISTORY: ThemeQuestion[] = [
       'Son discours',
     ],
     difficulty: 'medium',
-    explanation: 'Il a quand même parlé longtemps au public avant d’aller à l’hôpital.',
+    explanation:
+      'Le texte, 50 pages pliées, était dans sa poche avec un étui à lunettes. Blessé, Roosevelt a quand même parlé longtemps.',
   },
 ];

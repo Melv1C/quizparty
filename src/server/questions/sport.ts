@@ -7,7 +7,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le squash', 'Le padel', 'Le tennis de table', 'Le badminton'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'Un volant traditionnel est fait de 16 plumes, le plus souvent d’oie.',
+    explanation:
+      'Le volant est un bouchon entouré de plumes ou de plastique. Dans les trois autres sports, on frappe une balle.',
   },
   {
     type: 'text',
@@ -17,7 +18,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Le badminton', 'Le tennis de table', 'Le padel'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'Henin a battu Clijsters dans trois finales de Grand Chelem.',
+    explanation:
+      'Clijsters, une Limbourgeoise, a pris la première place en août 2003. Henin, une Wallonne, l’a remplacée en octobre.',
   },
   {
     type: 'choice',
@@ -25,7 +27,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Vert', 'À pois rouges', 'Blanc', 'Jaune'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'Le classement existe depuis 1975, mais son maillot a disparu de 1989 à 1999.',
+    explanation:
+      'Il va au mieux classé des moins de 26 ans. Le jaune est pour le premier, le vert pour les points et les pois pour la montagne.',
   },
   {
     type: 'number',
@@ -35,7 +38,7 @@ export const SPORT: ThemeQuestion[] = [
     unit: 'm',
     difficulty: 'medium',
     explanation:
-      'Les premiers étaient des caisses de pêches : il fallait aller y rechercher la balle.',
+      'Ça fait dix pieds : la hauteur du balcon où James Naismith a cloué les premiers paniers, des caisses de pêches, en 1891.',
   },
   {
     type: 'choice',
@@ -45,7 +48,7 @@ export const SPORT: ThemeQuestion[] = [
     otherThemes: ['Belgique', 'Histoire'],
     difficulty: 'hard',
     explanation:
-      'C’est là que le drapeau aux cinq anneaux a flotté sur les Jeux pour la première fois.',
+      'Elle a reçu les Jeux en hommage à la Belgique, qui avait beaucoup souffert pendant la Première Guerre mondiale.',
   },
   {
     type: 'text',
@@ -54,7 +57,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: [],
     nearMisses: ['Le jiu-jitsu', 'La samba', 'Le krav-maga'],
     difficulty: 'hard',
-    explanation: 'On raconte que des esclaves déguisaient ainsi leurs combats en danse.',
+    explanation:
+      'Des esclaves africains l’ont créée au Brésil. On raconte qu’ils déguisaient leurs combats en danse devant leurs maîtres.',
   },
   {
     type: 'choice',
@@ -62,7 +66,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['La Croatie', 'La France', 'L’Allemagne', 'Le Brésil'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'En demi-finale, elle a battu la Belgique 1 à 0.',
+    explanation:
+      'Elle a battu la Croatie 4 à 2 en finale, à Moscou. C’était son deuxième titre, vingt ans après celui de 1998.',
   },
   {
     type: 'choice',
@@ -70,7 +75,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le billard', 'Le curling', 'Le bowling', 'Le golf'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Une partie parfaite vaut 300 points : 12 strikes de suite.',
+    explanation:
+      'Faire un strike, c’est renverser les dix quilles d’un coup. Faire un spare, c’est y arriver en deux lancers.',
   },
   {
     type: 'text',
@@ -80,7 +86,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Axel Merckx', 'Rik Van Looy', 'Bernard Hinault'],
     otherThemes: ['Belgique'],
     difficulty: 'easy',
-    explanation: 'C’est la fille d’un de ses rivaux, âgée de 12 ans, qui a trouvé ce surnom.',
+    explanation:
+      'Il voulait tout gagner et ne laissait rien aux autres : 525 victoires sur route, dont cinq Tours de France.',
   },
   {
     type: 'number',
@@ -89,7 +96,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 10,
     unit: 'km',
     difficulty: 'easy',
-    explanation: 'Aux Jeux de Londres, en 1908, le départ était au château de Windsor.',
+    explanation:
+      'Aux Jeux de Londres, en 1908, on a couru du château de Windsor à la loge royale du stade. Cette distance est restée.',
   },
   {
     type: 'choice',
@@ -97,7 +105,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['En Écosse', 'Au Canada', 'En Norvège', 'En Suisse'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Le granit des pierres olympiques vient d’une petite île déserte, Ailsa Craig.',
+    explanation:
+      'Au 16e siècle, on y faisait déjà glisser des pierres sur les lacs gelés. Des Écossais ont ensuite apporté ce jeu au Canada.',
   },
   {
     type: 'choice',
@@ -105,7 +114,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['La bleue', 'La violette', 'La rouge', 'La marron'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Les plus grands maîtres, eux, portent une ceinture rouge.',
+    explanation:
+      'Les couleurs foncent avec le niveau : blanche, jaune, orange, verte, bleue, marron, puis noire.',
   },
   {
     type: 'number',
@@ -114,7 +124,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 8,
     unit: 'fois',
     difficulty: 'medium',
-    explanation: 'Il n’y a perdu que 4 matchs sur 116.',
+    explanation:
+      'Nadal a gagné le premier en 2005, à 19 ans, et le dernier en 2022. Il n’y a perdu que 4 matchs sur 116.',
   },
   {
     type: 'text',
@@ -123,7 +134,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Muhammad Ali', 'Ali'],
     nearMisses: ['Mike Tyson', 'George Foreman', 'Joe Frazier'],
     difficulty: 'medium',
-    explanation: 'En 1967, il a perdu son titre pour avoir refusé d’aller au Vietnam.',
+    explanation:
+      'Il a changé de nom en 1964, quand il est devenu musulman. Pour lui, Cassius Clay était un « nom d’esclave ».',
   },
   {
     type: 'choice',
@@ -131,7 +143,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['L’aïkido', 'Le kendo', 'Le sumo', 'Le karaté'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'Avant le combat, les lutteurs y jettent du sel pour le purifier.',
+    explanation:
+      'Le dohyo est un cercle d’argile de 4,55 mètres. Un lutteur perd s’il en sort, ou si autre chose que ses pieds touche le sol.',
   },
   {
     type: 'choice',
@@ -140,7 +153,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Il a été le premier à recevoir ce trophée au nom de Lev Yachine.',
+    explanation:
+      'Il n’a encaissé que quatre buts en quatre matchs. La Belgique a perdu 3 à 2 contre l’Allemagne, en huitième de finale.',
   },
   {
     type: 'number',
@@ -148,7 +162,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1903,
     margin: 40,
     difficulty: 'hard',
-    explanation: 'Son vainqueur, Maurice Garin, a été disqualifié l’année suivante.',
+    explanation:
+      'Le journal « L’Auto » a créé le Tour pour vendre plus que son concurrent. Maurice Garin a gagné cette première édition.',
   },
   {
     type: 'text',
@@ -157,7 +172,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Hauteur'],
     nearMisses: ['Le saut en longueur', 'Le saut à la perche', 'Le triple saut'],
     difficulty: 'hard',
-    explanation: 'Avec ce saut, il a gagné l’or olympique à Mexico en 1968.',
+    explanation:
+      'Sur le dos, le corps s’enroule autour de la barre. Avec ce saut, il a gagné l’or olympique à Mexico, en 1968.',
   },
   {
     type: 'choice',
@@ -174,7 +190,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Les Wallabies', 'Les Springboks', 'Les All Blacks', 'Les Pumas'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Le plus connu, « Ka Mate », raconte l’histoire d’un chef caché dans une fosse.',
+    explanation:
+      'C’est l’équipe de Nouvelle-Zélande. Le haka est une danse des Maoris, le premier peuple du pays, pour défier l’adversaire.',
   },
   {
     type: 'choice',
@@ -182,7 +199,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le cochonnet', 'Le carreau', 'Le pointeur', 'Le tireur'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: '« Pétanque » vient du provençal et veut dire « pieds ancrés » au sol.',
+    explanation:
+      'On marque en plaçant ses boules le plus près de lui. Un carreau, c’est un tir qui prend la place d’une boule adverse.',
   },
   {
     type: 'number',
@@ -191,7 +209,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 9,
     unit: 'trous',
     difficulty: 'easy',
-    explanation: 'En 1971, l’astronaute Alan Shepard a frappé deux balles de golf sur la Lune.',
+    explanation:
+      'Ça vient de Saint Andrews, en Écosse : en 1764, ce club célèbre est passé de 22 trous à 18, et les autres l’ont imité.',
   },
   {
     type: 'text',
@@ -201,7 +220,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Les barres parallèles', 'La barre fixe', 'La poutre'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'C’était la première médaille d’or olympique de la gymnastique belge.',
+    explanation:
+      'Elle y était déjà championne du monde. C’était la première médaille d’or olympique de la gymnastique belge.',
   },
   {
     type: 'number',
@@ -210,7 +230,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 6,
     unit: 'm',
     difficulty: 'medium',
-    explanation: 'En 1976, Panenka a donné l’Euro à son pays avec un tir tout doux, au milieu.',
+    explanation:
+      'C’est la conversion des 12 yards de la règle britannique de 1891. De là, le tireur marque environ trois fois sur quatre.',
   },
   {
     type: 'choice',
@@ -219,7 +240,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Au programme : sept épreuves en deux jours, du 100 m haies au 800 m.',
+    explanation:
+      '« Hepta » veut dire « sept » en grec : trois courses, deux sauts et deux lancers. Elle a gagné à Rio, à Tokyo et à Paris.',
   },
   {
     type: 'choice',
@@ -228,7 +250,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'L’idée vient d’une bande dessinée d’Enki Bilal, « Froid Équateur ».',
+    explanation:
+      'C’est le chess-boxing : on gagne par échec et mat ou par K.-O. L’idée vient d’une bande dessinée d’Enki Bilal.',
   },
   {
     type: 'choice',
@@ -237,7 +260,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Quatre ans plus tard, à Tokyo, il a gagné de nouveau, mais avec des chaussures.',
+    explanation:
+      'Ses nouvelles chaussures lui donnaient des ampoules. En 1964, à Tokyo, cet Éthiopien a gagné de nouveau, mais chaussé.',
   },
   {
     type: 'number',
@@ -246,7 +270,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 15,
     unit: 'médailles',
     difficulty: 'hard',
-    explanation: 'Il en a gagné huit rien qu’aux Jeux de Pékin, en 2008.',
+    explanation:
+      'Phelps en a gagné six à Athènes, huit à Pékin, quatre à Londres et cinq à Rio, entre 2004 et 2016.',
   },
   {
     type: 'text',
@@ -256,7 +281,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Le Paraguay', 'Le Brésil', 'L’Argentine'],
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'En finale, chaque équipe voulait son ballon : on a changé à la mi-temps.',
+    explanation:
+      'Ce pays organisait le tournoi, pour les 100 ans de sa Constitution. Il a battu l’Argentine 4 à 2 en finale.',
   },
   {
     type: 'choice',
@@ -265,7 +291,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'easy',
     explanation:
-      'Au début, un essai ne valait rien : il donnait seulement le droit d’essayer de tirer au but.',
+      'On aplatit le ballon derrière la ligne adverse. Au début, ça donnait juste le droit d’essayer un tir au but.',
   },
   {
     type: 'choice',
@@ -274,7 +300,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'easy',
     explanation:
-      'Roland Garros était un aviateur, le premier à traverser la Méditerranée sans escale.',
+      'Le stade y a été construit en 1928, pour la Coupe Davis. Roland Garros était un aviateur, mort à la guerre en 1918.',
   },
   {
     type: 'choice',
@@ -283,7 +309,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'Pendant le match, une pub de trente secondes coûte plusieurs millions de dollars.',
+      'Les champions des deux moitiés de la NFL, le championnat des États-Unis, s’y affrontent chaque année, en février.',
   },
   {
     type: 'choice',
@@ -291,7 +317,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Björn Borg', 'Pete Sampras', 'Roger Federer', 'Andre Agassi'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Enfant, ce champion était ramasseur de balles au tournoi de Bâle, sa ville.',
+    explanation:
+      'Il a gagné de 2003 à 2007, puis en 2009, 2012 et 2017. Sampras s’est arrêté à sept titres, et Borg à cinq.',
   },
   {
     type: 'choice',
@@ -300,7 +327,7 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'easy',
     explanation:
-      'En 1975, une marque de chocolat payait ce classement, et voulait se faire remarquer.',
+      'En 1975, le chocolat Poulain payait ce classement. Les pois auraient rappelé le papier de ses tablettes.',
   },
   {
     type: 'text',
@@ -309,7 +336,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Messi', 'Leo Messi'],
     nearMisses: ['Diego Maradona', 'Cristiano Ronaldo', 'Neymar'],
     difficulty: 'easy',
-    explanation: 'Son premier accord avec Barcelone a été signé sur une serviette en papier.',
+    explanation:
+      'Il a marqué deux buts en finale contre la France, battue aux tirs au but. C’était sa cinquième Coupe du monde.',
   },
   {
     type: 'text',
@@ -318,7 +346,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Bolt'],
     nearMisses: ['Carl Lewis', 'Tyson Gay', 'Yohan Blake'],
     difficulty: 'easy',
-    explanation: 'Aux Jeux de Pékin, ce sprinteur s’est surtout nourri de nuggets de poulet.',
+    explanation:
+      'C’était aux Mondiaux de Berlin, en 2009. Il a dépassé les 44 km/h au milieu de la course.',
   },
   {
     type: 'number',
@@ -327,7 +356,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 25,
     unit: 'minutes',
     difficulty: 'easy',
-    explanation: 'Avec les pauses et les pubs, il faut compter plus de deux heures.',
+    explanation:
+      'En NBA, on joue quatre quarts-temps de 12 minutes. Dans les autres championnats, ils n’en durent souvent que 10.',
   },
   {
     type: 'number',
@@ -336,7 +366,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 30,
     unit: 'm',
     difficulty: 'easy',
-    explanation: 'En compétition, l’eau doit rester entre 25 et 28 °C.',
+    explanation:
+      'Un 100 mètres se nage donc en deux longueurs. Le petit bassin, celui de beaucoup de piscines, est deux fois plus court.',
   },
   {
     type: 'choice',
@@ -344,7 +375,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'Le Brésilien Rogério Ceni tirait les coups francs et les penaltys de São Paulo.',
+    explanation:
+      'Le Brésilien Rogério Ceni en a marqué environ 130 : il tirait les coups francs et les penaltys de son club, São Paulo.',
   },
   {
     type: 'choice',
@@ -352,7 +384,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le judo', 'La lutte', 'Le karaté', 'L’escrime'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Ce Français a gagné 154 combats de suite, entre 2010 et 2020.',
+    explanation:
+      'Ce Français de 2,04 mètres a gagné chez les plus de 100 kilos, à Londres, à Rio et à Paris.',
   },
   {
     type: 'choice',
@@ -360,7 +393,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Milan-Sanremo', 'Tour des Flandres', 'Paris-Roubaix', 'Flèche wallonne'],
     rightAnswer: 2,
     difficulty: 'medium',
-    explanation: 'Le vainqueur reçoit un vrai pavé comme trophée.',
+    explanation:
+      'En 1919, des journalistes ont donné ce nom aux paysages détruits par la guerre. Ses pavés l’ont rendu encore plus juste.',
   },
   {
     type: 'choice',
@@ -368,7 +402,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['L’Angleterre', 'La Chine', 'Le Japon', 'La Suède'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Après le dîner, on y jouait sur la table, parfois avec un bouchon comme balle.',
+    explanation:
+      'À la fin du 19e siècle, des Anglais riches y jouaient sur la table du dîner. La Chine ne domine que depuis les années 1960.',
   },
   {
     type: 'choice',
@@ -376,7 +411,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['La voile', 'L’équitation', 'Le cricket', 'Le golf'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'Depuis 1979, toute l’Europe y défie les États-Unis.',
+    explanation:
+      'Samuel Ryder, un marchand de graines anglais, a offert la coupe. L’Europe y défie les États-Unis tous les deux ans.',
   },
   {
     type: 'text',
@@ -386,7 +422,8 @@ export const SPORT: ThemeQuestion[] = [
     nearMisses: ['Simon Mignolet', 'Koen Casteels', 'Hugo Lloris'],
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Sa sœur Valérie a joué dans l’équipe belge de volley.',
+    explanation:
+      'La Belgique a fini troisième. En quart de finale, contre le Brésil, il a détourné un tir de Neymar dans les dernières minutes.',
   },
   {
     type: 'text',
@@ -395,7 +432,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Biles'],
     nearMisses: ['Gabby Douglas', 'Aly Raisman', 'Nastia Liukin'],
     difficulty: 'medium',
-    explanation: 'Cinq figures de gymnastique portent son nom.',
+    explanation:
+      'À 19 ans, elle a gagné le concours par équipes, le concours général, le saut et le sol.',
   },
   {
     type: 'number',
@@ -404,7 +442,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 25,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Les vainqueurs recevaient une médaille d’argent : l’or n’est arrivé qu’en 1904.',
+    explanation:
+      'C’était à Athènes, en hommage aux Jeux de la Grèce antique. Le Français Pierre de Coubertin les avait fait renaître.',
   },
   {
     type: 'number',
@@ -415,7 +454,7 @@ export const SPORT: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'medium',
     explanation:
-      'En 2021, sous la pluie, les pilotes n’ont roulé que derrière la voiture de sécurité.',
+      'Un Grand Prix doit faire un peu plus de 305 km. Le circuit de Spa fait 7 km : c’est le plus long de la saison.',
   },
   {
     type: 'number',
@@ -424,7 +463,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 2,
     unit: 'g',
     difficulty: 'medium',
-    explanation: 'Les balles étaient en celluloïd, qui prend feu très facilement, jusqu’en 2014.',
+    explanation:
+      'La balle est creuse et en plastique fin. Elle pèse à peu près deux fois moins qu’une feuille de papier A4.',
   },
   {
     type: 'choice',
@@ -432,7 +472,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Vrai', 'Faux'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Cette médaille est surtout en argent, avec environ six grammes d’or autour.',
+    explanation:
+      'Elle est surtout en argent, avec environ six grammes d’or autour. Les dernières en or massif datent des Jeux de 1912.',
   },
   {
     type: 'choice',
@@ -440,7 +481,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Le handball', 'Le volley', 'Le water-polo', 'Le hockey'],
     rightAnswer: 1,
     difficulty: 'hard',
-    explanation: 'Ce spécialiste de la défense n’a pas le droit de smasher au-dessus du filet.',
+    explanation:
+      'Ce spécialiste de la défense n’a pas le droit de smasher au-dessus du filet. Son maillot aide l’arbitre à le surveiller.',
   },
   {
     type: 'choice',
@@ -448,7 +490,8 @@ export const SPORT: ThemeQuestion[] = [
     choices: ['Don Budge', 'Roy Emerson', 'Rod Laver', 'John McEnroe'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'Le court central de l’Open d’Australie porte son nom.',
+    explanation:
+      'Cet Australien l’a fait en 1962 et en 1969. Don Budge n’a réussi qu’une fois, en 1938, et les deux autres jamais.',
   },
   {
     type: 'choice',
@@ -457,7 +500,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'La Belgique y a gagné une médaille de bronze, en bobsleigh.',
+    explanation:
+      'Cette ville des Alpes accueillait une « semaine des sports d’hiver ». Le nom de Jeux olympiques lui a été donné après.',
   },
   {
     type: 'text',
@@ -468,7 +512,7 @@ export const SPORT: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'hard',
     explanation:
-      'Adi Dassler, le futur fondateur d’Adidas, lui avait fourni des chaussures à pointes.',
+      'Il a gagné le 100 m, le 200 m, le relais et la longueur. Un Américain noir a ainsi fait mentir la propagande des nazis.',
   },
   {
     type: 'text',
@@ -479,7 +523,7 @@ export const SPORT: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'En 1969, ce pilote a rejoint sa voiture en marchant, pour protester, et il a gagné.',
+      'Il a gagné entre 1969 et 1982. C’était le record jusqu’en 2005, quand le Danois Tom Kristensen a gagné pour la septième fois.',
   },
   {
     type: 'text',
@@ -488,7 +532,8 @@ export const SPORT: ThemeQuestion[] = [
     variants: ['Comăneci', 'Nadia'],
     nearMisses: ['Olga Korbut', 'Larissa Latynina', 'Nina Derwael'],
     difficulty: 'hard',
-    explanation: 'Le tableau a affiché 1,00 : personne ne l’avait prévu pour un 10.',
+    explanation:
+      'Elle avait 14 ans, et passait aux barres asymétriques. Le tableau, pas prévu pour un 10, a affiché 1,00.',
   },
   {
     type: 'number',
@@ -497,7 +542,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 220,
     unit: 'alvéoles',
     difficulty: 'hard',
-    explanation: 'Sans ces petits creux, la balle irait environ deux fois moins loin.',
+    explanation:
+      'Aucune règle ne fixe leur nombre, souvent entre 300 et 400. Sans ces creux, la balle irait environ deux fois moins loin.',
   },
   {
     type: 'number',
@@ -506,7 +552,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 80,
     unit: 'km/h',
     difficulty: 'hard',
-    explanation: 'Cet Australien a quand même perdu le match.',
+    explanation:
+      'C’était à Busan, en Corée du Sud. À cette vitesse, la balle traverse le terrain en moins d’une demi-seconde.',
   },
   {
     type: 'number',
@@ -515,7 +562,8 @@ export const SPORT: ThemeQuestion[] = [
     margin: 1500,
     unit: 'km',
     difficulty: 'hard',
-    explanation: 'Les étapes étaient si longues que l’on roulait aussi la nuit.',
+    explanation:
+      'Ça fait plus de 400 km par étape, contre moins de 200 aujourd’hui. Les coureurs roulaient aussi la nuit.',
   },
   {
     type: 'choice',
@@ -524,7 +572,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Art et monuments'],
     difficulty: 'hard',
-    explanation: 'De 1912 à 1948, on a récompensé des peintres, des poètes et des architectes.',
+    explanation:
+      'De 1912 à 1948, on a récompensé des peintres, des poètes et des architectes. Coubertin voulait unir le sport et l’art.',
   },
   {
     type: 'choice',
@@ -534,7 +583,8 @@ export const SPORT: ThemeQuestion[] = [
     otherWordings: ['Une vache laitière', 'Une vache suisse', 'Une génisse', 'Un veau', 'Un bovin'],
     otherThemes: ['Animaux'],
     difficulty: 'hard',
-    explanation: 'Elle s’appelait Juliette. Dix ans plus tard, il en a reçu une deuxième, Désirée.',
+    explanation:
+      'Elle s’appelait Juliette. Le tournoi, dans les Alpes suisses, fêtait ainsi la première victoire de Federer à Wimbledon.',
   },
   {
     type: 'choice',
@@ -543,7 +593,8 @@ export const SPORT: ThemeQuestion[] = [
     rightAnswer: 2,
     otherWordings: ['Du lait frais', 'Un verre de lait', 'Une bouteille de lait'],
     difficulty: 'hard',
-    explanation: 'En 1993, Emerson Fittipaldi a préféré du jus d’orange : le public l’a hué.',
+    explanation:
+      'En 1936, le vainqueur, Louis Meyer, a bu du babeurre, une sorte de lait. L’industrie du lait en a fait une tradition.',
   },
   {
     type: 'choice',
@@ -570,7 +621,8 @@ export const SPORT: ThemeQuestion[] = [
     ],
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Ottorino Barassi, un dirigeant du football, l’avait glissée sous son lit.',
+    explanation:
+      'Ottorino Barassi, un dirigeant du football, avait glissé la boîte sous son lit, de peur que les nazis volent la coupe.',
   },
   {
     type: 'choice',

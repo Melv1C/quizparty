@@ -8,7 +8,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['De Vinci', 'Vinci', 'Léonard'],
     nearMisses: ['Michel-Ange', 'Raphaël', 'Botticelli'],
     difficulty: 'easy',
-    explanation: 'En 1911, un vitrier l’a volée au Louvre et l’a cachée deux ans chez lui.',
+    explanation:
+      'Il l’a commencée à Florence, vers 1503. Ce serait le portrait de Lisa Gherardini, la femme d’un marchand de soie.',
   },
   {
     type: 'choice',
@@ -16,7 +17,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Le Sacré-Cœur', 'La tour Eiffel', 'Le Panthéon', 'L’Arc de Triomphe'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Son antenne de télégraphie sans fil a aidé à la sauver.',
+    explanation:
+      'Construite pour l’Exposition universelle de 1889, elle devait disparaître en 1909. Son antenne radio, très utile, l’a sauvée.',
   },
   {
     type: 'choice',
@@ -24,7 +26,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Michel-Ange', 'Botticelli', 'Raphaël', 'Le Caravage'],
     rightAnswer: 0,
     difficulty: 'medium',
-    explanation: 'Il se voyait surtout comme un sculpteur.',
+    explanation:
+      'Le pape Jules II lui a commandé ce plafond, peint de 1508 à 1512. Botticelli, lui, avait déjà peint une partie des murs.',
   },
   {
     type: 'number',
@@ -34,7 +37,8 @@ export const ART: ThemeQuestion[] = [
     unit: 'marches',
     otherThemes: ['Belgique'],
     difficulty: 'medium',
-    explanation: 'Il devait permettre aux soldats de la citadelle de descendre vite en ville.',
+    explanation:
+      'L’escalier grimpe tout droit vers la citadelle, 67 mètres plus haut : les soldats devaient pouvoir descendre vite en ville.',
   },
   {
     type: 'text',
@@ -44,7 +48,8 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Madrid', 'Séville', 'Valence'],
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Sa construction a commencé en 1882, et son architecte, Gaudí, y est enterré.',
+    explanation:
+      'Gaudí a passé l’essentiel de sa vie dans cette ville. Il a travaillé 43 ans à cette basilique, commencée en 1882.',
   },
   {
     type: 'choice',
@@ -53,7 +58,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    explanation: 'Elle est en cuivre : elle était brune avant de devenir verte.',
+    explanation:
+      'C’était un cadeau pour les 100 ans de l’indépendance américaine. Bartholdi l’a sculptée, et Eiffel a conçu son armature.',
   },
   {
     type: 'text',
@@ -64,7 +70,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Insolite'],
     difficulty: 'medium',
     explanation:
-      'Trois ans plus tard, en 2021, l’œuvre à moitié détruite s’est revendue bien plus cher.',
+      'En 2018, à Londres, il avait caché la broyeuse dans le cadre de « La Petite Fille au ballon », vendue aux enchères.',
   },
   {
     type: 'choice',
@@ -72,7 +78,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Gustav Klimt', 'Paul Klee', 'Edvard Munch', 'Egon Schiele'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'Deux de ses versions ont été volées, en 1994 et en 2004, puis retrouvées.',
+    explanation:
+      'Ce peintre norvégien l’a peint en 1893. Il disait avoir senti un grand cri dans la nature, un soir où le ciel était rouge sang.',
   },
   {
     type: 'number',
@@ -82,7 +89,8 @@ export const ART: ThemeQuestion[] = [
     unit: 'présidents',
     otherThemes: ['Géographie'],
     difficulty: 'easy',
-    explanation: 'Chaque visage mesure 18 mètres de haut.',
+    explanation:
+      'Ce sont George Washington, Thomas Jefferson, Theodore Roosevelt et Abraham Lincoln.',
   },
   {
     type: 'choice',
@@ -91,7 +99,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'Un empereur l’a fait construire pour sa femme, morte en couches.',
+    explanation:
+      'L’empereur moghol Shah Jahan l’a fait construire vers 1632 pour sa femme, morte en couches. Agra était alors sa capitale.',
   },
   {
     type: 'text',
@@ -109,7 +118,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Gauguin', 'Van Gogh', 'Monet', 'Cézanne'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Il a peint environ 900 tableaux en une dizaine d’années.',
+    explanation:
+      'En décembre 1888, à Arles, il s’est mutilé pendant une crise, après une dispute avec Gauguin, qui logeait chez lui.',
   },
   {
     type: 'number',
@@ -118,7 +128,8 @@ export const ART: ThemeQuestion[] = [
     margin: 5,
     unit: 'degrés',
     difficulty: 'medium',
-    explanation: 'Elle a commencé à pencher pendant sa construction.',
+    explanation:
+      'Le sol, trop mou, s’enfonce d’un côté. La tour penchait de 5,5 degrés en 1990 : des travaux l’ont un peu redressée.',
   },
   {
     type: 'choice',
@@ -127,7 +138,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Un de ses panneaux, volé en 1934, n’a jamais été retrouvé.',
+    explanation:
+      'Le retable a été peint pour un riche Gantois, et fini en 1432. On le voit dans la cathédrale Saint-Bavon.',
   },
   {
     type: 'text',
@@ -136,7 +148,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Frida', 'Kahlo'],
     nearMisses: ['Georgia O’Keeffe', 'Diego Rivera'],
     difficulty: 'medium',
-    explanation: 'Elle s’est mise à peindre dans son lit, après un grave accident de bus.',
+    explanation:
+      'Clouée au lit après un accident de bus, elle s’est mise à se peindre grâce à un miroir accroché au-dessus d’elle.',
   },
   {
     type: 'choice',
@@ -144,7 +157,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Yves Klein', 'Jeff Koons', 'Christo', 'Daniel Buren'],
     rightAnswer: 2,
     difficulty: 'hard',
-    explanation: 'L’Arc de Triomphe a été emballé à son tour en 2021, un an après sa mort.',
+    explanation:
+      'Avec sa femme, Jeanne-Claude, il emballait des monuments dans du tissu. L’Arc de Triomphe l’a été en 2021, après sa mort.',
   },
   {
     type: 'number',
@@ -162,7 +176,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 2,
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'On lui doit aussi la gare de l’aéroport de Lyon.',
+    explanation:
+      'Cet architecte espagnol aime les grandes voûtes blanches. On lui doit aussi la gare de l’aéroport de Lyon.',
   },
   {
     type: 'number',
@@ -171,7 +186,8 @@ export const ART: ThemeQuestion[] = [
     margin: 30,
     otherThemes: ['Histoire'],
     difficulty: 'hard',
-    explanation: 'Le tableau mesure près de huit mètres de long.',
+    explanation:
+      'Le 26 avril 1937, des avions allemands ont bombardé la ville basque de Guernica. Picasso a peint le tableau juste après.',
   },
   {
     type: 'choice',
@@ -180,7 +196,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Histoire'],
     difficulty: 'medium',
-    explanation: 'Les couleurs ont disparu avec le temps, et on les a crues toutes blanches.',
+    explanation:
+      'On a retrouvé des traces de peinture sur le marbre. Elle a disparu avec le temps, et on a cru ces statues toutes blanches.',
   },
   {
     type: 'choice',
@@ -188,7 +205,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Édouard Manet', 'Claude Monet', 'Auguste Renoir', 'Edgar Degas'],
     rightAnswer: 1,
     difficulty: 'easy',
-    explanation: 'Monet a fait dévier un bras de rivière, à Giverny, pour alimenter son étang.',
+    explanation:
+      'Il avait créé lui-même cet étang, dans son jardin de Giverny, et l’a peint pendant les trente dernières années de sa vie.',
   },
   {
     type: 'text',
@@ -198,7 +216,8 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Anubis', 'Khéops', 'Ramsès II'],
     otherThemes: ['Histoire'],
     difficulty: 'easy',
-    explanation: 'Napoléon n’y est pour rien : un dessin de 1737 le montre déjà sans nez.',
+    explanation:
+      'Son nez a sans doute été cassé au burin. Napoléon n’y est pour rien : un dessin de 1737 le montre déjà sans nez.',
   },
   {
     type: 'number',
@@ -207,7 +226,8 @@ export const ART: ThemeQuestion[] = [
     margin: 150,
     unit: 'mètres',
     difficulty: 'easy',
-    explanation: 'En été, la chaleur dilate le fer et la fait grandir de plusieurs centimètres.',
+    explanation:
+      'La tour mesurait 312 mètres en 1889, avec son drapeau. Les antennes ont ajouté le reste, dont 6 mètres en 2022.',
   },
   {
     type: 'choice',
@@ -216,7 +236,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'medium',
     explanation:
-      'Au départ, la statue représentait le poète Dante, assis au-dessus de la porte de l’Enfer.',
+      'Il l’a imaginé vers 1880 pour décorer sa « Porte de l’Enfer ». La statue devait sans doute représenter le poète Dante.',
   },
   {
     type: 'text',
@@ -225,7 +245,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Dalí'],
     nearMisses: ['Pablo Picasso', 'Joan Miró', 'Antoni Gaudí'],
     difficulty: 'medium',
-    explanation: 'On lui doit aussi le logo des sucettes Chupa Chups.',
+    explanation:
+      'Il les a peintes en 1931, dans « La Persistance de la mémoire ». Un camembert coulant lui en aurait donné l’idée.',
   },
   {
     type: 'choice',
@@ -234,7 +255,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     otherThemes: ['Géographie'],
     difficulty: 'medium',
-    explanation: 'La cloche est fêlée depuis 1859, ce qui lui donne un son particulier.',
+    explanation:
+      'C’est la grosse cloche de plus de 13 tonnes. La tour, elle, s’appelle la tour Elizabeth depuis 2012.',
   },
   {
     type: 'choice',
@@ -256,7 +278,8 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique', 'Insolite'],
     difficulty: 'hard',
-    explanation: 'Wim Delvoye a aussi tatoué des cochons vivants.',
+    explanation:
+      'La machine imite notre digestion : on lui donne un vrai repas, qui passe de cuve en cuve et ressort à l’autre bout.',
   },
   {
     type: 'choice',
@@ -264,7 +287,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Ieoh Ming Pei', 'Tadao Ando', 'Oscar Niemeyer', 'Frank Gehry'],
     rightAnswer: 0,
     difficulty: 'hard',
-    explanation: 'La pyramide compte 673 vitres, et pas 666 comme le dit une légende.',
+    explanation:
+      'Cet architecte américain, né en Chine, a été choisi par le président Mitterrand. La pyramide a ouvert en 1989.',
   },
   {
     type: 'text',
@@ -275,7 +299,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Rubens était aussi diplomate : le roi d’Espagne et celui d’Angleterre l’ont fait chevalier.',
+      'Ce maître du baroque avait son atelier à Anvers. Il l’a peinte de 1612 à 1614, à la demande d’une confrérie de la ville.',
   },
   {
     type: 'number',
@@ -284,7 +308,8 @@ export const ART: ThemeQuestion[] = [
     margin: 50,
     unit: 'cm',
     difficulty: 'hard',
-    explanation: '« La Joconde » n’est pas peinte sur une toile, mais sur une planche de peuplier.',
+    explanation:
+      'Le tableau ne fait que 53 cm de large. En face, au Louvre, « Les Noces de Cana » font près de sept mètres de haut.',
   },
   {
     type: 'choice',
@@ -293,7 +318,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'easy',
     explanation:
-      'Cet artiste disait avoir mangé de cette soupe à midi, tous les jours, pendant vingt ans.',
+      'Il prenait ses sujets dans les magasins et les journaux : c’est le pop art. Ses soupes et ses Marilyn datent de 1962.',
   },
   {
     type: 'choice',
@@ -301,7 +326,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Athènes', 'Rome', 'Istanbul', 'Le Caire'],
     rightAnswer: 0,
     difficulty: 'easy',
-    explanation: 'En 1687, le Parthénon servait de dépôt de poudre : une bombe l’a fait exploser.',
+    explanation:
+      'En grec, « acropole » veut dire « ville haute ». Le Parthénon y était le temple d’Athéna, la déesse protectrice d’Athènes.',
   },
   {
     type: 'choice',
@@ -309,7 +335,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Un livre', 'Une épée', 'Une torche', 'Un drapeau'],
     rightAnswer: 2,
     difficulty: 'easy',
-    explanation: 'On n’y monte plus depuis 1916, quand un dépôt de munitions a explosé tout près.',
+    explanation:
+      'Son vrai nom est « La Liberté éclairant le monde » : la torche porte la lumière. Sa main gauche tient une tablette.',
   },
   {
     type: 'choice',
@@ -317,7 +344,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Le Louvre', 'Beaubourg', 'L’Orangerie', 'Orsay'],
     rightAnswer: 3,
     difficulty: 'easy',
-    explanation: 'Orson Welles y a tourné « Le Procès », quand la gare était à l’abandon.',
+    explanation:
+      'La gare date de 1900, mais ses quais sont vite devenus trop courts pour les trains. Le musée y a ouvert en 1986.',
   },
   {
     type: 'text',
@@ -328,7 +356,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'easy',
     explanation:
-      'Pour ses fontaines, des milliers de soldats ont essayé de détourner une rivière, l’Eure.',
+      'Louis XIII y avait un petit château pour la chasse. Son fils Louis XIV l’a agrandi, et y a installé la cour en 1682.',
   },
   {
     type: 'text',
@@ -337,7 +365,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Picasso'],
     nearMisses: ['Joan Miró', 'Salvador Dalí', 'Francisco de Goya'],
     difficulty: 'easy',
-    explanation: 'En 1911, la police l’a interrogé après le vol de « La Joconde », par erreur.',
+    explanation:
+      'Il l’a peint à Paris, en 1907. Avec leurs corps tout en angles, ces cinq femmes annoncent le cubisme.',
   },
   {
     type: 'text',
@@ -347,7 +376,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Le granit', 'Le plâtre', 'Le bronze'],
     difficulty: 'easy',
     explanation:
-      'Deux sculpteurs avaient déjà abîmé, puis abandonné ce bloc, bien avant Michel-Ange.',
+      'Il vient de Carrare, en Italie. Michel-Ange a taillé cette statue de cinq mètres dans un seul bloc, de 1501 à 1504.',
   },
   {
     type: 'number',
@@ -357,7 +386,7 @@ export const ART: ThemeQuestion[] = [
     unit: 'millions',
     difficulty: 'easy',
     explanation:
-      'Avec trente secondes par œuvre exposée, il faudrait près de 300 heures pour tout voir.',
+      'Ça fait près de 30 000 personnes par jour d’ouverture. Le Louvre est le musée le plus visité du monde.',
   },
   {
     type: 'number',
@@ -368,7 +397,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'easy',
     explanation:
-      'Du haut de la tour, on voit le Soleil se coucher quelques minutes plus tard que du sol.',
+      'C’est deux fois et demie la tour Eiffel. Le Burj Khalifa est la plus haute tour du monde depuis son ouverture, en 2010.',
   },
   {
     type: 'choice',
@@ -385,7 +414,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Poucette', 'La Petite Sirène', 'Gerda', 'La Reine des neiges'],
     rightAnswer: 1,
     difficulty: 'medium',
-    explanation: 'Des vandales ont coupé la tête de la statue deux fois, en 1964 et en 1998.',
+    explanation:
+      'Dans le conte de 1837, elle quitte la mer par amour pour un prince. Andersen vivait à Copenhague. La statue date de 1913.',
   },
   {
     type: 'choice',
@@ -394,7 +424,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 1,
     difficulty: 'medium',
     explanation:
-      'Devant l’entrée, un chien de douze mètres, « Puppy », est couvert de fleurs vivantes.',
+      'Cette ville industrielle du Pays basque voulait se relancer. Le musée, dessiné par Frank Gehry, y a ouvert en 1997.',
   },
   {
     type: 'choice',
@@ -403,7 +433,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    explanation: 'Le cinéma français lui doit aussi ses trophées, eux aussi en métal compressé.',
+    explanation:
+      'Vers 1960, il a commencé à utiliser une presse de ferrailleur. Les trophées du cinéma qu’il a créés portent son nom.',
   },
   {
     type: 'choice',
@@ -411,7 +442,8 @@ export const ART: ThemeQuestion[] = [
     choices: ['Un lavabo', 'Une baignoire', 'Un arrosoir', 'Un urinoir'],
     rightAnswer: 3,
     difficulty: 'medium',
-    explanation: 'L’original a disparu : les musées montrent des copies approuvées par l’artiste.',
+    explanation:
+      'En 1917, Duchamp l’a acheté et signé « R. Mutt ». Pour lui, un objet devient de l’art dès que l’artiste le choisit.',
   },
   {
     type: 'text',
@@ -420,7 +452,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Klimt'],
     nearMisses: ['Egon Schiele', 'Oskar Kokoschka', 'Alfons Mucha'],
     difficulty: 'medium',
-    explanation: 'À Bruxelles, une frise de ce peintre orne la salle à manger du palais Stoclet.',
+    explanation:
+      'Fils d’un graveur sur or, il l’a peint vers 1908, pendant ce qu’on appelle sa « période dorée ».',
   },
   {
     type: 'text',
@@ -429,7 +462,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Vermeer', 'Jan Vermeer'],
     nearMisses: ['Rembrandt', 'Frans Hals', 'Van Gogh'],
     difficulty: 'medium',
-    explanation: 'On ne connaît que 35 tableaux environ de ce peintre, mort couvert de dettes.',
+    explanation:
+      'Il l’a peinte à Delft, vers 1665. On ne connaît que 35 tableaux de lui environ, et on ignore qui était cette jeune fille.',
   },
   {
     type: 'number',
@@ -440,7 +474,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Histoire'],
     difficulty: 'medium',
     explanation:
-      'Un séisme l’a renversé, et ses morceaux seraient restés par terre pendant 800 ans.',
+      'C’est presque la statue de la Liberté, sans son socle ni son bras levé. Un séisme a renversé le colosse vers 226 av. J.-C.',
   },
   {
     type: 'number',
@@ -451,7 +485,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'medium',
     explanation:
-      'Celles dont on ne voit que la tête ont en fait un corps entier, caché sous la terre.',
+      'Les habitants ont taillé ces statues dans la roche d’un volcan, entre 1250 et 1500. Près de la moitié y sont restées.',
   },
   {
     type: 'number',
@@ -460,7 +494,8 @@ export const ART: ThemeQuestion[] = [
     margin: 300,
     unit: 'millions',
     difficulty: 'medium',
-    explanation: 'En 2005, des marchands l’avaient payé moins de 10 000 dollars.',
+    explanation:
+      'On ne connaît qu’une vingtaine de tableaux de Léonard. « Salvator Mundi » est resté le plus cher jamais vendu aux enchères.',
   },
   {
     type: 'choice',
@@ -477,7 +512,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 3,
     difficulty: 'hard',
     explanation:
-      'Une partition est peinte sur les fesses d’un damné : en 2014, une étudiante l’a jouée.',
+      'Il l’a peint vers 1500, en trois panneaux : le paradis à gauche, les plaisirs au milieu, l’enfer à droite.',
   },
   {
     type: 'choice',
@@ -486,7 +521,8 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 1,
     otherThemes: ['Géographie'],
     difficulty: 'hard',
-    explanation: 'Le temple est resté des siècles sous la cendre et la jungle, jusqu’en 1814.',
+    explanation:
+      'Le temple est sur l’île de Java. Des rois bouddhistes l’ont bâti vers l’an 800, bien avant l’arrivée de l’islam dans le pays.',
   },
   {
     type: 'choice',
@@ -495,7 +531,7 @@ export const ART: ThemeQuestion[] = [
     rightAnswer: 0,
     difficulty: 'hard',
     explanation:
-      'D’après un de ses élèves, il l’a dessinée en deux heures, pendant que le client arrivait en voiture.',
+      'Le client voulait une vue sur la cascade. En 1935, cet architecte américain a dessiné la maison juste au-dessus.',
   },
   {
     type: 'choice',
@@ -515,7 +551,8 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Son nom viendrait de la compagnie Pan American et d’un général soviétique.',
+    explanation:
+      'Panamarenko rêvait de voler. Il a construit des avions, un dirigeable et des soucoupes, qui n’ont presque jamais décollé.',
   },
   {
     type: 'text',
@@ -524,7 +561,8 @@ export const ART: ThemeQuestion[] = [
     variants: ['Giacometti'],
     nearMisses: ['Constantin Brancusi', 'Henry Moore', 'Jean Tinguely'],
     difficulty: 'hard',
-    explanation: 'Le visage de ce sculpteur a longtemps été sur les billets de 100 francs suisses.',
+    explanation:
+      'Il a créé cette sculpture en 1960. Après la guerre, ses personnages étaient devenus longs et fins comme des fils.',
   },
   {
     type: 'text',
@@ -534,7 +572,8 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Rubens', 'Jordaens', 'Van Dyck'],
     otherThemes: ['Belgique'],
     difficulty: 'hard',
-    explanation: 'Dans un seul tableau, ce peintre a illustré une centaine de proverbes flamands.',
+    explanation:
+      'Il a peint ce tableau en 1565, dans une série sur les saisons : c’est l’hiver. Ses pics rappellent son voyage dans les Alpes.',
   },
   {
     type: 'text',
@@ -544,7 +583,7 @@ export const ART: ThemeQuestion[] = [
     nearMisses: ['Yoko Ono', 'Takashi Murakami', 'Hokusai'],
     difficulty: 'hard',
     explanation:
-      'Dans les années 1970, cette artiste a choisi de s’installer dans un hôpital psychiatrique.',
+      'Enfant, elle avait des hallucinations : des points recouvraient tout autour d’elle. Elle en a fait son art.',
   },
   {
     type: 'number',
@@ -554,7 +593,7 @@ export const ART: ThemeQuestion[] = [
     unit: 'estampes',
     difficulty: 'hard',
     explanation:
-      '« La Grande Vague », de Hokusai, en fait partie : le mont Fuji y est tout petit, au fond.',
+      'La série a eu tant de succès que Hokusai en a ajouté dix. « La Grande Vague » en fait partie.',
   },
   {
     type: 'number',
@@ -565,7 +604,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Belgique'],
     difficulty: 'hard',
     explanation:
-      'Une deuxième tour, aussi haute, était prévue : on n’a jamais eu l’argent pour la finir.',
+      'C’est la plus haute tour d’église du Benelux. Sa voisine devait être aussi haute, mais on l’a arrêtée à 65 mètres.',
   },
   {
     type: 'choice',
@@ -575,7 +614,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'Le chimpanzé s’appelait Congo. En 2005, trois de ses tableaux ont été vendus aux enchères.',
+      'À Londres, dans les années 1950, le chimpanzé Congo a peint environ 400 œuvres. On en avait offert une à Picasso.',
   },
   {
     type: 'choice',
@@ -586,7 +625,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Animaux'],
     difficulty: 'hard',
     explanation:
-      'Des farceurs l’avaient signé « Boronali », l’anagramme d’Aliboron, un vieux nom d’âne.',
+      'Pour se moquer de l’art moderne, des farceurs avaient attaché un pinceau à la queue de Lolo, l’âne d’un cabaret.',
   },
   {
     type: 'choice',
@@ -603,7 +642,7 @@ export const ART: ThemeQuestion[] = [
     otherThemes: ['Géographie'],
     difficulty: 'medium',
     explanation:
-      'En 2013, la ville a voulu surélever la statue pour l’empêcher. Une pétition l’a fait reculer.',
+      'C’est une blague de fêtards, née dans les années 1980. La ville enlève le cône, mais il finit toujours par revenir.',
   },
   {
     type: 'choice',
@@ -618,7 +657,8 @@ export const ART: ThemeQuestion[] = [
       'Une cuillère',
     ],
     difficulty: 'hard',
-    explanation: 'L’idée vient d’un café où Picasso admirait son bracelet en fourrure.',
+    explanation:
+      'Au café, Picasso a dit à l’artiste qu’on pouvait tout couvrir de fourrure. « Même cette tasse », a-t-elle répondu.',
   },
   {
     type: 'choice',
@@ -634,7 +674,8 @@ export const ART: ThemeQuestion[] = [
     ],
     otherThemes: ['Insolite'],
     difficulty: 'medium',
-    explanation: 'On dit qu’il contient au moins un exemplaire de chaque os du corps.',
+    explanation:
+      'La chapelle abrite les os d’au moins 40 000 personnes. En 1870, un sculpteur sur bois a été chargé de les arranger.',
   },
   {
     type: 'choice',
@@ -644,6 +685,7 @@ export const ART: ThemeQuestion[] = [
     otherWordings: ['Vador', 'Darth Vader', 'Anakin Skywalker'],
     otherThemes: ['Cinéma'],
     difficulty: 'medium',
-    explanation: 'Un garçon de 13 ans l’avait dessiné pour un concours, dans les années 1980.',
+    explanation:
+      'La cathédrale avait lancé un concours de dessins pour enfants. Un garçon de 13 ans a proposé le méchant de « Star Wars ».',
   },
 ];
