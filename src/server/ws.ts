@@ -4,6 +4,7 @@ import { defineWebSocketHandler } from 'nitro';
 import { addressOf } from './address';
 import { MAX_SIZE } from './body-limit';
 import { openDeck } from './deck';
+import { seedDraws } from './draw';
 import { Hub } from './hub';
 import { createReporter } from './reports/reporter';
 
@@ -13,7 +14,14 @@ const {
   GITHUB_REPORT_TOKEN: token,
   GITHUB_REPORT_LABEL: label,
   PLAYED_QUESTIONS_FILE: file,
+  DRAW_SEED: seed,
 } = process.env;
+
+if (seed) {
+  seedDraws(seed);
+
+  console.warn(`Not random: every draw follows DRAW_SEED=${seed}`);
+}
 
 const sendReport = createReporter({ token, label });
 

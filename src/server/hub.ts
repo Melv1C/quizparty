@@ -1,4 +1,4 @@
-import { randomInt, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 
 import { stopGame } from '@/features/game/engine/ending';
 import { joinGame } from '@/features/game/engine/join';
@@ -8,6 +8,7 @@ import { clientMessageSchema, type ClientMessage } from '@/features/game/lib/mes
 import { Allowance, JOINS, UNKNOWN_CODES } from './allowance';
 import { Connections } from './connections';
 import type { Deck } from './deck';
+import { drawBelow } from './draw';
 import { randomLook } from './random-look';
 import { reportOn, type QuestionReport } from './reports/issue';
 import { knows, moveOnAndShow, show, type Connection, type Room, type Screen } from './room';
@@ -272,7 +273,7 @@ export class Hub {
       message,
       now: Date.now(),
       ...this.#deck,
-      drawWorld: worlds => worlds[randomInt(worlds.length)] ?? game.world,
+      drawWorld: worlds => worlds[drawBelow(worlds.length, 'world')] ?? game.world,
     });
 
     if (room.game === game) {

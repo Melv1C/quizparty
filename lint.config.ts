@@ -7,6 +7,8 @@ import { PACKAGE_RULES, PLAYWRIGHT_RULES, VITEST_PLAYWRIGHT_TWINS } from './lint
 export const GENERATED = ['src/routeTree.gen.ts'];
 export const BUILD_OUTPUT = ['.output/**', '.nitro/**', '.tanstack/**', 'dist/**'];
 
+const DRAW_MESSAGE = 'Draw with src/server/draw.ts, which a seed can repeat.';
+
 export const lint = {
   plugins: [
     'eslint',
@@ -59,6 +61,27 @@ export const lint = {
               },
             ],
           },
+        ],
+      },
+    },
+    {
+      files: ['src/server/**'],
+      excludeFiles: ['src/server/draw.ts'],
+      rules: {
+        'eslint/no-restricted-imports': [
+          'error',
+          {
+            paths: ['node:crypto', 'crypto'].map(name => ({
+              name,
+              importNames: ['randomInt'],
+              message: DRAW_MESSAGE,
+            })),
+          },
+        ],
+        'eslint/no-restricted-properties': [
+          'error',
+          { object: 'Math', property: 'random', message: DRAW_MESSAGE },
+          { object: 'crypto', property: 'randomInt', message: DRAW_MESSAGE },
         ],
       },
     },

@@ -1,9 +1,10 @@
-import { randomInt, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 
 import { newGame } from '@/features/game/engine/game';
 import { allCodes } from '@/features/game/lib/code';
 import { MAX_GAMES } from '@/features/game/lib/socket/fair-share';
 
+import { drawBelow } from './draw';
 import type { Room } from './room';
 
 const EMPTY_GAME_LIFETIME = 60 * 60 * 1000;
@@ -26,7 +27,7 @@ export class Rooms {
     }
 
     const free = this.#codes.filter(code => !this.#rooms.has(code));
-    const code = free.length > 0 ? free[randomInt(free.length)] : undefined;
+    const code = free.length > 0 ? free[drawBelow(free.length, 'code')] : undefined;
 
     if (code === undefined) {
       return 'no-code-left';
