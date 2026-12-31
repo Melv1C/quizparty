@@ -26,6 +26,9 @@ const CHOICES = Array.from(
 const withLevel = (question: Question) =>
   ({ ...question, difficulty: 'medium' }) satisfies DeckQuestion;
 
+const deckOf = (questions: Question[]) =>
+  openDeck({ file: undefined, questions: questions.map(question => withLevel(question)) });
+
 const HOME = '192.0.2.1';
 
 const openScreenOn = (hub: Hub, pinging: Map<string, () => void>, address: string) => {
@@ -67,17 +70,17 @@ const openScreenOn = (hub: Hub, pinging: Map<string, () => void>, address: strin
   };
 };
 
-/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, enough of them for any length, and take their code from `codes`. `wait` lets the time pass while the open screens ping. */
+/** A hub, with screens to open on it, and the `reports` it passed on. Its games draw from `questions`, through `deck`, enough of them for any length, and take their code from `codes`. `wait` lets the time pass while the open screens ping. */
 export const startHub = (questions: Question[] = CHOICES, codes?: string[]) => {
   const reports: QuestionReport[] = [];
 
-  const hub = new Hub(
-    report => {
-      reports.push(report);
-    },
-    openDeck({ file: undefined, questions: questions.map(question => withLevel(question)) }),
-    codes,
-  );
+  const deck = deckOf(questions);
+
+  const onReport = (report: QuestionReport) => {
+    reports.push(report);
+  };
+
+  const hub = new Hub(onReport, deck, codes);
 
   const pinging = new Map<string, () => void>();
   const openScreen = (address = HOME) => openScreenOn(hub, pinging, address);
@@ -136,7 +139,7 @@ export const startHub = (questions: Question[] = CHOICES, codes?: string[]) => {
     }
   };
 
-  return { openScreen, openTv, createGame, openPhone, openRemote, wait, reports };
+  return { openScreen, openTv, createGame, openPhone, openRemote, wait, reports, deck };
 };
 
 export const secretOn = (view: ServerMessage | undefined) =>

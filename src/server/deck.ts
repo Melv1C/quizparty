@@ -15,6 +15,9 @@ export type DeckQuestion = Question & { difficulty: Level };
 
 const playedSchema = z.array(z.string());
 
+/** The games of an address whose questions count as played. */
+export const COUNTED_GAMES = { max: 10, period: 24 * 60 * 60 * 1000 };
+
 const LEVEL_SHARE = 0.7;
 
 const QUESTIONS_PER_BLUFF = 5;
@@ -90,13 +93,21 @@ const drawAmong = (
   return [...fresh, ...mixThemes(oldest)];
 };
 
+const matching = (questions: DeckQuestion[], off: Option[]) => {
+  const isOff = new Set<string>(off);
+
+  const asked = isOff.has('bluff') ? questions : questions.map(question => asBluff(question));
+
+  return asked.filter(({ theme, type }) => !isOff.has(theme) && !isOff.has(type));
+};
+
 /**
  * Draws the questions of each game among those that its settings leave, or all of these when there
  * are fewer than asked. A few are bluffs, at random places, unless the settings leave too few of
  * them or of the others. Among the bluffs and among the others, those never played come first, then
  * those played the longest ago. Only the new ones of the others are mostly of the picked level.
  * The texts of the played ones, oldest first, stay in `file` for the next start of the server:
- * without it, or when it fails, only in memory.
+ * without it, or when it fails, only in memory. A game that is not `isCounted` ignores them, and leaves them as they are.
  */
 export function openDeck({
   file,
@@ -131,37 +142,33 @@ export function openDeck({
 
   let played = read();
 
-  const matching = (off: Option[]) => {
-    const isOff = new Set<string>(off);
-
-    const asked = isOff.has('bluff') ? questions : questions.map(question => asBluff(question));
-
-    return asked.filter(({ theme, type }) => !isOff.has(theme) && !isOff.has(type));
-  };
-
-  const draw = (count: number, settings: Settings) => {
-    const matches = matching(settings.off);
+  const draw = (count: number, settings: Settings, isCounted = true) => {
+    const order = isCounted ? played : [];
+    const matches = matching(questions, settings.off);
     const ofBluff = matches.filter(({ type }) => type === 'bluff');
     const ofOthers = matches.filter(({ type }) => type !== 'bluff');
     const share = Math.max(Math.floor(count / QUESTIONS_PER_BLUFF), count - ofOthers.length);
-    const bluffs = drawAmong(ofBluff, played, { count: share, difficulty: 'mixed' });
+    const bluffs = drawAmong(ofBluff, order, { count: share, difficulty: 'mixed' });
 
-    const others = drawAmong(ofOthers, played, {
+    const others = drawAmong(ofOthers, order, {
       count: count - bluffs.length,
       difficulty: settings.difficulty,
     });
 
     const drawn = spread(place(bluffs, anywhere), place(others));
-    const texts = drawn.map(({ text }) => text);
 
-    played = [...played.filter(text => !texts.includes(text)), ...texts];
+    if (isCounted) {
+      const texts = drawn.map(({ text }) => text);
 
-    save(played);
+      played = [...played.filter(text => !texts.includes(text)), ...texts];
+
+      save(played);
+    }
 
     return drawn;
   };
 
-  return { draw, count: (off: Option[]) => matching(off).length };
+  return { draw, count: (off: Option[]) => matching(questions, off).length };
 }
 
 export type Deck = ReturnType<typeof openDeck>;

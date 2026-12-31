@@ -1,3 +1,6 @@
+import { once } from 'node:events';
+import { connect, type Socket } from 'node:net';
+
 import type { Page } from '@playwright/test';
 
 import { expect, open, test } from './fixtures';
@@ -115,7 +118,7 @@ test('a visitor who makes 1,000 requests in 10 seconds gets no more, and the oth
 
     expect(refused.status()).toBe(429);
 
-    expect(refused.headers()['retry-after']).toBe('10');
+    expect(refused.headers()).toMatchObject({ 'retry-after': '10', connection: 'close' });
   }
 
   const upgrade = await request.get('/', {
@@ -134,4 +137,87 @@ test('a visitor who makes 1,000 requests in 10 seconds gets no more, and the oth
   expect(answer.status()).toBe(200);
 
   await neighbour.dispose();
+});
+
+test('a page answers no WebSocket, which could leave its files unread', async ({ request }) => {
+  const headers = { Connection: 'Upgrade', Upgrade: 'websocket' };
+
+  for (const path of ['/', '/sounds/lobby.mp3']) {
+    const answer = await request.get(path, { headers });
+
+    expect(answer.status()).toBe(400);
+
+    expect(await answer.body()).toHaveLength(0);
+  }
+});
+
+test('a visitor who leaves 64 MB of files unread gets no other, until they let go', async ({
+  playwright,
+  baseURL,
+}) => {
+  const { hostname, port } = new URL(String(baseURL));
+  const [visitor, neighbour] = ['198.51.100.8', '198.51.100.9'];
+  const path = '/sounds/lobby.mp3';
+  const unread: Socket[] = [];
+
+  const statusFor = async (address: string) => {
+    const client = await playwright.request.newContext({
+      baseURL,
+      extraHTTPHeaders: { 'X-Forwarded-For': address },
+    });
+
+    const answer = await client.get(path);
+
+    await client.dispose();
+
+    return answer.status();
+  };
+
+  const leaveUnread = () => {
+    const socket = connect(Number(port), hostname);
+    const request = `GET ${path} HTTP/1.1\r\nHost: ${hostname}\r\nX-Forwarded-For: ${visitor}\r\n\r\n`;
+
+    socket.pause();
+
+    socket.write(request.repeat(5));
+
+    unread.push(socket);
+  };
+
+  await expect
+    .poll(async () => {
+      for (let count = 0; count < 20; count += 1) {
+        leaveUnread();
+      }
+
+      return statusFor(visitor);
+    })
+    .toBe(429);
+
+  expect(await statusFor(neighbour)).toBe(200);
+
+  for (const socket of unread) {
+    socket.destroy();
+  }
+
+  await expect.poll(async () => statusFor(visitor)).toBe(200);
+});
+
+test('the server cuts a connection that asks for more without reading the answers', async ({
+  baseURL,
+}) => {
+  const { hostname, port } = new URL(String(baseURL));
+  const socket = connect(Number(port), hostname);
+  const closed = Promise.allSettled([once(socket, 'close')]);
+  const answers: Buffer[] = [];
+
+  socket.on('data', (answer: Buffer) => {
+    answers.push(answer);
+  });
+
+  socket.write(`GET / HTTP/1.1\r\nHost: ${hostname}\r\n\r\n`.repeat(6));
+
+  await closed;
+
+  expect(answers).toHaveLength(0);
 });

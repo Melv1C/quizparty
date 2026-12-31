@@ -14,6 +14,12 @@ export class Connections {
   readonly #addresses = new Map<string, string>();
   readonly #silences = new Map<string, NodeJS.Timeout>();
   readonly #heardAt = new Map<string, number[]>();
+  readonly #onEnd: (connection: Connection) => void;
+
+  /** Calls `onEnd` for a connection that says too much, or is not heard in time. */
+  public constructor(onEnd: (connection: Connection) => void) {
+    this.#onEnd = onEnd;
+  }
 
   /** Add a connection, or tell it why its address can have no other and close it. */
   public add(connection: Connection) {
@@ -21,6 +27,8 @@ export class Connections {
 
     if (reason === null) {
       this.#addresses.set(connection.id, connection.address);
+
+      this.#waitFor(connection);
     } else {
       connection.send({ type: 'turned-away', reason });
 
@@ -32,22 +40,21 @@ export class Connections {
     return this.#addresses.has(id);
   }
 
-  /** Whether to listen to the connection. Call `onEnd` if it says too much, or is not heard again in time. */
-  public hear({ id, address }: Connection, onEnd: () => void) {
+  /** Whether to listen to the connection. */
+  public hear(connection: Connection) {
+    const { id, address } = connection;
     const now = Date.now();
     const recent = (this.#heardAt.get(id) ?? []).filter(time => time > now - MESSAGES_PERIOD);
 
     if (recent.length >= MAX_MESSAGES || !this.#messages.spend(address)) {
-      onEnd();
+      this.#onEnd(connection);
 
       return false;
     }
 
     this.#heardAt.set(id, [...recent, now]);
 
-    clearTimeout(this.#silences.get(id));
-
-    this.#silences.set(id, setTimeout(onEnd, MAX_SCREEN_SILENCE).unref());
+    this.#waitFor(connection);
 
     return true;
   }
@@ -60,6 +67,16 @@ export class Connections {
     this.#heardAt.delete(id);
 
     this.#addresses.delete(id);
+  }
+
+  #waitFor(connection: Connection) {
+    clearTimeout(this.#silences.get(connection.id));
+
+    const silence = setTimeout(() => {
+      this.#onEnd(connection);
+    }, MAX_SCREEN_SILENCE);
+
+    this.#silences.set(connection.id, silence.unref());
   }
 
   #refusalOf({ address }: Connection) {

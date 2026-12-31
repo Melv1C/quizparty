@@ -118,6 +118,22 @@ describe(openDeck, () => {
     expect(new Set(draw(3))).toStrictEqual(new Set(played.slice(0, 3)));
   });
 
+  it('draws a game that does not count at random, and leaves the others as they were', () => {
+    const { draw } = openDeck({ file: undefined, questions: ALL });
+
+    const drawTexts = (count: number, isCounted?: boolean) =>
+      draw(count, DEFAULT_SETTINGS, isCounted).map(({ text }) => text);
+
+    const oldest = drawTexts(3);
+
+    drawTexts(9);
+
+    const uncounted = Array.from({ length: 20 }, () => drawTexts(3, false)).flat();
+
+    expect(new Set(uncounted).size).toBeGreaterThan(3);
+    expect(new Set(drawTexts(3))).toStrictEqual(new Set(oldest));
+  });
+
   it('only draws the themes and the types that are on', () => {
     const { draw, count } = start(undefined, MIXED);
     const off: Option[] = ['Musique', 'number'];
