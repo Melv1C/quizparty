@@ -59,14 +59,51 @@ export const drawSlowly = async (page: Page, wait = 500) => {
   // WARNING: without a graphics chip, the 3D takes every core: at full speed it starves the machine
   await page.addInitScript(delay => {
     const draw = globalThis.requestAnimationFrame;
+    const timers = new Map<number, ReturnType<typeof setTimeout>>();
 
-    globalThis.requestAnimationFrame = step =>
-      Number(
+    let last = 0;
+
+    globalThis.requestAnimationFrame = step => {
+      last += 1;
+
+      const id = last;
+
+      timers.set(
+        id,
         setTimeout(() => {
+          timers.delete(id);
+
           draw(step);
         }, delay),
       );
+
+      return id;
+    };
+
+    // WARNING: the browser's own would take these ids for its frames, and cancel the ones that Playwright waits for
+    globalThis.cancelAnimationFrame = id => {
+      clearTimeout(timers.get(id));
+
+      timers.delete(id);
+    };
   }, wait);
+};
+
+/** Leave the 3D of `page` blank, so that only the wait of `drawSlowly` sets its pace, whatever the machine. */
+export const drawNothing = async (page: Page) => {
+  await page.addInitScript(() => {
+    const { prototype } = globalThis.WebGL2RenderingContext;
+
+    for (const call of [
+      'drawArrays',
+      'drawArraysInstanced',
+      'drawElements',
+      'drawElementsInstanced',
+    ] as const) {
+      // oxlint-disable-next-line eslint/no-empty-function -- drawing nothing is the point
+      prototype[call] = () => {};
+    }
+  });
 };
 
 const blockSound = () => {
