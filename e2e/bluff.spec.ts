@@ -40,6 +40,8 @@ test('two players trap each other with a bluff, from the options to the points',
 
   await expect(captain.getByText('Ton mensonge : Le Zébulon')).toBeVisible();
 
+  await expect(captain.getByText('Ton piège est posé !')).toBeVisible();
+
   await write(second, 'zebulon');
 
   await expect(second.getByRole('alert')).toHaveText('Déjà pris !');
