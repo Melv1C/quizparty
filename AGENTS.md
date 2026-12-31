@@ -16,6 +16,8 @@ Stack: TanStack Start (React 19, Vite, Nitro WebSockets), React Three Fiber, Zod
 
 Use `vp` for everything, never `bun`, `npm` or `npx`. `vp exec <bin>` runs a dependency's binary and `vpx <file.ts>` a script.
 
+`DRAW_SEED=<any text> vp run dev` starts a server that draws the same codes, looks, worlds and questions each time. `vp run test:e2e` prints its seed: run the same specs with it to replay a failure. Never set it in Dokploy, where players could predict the draws.
+
 Before a PR, run `vp run check`, then `vp run test:e2e`, never both at once. CI runs both, and fails on an uncommitted route tree.
 
 ## Architecture

@@ -7,8 +7,8 @@ import type { Difficulty, Level } from '@/features/game/lib/options/difficulty';
 import type { Settings } from '@/features/game/lib/options/settings';
 import type { Option } from '@/features/game/lib/options/themes-and-types';
 
+import { drawBelow, shuffle } from './draw';
 import { QUESTIONS } from './questions';
-import { shuffle } from './shuffle';
 
 /** A question with its level, which the engine and the screens never need. */
 export type DeckQuestion = Question & { difficulty: Level };
@@ -46,10 +46,12 @@ const takeTurns = (
 };
 
 const mixThemes = (questions: DeckQuestion[], before?: DeckQuestion[]) =>
-  takeTurns(shuffle(questions), 'theme', before);
+  takeTurns(shuffle(questions, 'questions'), 'theme', before);
 
 const place = (questions: DeckQuestion[], within: () => number = () => 0.5) =>
   questions.map((question, index) => ({ question, at: (index + within()) / questions.length }));
+
+const anywhere = () => drawBelow(2 ** 32, 'questions') / 2 ** 32;
 
 const spread = (...groups: ReturnType<typeof place>[]) =>
   groups
@@ -149,7 +151,7 @@ export function openDeck({
       difficulty: settings.difficulty,
     });
 
-    const drawn = spread(place(bluffs, Math.random), place(others));
+    const drawn = spread(place(bluffs, anywhere), place(others));
     const texts = drawn.map(({ text }) => text);
 
     played = [...played.filter(text => !texts.includes(text)), ...texts];

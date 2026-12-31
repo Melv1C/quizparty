@@ -3,7 +3,7 @@ import { advance, nextChangeAt } from '@/features/game/engine/time';
 import { playerView, remoteView, tvView } from '@/features/game/engine/views';
 import type { ServerMessage } from '@/features/game/lib/messages';
 
-import { shuffle } from './shuffle';
+import { shuffle } from './draw';
 
 export interface Connection {
   id: string;
@@ -50,7 +50,7 @@ const connectedPlayers = (room: Room) =>
 export const moveOnAndShow = (room: Room) => {
   const presence = { now: Date.now(), connected: connectedPlayers(room) };
 
-  room.game = advance(room.game, presence, shuffle);
+  room.game = advance(room.game, presence, items => shuffle(items, 'proposals'));
 
   for (const screen of room.screens.values()) {
     show(room, screen);

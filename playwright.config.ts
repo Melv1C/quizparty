@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+
 import { defineConfig, devices } from '@playwright/test';
 
 import { loadEnvFiles } from './scripts/env-files';
@@ -7,6 +9,8 @@ loadEnvFiles();
 
 const port = 10_000 + (portOf(process.env.BASE_URL ?? DEFAULT_BASE_URL) % 1000);
 const baseURL = `http://localhost:${port}`;
+
+const seed = process.env.DRAW_SEED || randomUUID();
 
 export default defineConfig({
   testDir: 'e2e',
@@ -30,7 +34,7 @@ export default defineConfig({
     command: 'vp build && node .output/server/index.mjs',
     url: baseURL,
     // WARNING: a token from a local .env would open real GitHub issues
-    env: { BASE_URL: baseURL, PORT: String(port), GITHUB_REPORT_TOKEN: '' },
+    env: { BASE_URL: baseURL, PORT: String(port), GITHUB_REPORT_TOKEN: '', DRAW_SEED: seed },
     // WARNING: a reused server could run another build than the one under test
     reuseExistingServer: false,
     timeout: 180_000,
