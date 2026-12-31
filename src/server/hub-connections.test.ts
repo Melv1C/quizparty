@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vite-plus/test';
 
-import { secretOn, startHub, timeLeftOn } from './hub-screens';
+import { playerOn, secretOn, startHub, timeLeftOn } from './hub-screens';
 
 const HOUR = 60 * 60 * 1000;
 
@@ -166,6 +166,26 @@ describe('the connections of a Hub', () => {
 
     expect(back.shows()).toMatchObject({ name: 'Tom', answer, round: { step: 'question' } });
     expect(tv.shows()).toMatchObject({ players: [{ isConnected: true }, { isConnected: true }] });
+  });
+
+  it('brings a player back with their points', () => {
+    const { tv, second, openPhone, wait } = startAnsweredByCaptain();
+
+    second.send({ type: 'answer', answer: 0 });
+
+    wait(60_000);
+
+    const { points } = playerOn(tv.shows(), 'Tom');
+    const secret = secretOn(second.shows());
+
+    second.close();
+
+    expect(playerOn(tv.shows(), 'Tom')).toMatchObject({ isConnected: false });
+
+    openPhone(tv.code, secret);
+
+    expect(points).toBeGreaterThan(0);
+    expect(playerOn(tv.shows(), 'Tom')).toMatchObject({ isConnected: true, points });
   });
 
   it('disconnects a phone that has gone silent, and keeps one that pings', () => {
