@@ -258,12 +258,12 @@ export const SCIENCE: ThemeQuestion[] = [
   },
   {
     type: 'choice',
-    text: 'Quelle lettre n’apparaît dans aucun symbole du tableau périodique ?',
+    text: 'Laquelle de ces lettres n’apparaît dans aucun symbole du tableau périodique ?',
     choices: ['Le K', 'Le J', 'Le Z', 'Le X'],
     rightAnswer: 1,
     difficulty: 'hard',
     explanation:
-      'Aucun élément n’en a besoin. Le K est le potassium, et on trouve le Z dans le zinc, Zn, et le X dans le xénon, Xe.',
+      'Le Q est la seule autre lettre absente. Le K est le potassium, et on trouve le Z dans le zinc, Zn, et le X dans le xénon, Xe.',
   },
   {
     type: 'choice',
